@@ -80,7 +80,7 @@
           {%- if product.media.size > 0 -%}
             {% render 'product-media-gallery', variant_images: variant_images %}
           {%- else -%}
-            <div class="sl-pack-frame">{% render 'sl-pack-art', product: product %}</div>
+            <div class="sl-pack-frame">{% render 'sl-pack-art', product: product, large: true %}</div>
           {%- endif -%}
         </div>
         <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">

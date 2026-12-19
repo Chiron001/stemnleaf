@@ -10,104 +10,78 @@
         "button_2": "Take the free assessment",
         "link_2": "/pages/assessment",
         "button_3": "View batch report",
-        "link_3": "/pages/batch",
-        "plot_label": "What we set out for every product",
+        "batch_note": "Sample code SL-HBP-2612-01",
+        "link_3": "/pages/batch?code=SL-HBP-2612-01",
+        "concept": true,
         "color_scheme": "scheme-3"
-      },
-      "blocks": {
-        "leaf_1": {
-          "type": "leaf",
-          "settings": {
-            "label": "Contents",
-            "text": "Every ingredient, with its botanical name",
-            "link": "/collections/all"
-          }
-        },
-        "leaf_2": {
-          "type": "leaf",
-          "settings": {
-            "label": "Origin",
-            "text": "Where it was grown, once verified",
-            "link": "/pages/our-sourcing"
-          }
-        },
-        "leaf_3": {
-          "type": "leaf",
-          "settings": {
-            "label": "Batch",
-            "text": "Tests, methods, results and limits",
-            "link": "/pages/batch"
-          }
-        },
-        "leaf_4": {
-          "type": "leaf",
-          "settings": {
-            "label": "Price",
-            "text": "Cost per serving",
-            "link": "/collections/all"
-          }
-        },
-        "leaf_5": {
-          "type": "leaf",
-          "settings": {
-            "label": "Evidence",
-            "text": "What research supports, and what it cannot tell us",
-            "link": "/pages/quality-and-testing"
-          }
-        }
-      },
-      "block_order": [
-        "leaf_1",
-        "leaf_2",
-        "leaf_3",
-        "leaf_4",
-        "leaf_5"
-      ]
+      }
     },
     "trust": {
       "type": "sl-trust-strip",
       "settings": {
-        "color_scheme": "scheme-2"
+        "heading": "What you can check before you buy",
+        "color_scheme": "scheme-1"
       },
       "blocks": {
         "item_1": {
           "type": "item",
           "settings": {
-            "text": "Ingredients and allergens on every product page",
+            "icon": "contents",
+            "title": "What is in it",
+            "text": "Every ingredient and allergen, on the product page.",
             "confirmed": true
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
-            "text": "Cost per serving shown before you buy",
+            "icon": "price",
+            "title": "What it costs",
+            "text": "The price per serving, not only per pack. No subscription needed.",
             "confirmed": true
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
-            "text": "No subscription needed",
+            "icon": "batch",
+            "title": "Which batch it is",
+            "text": "Enter the code on a pack to open its report.",
             "confirmed": true
           }
         },
         "item_4": {
           "type": "item",
           "settings": {
-            "text": "Every batch tested",
-            "confirmed": false
+            "icon": "advice",
+            "title": "If you need it",
+            "text": "A free assessment that can end with no product at all.",
+            "confirmed": true
           }
         },
         "item_5": {
           "type": "item",
           "settings": {
-            "text": "Documented sourcing",
+            "icon": "test",
+            "title": "How it was tested",
+            "text": "Every batch tested",
             "confirmed": false
           }
         },
         "item_6": {
           "type": "item",
           "settings": {
+            "icon": "origin",
+            "title": "Where it comes from",
+            "text": "Documented sourcing",
+            "confirmed": false
+          }
+        },
+        "item_7": {
+          "type": "item",
+          "settings": {
+            "icon": "care",
+            "title": "Who to ask",
             "text": "Customer care you can reach",
             "confirmed": false
           }
@@ -119,7 +93,8 @@
         "item_3",
         "item_4",
         "item_5",
-        "item_6"
+        "item_6",
+        "item_7"
       ]
     },
     "needs": {
@@ -128,7 +103,10 @@
         "heading": "Shop by need",
         "text": "Start with what you want to make easier. Each page explains the basics first and suggests a product only where one makes sense.",
         "limit": 4,
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "concept": "breakfast",
+        "alt": "A bowl of curd with banana, pomegranate and roasted chana on the side",
+        "short": true
       }
     },
     "products": {
@@ -141,6 +119,61 @@
         "color_scheme": "scheme-5"
       }
     },
+    "anatomy": {
+      "type": "sl-anatomy",
+      "settings": {
+        "heading": "What the label tells you",
+        "text": "A label should answer your questions, not raise new ones. Here is how to read ours.",
+        "note": "Sample label with sample details. The figures on a real pack come from its own batch."
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "key": "Ingredient",
+            "value": "Common name (botanical name), leaf",
+            "title": "The plant, by both names",
+            "text": "Common names change from place to place. The botanical name and the part used tell you exactly what it is."
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "key": "Serving size",
+            "value": "5 g, about 1 teaspoon. 30 servings.",
+            "title": "The amount that counts",
+            "text": "Compare the cost per serving, not the size of the pack. We work it out for you on every product page."
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "key": "Allergens",
+            "value": "None declared",
+            "title": "Allergens in plain words",
+            "text": "We say what is in it, what may be in it, and when nothing has been declared."
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "key": "Batch code",
+            "value": "SL-HBP-2612-01",
+            "code": true,
+            "title": "The code for this pack",
+            "text": "Scan it or type it in to see the tests done on this batch, the results and their limits.",
+            "link_text": "View batch report",
+            "link": "/pages/batch?code=SL-HBP-2612-01"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ]
+    },
     "transparency": {
       "type": "sl-transparency",
       "settings": {
@@ -150,7 +183,9 @@
         "link_text": "See how we verify every batch",
         "link": "/pages/quality-and-testing",
         "report_handle": "sl-hbp-2612-01",
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-2",
+        "concept": true,
+        "alt": "Hands holding a phone up to the pack on a kitchen counter"
       }
     },
     "origin": {
@@ -160,7 +195,9 @@
         "text": "<p>We record each step so that a claim about origin can be traced back to a document. Nepal origin is a sourcing fact. It is not proof that a product is better or safer.</p>",
         "button": "Explore our sourcing standards",
         "link": "/pages/our-sourcing",
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-3",
+        "concept": "stages",
+        "alt": "Four bowls in a row: fresh leaves, dried leaves, crushed leaves and fine powder"
       },
       "blocks": {
         "step_1": {
@@ -207,13 +244,83 @@
         "step_5"
       ]
     },
+    "promises": {
+      "type": "sl-mosaic",
+      "settings": {
+        "heading": "What you can hold us to",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "pic_1": {
+          "type": "picture",
+          "settings": {
+            "concept": "spoon",
+            "alt": "A brass spoon of green leaf powder",
+            "label": true,
+            "shape": "round"
+          }
+        },
+        "words_1": {
+          "type": "words",
+          "settings": {
+            "text": "We show what we know, and say where the evidence stops.",
+            "shape": "leaf",
+            "tone": "forest",
+            "wide": true
+          }
+        },
+        "pic_2": {
+          "type": "picture",
+          "settings": {
+            "concept": "leaf",
+            "alt": "",
+            "label": false,
+            "shape": "soft"
+          }
+        },
+        "pic_3": {
+          "type": "picture",
+          "settings": {
+            "concept": "shelf",
+            "alt": "A green pouch on a kitchen shelf beside jars of dal and rice",
+            "label": true,
+            "shape": "soft",
+            "wide": true
+          }
+        },
+        "words_2": {
+          "type": "words",
+          "settings": {
+            "text": "We never shame anyone for their body, diet, health or budget.",
+            "shape": "soft",
+            "tone": "leaf"
+          }
+        },
+        "words_3": {
+          "type": "words",
+          "settings": {
+            "text": "Small packs, so a first try costs less.",
+            "shape": "leaf",
+            "tone": "ochre"
+          }
+        }
+      },
+      "block_order": [
+        "pic_1",
+        "words_1",
+        "pic_2",
+        "pic_3",
+        "words_2",
+        "words_3"
+      ]
+    },
     "how": {
       "type": "sl-columns",
       "settings": {
         "heading": "How Stem &amp; Leaf works",
         "columns": "4",
         "ordered": true,
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-2"
       },
       "blocks": {
         "column_1": {
@@ -267,7 +374,35 @@
         "text": "Short, plain guides. Each one says who reviewed it and when.",
         "blog": "learn",
         "color_scheme": "scheme-5"
-      }
+      },
+      "blocks": {
+        "topic_1": {
+          "type": "topic",
+          "settings": {
+            "title": "How to read a nutrition label",
+            "text": "Start with the serving size. Everything else on the label depends on it."
+          }
+        },
+        "topic_2": {
+          "type": "topic",
+          "settings": {
+            "title": "What a lab report can and cannot tell you",
+            "text": "A good report answers a narrow question well. Here is how to read one."
+          }
+        },
+        "topic_3": {
+          "type": "topic",
+          "settings": {
+            "title": "Do you need a supplement?",
+            "text": "Often, no. A few questions to ask before you buy anything, including from us."
+          }
+        }
+      },
+      "block_order": [
+        "topic_1",
+        "topic_2",
+        "topic_3"
+      ]
     },
     "reviews": {
       "type": "sl-reviews",
@@ -278,11 +413,46 @@
         "color_scheme": "scheme-1"
       }
     },
+    "start": {
+      "type": "sl-tiles",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "join": true
+      },
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "title": "Not sure where to start?",
+            "text": "Answer a few questions about your food habits. It takes about three minutes, and you do not need an account.",
+            "button": "Take the free assessment",
+            "link": "/pages/assessment",
+            "concept": "desk",
+            "label": false
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "title": "Already have a pack?",
+            "text": "Type in the batch code to see what was tested, how, and what the results mean.",
+            "button": "View batch report",
+            "link": "/pages/batch",
+            "concept": "vials",
+            "label": true
+          }
+        }
+      },
+      "block_order": [
+        "tile_1",
+        "tile_2"
+      ]
+    },
     "faq": {
       "type": "sl-faq",
       "settings": {
         "heading": "Common questions",
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-5"
       },
       "blocks": {
         "question_1": {
@@ -335,11 +505,14 @@
     "trust",
     "needs",
     "products",
+    "anatomy",
     "transparency",
     "origin",
+    "promises",
     "how",
     "education",
     "reviews",
+    "start",
     "faq"
   ]
 }

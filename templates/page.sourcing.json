@@ -5,7 +5,10 @@
       "settings": {
         "heading": "Our sourcing",
         "text": "<p>We look to Nepal for ingredients where there is a real, documented reason to buy there. Where origin makes no meaningful difference, we say so.</p>",
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-2",
+        "concept": "stages",
+        "alt": "Four bowls in a row: fresh leaves, dried leaves, crushed leaves and fine powder",
+        "label": true
       }
     },
     "chain": {

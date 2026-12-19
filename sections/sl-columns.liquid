@@ -1,12 +1,12 @@
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width sl-section">
     {%- if section.settings.heading != blank or section.settings.text != blank -%}
-      <div class="sl-head">
+      <div class="sl-head" data-sl-reveal>
         {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
         {%- if section.settings.text != blank -%}<div class="sl-lede sl-prose">{{ section.settings.text }}</div>{%- endif -%}
       </div>
     {%- endif -%}
-    <{% if section.settings.ordered %}ol{% else %}ul{% endif %} class="sl-list sl-cols sl-cols--{{ section.settings.columns }}" role="list">
+    <{% if section.settings.ordered %}ol{% else %}ul{% endif %} class="sl-list sl-cols sl-cols--{{ section.settings.columns }}" role="list" data-sl-reveal="group">
       {%- for block in section.blocks -%}
         <li class="sl-col" {{ block.shopify_attributes }}>
           <h3>{{ block.settings.title }}</h3>

@@ -1,17 +1,28 @@
+{%- liquid
+  assign has_image = false
+  if section.settings.image != blank or section.settings.concept != 'none'
+    assign has_image = true
+  endif
+-%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width sl-section">
-    <div class="sl-head">
-      <h2>{{ section.settings.heading }}</h2>
-      <div class="sl-lede sl-prose">{{ section.settings.text }}</div>
+    <div class="sl-origin{% if has_image %} sl-origin--split{% endif %}">
+      <div class="sl-stack" data-sl-reveal>
+        <h2 class="sl-h2">{{ section.settings.heading }}</h2>
+        <div class="sl-lede sl-prose">{{ section.settings.text }}</div>
+        {%- if section.settings.button != blank -%}<a class="button button--secondary" href="{{ section.settings.link }}">{{ section.settings.button }}</a>{%- endif -%}
+      </div>
+      {%- if has_image -%}
+        <div class="sl-frame sl-frame--wide" data-sl-reveal="image">
+          {% render 'sl-image', image: section.settings.image, concept: section.settings.concept, alt: section.settings.alt, sizes: '(min-width: 990px) 55vw, 100vw' %}
+        </div>
+      {%- endif -%}
     </div>
-    <ol class="sl-chain" role="list" style="--n: {{ section.blocks.size | at_least: 1 }}">
+    <ol class="sl-chain" role="list" style="--n: {{ section.blocks.size | at_least: 1 }}" data-sl-reveal="chain">
       {%- for block in section.blocks -%}
         <li {{ block.shopify_attributes }}><h3>{{ block.settings.title }}</h3><p class="sl-small">{{ block.settings.text }}</p></li>
       {%- endfor -%}
     </ol>
-    {%- if section.settings.button != blank -%}
-      <p style="margin: 4rem 0 0"><a class="sl-link" href="{{ section.settings.link }}">{{ section.settings.button }}</a></p>
-    {%- endif -%}
   </div>
 </div>
 
@@ -22,8 +33,11 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Where it comes from, step by step" },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Nepal origin is a sourcing fact. It is not proof that a product is better or safer.</p>" },
-    { "type": "text", "id": "button", "label": "Link text", "default": "Explore our sourcing standards" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Explore our sourcing standards" },
     { "type": "url", "id": "link", "label": "Link" },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Use only real pictures of your own ingredients, suppliers or packing." },
+    { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "stages", "label": "Leaf to powder" }, { "value": "spoon", "label": "Spoon of powder" } ] },
+    { "type": "text", "id": "alt", "label": "Description of the concept image" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" }
   ],
   "blocks": [

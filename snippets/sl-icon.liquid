@@ -1,0 +1,31 @@
+{% doc %}
+  A small line icon. Always decorative: the text beside it carries the meaning.
+
+  @param {string} name - `contents`, `price`, `batch`, `advice`, `origin`, `test`, `care` or `arrow`.
+
+  @example
+  {% render 'sl-icon', name: 'price' %}
+{% enddoc %}
+{%- case name -%}
+  {%- when 'arrow' -%}
+    <svg class="sl-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+  {%- else -%}
+    <svg class="sl-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      {%- case name -%}
+        {%- when 'contents' -%}
+          <path pathLength="1" d="M12 5h24a3 3 0 0 1 3 3v32a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z"/><path pathLength="1" d="M16 15h16"/><path pathLength="1" d="M16 22h16"/><path pathLength="1" d="M16 29h9"/><path class="sl-icon__fill" d="M33 36c-6 0-8-3-8-7 6 0 8 3 8 7z"/>
+        {%- when 'price' -%}
+          <path pathLength="1" d="M24 5a19 19 0 1 1 0 38 19 19 0 0 1 0-38z"/><path pathLength="1" d="M17 15h14M17 21h14M17 15h4c5 0 7 3 7 6s-2 6-7 6h-3l10 8"/>
+        {%- when 'batch' -%}
+          <path pathLength="1" d="M7 7h12v12H7z"/><path pathLength="1" d="M29 7h12v12H29z"/><path pathLength="1" d="M7 29h12v12H7z"/><path pathLength="1" d="M29 29h5v5M41 29v5M34 41h-5v-3M41 41h-3"/><path class="sl-icon__fill" d="M11 11h4v4h-4zM33 11h4v4h-4zM11 33h4v4h-4z"/>
+        {%- when 'advice' -%}
+          <path pathLength="1" d="M8 8h32a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H25l-9 8v-8H8a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z"/><path pathLength="1" d="M15 21l6 6 12-12"/>
+        {%- when 'origin' -%}
+          <path pathLength="1" d="M24 43S9 30 9 19a15 15 0 0 1 30 0c0 11-15 24-15 24z"/><path class="sl-icon__fill" d="M24 26c-6-1-8-5-7-10 6 0 8 4 7 10z"/><path pathLength="1" d="M24 30V20"/>
+        {%- when 'test' -%}
+          <path pathLength="1" d="M18 5h12M20 5v13L9 38a3 3 0 0 0 3 5h24a3 3 0 0 0 3-5L28 18V5"/><path class="sl-icon__fill" d="M16 31h16l4 8H12z"/>
+        {%- else -%}
+          <path pathLength="1" d="M9 27v-4a15 15 0 0 1 30 0v4"/><path pathLength="1" d="M6 26h6v11H8a2 2 0 0 1-2-2zM42 26h-6v11h4a2 2 0 0 0 2-2z"/><path pathLength="1" d="M39 37c0 4-4 6-11 6"/>
+      {%- endcase -%}
+    </svg>
+{%- endcase -%}

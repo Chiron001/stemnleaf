@@ -1,5 +1,8 @@
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width">
+    {%- if section.settings.closing != blank -%}
+      <p class="sl-close" style="--sl-close-img: url('{{ 'sl-img-leaf-1600.webp' | asset_url }}')"><span>{{ section.settings.closing }}</span></p>
+    {%- endif -%}
     <div class="sl-foot">
       <div>
         {% render 'sl-wordmark' %}
@@ -37,6 +40,7 @@
         </ul>
       {%- endif -%}
       <p>{{ 'stem_leaf.product.food_note' | t }}</p>
+      {%- if section.settings.picture_note -%}<p>{{ 'stem_leaf.general.picture_note' | t }}</p>{%- endif -%}
       <p>
         FSSAI licence: {% render 'sl-fact', value: settings.sl_fssai, name: 'FSSAI licence number' %}
         &copy; {{ 'now' | date: '%Y' }} {% render 'sl-fact', value: settings.sl_legal_entity, name: 'registered business name' %}
@@ -51,6 +55,8 @@
   "tag": "footer",
   "enabled_on": { "groups": ["footer"] },
   "settings": [
+    { "type": "text", "id": "closing", "label": "Large closing line", "default": "Better Health. Made Simple." },
+    { "type": "checkbox", "id": "picture_note", "label": "Say that some pictures are concept images", "info": "Turn this off once every picture is a real photo.", "default": true },
     { "type": "textarea", "id": "text", "label": "Text", "default": "Accessible nutrition, transparently sourced and clearly explained." },
     { "type": "text", "id": "title_1", "label": "First menu title", "default": "Explore" },
     { "type": "link_list", "id": "menu_1", "label": "First menu" },

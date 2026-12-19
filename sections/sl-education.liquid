@@ -1,25 +1,26 @@
 {%- assign articles = section.settings.blog.articles -%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width sl-section">
-    <div class="sl-head">
-      <h2>{{ section.settings.heading }}</h2>
+  <div class="page-width sl-section sl-split">
+    <div class="sl-stack" data-sl-reveal>
+      <h2 class="sl-h2">{{ section.settings.heading }}</h2>
       {%- if section.settings.text != blank -%}<p class="sl-lede">{{ section.settings.text }}</p>{%- endif -%}
+      {%- if articles.size == 0 -%}<p>{{ 'stem_leaf.general.guides_soon' | t }}</p>{%- endif -%}
     </div>
-    <ul class="sl-list sl-cols sl-cols--3" role="list">
+    <ul class="sl-list sl-rows" role="list" data-sl-reveal="group">
       {%- if articles.size > 0 -%}
         {%- for article in articles limit: 3 -%}
-          <li class="sl-col">
-            <h3><a class="sl-link" href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+          <li class="sl-row sl-row--one sl-row--go">
+            <h3 class="sl-row__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
             <p>{{ article.excerpt_or_content | strip_html | truncatewords: 28 }}</p>
+            {% render 'sl-icon', name: 'arrow' %}
           </li>
         {%- endfor -%}
-      {%- elsif section.blocks.size == 0 -%}
-        <li>{{ 'stem_leaf.general.guides_soon' | t }}</li>
       {%- else -%}
         {%- for block in section.blocks -%}
-          <li class="sl-col" {{ block.shopify_attributes }}>
-            <h3>{%- if block.settings.link != blank -%}<a class="sl-link" href="{{ block.settings.link }}">{{ block.settings.title }}</a>{%- else -%}{{ block.settings.title }}{%- endif -%}</h3>
+          <li class="sl-row sl-row--one" {{ block.shopify_attributes }}>
+            <h3 class="sl-row__title">{{ block.settings.title }}</h3>
             <p>{{ block.settings.text }}</p>
+            <p><span class="sl-tag">{{ 'stem_leaf.general.in_review' | t }}</span></p>
           </li>
         {%- endfor -%}
       {%- endif -%}
@@ -38,10 +39,10 @@
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "blocks": [
-    { "type": "topic", "name": "Topic", "settings": [
+    { "type": "topic", "name": "Guide in review", "settings": [
+      { "type": "paragraph", "content": "Shown only until the blog has a published guide." },
       { "type": "text", "id": "title", "label": "Title", "default": "How to read a nutrition label" },
-      { "type": "textarea", "id": "text", "label": "Text" },
-      { "type": "url", "id": "link", "label": "Link" }
+      { "type": "textarea", "id": "text", "label": "Text" }
     ] }
   ],
   "max_blocks": 3,

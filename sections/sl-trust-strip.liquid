@@ -8,13 +8,16 @@
 -%}
 {%- if has_items -%}
   <div class="color-{{ section.settings.color_scheme }} gradient">
-    <div class="page-width sl-section--tight">
-      <ul class="sl-list sl-trust" role="list">
+    <div class="page-width sl-section sl-assure">
+      {%- if section.settings.heading != blank -%}<h2 class="sl-h2" data-sl-reveal>{{ section.settings.heading }}</h2>{%- endif -%}
+      <ul class="sl-list sl-trust" role="list" data-sl-reveal="group">
         {%- for block in section.blocks -%}
-          {%- if block.settings.confirmed -%}
-            <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
-          {%- elsif request.design_mode -%}
-            <li {{ block.shopify_attributes }}><mark class="sl-ph">Hidden until confirmed: {{ block.settings.text }}</mark></li>
+          {%- if block.settings.confirmed or request.design_mode -%}
+            <li {{ block.shopify_attributes }}>
+              {% render 'sl-icon', name: block.settings.icon %}
+              {%- if block.settings.title != blank -%}<h3>{{ block.settings.title }}</h3>{%- endif -%}
+              {%- if block.settings.confirmed -%}<p>{{ block.settings.text }}</p>{%- else -%}<p><mark class="sl-ph">Hidden until confirmed: {{ block.settings.text }}</mark></p>{%- endif -%}
+            </li>
           {%- endif -%}
         {%- endfor -%}
       </ul>
@@ -28,15 +31,18 @@
   "tag": "section",
   "settings": [
     { "type": "paragraph", "content": "Show a statement only if it is true in day-to-day operations. Unconfirmed items stay hidden from customers." },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "blocks": [
     { "type": "item", "name": "Statement", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "contents", "options": [ { "value": "contents", "label": "Label" }, { "value": "price", "label": "Price" }, { "value": "batch", "label": "Batch code" }, { "value": "advice", "label": "Advice" }, { "value": "origin", "label": "Origin" }, { "value": "test", "label": "Testing" }, { "value": "care", "label": "Customer care" } ] },
+      { "type": "text", "id": "title", "label": "Title" },
       { "type": "text", "id": "text", "label": "Statement", "default": "Cost per serving on every product" },
       { "type": "checkbox", "id": "confirmed", "label": "Confirmed true in operations", "default": false }
     ] }
   ],
-  "max_blocks": 6,
+  "max_blocks": 8,
   "presets": [ { "name": "SL trust strip" } ]
 }
 {% endschema %}

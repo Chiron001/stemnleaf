@@ -1,0 +1,56 @@
+{% doc %}
+  A picture: the merchant's own photo when one is chosen, otherwise a concept image that ships with the theme.
+  Concept images that show packs, ingredients or lab items carry a visible label, so they are never mistaken for real photos.
+
+  @param {image} [image] - The merchant's photo.
+  @param {string} [concept] - Concept image name: `hero`, `leaf`, `breakfast`, `stages`, `vials`, `desk`, `shelf`, `spoon`, `scan`, `pack-powder`, `pack-tea`, `pack-trial` or `pack-bundle`.
+  @param {string} [alt] - Alternative text for the concept image. Leave empty when the picture is decorative.
+  @param {string} [sizes] - The sizes attribute. Defaults to `100vw`.
+  @param {boolean} [eager] - Loads the picture straight away. Defaults to `false`.
+  @param {boolean} [label] - Shows the concept label. Defaults to `true`.
+
+  @example
+  {% render 'sl-image', image: section.settings.image, concept: 'shelf', alt: 'A pack on a kitchen shelf' %}
+{% enddoc %}
+{%- liquid
+  assign sl_sizes = sizes | default: '100vw'
+  assign sl_loading = 'lazy'
+  if eager
+    assign sl_loading = 'eager'
+  endif
+  assign sl_small = 700
+  assign sl_large = 1400
+  assign sl_height = 1054
+  case concept
+    when 'hero'
+      assign sl_small = 1200
+      assign sl_large = 2400
+      assign sl_height = 1355
+    when 'leaf'
+      assign sl_small = 800
+      assign sl_large = 1600
+      assign sl_height = 903
+    when 'scan'
+      assign sl_height = 1750
+    when 'spoon', 'pack-powder', 'pack-tea', 'pack-trial', 'pack-bundle'
+      assign sl_height = 1400
+  endcase
+-%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 1800 | image_tag: loading: sl_loading, sizes: sl_sizes, widths: '375, 550, 750, 1100, 1500, 1800', class: 'sl-img' }}
+{%- elsif concept != blank and concept != 'none' -%}
+  {%- assign sl_src_small = 'sl-img-' | append: concept | append: '-' | append: sl_small | append: '.webp' -%}
+  {%- assign sl_src_large = 'sl-img-' | append: concept | append: '-' | append: sl_large | append: '.webp' -%}
+  <img
+    class="sl-img"
+    src="{{ sl_src_small | asset_url }}"
+    srcset="{{ sl_src_small | asset_url }} {{ sl_small }}w, {{ sl_src_large | asset_url }} {{ sl_large }}w"
+    sizes="{{ sl_sizes }}"
+    width="{{ sl_large }}"
+    height="{{ sl_height }}"
+    alt="{{ alt | escape }}"
+    loading="{{ sl_loading }}"
+    decoding="async"
+  >
+  {%- unless label == false -%}<span class="sl-concept">{{ 'stem_leaf.general.concept' | t }}</span>{%- endunless -%}
+{%- endif -%}

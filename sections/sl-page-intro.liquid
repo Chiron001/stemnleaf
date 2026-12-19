@@ -1,11 +1,22 @@
+{%- liquid
+  assign has_image = false
+  if section.settings.image != blank or section.settings.concept != 'none'
+    assign has_image = true
+  endif
+-%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width sl-section">
+  <div class="page-width sl-section{% if has_image %} sl-intro{% endif %}">
     <div class="sl-stack">
-      <h1 class="sl-display" style="max-width: 18ch">{{ section.settings.heading | default: page.title }}</h1>
+      <h1 class="sl-display{% unless has_image %} sl-display--line{% endunless %}">{{ section.settings.heading | default: page.title }}</h1>
       {%- if section.settings.text != blank -%}<div class="sl-lede sl-prose">{{ section.settings.text }}</div>{%- endif -%}
       {%- if section.settings.button != blank -%}<a class="button" href="{{ section.settings.link }}">{{ section.settings.button }}</a>{%- endif -%}
       {%- if page.content != blank -%}<div class="sl-prose rte">{{ page.content }}</div>{%- endif -%}
     </div>
+    {%- if has_image -%}
+      <div class="sl-frame sl-frame--leaf">
+        {% render 'sl-image', image: section.settings.image, concept: section.settings.concept, alt: section.settings.alt, sizes: '(min-width: 990px) 50vw, 100vw', eager: true, label: section.settings.label %}
+      </div>
+    {%- endif -%}
   </div>
 </div>
 
@@ -18,6 +29,10 @@
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "text", "id": "button", "label": "Button" },
     { "type": "url", "id": "link", "label": "Button link" },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "vials", "label": "Sample vials" }, { "value": "stages", "label": "Leaf to powder" }, { "value": "breakfast", "label": "Breakfast bowl" }, { "value": "desk", "label": "Notebook" }, { "value": "spoon", "label": "Spoon of powder" } ] },
+    { "type": "text", "id": "alt", "label": "Description of the concept image" },
+    { "type": "checkbox", "id": "label", "label": "Show the concept image label", "default": true },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
   ],
   "presets": [ { "name": "SL page intro" } ]

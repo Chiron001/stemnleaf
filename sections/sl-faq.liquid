@@ -4,7 +4,7 @@
       <h2 class="sl-h2">{{ section.settings.heading }}</h2>
       {%- if section.settings.text != blank -%}<div class="sl-prose">{{ section.settings.text }}</div>{%- endif -%}
     </div>
-    <div class="sl-faq sl-rows">
+    <div class="sl-faq sl-rows" data-sl-reveal>
       {%- for block in section.blocks -%}
         <details {{ block.shopify_attributes }}>
           <summary>{{ block.settings.question }}</summary>

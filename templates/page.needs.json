@@ -5,7 +5,10 @@
       "settings": {
         "heading": "Shop by need",
         "text": "<p>These pages are for learning, not diagnosis. Each one starts with food and habits, and says plainly when a product is not needed.</p>",
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-2",
+        "concept": "breakfast",
+        "alt": "A bowl of curd with banana, pomegranate and roasted chana on the side",
+        "label": false
       }
     },
     "needs": {
@@ -14,7 +17,8 @@
         "heading": "",
         "text": "",
         "limit": 12,
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "short": false
       }
     }
   },

@@ -28,7 +28,7 @@ block('style', () => '<style>', '</style>');
 block('form', function (ctx) { const type = this.args.match(/^\s*'([^']+)'/)?.[1]; const at = []; for (const m of this.args.matchAll(/([\w-]+):\s*('([^']*)'|[\w.\[\]]+)/g)) at.push(`${m[1] === 'class' || m[1] === 'id' ? m[1] : m[1]}="${m[3] ?? ctx.getSync(m[2].split('.')) ?? ''}"`); ctx.push({ form: { errors: null, posted_successfully: false } }); return `<form method="post" action="#${type}" ${at.join(' ')}>`; }, '</form>');
 block('paginate', (ctx) => { ctx.push({ paginate: { pages: 1, current_page: 1, parts: [], items: 4 } }); return ''; }, '');
 eng.registerTag('layout', { parse() {}, render() {} });
-eng.registerTag('sections', { parse(t) { this.n = t.args.trim().replace(/'/g, ''); }, *render(ctx, em) { const g = js(`sections/${this.n}.json`); for (const id of g.order) if (!g.sections[id].disabled) em.write(yield section(g.sections[id].type, id, g.sections[id], ctx.globals)); } });
+eng.registerTag('sections', { parse(t) { this.n = t.args.trim().replace(/'/g, ''); }, *render(ctx, em) { const g = js(`sections/${this.n}.json`); for (const id of g.order) if (!g.sections[id].disabled) em.write((yield section(g.sections[id].type, id, g.sections[id], ctx.globals)).replace('class="shopify-section', `class="shopify-section shopify-section-group-${this.n}`)); } });
 eng.registerTag('section', { parse(t) { this.n = t.args.trim().replace(/'/g, ''); }, *render(ctx, em) { em.write(yield section(this.n, this.n, {}, ctx.globals)); } });
 
 // Data
@@ -69,7 +69,7 @@ async function page(template, over) {
   for (const id of t.order) if (!t.sections[id].disabled) out += await section(t.sections[id].type, id, t.sections[id], g);
   const lay = eng.parse(strip(rd('layout/theme.liquid')));
   const gl = { ...g, content_for_layout: out };
-  return (await eng.render(lay, gl, { globals: gl })).replace('</head>', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;700&family=Eczar:wght@600&display=swap"></head>');
+  return (await eng.render(lay, gl, { globals: gl })).replace('</head>', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@400;700&family=Eczar:wght@600&display=swap"><script src="/__section.js" defer></script></head>');
 }
 const route = (u) => { const p = u.pathname; let m; const cust = u.searchParams.has('customer') ? { customer: { id: 1, first_name: 'Asha' } } : {};
   if (p === '/') return ['index', { ...cust }]; if (p === '/collections/all') return ['collection', { collection: all, template: { name: 'collection' } }];
@@ -78,10 +78,11 @@ const route = (u) => { const p = u.pathname; let m; const cust = u.searchParams.
   if ((m = p.match(/^\/pages\/need\/(.+)/)) && needs[m[1]]) return ['metaobject/need_category', { metaobject: needs[m[1]], template: { name: 'metaobject' } }];
   if ((m = p.match(/^\/pages\/(.+)/))) { const c = content.pages.find((x) => x.handle === m[1]); if (c) return [`page.${c.template}`, { page: { title: c.title, content: '', handle: c.handle }, template: { name: 'page', suffix: c.template }, ...cust }]; }
   if (p === '/cart') return ['cart', { template: { name: 'cart' } }]; return null; };
-const types = { '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
+const types = { '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 http.createServer(async (q, s) => { const u = new URL(q.url, 'http://x'); try {
   if (u.pathname.startsWith('/assets/')) { const f = path.join(R, u.pathname); if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); return s.end(fs.readFileSync(f)); }
   if (u.pathname.startsWith('/vendor/')) { const f = path.join(import.meta.dirname, 'vendor', path.basename(u.pathname)); s.writeHead(fs.existsSync(f) ? 200 : 404, { 'content-type': 'text/javascript' }); return s.end(fs.existsSync(f) ? fs.readFileSync(f) : ''); }
+  if (u.pathname === '/__section.js') { s.writeHead(200, { 'content-type': 'text/javascript' }); return s.end(['sections', 'snippets'].flatMap((d) => fs.readdirSync(path.join(R, d)).filter((f) => f.endsWith('.liquid')).map((f) => rd(`${d}/${f}`).match(/\{%-?\s*javascript\s*-?%\}([\s\S]*?)\{%-?\s*endjavascript/)?.[1]).filter(Boolean)).map((x) => `(() => {${x}})();`).join('\n')); }
   if (u.pathname === '/__missing') return s.end([...missing].join('\n'));
   const r = route(u); if (!r) { s.writeHead(404, { 'content-type': 'text/html' }); return s.end(await page('404', { template: { name: '404' } })); }
   const h = await page(...r); s.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); s.end(h);

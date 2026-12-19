@@ -5,6 +5,8 @@
     "footer": {
       "type": "sl-footer",
       "settings": {
+        "closing": "Better Health. Made Simple.",
+        "picture_note": true,
         "text": "Accessible nutrition, transparently sourced and clearly explained.",
         "title_1": "Explore",
         "menu_1": "stem-leaf-explore",

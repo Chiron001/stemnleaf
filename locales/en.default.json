@@ -536,11 +536,14 @@
     "general": {
       "sample_product": "Sample product, not for sale",
       "error": "Something went wrong on our side. Please try again.",
-      "guides_soon": "Our first guides are with a reviewer. We will publish them here once a qualified nutrition professional has checked them."
+      "guides_soon": "Our first guides are drafted. We will publish each one only after a qualified nutrition professional has checked it.",
+      "concept": "Concept image",
+      "in_review": "Waiting for review",
+      "picture_note": "Some pictures on this site are concept images made for design. They do not show our real packs, ingredients, suppliers or laboratory."
     },
     "product": {
       "per_serving": "per serving",
-      "illustration": "Illustration. Photo to come.",
+      "illustration": "Concept image. The final pack may look different.",
       "none_yet": "Products will appear here once the first batch is ready.",
       "format": "Format",
       "net_quantity": "Net quantity",
