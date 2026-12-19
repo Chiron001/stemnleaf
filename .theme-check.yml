@@ -1,0 +1,10 @@
+extends: theme-check:recommended
+ignore:
+  - backend/**
+  - tools/**
+  - docs/**
+  - node_modules/**
+MatchingTranslations:
+  enabled: false
+TemplateLength:
+  enabled: false
