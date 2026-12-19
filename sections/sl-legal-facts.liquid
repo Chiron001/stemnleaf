@@ -1,0 +1,54 @@
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width sl-section">
+    <div class="sl-head"><h2>{{ section.settings.heading }}</h2></div>
+    <div class="sl-rows">
+      {%- if shop.policies.size > 0 -%}
+        <div class="sl-row">
+          <h3>Policies</h3>
+          <ul class="sl-list" role="list">
+            {%- for policy in shop.policies -%}
+              <li><a class="sl-link" href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+      <div class="sl-row">
+        <h3>Customer care</h3>
+        <div class="sl-row__body">
+          <p>Phone: {% render 'sl-fact', value: settings.sl_care_phone, name: 'customer care phone' %}</p>
+          <p>Email: {% render 'sl-fact', value: settings.sl_care_email, name: 'customer care email' %}</p>
+          <p>Hours: {% render 'sl-fact', value: settings.sl_care_hours, name: 'customer care hours' %}</p>
+        </div>
+      </div>
+      <div class="sl-row">
+        <h3>Grievance officer</h3>
+        <div class="sl-row__body">
+          <p>Name: {% render 'sl-fact', value: settings.sl_grievance_name, name: 'grievance officer name' %}</p>
+          <p>Contact: {% render 'sl-fact', value: settings.sl_grievance_contact, name: 'grievance officer contact' %}</p>
+        </div>
+      </div>
+      <div class="sl-row">
+        <h3>Business and food licence details</h3>
+        <div class="sl-row__body">
+          <p>Business: {% render 'sl-fact', value: settings.sl_legal_entity, name: 'registered business name' %}</p>
+          <p>FSSAI licence: {% render 'sl-fact', value: settings.sl_fssai, name: 'FSSAI licence number' %}</p>
+          <p>Manufacturer: {% render 'sl-fact', value: settings.sl_manufacturer, name: 'manufacturer name and address' %}</p>
+          <p>Importer: {% render 'sl-fact', value: settings.sl_importer, name: 'importer name and address' %}</p>
+          <p>Packer: {% render 'sl-fact', value: settings.sl_packer, name: 'packer name and address' %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SL legal facts",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Contact and legal details" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [ { "name": "SL legal facts" } ]
+}
+{% endschema %}

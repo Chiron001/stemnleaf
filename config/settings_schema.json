@@ -8,6 +8,105 @@
     "theme_support_url": "https://support.shopify.com/"
   },
   {
+    "name": "Stem & Leaf: legal facts",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Empty fields show a visible PLACEHOLDER marker on the storefront. Fill them in from verified documents only."
+      },
+      {
+        "type": "text",
+        "id": "sl_fssai",
+        "label": "FSSAI licence number"
+      },
+      {
+        "type": "text",
+        "id": "sl_legal_entity",
+        "label": "Registered business name"
+      },
+      {
+        "type": "textarea",
+        "id": "sl_manufacturer",
+        "label": "Manufacturer name and address"
+      },
+      {
+        "type": "textarea",
+        "id": "sl_importer",
+        "label": "Importer name and address"
+      },
+      {
+        "type": "textarea",
+        "id": "sl_packer",
+        "label": "Packer name and address"
+      },
+      {
+        "type": "header",
+        "content": "Customer care"
+      },
+      {
+        "type": "text",
+        "id": "sl_care_phone",
+        "label": "Phone"
+      },
+      {
+        "type": "text",
+        "id": "sl_care_email",
+        "label": "Email"
+      },
+      {
+        "type": "text",
+        "id": "sl_care_hours",
+        "label": "Hours"
+      },
+      {
+        "type": "header",
+        "content": "Grievance officer"
+      },
+      {
+        "type": "text",
+        "id": "sl_grievance_name",
+        "label": "Name"
+      },
+      {
+        "type": "text",
+        "id": "sl_grievance_contact",
+        "label": "Email or phone"
+      }
+    ]
+  },
+  {
+    "name": "Stem & Leaf: features",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "sl_backend_enabled",
+        "label": "Account backend is live",
+        "default": false,
+        "info": "Turn on only after the app proxy in backend/server is deployed. While off, nothing a customer enters is saved to their account."
+      },
+      {
+        "type": "text",
+        "id": "sl_proxy_path",
+        "label": "App proxy path"
+      },
+      {
+        "type": "text",
+        "id": "sl_batch_page",
+        "label": "Batch lookup page path"
+      },
+      {
+        "type": "text",
+        "id": "sl_assessment_page",
+        "label": "Assessment page path"
+      },
+      {
+        "type": "text",
+        "id": "sl_account_page",
+        "label": "My Account page path"
+      }
+    ]
+  },
+  {
     "name": "t:settings_schema.logo.name",
     "settings": [
       {

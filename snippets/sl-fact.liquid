@@ -1,0 +1,14 @@
+{% doc %}
+  Prints a legal or operational fact. When the fact is not set, prints a visible placeholder marker instead of guessing.
+
+  @param {string} [value] - The verified fact.
+  @param {string} name - What the fact is, shown in the marker.
+
+  @example
+  {% render 'sl-fact', value: settings.sl_fssai, name: 'FSSAI licence number' %}
+{% enddoc %}
+{%- if value != blank -%}
+  {{- value | escape | newline_to_br -}}
+{%- else -%}
+  <mark class="sl-ph">&#123;&#123;PLACEHOLDER: {{ name | escape }}&#125;&#125;</mark>
+{%- endif -%}

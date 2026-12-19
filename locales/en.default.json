@@ -221,6 +221,10 @@
     }
   },
   "templates": {
+    "404": {
+      "title": "We could not find that page",
+      "subtext": "404"
+    },
     "search": {
       "no_results": "No results found for “{{ terms }}”. Check the spelling or use a different word or phrase.",
       "page": "Page",
@@ -264,10 +268,6 @@
         "post_success": "Thanks for contacting us. We'll get back to you as soon as possible.",
         "error_heading": "Please adjust the following:"
       }
-    },
-    "404": {
-      "title": "Page not found",
-      "subtext": "404"
     }
   },
   "sections": {
@@ -278,7 +278,6 @@
       "announcement": "Announcement",
       "announcement_bar": "Announcement bar"
     },
-
     "header": {
       "announcement": "Announcement",
       "menu": "Menu",
@@ -531,6 +530,140 @@
       "max_characters": "{{ max_chars }} characters max",
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
+    }
+  },
+  "stem_leaf": {
+    "general": {
+      "sample_product": "Sample product, not for sale",
+      "error": "Something went wrong on our side. Please try again."
+    },
+    "product": {
+      "per_serving": "per serving",
+      "illustration": "Illustration. Photo to come.",
+      "none_yet": "Products will appear here once the first batch is ready.",
+      "format": "Format",
+      "net_quantity": "Net quantity",
+      "servings": "Servings per pack",
+      "serving_size": "Serving size",
+      "cost_per_serving": "Cost per serving",
+      "batch_title": "Check your batch",
+      "batch_text": "The batch code is printed on your pack.",
+      "batch_latest": "Latest batch report",
+      "batch_enter": "Look up another batch code",
+      "save": "Save for later",
+      "saved": "Saved",
+      "what": "What it is",
+      "ingredients": "Ingredients",
+      "ingredient": "Ingredient",
+      "botanical": "Botanical name",
+      "plant_part": "Plant part",
+      "nutrition": "Nutrition information",
+      "nutrient": "Nutrient",
+      "per_serving_col": "Per serving",
+      "per_100g": "Per 100 g",
+      "serving": "How to use it",
+      "origin": "Origin and processing",
+      "safety": "Warnings and suitability",
+      "allergens": "Allergens",
+      "storage": "Storage",
+      "evidence": "What the evidence says",
+      "delivery": "Delivery and returns",
+      "packer": "Importer and packer",
+      "not_stated": "Not stated yet. Please ask customer care before buying if you need this.",
+      "food_note": "Our products are foods, not medicines. If you are pregnant, breastfeeding, buying for a child, taking medicine or living with a health condition, speak to a qualified professional first."
+    },
+    "batch": {
+      "pass": "Pass",
+      "fail": "Fail",
+      "not_stated": "Not stated",
+      "report_for": "Batch report",
+      "packed": "Packed on",
+      "expires": "Best before",
+      "lab": "Tested by",
+      "what_tested": "What was tested",
+      "parameter": "Parameter",
+      "method": "Method",
+      "result": "Result",
+      "limit": "Limit",
+      "outcome": "Outcome",
+      "no_tests": "No test results have been added for this batch yet.",
+      "meaning": "What this means",
+      "limits": "What this report cannot tell you",
+      "limits_default": "A report covers only the batch and the tests listed. It does not prove every possible quality of the product.",
+      "open_pdf": "Open the lab report (PDF)",
+      "no_pdf": "The original lab report has not been added yet.",
+      "sample_title": "Sample report.",
+      "sample_text": "These are made-up figures that show how a report will look. They are not real test results.",
+      "qr_label": "QR code that opens the report for batch {{ code }}",
+      "none_yet": "Batch reports will appear here once the first batch has been tested.",
+      "code_label": "Batch code",
+      "code_help": "Printed on your pack, near the best before date. Letters, numbers and hyphens.",
+      "check": "View batch report",
+      "checking": "Looking up the batch",
+      "found": "Report found for batch {{ code }}",
+      "missing_title": "We could not find that batch",
+      "missing_text": "We have no report for {{ code }}. Check each letter and number against your pack. If it still does not match, send customer care a photo of the code, and do not use the product until we reply.",
+      "invalid": "Enter the batch code as printed, using letters, numbers and hyphens.",
+      "error_title": "We could not load the report",
+      "error_text": "This is a connection problem, not a problem with your batch. Please try again.",
+      "another": "Check another batch",
+      "noscript": "This lookup needs JavaScript. You can also send your batch code to customer care."
+    },
+    "suppliers": {
+      "region": "Region",
+      "verified": "What we have verified",
+      "none": "Supplier details will appear here once the documents have been checked."
+    },
+    "need": {
+      "evidence": "What the evidence says",
+      "related": "Products that may fit",
+      "none": "We do not suggest a product for this. Food and habits come first.",
+      "back": "All needs"
+    },
+    "account": {
+      "signed_out_title": "Sign in to see your account",
+      "signed_out_text": "Your orders, saved products, consent choices and serving log are kept here.",
+      "sign_in": "Sign in",
+      "title": "My account",
+      "orders": "Orders",
+      "orders_text": "See your orders, delivery updates and invoices.",
+      "orders_link": "View orders",
+      "not_ready": "Saving to your account is not available yet. Nothing you enter on this page is stored on our side.",
+      "saved_products": "Saved products",
+      "saved_none": "You have not saved any products. Use \"Save for later\" on a product page.",
+      "remove": "Remove",
+      "consent": "Your consent choices",
+      "consent_text": "Each choice is separate. You can change your mind at any time.",
+      "consent_save": "Save choices",
+      "consent_saved": "Your choices are saved.",
+      "c_profile": "Keep my assessment result in my account",
+      "c_profile_help": "Goal, habits, budget and format. Turning this off deletes the saved result.",
+      "c_sensitive": "Keep my diet and allergy answers",
+      "c_sensitive_help": "Used only to leave out products that do not suit you. Turning this off removes these answers.",
+      "c_sharing": "Share my saved answers if I book a session with a nutrition professional",
+      "c_sharing_help": "Nothing is shared unless you book a session.",
+      "c_marketing": "Send me product news by email",
+      "c_marketing_help": "We never use your assessment answers for advertising.",
+      "log": "Serving log",
+      "log_text": "Record what you have used. We never assume you used something because you bought it.",
+      "log_product": "Product",
+      "log_servings": "Servings",
+      "log_when": "When",
+      "log_add": "Add to log",
+      "log_none": "Nothing logged yet.",
+      "log_delete": "Delete entry",
+      "assessment": "Saved assessment",
+      "assessment_none": "No saved assessment.",
+      "assessment_link": "Take the free assessment",
+      "assessment_delete": "Delete saved assessment",
+      "data": "Your data",
+      "data_text": "Download a copy, delete what is stored here, or ask us to delete your whole account.",
+      "data_export": "Download my data",
+      "data_delete": "Delete data saved here",
+      "data_request": "Request account deletion",
+      "data_confirm": "Delete your saved result, serving log, saved products and consent choices? This cannot be undone.",
+      "data_deleted": "Your saved data has been deleted.",
+      "data_requested": "We have received your request. Customer care will confirm by email."
     }
   }
 }
