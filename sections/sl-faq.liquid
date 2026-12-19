@@ -5,8 +5,15 @@
       {%- if section.settings.text != blank -%}<div class="sl-prose">{{ section.settings.text }}</div>{%- endif -%}
     </div>
     <div class="sl-faq sl-rows" data-sl-reveal>
+      {%- assign product_questions = product.metafields.stem_leaf.faq.value -%}
+      {%- for item in product_questions -%}
+        <details{% if forloop.first and section.settings.open_first %} open{% endif %}>
+          <summary>{{ item.question | escape }}</summary>
+          <div><p>{% render 'sl-fact', value: item.answer, name: 'answer', kind: 'MISSING' %}</p></div>
+        </details>
+      {%- endfor -%}
       {%- for block in section.blocks -%}
-        <details {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first %} open{% endif %}>
+        <details {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first and product_questions == blank %} open{% endif %}>
           <summary>{{ block.settings.question }}</summary>
           <div>{{ block.settings.answer }}</div>
         </details>
@@ -20,6 +27,7 @@
   "name": "SL FAQ",
   "tag": "section",
   "settings": [
+    { "type": "paragraph", "content": "On a product page, the product's own questions show first." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Common questions" },
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "checkbox", "id": "open_first", "label": "Show the first answer open", "default": false },

@@ -12,13 +12,7 @@
   assign sl_servings = sl_variant.metafields.stem_leaf.servings_per_pack.value | default: sl.servings_per_pack.value
 -%}
 <p class="sl-fine sl-num">
-  {%- if sl.net_quantity.value != blank -%}
-    <span>{{ 'stem_leaf.product.net_quantity' | t }}: {{ sl.net_quantity.value | escape }}</span>
-  {%- endif -%}
-  {%- if sl_servings != blank -%}
-    <span>{{ 'stem_leaf.product.servings' | t }}: {{ sl_servings }}</span>
-  {%- endif -%}
-  {%- if sl.serving_size.value != blank -%}
-    <span>{{ 'stem_leaf.product.serving_size' | t }}: {{ sl.serving_size.value | escape }}</span>
-  {%- endif -%}
+  <span>{{ 'stem_leaf.product.net_quantity' | t }}: {% render 'sl-fact', value: sl.net_quantity.value, name: 'net quantity', kind: 'MISSING' %}</span>
+  <span>{{ 'stem_leaf.product.servings' | t }}: {% render 'sl-fact', value: sl_servings, name: 'servings per pack', kind: 'MISSING' %}</span>
+  <span>{{ 'stem_leaf.product.serving_size' | t }}: {% render 'sl-fact', value: sl.serving_size.value, name: 'serving size', kind: 'MISSING' %}</span>
 </p>

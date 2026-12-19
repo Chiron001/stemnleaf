@@ -1,10 +1,6 @@
 <div class="sl-compare color-scheme-3">
   <div class="sl-compare__bg" aria-hidden="true">
-    {%- if product != blank -%}
-      {% render 'sl-product-pic', product: product, role: 'main', sizes: '100vw', label: false, decorative: true %}
-    {%- else -%}
-      {% render 'sl-image', concept: 'dark-powder', alt: '', label: false %}
-    {%- endif -%}
+    {% render 'sl-image', concept: 'dark-powder', alt: '', label: false %}
   </div>
   <div class="page-width sl-section sl-compare__inner">
     <div class="sl-stack" data-sl-reveal>
@@ -22,9 +18,50 @@
         </thead>
         <tbody>
           {%- for block in section.blocks -%}
+            {%- liquid
+              assign facts = product.metafields.stem_leaf
+              assign shown = true
+              case block.settings.check
+                when 'names'
+                  if facts.ingredient_identity.value == blank
+                    assign shown = false
+                  endif
+                  for item in facts.ingredient_identity.value
+                    if item.botanical_name == blank or item.botanical_name contains 'MISSING'
+                      assign shown = false
+                    endif
+                  endfor
+                when 'cost'
+                  capture cost
+                    render 'sl-cost-per-serving', product: product
+                  endcapture
+                  assign cost = cost | strip
+                  if cost == blank
+                    assign shown = false
+                  endif
+                when 'allergens'
+                  if facts.allergen_statement.value == blank or facts.allergen_statement.value contains 'MISSING'
+                    assign shown = false
+                  endif
+                when 'report'
+                  if facts.latest_batch.value == blank
+                    assign shown = false
+                  endif
+                when 'evidence'
+                  if facts.evidence_note.value == blank
+                    assign shown = false
+                  endif
+              endcase
+            -%}
             <tr {{ block.shopify_attributes }}>
               <th scope="row">{{ block.settings.row }}</th>
-              <td><span class="sl-dot" aria-hidden="true"></span><span class="visually-hidden">{{ 'stem_leaf.product.shown_here' | t }}</span></td>
+              <td>
+                {%- if shown -%}
+                  <span class="sl-dot" aria-hidden="true"></span><span class="visually-hidden">{{ 'stem_leaf.product.shown_here' | t }}</span>
+                {%- else -%}
+                  <span class="sl-soon">{{ 'stem_leaf.product.not_shown_yet' | t }}</span>
+                {%- endif -%}
+              </td>
               <td>{{ block.settings.tip }}</td>
             </tr>
           {%- endfor -%}
@@ -47,6 +84,7 @@
   "blocks": [
     { "type": "row", "name": "Row", "settings": [
       { "type": "text", "id": "row", "label": "What to check" },
+      { "type": "select", "id": "check", "label": "Show the dot only when the product has", "default": "always", "options": [ { "value": "always", "label": "Always show it" }, { "value": "names", "label": "Its botanical name" }, { "value": "cost", "label": "Its cost per serving" }, { "value": "allergens", "label": "Its allergen statement" }, { "value": "report", "label": "A batch report" }, { "value": "evidence", "label": "Its evidence note" } ] },
       { "type": "text", "id": "tip", "label": "What to do with any other label" }
     ] }
   ],

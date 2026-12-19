@@ -4,14 +4,19 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
 const load = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
+const plain = (v) => JSON.parse(JSON.stringify(v));
 const mod = { exports: {} };
 vm.runInNewContext(load('../../assets/sl-assessment-engine.js'), { module: mod, self: undefined });
 const { evaluate, savable } = mod.exports;
-const plain = (v) => JSON.parse(JSON.stringify(v));
-const rules = JSON.parse(load('../assessment-rules.json'));
+const real = JSON.parse(load('../assessment-rules.json'));
+const handles = Object.keys(real.products.items);
+// The real rules, as they will be once every label has been checked.
+const rules = plain(real);
+for (const i of Object.values(rules.products.items)) i.label_checked = true;
 const base = { goal: 'variety', diet: 'vegetarian', allergies: ['none'], age: '18to64', safety: ['none'], wants_products: 'yes', budget: 'any', format: ['any'], current: ['none'] };
-const prod = (o = {}) => ({ handle: 'a', title: 'A', available: true, type: 'powder', goals: ['variety'], diet: ['vegan'], allergens: ['none'], costPerServing: 1000, servingsPerDay: 1, ...o });
-const run = (a, p = [prod()]) => plain(evaluate(rules, { ...base, ...a }, p));
+const prod = (o = {}) => ({ handle: 'moringa-powder', title: 'A', available: true, diet: ['vegan'], allergens: ['none'], costPerServing: 1000, servingsPerDay: 1, ...o });
+const run = (a, p = [prod()], r = rules) => plain(evaluate(r, { ...base, ...a }, p));
+const range = () => handles.map((handle) => prod({ handle, title: handle }));
 
 test('a clean profile gets a product with a reason and limits', () => {
   const r = run({});
@@ -38,7 +43,7 @@ test('budget, format, current intake and stock are respected', () => {
   assert.equal(run({ current: ['powder'] }).leftOut[0].reason, 'current');
   assert.equal(run({}, [prod({ available: false })]).leftOut[0].reason, 'stock');
 });
-test('never more than the product limit', () => assert.equal(run({}, [1, 2, 3, 4].map((i) => prod({ handle: 'p' + i }))).products.length, rules.products.max));
+test('never more than the product limit', () => assert.equal(run({}, range()).products.length, rules.products.max));
 test('every combination gives two or three ideas', () => {
   const q = (id) => rules.modules.flatMap((m) => m.questions).find((x) => x.id === id).options.map((o) => o.value);
   for (const goal of q('goal')) for (const meals of [undefined, ...q('meals')]) for (const work of [undefined, ...q('work')]) for (const produce of [undefined, ...q('produce')]) for (const activity of [undefined, ...q('activity')]) {
@@ -52,3 +57,24 @@ test('safety answers are never saved, and diet needs its own consent', () => {
   const p = plain(savable(a, { profile: true })); assert.ok(!('safety' in p) && !('age' in p) && !('diet' in p) && !('allergies' in p));
   assert.ok('allergies' in plain(savable(a, { profile: true, sensitive: true })));
 });
+
+test('the rules cover exactly the six products', () => assert.deepEqual(handles.sort(), ['ashwagandha-powder', 'butterfly-pea-flower-tea', 'chamomile-tea', 'milk-thistle', 'moringa-powder', 'spirulina']));
+test('today nothing is suggested, because no label has been checked', () => {
+  assert.ok(Object.values(real.products.items).every((i) => i.label_checked === false));
+  for (const goal of ['general', 'variety', 'convenience', 'active']) { const r = run({ goal }, range(), real); assert.equal(r.products.length, 0); assert.equal(r.noProductReason, 'unknown'); assert.ok(r.suggestions.length >= 2); }
+  assert.equal(run({}, [], real).noProductReason, 'unknown');
+});
+test('a product without a rule is never suggested', () => assert.equal(run({}, [prod({ handle: 'something-new' })]).leftOut[0].reason, 'unlisted'));
+for (const handle of handles) {
+  test(`${handle}: every safety answer and under 18 stop it, even without the pause`, () => {
+    const open = { ...rules, pauses: [] };
+    for (const s of ['pregnant', 'medicine', 'condition', 'child', 'unwell', 'undisclosed']) assert.equal(run({ safety: [s] }, [prod({ handle })], open).leftOut[0].reason, 'safety');
+    assert.equal(run({ age: 'under18' }, [prod({ handle })], open).leftOut[0].reason, 'safety');
+    assert.equal(run({ goal: 'general' }, [prod({ handle })]).products.length, 1);
+  });
+}
+test('the daisy family allergy leaves out chamomile and milk thistle only', () => {
+  const r = run({ goal: 'general', allergies: ['daisy'] }, range());
+  assert.deepEqual(r.leftOut.filter((p) => p.reason === 'allergy').map((p) => p.handle).sort(), ['chamomile-tea', 'milk-thistle']);
+});
+test('no product is offered for exercise', () => assert.equal(run({ goal: 'active' }, range()).noProductReason, 'fit'));

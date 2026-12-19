@@ -5,7 +5,7 @@ Shopify theme built on Dawn 16.2.0, plus the rules and scripts behind it.
 | Folder | What it holds |
 | --- | --- |
 | `sections`, `snippets`, `assets`, `templates`, `config`, `layout`, `locales` | The Shopify theme. Brand files start with `sl-`. |
-| `backend` | Assessment rules, tests and store scripts. Shopify ignores this folder. |
+| `backend` | The product catalogue, page content, assessment rules, tests and store scripts. Shopify ignores this folder. |
 
 ## Branches
 
@@ -20,7 +20,28 @@ npm install
 npm start
 ```
 
-Open http://localhost:4599. Refresh the page after a change. It renders the real theme files with the sample data. Checkout, sign-in, search and filters only work on Shopify. Add `?customer` to the account page to see it signed in.
+Open http://localhost:4599. Refresh the page after a change. It renders the real theme files with the products in `backend/catalogue`. Checkout, sign-in, search and filters only work on Shopify.
+
+- The normal address shows the site as it will look once the products are approved.
+- Add `?drafts` to an address to see it as shoppers would see it today, while the products and guides are still drafts.
+- Add `?customer` to the account page to see it signed in.
+
+## Change a product
+
+1. Edit `backend/catalogue/products.json`. Text that every product shares is in `shared.json`.
+2. When a missing fact is confirmed, put it in that product's `to_confirm` block. The cost per serving is worked out from the price and the servings.
+3. Run this in `backend`:
+
+```
+npm test
+npm run sync-range
+npm run check-claims
+npm run sync-catalogue
+```
+
+The last command only shows what it would change in the store. Add `-- --apply` to write the changes. New products are always created as drafts. The script never changes the status of a product and never deletes anything.
+
+`check-claims` stops on wording we do not allow, such as health promises. Add `-- --store` to check the store as well.
 
 ## Change the assessment
 
@@ -31,8 +52,10 @@ npm run sync-rules
 npm test
 ```
 
-The rules are a draft until a qualified nutrition professional has reviewed them.
+The rules are a draft until a qualified nutrition professional has reviewed them. A product is suggested only after its label has been checked and `label_checked` is set to `true`. Until then the assessment gives general ideas and no product.
 
 ## Before launch
 
-Anything shown as `{{PLACEHOLDER: ...}}` on the site is a fact that still has to be supplied. Do not guess these.
+Anything in yellow on the site is a fact that still has to be supplied: `{{PLACEHOLDER: ...}}`, `{{MISSING: ...}}`, `{{TO BE VERIFIED}}` or `{{BATCH REPORT PENDING}}`. Do not guess these.
+
+The "Shop by need" pages are switched off until their evidence has been reviewed. The files are kept: `sections/sl-need.liquid` and `templates/metaobject/need_category.json`.

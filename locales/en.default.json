@@ -540,12 +540,12 @@
       "concept": "Concept image",
       "in_review": "Waiting for review",
       "picture_note": "Some pictures on this site are concept images made for design. They do not show our real packs, ingredients, suppliers or laboratory.",
-      "cart": "Cart"
+      "cart": "Cart",
+      "assessment": "Take the free assessment"
     },
     "product": {
       "per_serving": "per serving",
       "illustration": "Concept image. The final pack may look different.",
-      "none_yet": "Products will appear here once the first batch is ready.",
       "format": "Format",
       "net_quantity": "Net quantity",
       "servings": "Servings per pack",
@@ -588,8 +588,7 @@
       "no_allergens": "No allergens declared",
       "may_contain": "May contain: {{ list }}",
       "shown_here": "Shown on this page",
-      "add": "Add",
-      "add_named": "Add {{ title }} to the cart",
+      "not_shown_yet": "Not yet",
       "diets": {
         "vegan": "Vegan",
         "vegetarian": "Vegetarian",
@@ -606,7 +605,12 @@
         "egg": "egg",
         "fish": "fish",
         "sulphites": "sulphites"
-      }
+      },
+      "pack_size": "Pack size",
+      "not_on_sale": "Not on sale yet",
+      "diet": "Vegetarian or vegan",
+      "origin_short": "Origin",
+      "shelf_life": "Shelf life"
     },
     "batch": {
       "pass": "Pass",
@@ -631,7 +635,7 @@
       "sample_title": "Sample report.",
       "sample_text": "These are made-up figures that show how a report will look. They are not real test results.",
       "qr_label": "QR code that opens the report for batch {{ code }}",
-      "none_yet": "Batch reports will appear here once the first batch has been tested.",
+      "none_yet": "We have no batch reports to show yet. A product stays marked as pending until its own report is ready.",
       "code_label": "Batch code",
       "code_help": "Printed on your pack, near the best before date. Letters, numbers and hyphens.",
       "check": "View batch report",
@@ -643,7 +647,8 @@
       "error_title": "We could not load the report",
       "error_text": "This is a connection problem, not a problem with your batch. Please try again.",
       "another": "Check another batch",
-      "noscript": "This lookup needs JavaScript. You can also send your batch code to customer care."
+      "noscript": "This lookup needs JavaScript. You can also send your batch code to customer care.",
+      "status_title": "Where each report stands"
     },
     "suppliers": {
       "region": "Region",
@@ -654,7 +659,7 @@
       "evidence": "What the evidence says",
       "related": "Products that may fit",
       "none": "We do not suggest a product for this. Food and habits come first.",
-      "back": "All needs"
+      "back": "Shop by type"
     },
     "account": {
       "signed_out_title": "Sign in to see your account",
@@ -702,14 +707,9 @@
       "data_requested": "We have received your request. Customer care will confirm by email."
     },
     "pictures": {
-      "spoon": "A brass spoon of green leaf powder",
-      "cup": "A glass cup of pale tea with the bag still in it",
-      "torn": "An opened sachet with green powder spilling out",
-      "box": "An open green box holding a pouch and a tea carton",
+      "pack": "A plain green Stem & Leaf pouch",
       "shelf": "A green pouch on a kitchen shelf beside jars of dal and rice",
-      "desk": "An open notebook on a wooden table beside a cup of tea and cut guava",
-      "stir": "Green powder being stirred into a glass of curd drink",
-      "hero_tall": "A green pouch on a dark stone table beside a glass of water"
+      "stir": "Green powder being stirred into a glass of curd drink"
     }
   }
 }

@@ -1,0 +1,18 @@
+{% doc %}
+  Every product in the range with its batch report, or a pending marker until a real report exists.
+
+  @param {boolean} [origin] - Also shows the origin of each product. Defaults to `false`.
+
+  @example
+  {% render 'sl-pending', origin: true %}
+{% enddoc %}
+<ul class="sl-list sl-pend" role="list">
+  {%- for item in collections.all.products limit: 24 -%}
+    <li>
+      <a href="{{ item.url }}">{{ item.title | escape }}</a>
+      {% render 'sl-report-state', product: item, origin: origin %}
+    </li>
+  {%- else -%}
+    {% render 'sl-range', view: 'pending', origin: origin %}
+  {%- endfor -%}
+</ul>

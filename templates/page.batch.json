@@ -6,8 +6,15 @@
         "heading": "Check your batch",
         "heading_tag": "h1",
         "text": "<p>Scan the QR code on your pack, or type in the batch code, to see what was tested and what the results mean.</p>",
-        "sample_code": "SL-HBP-2612-01",
         "color_scheme": "scheme-2"
+      }
+    },
+    "status": {
+      "type": "sl-pending",
+      "settings": {
+        "heading": "Where each report stands",
+        "text": "<p>No batch has a report yet. A link appears here as soon as a product has one.</p>",
+        "color_scheme": "scheme-1"
       }
     },
     "help": {
@@ -16,7 +23,7 @@
         "heading": "Reading your report",
         "columns": "3",
         "ordered": false,
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-5"
       },
       "blocks": {
         "column_1": {
@@ -50,6 +57,7 @@
   },
   "order": [
     "lookup",
+    "status",
     "help"
   ]
 }

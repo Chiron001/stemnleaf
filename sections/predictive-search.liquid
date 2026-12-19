@@ -221,6 +221,10 @@
       </div>
     {%- endif -%}
 
+    {%- if first_column_results_size == 0 and predictive_search.resources.products.size == 0 -%}
+      {% render 'sl-quick-links', class: 'sl-quick--search' %}
+    {%- endif -%}
+
     {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
 
     <div id="predictive-search-option-search-keywords" class="predictive-search__search-for-button">

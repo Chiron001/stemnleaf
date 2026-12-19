@@ -3,7 +3,7 @@
     "need": {
       "type": "sl-need",
       "settings": {
-        "back": "/pages/shop-by-need"
+        "back": "/pages/shop-by-type"
       }
     }
   },

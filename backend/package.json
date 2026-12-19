@@ -1,14 +1,15 @@
 {
   "name": "stem-and-leaf-backend",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "sync-rules": "node scripts/sync-rules.mjs",
+    "sync-range": "node scripts/sync-range.mjs",
     "setup": "node scripts/setup-store.mjs",
-    "seed-sample": "node scripts/seed-sample.mjs",
-    "start": "node server/node.mjs"
+    "sync-catalogue": "node scripts/sync-catalogue.mjs",
+    "check-claims": "node scripts/check-claims.mjs"
   }
 }

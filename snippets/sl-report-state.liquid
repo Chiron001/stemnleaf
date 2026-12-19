@@ -1,0 +1,31 @@
+{% doc %}
+  Says whether a product has a batch report. Links to the report when there is one, otherwise prints the pending marker.
+
+  @param {product} [product] - The product. Leave empty for one that is not on sale yet.
+  @param {boolean} [origin] - Also shows the origin. Defaults to `false`.
+
+  @example
+  {% render 'sl-report-state', product: product, origin: true %}
+{% enddoc %}
+{%- liquid
+  assign sl_batch = product.metafields.stem_leaf.latest_batch.value
+  assign sl_open = '{' | append: '{'
+  assign sl_close = '}' | append: '}'
+-%}
+<span class="sl-pend__state">
+  {%- if sl_batch != blank -%}
+    <a class="sl-code" href="{{ settings.sl_batch_page }}?code={{ sl_batch.batch_code.value | url_encode }}">{{ sl_batch.batch_code.value | escape }}</a>
+  {%- else -%}
+    <mark class="sl-ph">{{ sl_open }}BATCH REPORT PENDING{{ sl_close }}</mark>
+  {%- endif -%}
+  {%- if origin -%}
+    <span>
+      {{ 'stem_leaf.product.origin_short' | t }}:
+      {% if product.metafields.stem_leaf.origin_note.value != blank -%}
+        {% render 'sl-fact', value: product.metafields.stem_leaf.origin_note.value, name: 'verified origin' %}
+      {%- else -%}
+        <mark class="sl-ph">{{ sl_open }}TO BE VERIFIED{{ sl_close }}</mark>
+      {%- endif %}
+    </span>
+  {%- endif -%}
+</span>

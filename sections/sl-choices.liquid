@@ -1,11 +1,14 @@
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width sl-section">
-    <div class="sl-head" data-sl-reveal>
-      <h2>{{ section.settings.heading }}</h2>
-      {%- if section.settings.text != blank -%}<p class="sl-lede">{{ section.settings.text }}</p>{%- endif -%}
-    </div>
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="sl-head" data-sl-reveal>
+        {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<p class="sl-lede">{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
     <ul class="sl-list sl-choices" role="list" data-sl-reveal="group">
       {%- for block in section.blocks -%}
+        {%- assign group = block.settings.collection -%}
         <li class="sl-choice" {{ block.shopify_attributes }}>
           <div class="sl-choice__pic">
             {% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: block.settings.alt, sizes: '(min-width: 990px) 25vw, 100vw' %}
@@ -14,61 +17,72 @@
             <h3>{{ block.settings.title }}</h3>
             <p>{{ block.settings.text }}</p>
             <ul class="sl-list" role="list">
-              {%- for i in (1..3) -%}
+              {%- for item in group.products limit: 8 -%}
                 {%- liquid
-                  assign key = 'product_' | append: i
-                  assign item = block.settings[key]
                   capture cost
                     render 'sl-cost-per-serving', product: item
                   endcapture
                   assign cost = cost | strip
                 -%}
-                {%- if item != blank -%}
-                  <li>
-                    <span class="sl-choice__thumb" aria-hidden="true">
-                      {%- if item.featured_media != blank -%}
-                        {{ item.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', sizes: '48px', widths: '60, 120', alt: '', class: 'sl-img' }}
-                      {%- else -%}
-                        {% render 'sl-product-pic', product: item, role: 'cut', sizes: '48px', label: false %}
-                      {%- endif -%}
-                    </span>
-                    <span class="sl-choice__text sl-num">
-                      <a href="{{ item.url }}"{% if item.id == product.id %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
-                      <span>{{ item.price | money }}{% if cost != blank %}, {{ cost }} {{ 'stem_leaf.product.per_serving' | t }}{% endif %}</span>
-                    </span>
-                  </li>
-                {%- endif -%}
+                <li>
+                  <span class="sl-choice__thumb" aria-hidden="true">
+                    {%- if item.featured_media != blank -%}
+                      {{ item.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', sizes: '48px', widths: '60, 120', alt: '', class: 'sl-img' }}
+                    {%- else -%}
+                      {% render 'sl-product-pic', handle: item.handle, role: 'cut', sizes: '48px', label: false %}
+                    {%- endif -%}
+                  </span>
+                  <span class="sl-choice__text sl-num">
+                    <a href="{{ item.url }}"{% if item.id == product.id %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+                    <span>{{ item.price | money }}{% if item.metafields.stem_leaf.net_quantity.value != blank %}, {{ item.metafields.stem_leaf.net_quantity.value | escape }}{% endif %}{% if cost != blank %}, {{ cost }} {{ 'stem_leaf.product.per_serving' | t }}{% endif %}</span>
+                  </span>
+                </li>
+              {%- else -%}
+                {% render 'sl-range', view: 'rows', type: block.settings.type %}
               {%- endfor -%}
             </ul>
+            {%- if block.settings.button != blank and group != blank -%}
+              <a class="sl-link" href="{{ group.url }}">{{ block.settings.button }} {% render 'sl-icon', name: 'arrow' %}</a>
+            {%- endif -%}
           </div>
         </li>
       {%- endfor -%}
     </ul>
+    {%- if section.settings.button != blank -%}
+      <div class="sl-choices__more">
+        {%- if section.settings.note != blank -%}<p>{{ section.settings.note }}</p>{%- endif -%}
+        <a class="button button--secondary" href="{{ section.settings.link | default: settings.sl_assessment_page }}">{{ section.settings.button }}</a>
+      </div>
+    {%- endif -%}
   </div>
 </div>
 
 {% schema %}
 {
-  "name": "SL pack sizes",
+  "name": "SL shop by type",
   "tag": "section",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Start with the size that suits you." },
+    { "type": "paragraph", "content": "Group products by what they are. Do not group them by a health goal." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by type" },
     { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "note", "label": "Text above the button" },
+    { "type": "text", "id": "button", "label": "Button" },
+    { "type": "url", "id": "link", "label": "Button link", "info": "Leave empty for the free assessment." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "blocks": [
-    { "type": "card", "name": "Card", "settings": [
+    { "type": "card", "name": "Type", "settings": [
       { "type": "text", "id": "title", "label": "Title" },
       { "type": "text", "id": "text", "label": "Text" },
+      { "type": "collection", "id": "collection", "label": "Collection" },
+      { "type": "text", "id": "button", "label": "Link text" },
+      { "type": "select", "id": "type", "label": "Type to list before the products are on sale", "default": "Tea", "options": [ { "value": "Tea", "label": "Tea" }, { "value": "Powder", "label": "Powder" } ] },
       { "type": "image_picker", "id": "image", "label": "Photo" },
-      { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "torn", "options": [ { "value": "torn", "label": "Opened sachet" }, { "value": "box", "label": "Open box" }, { "value": "cup", "label": "Cup of tea" }, { "value": "shelf", "label": "Kitchen shelf" } ] },
-      { "type": "text", "id": "alt", "label": "Description of the concept image" },
-      { "type": "product", "id": "product_1", "label": "First product" },
-      { "type": "product", "id": "product_2", "label": "Second product" },
-      { "type": "product", "id": "product_3", "label": "Third product" }
+      { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "ing-chamomile", "options": [ { "value": "ing-butterfly-pea", "label": "Butterfly pea flower tea" }, { "value": "ing-chamomile", "label": "Chamomile tea" }, { "value": "ing-ashwagandha", "label": "Ashwagandha powder" }, { "value": "ing-milk-thistle", "label": "Milk thistle powder" }, { "value": "ing-moringa", "label": "Moringa powder" }, { "value": "ing-spirulina", "label": "Spirulina powder" }, { "value": "shelf", "label": "Kitchen shelf" } ] },
+      { "type": "text", "id": "alt", "label": "Description of the concept image" }
     ] }
   ],
-  "max_blocks": 2,
-  "presets": [ { "name": "SL pack sizes" } ]
+  "max_blocks": 4,
+  "presets": [ { "name": "SL shop by type" } ]
 }
 {% endschema %}

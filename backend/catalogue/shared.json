@@ -1,0 +1,14 @@
+{
+  "how_to_edit": "Text that every product shares. Anything in {{ }} is a fact that still has to be supplied. Do not guess it. When a fact is confirmed for one product, put it in that product's to_confirm block in products.json and it replaces the text here.",
+  "vendor": "STEM & LEAF",
+  "standard_line": "Food supplement. Not a substitute for a balanced diet or medical advice.",
+  "serving_size": "{{MISSING: serving size}}",
+  "allergen_statement": "{{MISSING: allergen statement}}",
+  "storage": "{{MISSING: storage instructions}}",
+  "shelf_life": "{{MISSING: shelf life}}",
+  "origin_note": "{{TO BE VERIFIED}}",
+  "evidence_note": "General ingredient research only; not product-specific evidence.",
+  "warnings": "Speak to a qualified professional before you use this product if you are pregnant or breastfeeding, if it is for a child, if you take medicine, or if you have a health condition.",
+  "label_warnings": "{{MISSING: warnings from the label}}",
+  "faq_store": "{{MISSING: storage instructions}} Until this is confirmed, follow the storage line and the best before date printed on your pack."
+}

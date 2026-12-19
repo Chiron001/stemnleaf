@@ -69,14 +69,6 @@
         "panels": {
           "type": "sl_panels",
           "settings": {}
-        },
-        "pair": {
-          "type": "sl_pair",
-          "settings": {
-            "product": "sample-routine-bundle",
-            "heading": "Also in a bundle",
-            "text": "The powder and the tea in one box. For convenience only."
-          }
         }
       },
       "block_order": [
@@ -90,7 +82,6 @@
         "buy",
         "assure",
         "panels",
-        "pair",
         "save"
       ]
     },
@@ -137,30 +128,14 @@
         "question_2": {
           "type": "question",
           "settings": {
-            "question": "What does a batch report tell me?",
-            "answer": "<p>It lists the tests done on one batch, the method, the result and the limit. It cannot prove every possible quality of a product, and it does not cover other batches.</p>"
-          }
-        },
-        "question_3": {
-          "type": "question",
-          "settings": {
-            "question": "Can I use your products if I take medicine or am pregnant?",
-            "answer": "<p>Please speak to a doctor, pharmacist or dietitian first. The same applies if you are breastfeeding, buying for a child or living with a health condition.</p>"
-          }
-        },
-        "question_4": {
-          "type": "question",
-          "settings": {
-            "question": "Do I have to subscribe?",
-            "answer": "<p>No. You can buy once, in the smallest size we offer.</p>"
+            "question": "Does this product have a batch report?",
+            "answer": "<p>Not until you see its batch code and a link on this page. A report lists the tests done on one batch, the method, the result and the limit. It does not cover other batches.</p>"
           }
         }
       },
       "block_order": [
         "question_1",
-        "question_2",
-        "question_3",
-        "question_4"
+        "question_2"
       ]
     },
     "band": {
@@ -176,7 +151,7 @@
           "settings": {
             "icon": "contents",
             "title": "Every ingredient named",
-            "text": "The common name, the botanical name and the part of the plant."
+            "text": "The common name, the part of the plant and, once confirmed, the botanical name."
           }
         },
         "fact_2": {
@@ -185,7 +160,7 @@
             "icon": "price",
             "title": "Cost per serving",
             "cost": true,
-            "text": "Worked out from the pack price, so you can compare any two sizes."
+            "text": "Price divided by the servings in a pack, so you can compare any two products."
           }
         },
         "fact_3": {
@@ -193,7 +168,7 @@
           "settings": {
             "icon": "batch",
             "title": "One report per batch",
-            "text": "Type in the code on the pack to see what was tested, and how."
+            "text": "Each batch gets its own report. This page says so while one is pending."
           }
         },
         "fact_4": {
@@ -217,7 +192,7 @@
       "settings": {
         "heading": "One code links your pack to its report.",
         "text": "A claim is only useful if you can check it. Keep the pack until you have looked up its code.",
-        "link_text": "See a batch report",
+        "link_text": "Look up a batch code",
         "use_batch": true,
         "color_scheme": "scheme-2"
       },
@@ -304,6 +279,7 @@
           "type": "row",
           "settings": {
             "row": "Common and botanical names",
+            "check": "names",
             "tip": "Look for both"
           }
         },
@@ -311,6 +287,7 @@
           "type": "row",
           "settings": {
             "row": "Cost per serving",
+            "check": "cost",
             "tip": "Divide price by servings"
           }
         },
@@ -318,6 +295,7 @@
           "type": "row",
           "settings": {
             "row": "Allergens, with \"may contain\"",
+            "check": "allergens",
             "tip": "Read the small print"
           }
         },
@@ -325,6 +303,7 @@
           "type": "row",
           "settings": {
             "row": "A report for the batch in your hand",
+            "check": "report",
             "tip": "Ask for it"
           }
         },
@@ -332,6 +311,7 @@
           "type": "row",
           "settings": {
             "row": "What the evidence does not show",
+            "check": "evidence",
             "tip": "Ask what is not known"
           }
         }
@@ -344,39 +324,41 @@
         "row_5"
       ]
     },
-    "sizes": {
+    "range": {
       "type": "sl-choices",
       "settings": {
-        "heading": "Start with the size that suits you.",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "heading": "The rest of the range"
       },
       "blocks": {
-        "card_1": {
+        "teas": {
           "type": "card",
           "settings": {
-            "title": "To find out if you like it",
-            "text": "Smaller packs, so a first try costs less.",
-            "concept": "torn",
-            "alt": "An opened sachet with green powder spilling out",
-            "product_1": "sample-discovery-trial-pack",
-            "product_2": "sample-everyday-nutrition-tea"
+            "title": "Teas",
+            "text": "Whole dried flowers, sold loose. Naturally free from caffeine.",
+            "collection": "teas",
+            "button": "See both teas",
+            "type": "Tea",
+            "concept": "ing-butterfly-pea",
+            "alt": "A glass cup of bright blue butterfly pea flower tea beside a small pile of dried flowers"
           }
         },
-        "card_2": {
+        "powders": {
           "type": "card",
           "settings": {
-            "title": "Once you know it suits you",
-            "text": "Full-size packs for regular use.",
-            "concept": "box",
-            "alt": "An open green box holding a pouch and a tea carton",
-            "product_1": "sample-hero-botanical-powder",
-            "product_2": "sample-routine-bundle"
+            "title": "Daily powders",
+            "text": "Single-ingredient powders to stir into food or drinks.",
+            "collection": "daily-powders",
+            "button": "See all four powders",
+            "type": "Powder",
+            "concept": "ing-moringa",
+            "alt": "Soft green moringa leaf powder in a white bowl, with a sprig of fresh moringa beside it"
           }
         }
       },
       "block_order": [
-        "card_1",
-        "card_2"
+        "teas",
+        "powders"
       ]
     },
     "testing": {
@@ -425,7 +407,7 @@
     "details",
     "disclosures",
     "compare",
-    "sizes",
+    "range",
     "testing",
     "faq",
     "reviews"

@@ -44,6 +44,20 @@
       {%- endfor -%}
     </div>
 
+    {%- if blog.articles_count == 0 -%}
+      <p class="sl-lede">{{ 'stem_leaf.general.guides_soon' | t }}</p>
+      {%- if section.blocks.size > 0 -%}
+        <ul class="sl-list sl-rows sl-guides" role="list">
+          {%- for block in section.blocks -%}
+            <li class="sl-row sl-row--one" {{ block.shopify_attributes }}>
+              <h2 class="sl-row__title">{{ block.settings.title }}</h2>
+              <p>{{ block.settings.text }}</p>
+              <p><span class="sl-tag">{{ 'stem_leaf.general.in_review' | t }}</span></p>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- endif -%}
     {%- if paginate.pages > 1 -%}
       {%- render 'pagination', paginate: paginate -%}
     {%- endif -%}
@@ -55,6 +69,14 @@
   "name": "t:sections.main-blog.name",
   "tag": "section",
   "class": "section",
+  "max_blocks": 12,
+  "blocks": [
+    { "type": "topic", "name": "Guide in review", "settings": [
+      { "type": "paragraph", "content": "Shown only until the blog has a published guide." },
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ],
   "settings": [
     {
       "type": "select",

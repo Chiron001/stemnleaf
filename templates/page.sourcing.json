@@ -4,7 +4,7 @@
       "type": "sl-page-intro",
       "settings": {
         "heading": "Our sourcing",
-        "text": "<p>We look to Nepal for ingredients where there is a real, documented reason to buy there. Where origin makes no meaningful difference, we say so.</p>",
+        "text": "<p>We publish where an ingredient comes from only when we can show the document behind it. We have not confirmed the origin of any product yet.</p>",
         "color_scheme": "scheme-2",
         "concept": "stages",
         "alt": "Four bowls in a row: fresh leaves, dried leaves, crushed leaves and fine powder",
@@ -116,6 +116,15 @@
         "row_5"
       ]
     },
+    "status": {
+      "type": "sl-pending",
+      "settings": {
+        "heading": "What we can show today",
+        "text": "<p>Origin and batch report for each product. Both stay marked until the documents have been checked.</p>",
+        "origin": true,
+        "color_scheme": "scheme-2"
+      }
+    },
     "suppliers": {
       "type": "sl-suppliers",
       "settings": {
@@ -129,6 +138,7 @@
     "intro",
     "chain",
     "standards",
+    "status",
     "suppliers"
   ]
 }

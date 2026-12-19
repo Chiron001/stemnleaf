@@ -12,17 +12,23 @@
 
   function checkProduct(p, answers, rules) {
     const r = rules.products;
+    const rule = r.items[p.handle];
+    if (!rule) return 'unlisted';
+    const not = rule.exclude;
+    // A second check. These answers already stop every product before this point.
+    if (list(answers.safety).some((s) => not.safety.includes(s)) || not.age.includes(answers.age)) return 'safety';
+    if (list(answers.allergies).some((a) => not.allergies.includes(a))) return 'allergy';
     const allergens = list(p.allergens);
     const diet = list(p.diet);
     const wanted = list(answers.format).filter((f) => f !== 'any');
     // Missing data is never treated as safe.
-    if (!allergens.length || !diet.length) return 'unknown';
+    if (!rule.label_checked || !allergens.length || !diet.length) return 'unknown';
     if (list(answers.allergies).some((a) => a !== 'none' && allergens.includes(a))) return 'allergy';
     if (!diet.some((d) => (r.diet_accepts[answers.diet] || []).includes(d))) return 'diet';
     if (!p.available) return 'stock';
-    if (!list(p.goals).includes(answers.goal)) return 'goal';
-    if (p.type && list(answers.current).includes(p.type)) return 'current';
-    if (wanted.length && !wanted.includes(p.type)) return 'format';
+    if (!rule.goals.includes(answers.goal)) return 'goal';
+    if (list(answers.current).includes(rule.type)) return 'current';
+    if (wanted.length && !wanted.includes(rule.type)) return 'format';
     if (answers.budget && answers.budget !== 'any') {
       if (!p.costPerServing) return 'unknown';
       if (monthlyCost(p, rules) > Number(answers.budget) * 100) return 'budget';
@@ -64,7 +70,8 @@
     const notes = [rules.products.always_note];
     if (answers.age === '65plus') notes.unshift(rules.products.older_adult_note);
     result.products = fit.slice(0, rules.products.max).map((p) => ({ ...p, why: rules.products.goal_reasons[answers.goal], notes, monthlyCost: monthlyCost(p, rules) }));
-    if (!result.products.length) result.noProductReason = 'fit';
+    // Say so when nothing could be checked, instead of claiming that nothing fits.
+    if (!result.products.length) result.noProductReason = result.leftOut.every((p) => ['unknown', 'unlisted'].includes(p.reason)) ? 'unknown' : 'fit';
     return result;
   }
 

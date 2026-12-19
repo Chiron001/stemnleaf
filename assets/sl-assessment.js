@@ -75,7 +75,7 @@ customElements.get('sl-assessment') || customElements.define('sl-assessment', cl
       <p><strong>${e(t.know)}:</strong> ${p.notes.map(e).join(' ')} ${e(p.evidence)}</p>
       ${p.serving ? `<p><strong>${e(t.serving)}:</strong> ${e(p.serving)}</p>` : ''}${p.warnings ? `<p><strong>${e(t.warnings)}:</strong> ${e(p.warnings)}</p>` : ''}
       ${p.monthlyCost ? `<p>${e(this.fill(t.cost, { cost: this.money(p.monthlyCost) }))}</p>` : ''}<p><a class="button button--secondary" href="${e(p.url)}">${e(t.view)}</a></p></article>`;
-    const none = { declined: t.none_declined, allergy: t.none_allergy, fit: t.none_fit }[r.noProductReason];
+    const none = { declined: t.none_declined, allergy: t.none_allergy, unknown: t.none_unknown, fit: t.none_fit }[r.noProductReason];
     const consent = (k) => `<label class="sl-opt"><input type="checkbox" name="${k}"><span>${e(t['c_' + k])}<small>${e(t[`c_${k}_help`])}</small></span></label>`;
     const keep = !this.ctx.signedIn ? `<p>${e(t.keep_signed_out)}</p>` : !this.ctx.backend ? `<p>${e(t.keep_unavailable)}</p>`
       : `<form class="sl-form" data-save><fieldset class="sl-field"><legend>${e(t.consent_title)}</legend><p>${e(t.consent_intro)}</p><div class="sl-opts">${['profile', 'sensitive', 'sharing', 'marketing'].map(consent).join('')}</div></fieldset><p class="sl-error" data-save-error></p><div><button class="button" type="submit">${e(t.save)}</button></div></form>`;

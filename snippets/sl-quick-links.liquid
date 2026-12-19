@@ -1,0 +1,17 @@
+{% doc %}
+  Links to the collections that exist, and to the free assessment. Used on the 404 page, in search and in the empty cart.
+
+  @param {string} [class] - Extra class for the list.
+
+  @example
+  {% render 'sl-quick-links' %}
+{% enddoc %}
+<ul class="sl-list sl-quick{% if class != blank %} {{ class }}{% endif %}" role="list">
+  {%- assign sl_handles = 'teas,daily-powders' | split: ',' -%}
+  {%- for handle in sl_handles -%}
+    {%- if collections[handle] != blank -%}
+      <li><a class="sl-link" href="{{ collections[handle].url }}">{{ collections[handle].title | escape }}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+  <li><a class="sl-link" href="{{ settings.sl_assessment_page }}">{{ 'stem_leaf.general.assessment' | t }}</a></li>
+</ul>

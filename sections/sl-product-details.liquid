@@ -5,13 +5,7 @@
   assign allergens = sl.allergens.value
   assign batch = sl.latest_batch.value
   assign servings = sl.servings_per_pack.value
-  assign format = sl.format.value | downcase
-  assign concept = 'cut-bloom'
-  if format contains 'tea'
-    assign concept = 'cut-tea'
-  endif
 -%}
-{%- capture not_stated -%}{{ 'stem_leaf.product.not_stated' | t }}{%- endcapture -%}
 {%- capture allergen_names -%}
   {%- for item in allergens -%}
     {%- assign key = 'stem_leaf.product.allergen_names.' | append: item -%}
@@ -31,7 +25,7 @@
         {%- if section.settings.image != blank -%}
           {% render 'sl-image', image: section.settings.image, sizes: '(min-width: 990px) 45vw, 90vw' %}
         {%- else -%}
-          {% render 'sl-image', concept: concept, alt: '', sizes: '(min-width: 990px) 45vw, 90vw', label: false %}
+          {% render 'sl-product-pic', handle: product.handle, role: 'cut', sizes: '(min-width: 990px) 45vw, 90vw', label: false %}
           <span class="sl-pack__cap">{{ 'stem_leaf.general.concept' | t }}</span>
         {%- endif -%}
       </div>
@@ -40,18 +34,21 @@
         <div class="sl-faq sl-specs">
           {%- for item in ingredients -%}
             <details>
-              <summary><span>{{ item.name | escape }}</span><span class="sl-spec sl-code">{{ item.botanical_name | default: '-' | escape }}</span></summary>
+              <summary><span>{{ item.name | escape }}</span><span class="sl-spec">{% render 'sl-fact', value: item.botanical_name, name: 'botanical name', kind: 'MISSING' %}</span></summary>
               <div>
-                <p>{{ 'stem_leaf.product.botanical' | t }}: {{ item.botanical_name | default: '-' | escape }}<br>{{ 'stem_leaf.product.plant_part' | t }}: {{ item.plant_part | default: '-' | escape }}</p>
+                <p>
+                  {{ 'stem_leaf.product.botanical' | t }}: {% render 'sl-fact', value: item.botanical_name, name: 'botanical name', kind: 'MISSING' %}<br>
+                  {{ 'stem_leaf.product.plant_part' | t }}: {% render 'sl-fact', value: item.plant_part, name: 'plant part', kind: 'MISSING' %}
+                </p>
               </div>
             </details>
           {%- endfor -%}
           <details open>
             <summary><span>{{ 'stem_leaf.product.ingredients_full' | t }}</span></summary>
-            <div><p>{%- if sl.ingredients_full.value != blank -%}{{ sl.ingredients_full.value | escape | newline_to_br }}{%- else -%}{{ not_stated }}{%- endif -%}</p></div>
+            <div><p>{% render 'sl-fact', value: sl.ingredients_full.value, name: 'full ingredient list', kind: 'MISSING' %}</p></div>
           </details>
           <details>
-            <summary><span>{{ 'stem_leaf.product.nutrition' | t }}</span><span class="sl-spec sl-code">{{ sl.serving_size.value | split: ',' | first | escape }}</span></summary>
+            <summary><span>{{ 'stem_leaf.product.nutrition' | t }}</span></summary>
             <div>
               {%- if nutrition != blank -%}
                 <table class="sl-table sl-num">
@@ -69,28 +66,39 @@
                   </tbody>
                 </table>
               {%- else -%}
-                <p>{{ not_stated }}</p>
+                <p>
+                  {{ 'stem_leaf.product.serving_size' | t }}: {% render 'sl-fact', value: sl.serving_size.value, name: 'serving size', kind: 'MISSING' %}<br>
+                  {% render 'sl-fact', name: 'nutrition information', kind: 'MISSING' %}
+                </p>
               {%- endif -%}
             </div>
           </details>
           <details>
-            <summary><span>{{ 'stem_leaf.product.allergens' | t }}</span><span class="sl-spec sl-code">{{ allergen_names | default: '-' }}</span></summary>
-            <div><p>{%- if sl.allergen_statement.value != blank -%}{{ sl.allergen_statement.value | escape }}{%- else -%}{{ not_stated }}{%- endif -%}</p></div>
+            <summary><span>{{ 'stem_leaf.product.allergens' | t }}</span>{%- if allergens != blank -%}<span class="sl-spec sl-code">{{ allergen_names }}</span>{%- endif -%}</summary>
+            <div><p>{% render 'sl-fact', value: sl.allergen_statement.value, name: 'allergen statement', kind: 'MISSING' %}</p></div>
           </details>
           <details>
             <summary><span>{{ 'stem_leaf.product.origin' | t }}</span></summary>
             <div>
               <p>{% render 'sl-fact', value: sl.origin_note.value, name: 'verified origin' %}</p>
-              <p>{% render 'sl-fact', value: sl.processing_note.value, name: 'processing method' %}</p>
+              <p>{% render 'sl-fact', value: sl.processing_note.value, name: 'processing method', kind: 'MISSING' %}</p>
             </div>
           </details>
           <details>
+            <summary><span>{{ 'stem_leaf.batch.report_for' | t }}</span></summary>
+            <div><p>{% render 'sl-report-state', product: product %}</p></div>
+          </details>
+          <details>
             <summary><span>{{ 'stem_leaf.product.evidence' | t }}</span></summary>
-            <div><p>{%- if sl.evidence_note.value != blank -%}{{ sl.evidence_note.value | escape | newline_to_br }}{%- else -%}{{ not_stated }}{%- endif -%}</p></div>
+            <div><p>{% render 'sl-fact', value: sl.evidence_note.value, name: 'evidence note', kind: 'MISSING' %}</p></div>
           </details>
           <details>
             <summary><span>{{ 'stem_leaf.product.storage' | t }}</span></summary>
-            <div><p>{%- if sl.storage.value != blank -%}{{ sl.storage.value | escape }}{%- else -%}{{ not_stated }}{%- endif -%}</p></div>
+            <div><p>{% render 'sl-fact', value: sl.storage.value, name: 'storage instructions', kind: 'MISSING' %}</p></div>
+          </details>
+          <details>
+            <summary><span>{{ 'stem_leaf.product.shelf_life' | t }}</span></summary>
+            <div><p>{% render 'sl-fact', value: sl.shelf_life.value, name: 'shelf life', kind: 'MISSING' %}</p></div>
           </details>
           <details>
             <summary><span>{{ 'stem_leaf.product.delivery' | t }}</span></summary>
@@ -122,7 +130,7 @@
         </ul>
         <div class="sl-note">
           <p><strong>{{ 'stem_leaf.product.who' | t }}</strong></p>
-          <p>{%- if sl.warnings.value != blank -%}{{ sl.warnings.value | escape | newline_to_br }}{%- else -%}{{ not_stated }}{%- endif -%}</p>
+          <p>{% render 'sl-fact', value: sl.warnings.value, name: 'warnings', kind: 'MISSING' %}</p>
           <p>{{ 'stem_leaf.product.food_note' | t }}</p>
         </div>
       </div>

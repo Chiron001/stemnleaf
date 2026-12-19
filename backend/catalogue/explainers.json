@@ -1,0 +1,38 @@
+[
+  { "handle": "ashwagandha", "title": "Ashwagandha: what it is and how to use it", "summary": "A plant root, ground to an earthy powder that is often stirred into warm milk.", "product": "ashwagandha-powder", "sections": [
+    ["What it is", "Ashwagandha is a small shrub that grows in dry places. The part used here is the root. It is washed, dried and ground into a pale beige powder with a strong, earthy smell."],
+    ["How it is commonly used", "In many Indian homes the root powder is stirred into warm milk, often with a little jaggery or honey. Some people blend it into a smoothie instead. The taste is slightly bitter, so it rarely goes into plain water for long."],
+    ["A preparation tip", "Mix the powder with a spoon of cold milk first to make a smooth paste. Then pour in the warm milk and stir. This stops lumps from forming."],
+    ["A safety note", "Use only the amount on the label. Do not use it if you are pregnant or breastfeeding, or give it to a child, unless a doctor has advised it. If you take medicine or have a health condition, ask a qualified professional first."]
+  ] },
+  { "handle": "butterfly-pea-flower", "title": "Butterfly pea flower: the tea that changes colour", "summary": "Deep blue flowers that colour hot water, then turn purple with lemon.", "product": "butterfly-pea-flower-tea", "sections": [
+    ["What it is", "Butterfly pea is a climbing plant with deep blue flowers. The flowers are picked and dried whole. In hot water they give up their colour within minutes, with no added dye."],
+    ["How it is commonly used", "Most people drink it as a plain herbal tea, hot or over ice. Cooks also use the blue water to colour rice, lemonade and desserts. The taste is mild and earthy, so it mixes easily with mint, ginger or honey. It has no caffeine."],
+    ["A preparation tip", "Brew it in a glass cup so that you can watch the colour. Strain the flowers, then add a few drops of lemon juice. The acid turns the tea from blue to purple."],
+    ["A safety note", "Use only the amount on the label. If you are pregnant or breastfeeding, buying for a child, taking medicine or living with a health condition, ask a qualified professional first. The tea can stain light fabric."]
+  ] },
+  { "handle": "chamomile", "title": "Chamomile: a simple flower tea", "summary": "Small daisy-like flowers that make a pale gold tea without caffeine.", "product": "chamomile-tea", "sections": [
+    ["What it is", "Chamomile is a small flower from the daisy family, with white petals and a yellow centre. The flower heads are dried and sold loose or in tea bags. Loose flowers let you see exactly what you are brewing."],
+    ["How it is commonly used", "Chamomile is usually drunk as a plain herbal tea at any time of day. It is pale gold, light and aromatic. People often add honey, lemon or a slice of ginger. It has no caffeine."],
+    ["A preparation tip", "Cover the cup while the flowers brew. Much of the aroma is carried in the steam, and a lid or saucer keeps it in. Strain before you drink."],
+    ["A safety note", "If you react to daisies, marigold or ragweed, you may also react to chamomile, so ask a qualified professional first. Do the same if you are pregnant or breastfeeding, buying for a child, taking medicine or living with a health condition."]
+  ] },
+  { "handle": "milk-thistle", "title": "Milk thistle: what the seed powder is", "summary": "A spiny purple-flowered plant whose seeds are ground to a nutty powder.", "product": "milk-thistle", "sections": [
+    ["What it is", "Milk thistle (Silybum marianum) is a tall, spiny plant from the daisy family. It has purple flowers and white marks on its leaves. The part used here is the seed, which is small, brown and hard. It is ground into a light brown powder."],
+    ["How it is commonly used", "People usually stir the powder into water, curd or a smoothie. Some sprinkle it over porridge. The taste is mild and nutty, with a slightly bitter edge. It does not dissolve, so expect some texture."],
+    ["A preparation tip", "Blend it with curd and a ripe banana. The thicker drink holds the powder in place, so less of it sinks to the bottom."],
+    ["A safety note", "If you react to daisies, marigold or ragweed, ask a qualified professional before trying it. Do the same if you are pregnant or breastfeeding, buying for a child, taking medicine or living with a health condition."]
+  ] },
+  { "handle": "moringa", "title": "Moringa: from drumstick tree to green powder", "summary": "The leaves of the drumstick tree, dried and ground for everyday cooking.", "product": "moringa-powder", "sections": [
+    ["What it is", "Moringa (Moringa oleifera) is the tree that gives us drumsticks, the long green pods used in sambar. Its small leaves are also eaten, fresh or dried. Moringa powder is simply the dried leaves, ground fine."],
+    ["How it is commonly used", "Fresh moringa leaves go into dal, stir-fries and parathas across India. The powder is used in the same way when fresh leaves are hard to find. It also goes into curd, soup and smoothies. The taste is grassy and slightly bitter, a little like spinach."],
+    ["A preparation tip", "Add the powder in the last few minutes of cooking, or after you turn off the heat. Long cooking turns the green colour dull."],
+    ["A safety note", "Use only the amount on the label. If you are pregnant or breastfeeding, buying for a child, taking medicine or living with a health condition, ask a qualified professional first."]
+  ] },
+  { "handle": "spirulina", "title": "Spirulina: a blue-green alga, not a plant leaf", "summary": "A water-grown alga, dried to a dark green powder with a strong taste.", "product": "spirulina", "sections": [
+    ["What it is", "Spirulina is a blue-green alga that grows in water. It is not a leaf, a root or a seed. After harvest it is rinsed, dried and sold as a very fine, dark green powder."],
+    ["How it is commonly used", "People usually blend it into a smoothie, juice or lassi. Some mix a little into chutney, laddoos or batter for its colour. The taste is strong and a bit like seaweed, so most recipes pair it with fruit."],
+    ["A preparation tip", "Put the liquid in the blender first, then the fruit, then the powder. It is so fine that it can puff up or stick to a dry jar. Ripe banana or mango softens the taste."],
+    ["A safety note", "Use only the amount on the label. If you are pregnant or breastfeeding, buying for a child, taking medicine or living with a health condition, ask a qualified professional first."]
+  ] }
+]

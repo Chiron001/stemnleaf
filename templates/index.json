@@ -4,17 +4,17 @@
       "type": "sl-hero",
       "settings": {
         "heading": "Make better nutrition choices, without the confusion.",
-        "text": "Explore thoughtfully sourced products, understand what's in them and access practical guidance at a fair price.",
+        "text": "Four daily powders and two flower teas, each a single ingredient. See the price, the pack size and what is inside before you decide.",
         "button_1": "Shop products",
         "link_1": "/collections/all",
         "button_2": "Take the free assessment",
         "link_2": "/pages/assessment",
         "button_3": "View batch report",
-        "batch_note": "Sample code SL-HBP-2612-01",
-        "link_3": "/pages/batch?code=SL-HBP-2612-01",
+        "batch_note": "Pending for all six products",
+        "link_3": "/pages/batch",
         "concept": true,
         "color_scheme": "scheme-3",
-        "tag": "Powder, tea and small trial packs"
+        "tag": "Daily powders and flower teas"
       }
     },
     "trust": {
@@ -29,7 +29,7 @@
           "settings": {
             "icon": "contents",
             "title": "What is in it",
-            "text": "Every ingredient and allergen, on the page.",
+            "text": "Six products, with one ingredient in each.",
             "confirmed": true
           }
         },
@@ -38,7 +38,7 @@
           "settings": {
             "icon": "price",
             "title": "What it costs",
-            "text": "The price of one serving, not only the pack.",
+            "text": "The price and the pack size, side by side.",
             "confirmed": true
           }
         },
@@ -46,8 +46,8 @@
           "type": "item",
           "settings": {
             "icon": "batch",
-            "title": "Which batch it is",
-            "text": "A report for the code on your pack.",
+            "title": "What is still missing",
+            "text": "Anything we have not confirmed is marked in yellow.",
             "confirmed": true
           }
         },
@@ -98,24 +98,53 @@
         "item_7"
       ]
     },
-    "needs": {
-      "type": "sl-needs",
+    "types": {
+      "type": "sl-choices",
       "settings": {
-        "heading": "Shop by need",
-        "text": "Start with what you want to make easier. Each page explains the basics first and suggests a product only where one makes sense.",
-        "limit": 4,
         "color_scheme": "scheme-1",
-        "concept": "breakfast",
-        "alt": "A bowl of curd with banana, pomegranate and roasted chana on the side",
-        "short": true
-      }
+        "heading": "Shop by type",
+        "text": "Two teas and four powders. Choose by how you would like to use them.",
+        "note": "Not sure you need any of them?",
+        "button": "Take the free assessment",
+        "link": "/pages/assessment"
+      },
+      "blocks": {
+        "teas": {
+          "type": "card",
+          "settings": {
+            "title": "Teas",
+            "text": "Whole dried flowers, sold loose. Naturally free from caffeine.",
+            "collection": "teas",
+            "button": "See both teas",
+            "type": "Tea",
+            "concept": "ing-butterfly-pea",
+            "alt": "A glass cup of bright blue butterfly pea flower tea beside a small pile of dried flowers"
+          }
+        },
+        "powders": {
+          "type": "card",
+          "settings": {
+            "title": "Daily powders",
+            "text": "Single-ingredient powders to stir into food or drinks.",
+            "collection": "daily-powders",
+            "button": "See all four powders",
+            "type": "Powder",
+            "concept": "ing-moringa",
+            "alt": "Soft green moringa leaf powder in a white bowl, with a sprig of fresh moringa beside it"
+          }
+        }
+      },
+      "block_order": [
+        "teas",
+        "powders"
+      ]
     },
     "products": {
       "type": "sl-featured-products",
       "settings": {
-        "heading": "A small range, clearly explained",
-        "text": "See the price, the serving size and what each serving costs, side by side.",
-        "limit": 4,
+        "heading": "Six products, clearly explained",
+        "text": "See the price, the pack size and the cost per serving, side by side. A yellow mark means we are still confirming that detail.",
+        "limit": 6,
         "button": "Shop all products",
         "color_scheme": "scheme-2"
       }
@@ -125,14 +154,14 @@
       "settings": {
         "heading": "What the label tells you",
         "text": "A label should answer your questions, not raise new ones. Here is how to read ours.",
-        "note": "Sample label with sample details. The figures on a real pack come from its own batch."
+        "note": "These are the label details we hold for our Moringa Powder today. Anything in yellow is still being confirmed."
       },
       "blocks": {
         "row_1": {
           "type": "row",
           "settings": {
             "key": "Ingredient",
-            "value": "Common name (botanical name), leaf",
+            "value": "Moringa (Moringa oleifera), leaf",
             "title": "The plant, by both names",
             "text": "Common names change from place to place. The botanical name and the part used tell you exactly what it is."
           }
@@ -140,31 +169,32 @@
         "row_2": {
           "type": "row",
           "settings": {
-            "key": "Serving size",
-            "value": "5 g, about 1 teaspoon. 30 servings.",
-            "title": "The amount that counts",
-            "text": "Compare the cost per serving, not the size of the pack. We work it out for you on every product page."
+            "key": "Net quantity",
+            "value": "125 g",
+            "title": "How much is in the pack",
+            "text": "The weight of the powder alone, without the pouch. Use it to compare two packs of different sizes."
           }
         },
         "row_3": {
           "type": "row",
           "settings": {
-            "key": "Allergens",
-            "value": "None declared",
-            "title": "Allergens in plain words",
-            "text": "We say what is in it, what may be in it, and when nothing has been declared."
+            "key": "Serving size",
+            "value": "",
+            "mark": "MISSING: serving size",
+            "title": "The amount that counts",
+            "text": "Divide the price by the servings in a pack to get the cost of one. We will do that for you once the serving size is confirmed."
           }
         },
         "row_4": {
           "type": "row",
           "settings": {
             "key": "Batch code",
-            "value": "SL-HBP-2612-01",
-            "code": true,
+            "value": "",
+            "mark": "BATCH REPORT PENDING",
             "title": "The code for this pack",
-            "text": "Scan it or type it in to see the tests done on this batch, the results and their limits.",
+            "text": "Type it in to see the tests done on that batch, the results and their limits. We have no reports to show yet.",
             "link_text": "View batch report",
-            "link": "/pages/batch?code=SL-HBP-2612-01"
+            "link": "/pages/batch"
           }
         }
       },
@@ -179,11 +209,11 @@
       "type": "sl-transparency",
       "settings": {
         "heading": "How transparency works",
-        "text": "<p>Every pack carries a batch code and a QR code. Scan it, or type in the code, to see what was tested, how, and what the results mean.</p><p>We show what we know, explain what we test and are honest about what the evidence cannot tell us.</p>",
+        "text": "<p>Each pack will carry a batch code and a QR code. Scan it, or type in the code, to see what was tested, how, and what the results mean.</p><p>We show what we know, explain what we test and are honest about what the evidence cannot tell us.</p>",
         "button": "View batch report",
-        "link_text": "See how we verify every batch",
+        "link_text": "See what we check, and why",
         "link": "/pages/quality-and-testing",
-        "report_handle": "sl-hbp-2612-01",
+        "report_handle": "",
         "color_scheme": "scheme-1",
         "concept": true,
         "alt": "Hands holding a phone up to the pack on a kitchen counter"
@@ -192,8 +222,8 @@
     "origin": {
       "type": "sl-origin",
       "settings": {
-        "heading": "From a supplier in Nepal to a code on your pack",
-        "text": "<p>We record each step so that a claim about origin can be traced back to a document. Nepal origin is a sourcing fact. It is not proof that a product is better or safer.</p>",
+        "heading": "From a supplier to a code on your pack",
+        "text": "<p>We have not confirmed the origin of any product yet, so we do not state one. When we can show the document behind it, we will. Origin is a sourcing fact. It is not proof that a product is better or safer.</p>",
         "button": "Explore our sourcing standards",
         "link": "/pages/our-sourcing",
         "color_scheme": "scheme-3",
@@ -300,7 +330,7 @@
         "words_3": {
           "type": "words",
           "settings": {
-            "text": "Small packs, so a first try costs less.",
+            "text": "Six products. One ingredient in each.",
             "shape": "leaf",
             "tone": "ochre"
           }
@@ -380,29 +410,53 @@
         "topic_1": {
           "type": "topic",
           "settings": {
-            "title": "How to read a nutrition label",
-            "text": "Start with the serving size. Everything else on the label depends on it."
+            "title": "Ashwagandha: what it is and how to use it",
+            "text": "A plant root, ground to an earthy powder that is often stirred into warm milk."
           }
         },
         "topic_2": {
           "type": "topic",
           "settings": {
-            "title": "What a lab report can and cannot tell you",
-            "text": "A good report answers a narrow question well. Here is how to read one."
+            "title": "Butterfly pea flower: the tea that changes colour",
+            "text": "Deep blue flowers that colour hot water, then turn purple with lemon."
           }
         },
         "topic_3": {
           "type": "topic",
           "settings": {
-            "title": "Do you need a supplement?",
-            "text": "Often, no. A few questions to ask before you buy anything, including from us."
+            "title": "Chamomile: a simple flower tea",
+            "text": "Small daisy-like flowers that make a pale gold tea without caffeine."
+          }
+        },
+        "topic_4": {
+          "type": "topic",
+          "settings": {
+            "title": "Milk thistle: what the seed powder is",
+            "text": "A spiny purple-flowered plant whose seeds are ground to a nutty powder."
+          }
+        },
+        "topic_5": {
+          "type": "topic",
+          "settings": {
+            "title": "Moringa: from drumstick tree to green powder",
+            "text": "The leaves of the drumstick tree, dried and ground for everyday cooking."
+          }
+        },
+        "topic_6": {
+          "type": "topic",
+          "settings": {
+            "title": "Spirulina: a blue-green alga, not a plant leaf",
+            "text": "A water-grown alga, dried to a dark green powder with a strong taste."
           }
         }
       },
       "block_order": [
         "topic_1",
         "topic_2",
-        "topic_3"
+        "topic_3",
+        "topic_4",
+        "topic_5",
+        "topic_6"
       ]
     },
     "reviews": {
@@ -436,7 +490,7 @@
           "type": "tile",
           "settings": {
             "title": "Already have a pack?",
-            "text": "Type in the batch code to see what was tested, how, and what the results mean.",
+            "text": "Type in the batch code to see what was tested, how, and what the results mean. Reports are pending until the first batch has been tested.",
             "button": "View batch report",
             "link": "/pages/batch",
             "concept": "vials",
@@ -466,8 +520,8 @@
         "question_2": {
           "type": "question",
           "settings": {
-            "question": "Is a product better because it comes from Nepal?",
-            "answer": "<p>Not for that reason alone. Origin tells you where an ingredient was grown. It does not prove that a product is more nutritious or safer.</p>"
+            "question": "Where do the ingredients come from?",
+            "answer": "<p>We have not confirmed the origin of any product yet, and each product page says so. Origin tells you where an ingredient was grown. It does not prove that a product is more nutritious or safer.</p>"
           }
         },
         "question_3": {
@@ -488,7 +542,7 @@
           "type": "question",
           "settings": {
             "question": "Do I have to subscribe?",
-            "answer": "<p>No. You can buy once, in the smallest size we offer.</p>"
+            "answer": "<p>No. You can buy once. Nothing renews on its own.</p>"
           }
         }
       },
@@ -499,30 +553,16 @@
         "question_4",
         "question_5"
       ]
-    },
-    "bundle": {
-      "type": "sl-bundle",
-      "settings": {
-        "tag": "Bundle",
-        "heading": "A powder and a tea, in one box.",
-        "text": "For people who already use both. Buying them together is simpler. It does not change what either one does.",
-        "button": "See the bundle",
-        "product": "sample-routine-bundle",
-        "name_1": "Powder",
-        "name_2": "Tea",
-        "color_scheme": "scheme-1"
-      }
     }
   },
   "order": [
     "hero",
     "trust",
-    "needs",
+    "types",
     "products",
     "anatomy",
     "transparency",
     "origin",
-    "bundle",
     "promises",
     "how",
     "education",

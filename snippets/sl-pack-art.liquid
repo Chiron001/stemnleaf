@@ -1,12 +1,12 @@
 {% doc %}
   The concept picture on a product card, used until real product photography exists. Always captioned, so it is never mistaken for a photo of the real product.
 
-  @param {product} product - The product.
+  @param {string} [handle] - The product handle.
 
   @example
-  {% render 'sl-pack-art', product: product %}
+  {% render 'sl-pack-art', handle: product.handle %}
 {% enddoc %}
 <div class="sl-pack">
-  {% render 'sl-product-pic', product: product, role: 'cut', sizes: '(min-width: 990px) 25vw, 50vw', label: false %}
+  {% render 'sl-product-pic', handle: handle, role: 'cut', sizes: '(min-width: 990px) 30vw, 50vw', label: false %}
   <span class="sl-pack__cap">{{ 'stem_leaf.general.concept' | t }}</span>
 </div>

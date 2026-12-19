@@ -12,7 +12,7 @@
         {%- if section.settings.image != blank -%}
           {% render 'sl-image', image: section.settings.image, sizes: '(min-width: 990px) 25vw, 100vw' %}
         {%- else -%}
-          {% render 'sl-product-pic', product: product, role: 'tall', sizes: '(min-width: 990px) 25vw, 100vw' %}
+          {% render 'sl-product-pic', handle: product.handle, role: 'main', sizes: '(min-width: 990px) 25vw, 100vw' %}
         {%- endif -%}
       </div>
     </div>
@@ -25,7 +25,7 @@
         {%- endif -%}
       </div>
       <div class="sl-call__pack">
-        {% render 'sl-product-pic', product: product, role: 'main', sizes: '(min-width: 990px) 40vw, 90vw', label: false, decorative: true %}
+        {% render 'sl-product-pic', handle: product.handle, role: 'pack', sizes: '(min-width: 990px) 40vw, 90vw', label: false, decorative: true %}
         <span class="sl-concept">{{ 'stem_leaf.general.concept' | t }}</span>
       </div>
       <ul class="sl-list sl-call__list" role="list">

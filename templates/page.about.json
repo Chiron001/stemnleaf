@@ -29,14 +29,14 @@
           "type": "row",
           "settings": {
             "title": "Accessibility",
-            "text": "<p>Plain words, small packs and a site that works on a slow phone.</p>"
+            "text": "<p>Plain words, clear prices and a site that works on a slow phone.</p>"
           }
         },
         "row_3": {
           "type": "row",
           "settings": {
             "title": "Transparency",
-            "text": "<p>Batch reports, full ingredient lists and origin details you can check.</p>"
+            "text": "<p>We show the facts we hold for each product, and mark the ones we are still confirming.</p>"
           }
         },
         "row_4": {

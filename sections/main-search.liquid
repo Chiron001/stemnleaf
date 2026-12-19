@@ -142,6 +142,7 @@
         {%- endunless -%}
         {%- if search.results_count == 0 and search.filters == empty -%}
           <p role="status">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
+          {% render 'sl-quick-links', class: 'sl-quick--mid' %}
         {%- endif -%}
       {%- endif -%}
     </div>

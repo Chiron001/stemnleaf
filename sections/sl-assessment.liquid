@@ -32,8 +32,6 @@
               "url": {{ product.url | json }},
               "available": {{ product.available | json }},
               "sample": {{ sl.is_sample.value | default: false | json }},
-              "type": {{ sl.assessment_type.value | default: '' | json }},
-              "goals": {{ sl.assessment_goals.value | json }},
               "diet": {{ sl.diet_tags.value | json }},
               "allergens": {{ sl.allergens.value | json }},
               "costPerServing": {{ cost | json }},

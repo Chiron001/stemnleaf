@@ -14,21 +14,16 @@
 <div class="sl-gal" data-sl-gallery>
   <ul class="sl-list sl-gal__list" role="list" aria-label="{{ 'stem_leaf.product.pictures_of' | t: title: product.title | escape }}">
     <li class="sl-gal__item sl-gal__item--main">
-      {% render 'sl-product-pic', product: product, role: 'main', eager: true, sizes: '(min-width: 1300px) 780px, (min-width: 990px) 62vw, 88vw', label: false %}
+      {% render 'sl-product-pic', handle: product.handle, role: 'main', eager: true, sizes: '(min-width: 1300px) 780px, (min-width: 990px) 62vw, 88vw' %}
+    </li>
+    <li class="sl-gal__item">
+      {% render 'sl-product-pic', handle: product.handle, role: 'pack', sizes: '(min-width: 990px) 31vw, 88vw', label: false %}
       <span class="sl-concept">{{ 'stem_leaf.product.illustration' | t }}</span>
     </li>
-    {%- assign sl_roles = 'close,box,life' | split: ',' -%}
-    {%- for role in sl_roles -%}
-      <li class="sl-gal__item">
-        {% render 'sl-product-pic', product: product, role: role, sizes: '(min-width: 990px) 31vw, 88vw' %}
-      </li>
-    {%- endfor -%}
     <li class="sl-gal__item sl-gal__label">
       <div class="sl-mini sl-num">
         <p class="sl-mini__title">{{ 'stem_leaf.product.nutrition' | t }}</p>
-        {%- if sl.serving_size.value != blank -%}
-          <p>{{ 'stem_leaf.product.serving_size' | t }}: {{ sl.serving_size.value | escape }}</p>
-        {%- endif -%}
+        <p>{{ 'stem_leaf.product.serving_size' | t }}: {% render 'sl-fact', value: sl.serving_size.value, name: 'serving size', kind: 'MISSING' %}</p>
         {%- if sl_rows != blank -%}
           <table class="sl-plain">
             <thead>
@@ -44,10 +39,13 @@
             </tbody>
           </table>
         {%- else -%}
-          <p>{{ 'stem_leaf.product.not_stated' | t }}</p>
+          <p>{% render 'sl-fact', name: 'nutrition information', kind: 'MISSING' %}</p>
         {%- endif -%}
         <p><a href="#label">{{ 'stem_leaf.product.see_label' | t }}</a></p>
       </div>
+    </li>
+    <li class="sl-gal__item sl-gal__item--wide">
+      {% render 'sl-product-pic', handle: product.handle, role: 'life', sizes: '(min-width: 990px) 62vw, 88vw' %}
     </li>
   </ul>
   <div class="sl-gal__bar" aria-hidden="true"><span></span></div>

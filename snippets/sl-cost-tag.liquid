@@ -1,5 +1,5 @@
 {% doc %}
-  The cost per serving as a small label beside the price. Prints nothing when it cannot be worked out.
+  The cost per serving beside the price. Prints a marker when it cannot be worked out yet.
 
   @param {product} product - The product.
 
@@ -9,4 +9,6 @@
 {%- capture sl_cost -%}{% render 'sl-cost-per-serving', product: product, variant: product.selected_or_first_available_variant %}{%- endcapture -%}
 {%- if sl_cost != blank -%}
   <span class="sl-tag sl-num">{{ sl_cost }} {{ 'stem_leaf.product.per_serving' | t }}</span>
+{%- else -%}
+  <span class="sl-fine">{{ 'stem_leaf.product.cost_per_serving' | t }}: {% render 'sl-fact', name: 'servings per pack', kind: 'MISSING' %}</span>
 {%- endif -%}

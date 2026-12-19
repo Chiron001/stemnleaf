@@ -6,9 +6,9 @@
       {%- if section.settings.text != blank -%}<p class="sl-lede">{{ section.settings.text }}</p>{%- endif -%}
       {%- if articles.size == 0 -%}<p>{{ 'stem_leaf.general.guides_soon' | t }}</p>{%- endif -%}
     </div>
-    <ul class="sl-list sl-rows" role="list" data-sl-reveal="group">
+    <ul class="sl-list sl-rows sl-guides" role="list" data-sl-reveal="group">
       {%- if articles.size > 0 -%}
-        {%- for article in articles limit: 3 -%}
+        {%- for article in articles limit: 6 -%}
           <li class="sl-row sl-row--one sl-row--go">
             <h3 class="sl-row__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
             <p>{{ article.excerpt_or_content | strip_html | truncatewords: 28 }}</p>
@@ -45,7 +45,7 @@
       { "type": "textarea", "id": "text", "label": "Text" }
     ] }
   ],
-  "max_blocks": 3,
+  "max_blocks": 6,
   "presets": [ { "name": "SL education" } ]
 }
 {% endschema %}

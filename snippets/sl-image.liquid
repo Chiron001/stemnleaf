@@ -3,7 +3,7 @@
   Concept images that show packs, ingredients or lab items carry a visible label, so they are never mistaken for real photos.
 
   @param {image} [image] - The merchant's photo.
-  @param {string} [concept] - Concept image name: `hero`, `leaf`, `breakfast`, `stages`, `vials`, `desk`, `shelf`, `spoon`, `scan`, `hero-tall`, `cup`, `torn`, `box`, `stir`, `cut-bloom`, or `dark-` or `cut-` followed by `powder`, `tea`, `trial` or `bundle`.
+  @param {string} [concept] - Concept image name: `hero`, `leaf`, `breakfast`, `stages`, `vials`, `desk`, `shelf`, `spoon`, `scan`, `hero-tall`, `stir`, `dark-powder`, `cut-powder`, or `ing-` followed by an ingredient.
   @param {string} [alt] - Alternative text for the concept image. Leave empty when the picture is decorative.
   @param {string} [sizes] - The sizes attribute. Defaults to `100vw`.
   @param {boolean} [eager] - Loads the picture straight away. Defaults to `false`.
@@ -36,17 +36,23 @@
       assign sl_height = 1600
     when 'scan'
       assign sl_height = 1750
-    when 'spoon', 'cup', 'torn'
+    when 'spoon'
       assign sl_height = 1400
-    when 'dark-powder', 'dark-tea', 'dark-trial', 'dark-bundle'
+    when 'dark-powder'
       assign sl_small = 800
       assign sl_large = 1600
       assign sl_height = 1067
-    when 'cut-powder', 'cut-tea', 'cut-trial', 'cut-bundle', 'cut-bloom'
+    when 'cut-powder'
       assign sl_small = 400
       assign sl_large = 800
       assign sl_height = 800
   endcase
+  assign sl_three = false
+  if concept contains 'ing-'
+    assign sl_three = true
+    assign sl_small = 800
+    assign sl_height = 1400
+  endif
   assign sl_class = 'sl-img'
   if concept contains 'cut-'
     assign sl_class = 'sl-img sl-img--cut'
@@ -60,7 +66,7 @@
   <img
     class="{{ sl_class }}"
     src="{{ sl_src_small | asset_url }}"
-    srcset="{{ sl_src_small | asset_url }} {{ sl_small }}w, {{ sl_src_large | asset_url }} {{ sl_large }}w"
+    srcset="{% if sl_three %}{{ 'sl-img-' | append: concept | append: '-400.webp' | asset_url }} 400w, {% endif %}{{ sl_src_small | asset_url }} {{ sl_small }}w, {{ sl_src_large | asset_url }} {{ sl_large }}w"
     sizes="{{ sl_sizes }}"
     width="{{ sl_large }}"
     height="{{ sl_height }}"

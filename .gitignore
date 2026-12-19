@@ -8,6 +8,8 @@ node_modules/
 backend/out/
 # Private: this repo may be public, so the brand strategy stays on this computer.
 /docs/brand-strategy.docx
+# Supplier data. It holds another company's wording, so it is used for facts only and never shared.
+backend/source/
 # Files that were here before the build.
 /DOC-20261116-WA0001.docx
 /index.html

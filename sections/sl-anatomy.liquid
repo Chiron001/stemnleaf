@@ -1,3 +1,7 @@
+{%- liquid
+  assign brace_open = '{' | append: '{'
+  assign brace_close = '}' | append: '}'
+-%}
 <div class="sl-anatomy color-scheme-3">
   <div class="sl-anatomy__bg">
     {% render 'sl-image', image: section.settings.image, concept: 'leaf', alt: '', label: false %}
@@ -13,8 +17,12 @@
           <div class="sl-label__row" {{ block.shopify_attributes }}>
             <dt>
               <span class="sl-label__key">{{ block.settings.key }}</span>
-              <span class="sl-label__value{% if block.settings.code %} sl-code{% endif %}">{{ block.settings.value }}</span>
-              {%- if block.settings.code -%}
+              {%- if block.settings.mark != blank -%}
+                <span class="sl-label__value"><mark class="sl-ph">{{ brace_open }}{{ block.settings.mark | escape }}{{ brace_close }}</mark></span>
+              {%- else -%}
+                <span class="sl-label__value{% if block.settings.code %} sl-code{% endif %}">{{ block.settings.value }}</span>
+              {%- endif -%}
+              {%- if block.settings.code and block.settings.value != blank -%}
                 {%- capture qr_url -%}{{ shop.url }}{{ settings.sl_batch_page | default: '/pages/batch' }}?code={{ block.settings.value | url_encode }}{%- endcapture -%}
                 <span class="sl-label__qr" data-sl-qr="{{ qr_url | escape }}" data-sl-qr-lib="{{ 'vendor/qrcode.js' | shopify_asset_url }}" role="img" aria-label="{{ 'stem_leaf.batch.qr_label' | t: code: block.settings.value | escape }}"></span>
                 <script src="{{ 'sl-qr.js' | asset_url }}" defer="defer"></script>
@@ -49,6 +57,7 @@
     { "type": "row", "name": "Label line", "settings": [
       { "type": "text", "id": "key", "label": "Heading on the label", "default": "Batch" },
       { "type": "text", "id": "value", "label": "Text on the label" },
+      { "type": "text", "id": "mark", "label": "Marker to show instead", "info": "For a fact that is still missing, for example MISSING: serving size. Curly brackets are added for you." },
       { "type": "checkbox", "id": "code", "label": "Show as a code", "default": false },
       { "type": "text", "id": "title", "label": "Explanation title" },
       { "type": "textarea", "id": "text", "label": "Explanation" },

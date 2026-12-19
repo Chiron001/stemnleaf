@@ -1,5 +1,5 @@
 {% doc %}
-  What a product card shows besides the name and price: format, cost per serving, serving size and a button.
+  What a product card shows besides the name and price: type, pack size, cost per serving and a button.
 
   @param {product} product - The product.
 
@@ -15,12 +15,14 @@
 -%}
 {%- if sl.format.value != blank -%}<p class="sl-fpill">{{ sl.format.value | escape }}</p>{%- endif -%}
 <div class="sl-cardfacts sl-num">
-  {%- if sl_cost != blank -%}
-    <p><strong>{{ sl_cost }}</strong> {{ 'stem_leaf.product.per_serving' | t }}</p>
-  {%- endif -%}
-  {%- if sl.serving_size.value != blank -%}
-    <p>{{ 'stem_leaf.product.serving_size' | t }}: {{ sl.serving_size.value | escape | replace: ' g ', '&nbsp;g ' | replace: ' g,', '&nbsp;g,' }}</p>
-  {%- endif -%}
+  <p>{{ 'stem_leaf.product.pack_size' | t }}: {% render 'sl-fact', value: sl.net_quantity.value, name: 'pack size', kind: 'MISSING' %}</p>
+  <p>
+    {%- if sl_cost != blank -%}
+      <strong>{{ sl_cost }}</strong> {{ 'stem_leaf.product.per_serving' | t }}
+    {%- else -%}
+      {{ 'stem_leaf.product.cost_per_serving' | t }}: {% render 'sl-fact', name: 'servings per pack', kind: 'MISSING' %}
+    {%- endif -%}
+  </p>
   {%- if sl.is_sample.value -%}
     <p><span class="sl-sample">{{ 'stem_leaf.general.sample_product' | t }}</span></p>
   {%- endif -%}

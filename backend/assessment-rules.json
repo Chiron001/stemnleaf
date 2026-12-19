@@ -1,9 +1,9 @@
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "draft",
   "reviewed_by": "PLACEHOLDER: qualified nutrition professional",
   "reviewed_on": "PLACEHOLDER: review date",
-  "how_to_edit": "Edit this file, then run: npm run sync-rules (in /backend). A suggestion or pause shows when its 'when' matches. 'when' takes a question id and a list of answer values. All questions listed in one 'when' must match. An empty 'when' always matches. Higher 'priority' shows first. Products are never matched to symptoms or conditions.",
+  "how_to_edit": "Edit this file, then run: npm run sync-rules (in /backend). A suggestion or pause shows when its 'when' matches. 'when' takes a question id and a list of answer values. All questions listed in one 'when' must match. An empty 'when' always matches. Higher 'priority' shows first. Products are never matched to symptoms or conditions. Only the products listed under products.items can ever be suggested. 'label_checked' stays false until the allergens, warnings and diet mark have been copied from the approved label into the product. While it is false the product is never suggested.",
   "modules": [
     {
       "id": "goal", "title": "What would you like help with?", "intro": "Pick the one that matters most right now.",
@@ -35,6 +35,7 @@
           { "value": "egg", "label": "Egg" },
           { "value": "fish", "label": "Fish or shellfish" },
           { "value": "sulphites", "label": "Sulphites" },
+          { "value": "daisy", "label": "Daisy family plants", "help": "Such as chamomile, marigold or ragweed." },
           { "value": "other", "label": "Something else, or I am not sure", "help": "We will not suggest products, because we cannot check them for you." }
         ] }
       ]
@@ -113,8 +114,7 @@
         { "id": "format", "type": "multi", "label": "Formats I would use", "options": [
           { "value": "any", "label": "No preference", "exclusive": true },
           { "value": "powder", "label": "Powder" },
-          { "value": "tea", "label": "Tea" },
-          { "value": "capsule", "label": "Capsule" }
+          { "value": "tea", "label": "Tea" }
         ] }
       ]
     }
@@ -144,6 +144,14 @@
   "products": {
     "max": 2,
     "days_per_month": 30,
+    "items": {
+      "ashwagandha-powder": { "type": "powder", "goals": ["general", "variety"], "label_checked": false, "exclude": { "allergies": [], "safety": ["pregnant", "medicine", "condition", "child", "unwell", "undisclosed"], "age": ["under18"] } },
+      "butterfly-pea-flower-tea": { "type": "tea", "goals": ["general", "variety", "convenience"], "label_checked": false, "exclude": { "allergies": [], "safety": ["pregnant", "medicine", "condition", "child", "unwell", "undisclosed"], "age": ["under18"] } },
+      "chamomile-tea": { "type": "tea", "goals": ["general", "variety", "convenience"], "label_checked": false, "exclude": { "allergies": ["daisy"], "safety": ["pregnant", "medicine", "condition", "child", "unwell", "undisclosed"], "age": ["under18"] } },
+      "milk-thistle": { "type": "powder", "goals": ["general", "variety"], "label_checked": false, "exclude": { "allergies": ["daisy"], "safety": ["pregnant", "medicine", "condition", "child", "unwell", "undisclosed"], "age": ["under18"] } },
+      "moringa-powder": { "type": "powder", "goals": ["general", "variety"], "label_checked": false, "exclude": { "allergies": [], "safety": ["pregnant", "medicine", "condition", "child", "unwell", "undisclosed"], "age": ["under18"] } },
+      "spirulina": { "type": "powder", "goals": ["general", "variety"], "label_checked": false, "exclude": { "allergies": [], "safety": ["pregnant", "medicine", "condition", "child", "unwell", "undisclosed"], "age": ["under18"] } }
+    },
     "diet_accepts": {
       "vegan": ["vegan"],
       "vegetarian": ["vegetarian", "vegan"],
@@ -151,10 +159,10 @@
       "mixed": ["vegetarian", "vegan", "contains_egg", "non_vegetarian"]
     },
     "goal_reasons": {
-      "general": "You want to eat a bit better overall, and this is a simple food-based option.",
-      "variety": "You asked for more variety, and this is a different ingredient to try.",
-      "convenience": "You asked for something easy on busy days, and this takes little preparation.",
-      "active": "You want to eat well around exercise, and this can be part of a normal meal."
+      "general": "It is one single-ingredient option. You do not need it to eat a bit better.",
+      "variety": "You asked for more variety, and this is one ingredient you could add to food or drinks.",
+      "convenience": "You asked for something easy on busy days, and this only needs hot water.",
+      "active": "It can be part of a normal meal. It is not a sports product."
     },
     "older_adult_note": "If you are 65 or over, it is sensible to check with a doctor or pharmacist before adding a new product.",
     "always_note": "This is optional. It does not replace a varied diet or medical advice."
@@ -163,10 +171,10 @@
     "step": "Step [n] of [total]", "back": "Back", "next": "Next", "finish": "See my result", "skip": "You can leave this blank.", "required": "Choose an answer to continue.",
     "result_title": "Your practical place to start", "goal_line": "You told us you would like to [goal].",
     "ideas_title": "Try these first", "products_title": "Products you could consider",
-    "paused_title": "Please speak to a professional first", "paused_intro": "We have not suggested any products, for this reason:", "paused_intro_many": "We have not suggested any products, for these reasons:",
-    "none_title": "No product suggested", "none_declined": "You asked for food and habit ideas only, so we have kept it to that.", "none_allergy": "We cannot check products against an allergy we do not know about, so we have not suggested any.", "none_fit": "Nothing in our range fits your answers. That is a good result. The ideas above are enough to start with.",
+    "paused_title": "Please consult a qualified professional first", "paused_intro": "We have not suggested any products, for this reason:", "paused_intro_many": "We have not suggested any products, for these reasons:",
+    "none_title": "No product suggested", "none_declined": "You asked for food and habit ideas only, so we have kept it to that.", "none_allergy": "We cannot check products against an allergy we do not know about, so we have not suggested any.", "none_unknown": "We have not finished checking the allergens, warnings and diet mark for our products, so we are not suggesting any yet. The ideas above are enough to start with.", "none_fit": "Nothing in our range fits your answers. That is a good result. The ideas above are enough to start with.",
     "why": "Why you are seeing this", "know": "What to know", "serving": "Serving", "cost": "About [cost] a month if used every day", "view": "View product", "warnings": "Warnings",
-    "left_out": "Why other products were left out", "r_allergy": "contains, or may contain, something you avoid", "r_diet": "does not match your diet", "r_unknown": "we do not have enough allergen or diet information to be sure", "r_budget": "costs more than your monthly limit", "r_format": "is not in a format you chose", "r_current": "is similar to something you already take", "r_goal": "is not a close match for your goal", "r_stock": "is out of stock",
+    "left_out": "Why other products were left out", "r_allergy": "contains, or may contain, something you avoid", "r_diet": "does not match your diet", "r_unknown": "has not had its allergen, warning and diet details checked yet", "r_budget": "costs more than your monthly limit", "r_format": "is not in a format you chose", "r_current": "is similar to something you already take", "r_goal": "is not a close match for your goal", "r_stock": "is out of stock", "r_safety": "is not one we suggest with the answers you gave", "r_unlisted": "is not part of this assessment",
     "expert_title": "Talk to someone", "expert_text": "For advice about you, see a registered dietitian or your doctor. We do not offer consultations yet.",
     "keep_title": "Keep or clear this result", "keep_text": "Your answers are only in this browser tab. They disappear when you close it.",
     "keep_signed_out": "Sign in if you want to save the result to your account.", "keep_unavailable": "Saving to your account is not available yet.",

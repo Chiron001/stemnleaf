@@ -19,10 +19,10 @@
           {%- endfor -%}
         </ol>
         <div class="sl-howto" data-sl-reveal>
-          <div class="sl-howto__pic">{% render 'sl-product-pic', product: product, role: 'cut', sizes: '120px', label: false, decorative: true %}</div>
+          <div class="sl-howto__pic">{% render 'sl-product-pic', handle: product.handle, role: 'cut', sizes: '120px', label: false %}</div>
           <div>
             <h3>{{ 'stem_leaf.product.serving' | t }}</h3>
-            <p>{%- if sl.serving_instructions.value != blank -%}{{ sl.serving_instructions.value | escape | newline_to_br }}{%- else -%}{{ 'stem_leaf.product.not_stated' | t }}{%- endif -%}</p>
+            <p>{% render 'sl-fact', value: sl.serving_instructions.value, name: 'how to use it', kind: 'MISSING' %}</p>
           </div>
         </div>
       </div>
@@ -31,11 +31,11 @@
           {%- if section.settings.image != blank -%}
             {% render 'sl-image', image: section.settings.image, sizes: '(min-width: 990px) 40vw, 100vw' %}
           {%- else -%}
-            {% render 'sl-product-pic', product: product, role: 'use', sizes: '(min-width: 990px) 40vw, 100vw' %}
+            {% render 'sl-product-pic', handle: product.handle, role: 'use', sizes: '(min-width: 990px) 40vw, 100vw' %}
           {%- endif -%}
         </div>
         <div class="sl-collage__small">{% render 'sl-image', image: section.settings.image_2, concept: 'leaf', alt: '', sizes: '(min-width: 990px) 24vw, 60vw', label: false %}</div>
-        <div class="sl-collage__round">{% render 'sl-product-pic', product: product, role: 'close', sizes: '(min-width: 990px) 16vw, 40vw' %}</div>
+        <div class="sl-collage__round">{% render 'sl-product-pic', handle: product.handle, role: 'pack', sizes: '(min-width: 990px) 16vw, 40vw' %}</div>
       </div>
     </div>
   </div>

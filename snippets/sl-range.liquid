@@ -1,0 +1,60 @@
+{% doc %}
+  The approved range, shown while the products are still drafts and the shop has none to list. Nothing here links to a product, because a draft has no page.
+
+  @param {string} view - `cards`, `rows` or `pending`.
+  @param {string} [type] - Only products of this type: `Powder` or `Tea`. Leave empty for all.
+  @param {boolean} [origin] - In the `pending` view, also shows the origin. Defaults to `false`.
+
+  @example
+  {% render 'sl-range', view: 'cards', type: 'Tea' %}
+{% enddoc %}
+{%- capture sl_data -%}{% render 'sl-range-data' %}{%- endcapture -%}
+{%- assign sl_rows = sl_data | strip | split: '~' -%}
+{%- for line in sl_rows -%}
+  {%- liquid
+    assign f = line | strip | split: '|'
+    if f.size < 8
+      continue
+    endif
+    if type != blank and f[3] != type
+      continue
+    endif
+  -%}
+  {%- case view -%}
+    {%- when 'cards' -%}
+      <li class="grid__item">
+        <div class="card-wrapper product-card-wrapper sl-planned">
+          <div class="card card--standard card--text" style="--ratio-percent: 100%;">
+            <div class="card__inner ratio" style="--ratio-percent: 100%;">{% render 'sl-pack-art', handle: f[0] %}</div>
+            <div class="card__content">
+              <div class="card__information">
+                <h3 class="card__heading h5">{{ f[1] | escape }}</h3>
+                <div class="card-information">
+                  <p class="price">{{ f[2] | times: 1 | money }}</p>
+                  <p class="sl-fpill">{{ f[3] | escape }}</p>
+                  <div class="sl-cardfacts sl-num">
+                    <p>{{ 'stem_leaf.product.pack_size' | t }}: {{ f[4] | escape }}</p>
+                    <p>{{ 'stem_leaf.product.cost_per_serving' | t }}: {% render 'sl-fact', name: 'servings per pack', kind: 'MISSING' %}</p>
+                  </div>
+                  <p class="sl-tag">{{ 'stem_leaf.product.not_on_sale' | t }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </li>
+    {%- when 'rows' -%}
+      <li>
+        <span class="sl-choice__thumb" aria-hidden="true">{% render 'sl-product-pic', handle: f[0], role: 'cut', sizes: '48px', label: false %}</span>
+        <span class="sl-choice__text sl-num">
+          <strong>{{ f[1] | escape }}</strong>
+          <span>{{ f[2] | times: 1 | money }}, {{ f[4] | escape }}</span>
+        </span>
+      </li>
+    {%- when 'pending' -%}
+      <li>
+        <span>{{ f[1] | escape }}</span>
+        {% render 'sl-report-state', origin: origin %}
+      </li>
+  {%- endcase -%}
+{%- endfor -%}

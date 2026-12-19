@@ -111,7 +111,7 @@
             </div>
           {%- endif -%}
           {%- if card_product.featured_media == blank -%}
-            {% render 'sl-pack-art', product: card_product %}
+            {% render 'sl-pack-art', handle: card_product.handle %}
           {%- endif -%}
           <div class="card__content{% if card_product.featured_media == blank %} visually-hidden{% endif %}" {% if card_product.featured_media == blank %}inert{% endif %}>
             <div class="card__information">

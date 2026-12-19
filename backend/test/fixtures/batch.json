@@ -1,0 +1,12 @@
+{
+  "how_to_edit": "Made-up data for the local preview and the tests only. It is never sent to the store.",
+  "handle": "test-0000-01", "batch_code": "TEST-0000-01", "packed_date": "2026-01-01", "expiry_date": "2026-12-31",
+  "lab_name": "Test laboratory (not a real laboratory)",
+  "tests": [
+    { "parameter": "Moisture (test data)", "method": "Test method", "result": "0.0 %", "limit": "0.0 % or less", "outcome": "Pass" },
+    { "parameter": "Lead (test data)", "method": "Test method", "result": "0.0 mg/kg", "limit": "Test limit", "outcome": "Pass" },
+    { "parameter": "Yeast and mould (test data)", "method": "Test method", "result": "0 cfu/g", "limit": "Test limit", "outcome": "Fail" }
+  ],
+  "interpretation": "This is made-up data that shows how a report will look. No batch was tested. A real report will explain each result here in everyday words.",
+  "limitations_note": "A report covers one batch and only the tests listed. It does not show that a product improves health, and it does not test for everything."
+}
