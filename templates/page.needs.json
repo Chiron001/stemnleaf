@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "Shop by need",
+        "text": "<p>These pages are for learning, not diagnosis. Each one starts with food and habits, and says plainly when a product is not needed.</p>",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "needs": {
+      "type": "sl-needs",
+      "settings": {
+        "heading": "",
+        "text": "",
+        "limit": 12,
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "needs"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "need": {
+      "type": "sl-need",
+      "settings": {
+        "back": "/pages/shop-by-need"
+      }
+    }
+  },
+  "order": [
+    "need"
+  ]
+}

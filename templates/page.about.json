@@ -1,0 +1,83 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "Good health should not feel complicated, exclusive or expensive",
+        "text": "<p>Stem &amp; Leaf helps people make everyday nutrition decisions with plain information, responsibly sourced products and a fair price.</p>",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "values": {
+      "type": "sl-rows",
+      "settings": {
+        "heading": "How we work",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "title": "Honesty",
+            "text": "<p>We do not exaggerate. We say where the evidence stops.</p>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "title": "Accessibility",
+            "text": "<p>Plain words, small packs and a site that works on a slow phone.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "title": "Transparency",
+            "text": "<p>Batch reports, full ingredient lists and origin details you can check.</p>"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "title": "Responsibility",
+            "text": "<p>Safety first, private by default, and a clear \"speak to a professional\" when that is the right answer.</p>"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "title": "Evidence",
+            "text": "<p>We separate research on an ingredient from proof about a finished product.</p>"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "title": "Respect",
+            "text": "<p>We never shame anyone for their body, diet, health or budget.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ]
+    },
+    "contact": {
+      "type": "sl-legal-facts",
+      "settings": {
+        "heading": "Contact and company details",
+        "color_scheme": "scheme-5"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "values",
+    "contact"
+  ]
+}

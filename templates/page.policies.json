@@ -1,0 +1,83 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "Policies",
+        "text": "<p>Plain-language summaries of how we work. The full legal text will be linked here once it has been reviewed.</p>",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "policies": {
+      "type": "sl-rows",
+      "settings": {
+        "heading": "",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "title": "Privacy",
+            "text": "<p><strong>Draft for legal review.</strong> We collect only what we need to run the shop and the features you choose to use.</p><p>Your assessment answers stay in your browser unless you sign in and choose to save them. We do not save your answers to the safety questions. We never use health answers for advertising or to train software.</p><p>You can see, download, correct or delete what we hold from your account page.</p>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "title": "Delivery",
+            "text": "<p><strong>Draft for legal review.</strong> Charges and serviceable areas are shown at checkout for your PIN code. We will publish dispatch times here once they are confirmed.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "title": "Returns and refunds",
+            "text": "<p><strong>Draft for legal review.</strong> If a pack arrives damaged, is the wrong item or has a batch code we cannot match, contact customer care with a photo. Do not use the product.</p>"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "title": "Terms of sale",
+            "text": "<p><strong>Draft for legal review.</strong> Prices include the taxes shown at checkout. You can buy once. Nothing renews unless you ask for it.</p>"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "title": "Health information",
+            "text": "<p><strong>Draft for legal review.</strong> Our products are foods, not medicines. Our guides and assessment are general education. They do not diagnose a condition or replace advice from a doctor, pharmacist or dietitian.</p><p>In an emergency in India, call 112.</p>"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "title": "Complaints",
+            "text": "<p><strong>Draft for legal review.</strong> Contact customer care first. If you are not satisfied, write to the grievance officer named below.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ]
+    },
+    "facts": {
+      "type": "sl-legal-facts",
+      "settings": {
+        "heading": "Contact and legal details",
+        "color_scheme": "scheme-5"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "policies",
+    "facts"
+  ]
+}

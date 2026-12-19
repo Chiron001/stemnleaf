@@ -1,0 +1,37 @@
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width sl-section">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="sl-head">
+        {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="sl-lede sl-prose">{{ section.settings.text }}</div>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="sl-rows">
+      {%- for block in section.blocks -%}
+        <div class="sl-row" {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.title }}</h3>
+          <div class="sl-row__body sl-prose">{{ block.settings.text }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SL rows",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Row", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Row title" },
+      { "type": "richtext", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [ { "name": "SL rows" } ]
+}
+{% endschema %}

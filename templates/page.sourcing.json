@@ -1,0 +1,131 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "Our sourcing",
+        "text": "<p>We look to Nepal for ingredients where there is a real, documented reason to buy there. Where origin makes no meaningful difference, we say so.</p>",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "chain": {
+      "type": "sl-origin",
+      "settings": {
+        "heading": "How we trace an ingredient",
+        "text": "<p>Each step leaves a record. Together they link the batch in your hand to the lot it came from.</p>",
+        "button": "View batch report",
+        "link": "/pages/batch",
+        "color_scheme": "scheme-3"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Supplier lot",
+            "text": "What was bought, from whom, and the region where that can be verified."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Processing lot",
+            "text": "How the ingredient was cleaned, dried, milled or blended."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Import lot",
+            "text": "Country of origin and import papers for the shipment."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Packing batch",
+            "text": "The batch code printed on your pack, with packing and best before dates."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Your QR record",
+            "text": "The report you can open at home by scanning the code."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ]
+    },
+    "standards": {
+      "type": "sl-rows",
+      "settings": {
+        "heading": "What we ask of a supplier",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "title": "Who they are",
+            "text": "<p>Legal business identity, licences, export eligibility and references.</p>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "title": "What they supply",
+            "text": "<p>A written specification with acceptable ranges, test methods and reasons for rejection.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "title": "Where it comes from",
+            "text": "<p>Region and source evidence. We do not publish an exact origin we cannot verify.</p>"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "title": "How it is handled",
+            "text": "<p>Harvest timing, drying, cleaning, storage and the risk of mixing or substitution.</p>"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "title": "What happens when it goes wrong",
+            "text": "<p>Batch records, our right to audit, and cooperation on recalls.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ]
+    },
+    "suppliers": {
+      "type": "sl-suppliers",
+      "settings": {
+        "heading": "Who we buy from",
+        "text": "<p>We name a supplier here only with their permission, and only after checking their documents.</p>",
+        "color_scheme": "scheme-5"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "chain",
+    "standards",
+    "suppliers"
+  ]
+}

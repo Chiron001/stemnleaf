@@ -1,0 +1,42 @@
+{%- assign related = metaobject.related_products.value -%}
+<div class="color-scheme-2 gradient">
+  <div class="page-width sl-section sl-stack">
+    <a class="sl-link" href="{{ section.settings.back | default: routes.all_products_collection_url }}">{{ 'stem_leaf.need.back' | t }}</a>
+    <h1 class="sl-display">{{ metaobject.title.value | escape }}</h1>
+    <p class="sl-lede">{{ metaobject.explainer.value | escape | newline_to_br }}</p>
+  </div>
+</div>
+<div class="color-scheme-1 gradient">
+  <div class="page-width sl-section sl-results">
+    <section class="sl-note sl-prose">
+      <h2 class="h3">{{ 'stem_leaf.need.evidence' | t }}</h2>
+      <p>{{ metaobject.evidence_note.value | escape | newline_to_br }}</p>
+    </section>
+    <section>
+      <h2 class="sl-h2">{{ 'stem_leaf.need.related' | t }}</h2>
+      {%- if related != blank -%}
+        {{ 'component-card.css' | asset_url | stylesheet_tag }}
+        <ul class="grid product-grid grid--2-col-tablet-down grid--4-col-desktop" role="list">
+          {%- for product in related -%}
+            <li class="grid__item">
+              {% render 'card-product', card_product: product, media_aspect_ratio: 'square', show_rating: true, section_id: section.id %}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p>{{ 'stem_leaf.need.none' | t }}</p>
+      {%- endif -%}
+      <p class="sl-small">{{ 'stem_leaf.product.food_note' | t }}</p>
+    </section>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SL need page",
+  "tag": "section",
+  "settings": [
+    { "type": "url", "id": "back", "label": "Back link" }
+  ]
+}
+{% endschema %}

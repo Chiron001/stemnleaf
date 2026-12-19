@@ -1,0 +1,119 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "Quality and testing",
+        "text": "<p>We show what we know, explain what we test and are honest about what the evidence cannot tell us.</p>",
+        "color_scheme": "scheme-2",
+        "button": "View batch report",
+        "link": "/pages/batch"
+      }
+    },
+    "tests": {
+      "type": "sl-rows",
+      "settings": {
+        "heading": "What we check, and why",
+        "text": "<p>The tests depend on the ingredient and its risks. Each batch report lists the tests that were actually done.</p>",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "title": "Identity",
+            "text": "<p>Is this the right plant, and the right part of it? This also looks for mixing with cheaper material.</p>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "title": "Contaminants",
+            "text": "<p>Heavy metals, pesticide residues and natural toxins from mould, where they are a known risk.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "title": "Microbiology",
+            "text": "<p>Total bacteria, yeast and mould, and specific harmful germs.</p>"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "title": "Nutrition",
+            "text": "<p>Whether the nutrition figures on the label match what is in the pack.</p>"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "title": "Shelf life",
+            "text": "<p>Whether the product stays within its specification until the best before date, in its own pack.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ]
+    },
+    "lookup": {
+      "type": "sl-batch-lookup",
+      "settings": {
+        "heading": "Look up a batch",
+        "heading_tag": "h2",
+        "text": "",
+        "sample_code": "SL-HBP-2612-01",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "limits": {
+      "type": "sl-columns",
+      "settings": {
+        "heading": "What a report cannot tell you",
+        "columns": "3",
+        "ordered": false,
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "title": "It covers one batch",
+            "text": "<p>A report for one batch says nothing about another.</p>"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "title": "It covers the tests listed",
+            "text": "<p>One passing test does not prove every possible quality of a product.</p>"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "title": "It is not proof of benefit",
+            "text": "<p>Testing shows what is in the pack. It does not show that a product will change how you feel.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    }
+  },
+  "order": [
+    "intro",
+    "tests",
+    "lookup",
+    "limits"
+  ]
+}
