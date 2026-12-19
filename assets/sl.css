@@ -62,9 +62,7 @@ p, li, dd { text-wrap: pretty; }
 .sl-sheet { background: #fff; color: #1b2a21; border: 0.1rem solid rgba(27, 42, 33, 0.22); border-radius: 0.4rem; padding: clamp(2rem, 3vw, 3.6rem); --color-foreground: 27, 42, 33; --color-background: 255, 255, 255; --sl-accent: var(--sl-ochre); --sl-leaf-ink: #456137; --sl-fail: #9b2c1f; }
 
 /* Wordmark: the rule between the two words is the "stem". */
-.sl-mark { font-family: var(--font-heading-family); font-weight: 700; font-size: var(--sl-mark, 2.4rem); line-height: 1; display: inline-flex; align-items: center; gap: 0.38em; color: rgb(var(--color-foreground)); white-space: nowrap; }
-.sl-mark__leaf { border-left: 0.2rem solid var(--sl-leaf); padding: 0.18em 0 0.06em 0.38em; }
-.sl-mark__stem { padding-top: 0.12em; }
+.sl-mark { font-family: var(--font-heading-family); font-weight: 700; font-size: var(--sl-mark, 2.4rem); line-height: 1.2; display: inline-block; color: rgb(var(--color-foreground)); white-space: nowrap; }
 
 /* ---------- Hero ---------- */
 .sl-hero { overflow: clip; }

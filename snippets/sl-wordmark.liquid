@@ -1,12 +1,7 @@
 {% doc %}
-  Text wordmark. The rule between the words is the "stem" used across the design.
+  Text wordmark: the store name in the display font.
 
   @example
   {% render 'sl-wordmark' %}
 {% enddoc %}
-{%- assign sl_parts = shop.name | split: ' & ' -%}
-{%- if sl_parts.size == 2 -%}
-  <span class="sl-mark"><span class="sl-mark__stem">{{ sl_parts[0] | escape }}</span> <span class="sl-mark__leaf">&amp; {{ sl_parts[1] | escape }}</span></span>
-{%- else -%}
-  <span class="sl-mark">{{ shop.name | escape }}</span>
-{%- endif -%}
+<span class="sl-mark">{{ shop.name | escape }}</span>
