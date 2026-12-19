@@ -14,7 +14,7 @@
     </div>
     {%- if has_image -%}
       <div class="sl-frame sl-frame--leaf">
-        {% render 'sl-image', image: section.settings.image, concept: section.settings.concept, alt: section.settings.alt, sizes: '(min-width: 990px) 50vw, 100vw', eager: true, label: section.settings.label %}
+        {% render 'sl-image', image: section.settings.image, concept: section.settings.concept, alt: section.settings.alt, sizes: '(min-width: 990px) 50vw, 100vw', eager: true %}
       </div>
     {%- endif -%}
   </div>
@@ -32,7 +32,6 @@
     { "type": "image_picker", "id": "image", "label": "Photo" },
     { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "vials", "label": "Sample vials" }, { "value": "stages", "label": "Leaf to powder" }, { "value": "breakfast", "label": "Breakfast bowl" }, { "value": "desk", "label": "Notebook" }, { "value": "spoon", "label": "Spoon of powder" }, { "value": "ing-chamomile", "label": "Chamomile tea" }, { "value": "ing-moringa", "label": "Moringa powder" } ] },
     { "type": "text", "id": "alt", "label": "Description of the concept image" },
-    { "type": "checkbox", "id": "label", "label": "Show the concept image label", "default": true },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
   ],
   "presets": [ { "name": "SL page intro" } ]

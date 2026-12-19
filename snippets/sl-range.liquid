@@ -45,7 +45,7 @@
       </li>
     {%- when 'rows' -%}
       <li>
-        <span class="sl-choice__thumb" aria-hidden="true">{% render 'sl-product-pic', handle: f[0], role: 'cut', sizes: '48px', label: false %}</span>
+        <span class="sl-choice__thumb" aria-hidden="true">{% render 'sl-product-pic', handle: f[0], role: 'cut', sizes: '48px' %}</span>
         <span class="sl-choice__text sl-num">
           <strong>{{ f[1] | escape }}</strong>
           <span>{{ f[2] | times: 1 | money }}, {{ f[4] | escape }}</span>

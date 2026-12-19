@@ -25,8 +25,7 @@
         {%- if section.settings.image != blank -%}
           {% render 'sl-image', image: section.settings.image, sizes: '(min-width: 990px) 45vw, 90vw' %}
         {%- else -%}
-          {% render 'sl-product-pic', handle: product.handle, role: 'cut', sizes: '(min-width: 990px) 45vw, 90vw', label: false %}
-          <span class="sl-pack__cap">{{ 'stem_leaf.general.concept' | t }}</span>
+          {% render 'sl-product-pic', handle: product.handle, role: 'cut', sizes: '(min-width: 990px) 45vw, 90vw' %}
         {%- endif -%}
       </div>
       <div class="sl-inside__copy">

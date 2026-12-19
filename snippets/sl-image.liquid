@@ -1,13 +1,11 @@
 {% doc %}
   A picture: the merchant's own photo when one is chosen, otherwise a concept image that ships with the theme.
-  Concept images that show packs, ingredients or lab items carry a visible label, so they are never mistaken for real photos.
 
   @param {image} [image] - The merchant's photo.
   @param {string} [concept] - Concept image name: `hero`, `leaf`, `breakfast`, `stages`, `vials`, `desk`, `shelf`, `spoon`, `scan`, `hero-tall`, `stir`, `dark-powder`, `cut-powder`, or `ing-` followed by an ingredient.
   @param {string} [alt] - Alternative text for the concept image. Leave empty when the picture is decorative.
   @param {string} [sizes] - The sizes attribute. Defaults to `100vw`.
   @param {boolean} [eager] - Loads the picture straight away. Defaults to `false`.
-  @param {boolean} [label] - Shows the concept label. Defaults to `true`.
 
   @example
   {% render 'sl-image', image: section.settings.image, concept: 'shelf', alt: 'A pack on a kitchen shelf' %}
@@ -74,5 +72,4 @@
     loading="{{ sl_loading }}"
     decoding="async"
   >
-  {%- unless label == false -%}<span class="sl-concept">{{ 'stem_leaf.general.concept' | t }}</span>{%- endunless -%}
 {%- endif -%}

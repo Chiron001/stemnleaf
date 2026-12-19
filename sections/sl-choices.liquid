@@ -29,7 +29,7 @@
                     {%- if item.featured_media != blank -%}
                       {{ item.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', sizes: '48px', widths: '60, 120', alt: '', class: 'sl-img' }}
                     {%- else -%}
-                      {% render 'sl-product-pic', handle: item.handle, role: 'cut', sizes: '48px', label: false %}
+                      {% render 'sl-product-pic', handle: item.handle, role: 'cut', sizes: '48px' %}
                     {%- endif -%}
                   </span>
                   <span class="sl-choice__text sl-num">

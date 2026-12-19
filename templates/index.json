@@ -287,7 +287,6 @@
           "settings": {
             "concept": "spoon",
             "alt": "A brass spoon of green leaf powder",
-            "label": true,
             "shape": "round"
           }
         },
@@ -305,7 +304,6 @@
           "settings": {
             "concept": "leaf",
             "alt": "",
-            "label": false,
             "shape": "soft"
           }
         },
@@ -314,7 +312,6 @@
           "settings": {
             "concept": "shelf",
             "alt": "A green pouch on a kitchen shelf beside jars of dal and rice",
-            "label": true,
             "shape": "soft",
             "wide": true
           }
@@ -482,8 +479,7 @@
             "text": "Answer a few questions about your food habits. It takes about three minutes, and you do not need an account.",
             "button": "Take the free assessment",
             "link": "/pages/assessment",
-            "concept": "desk",
-            "label": false
+            "concept": "desk"
           }
         },
         "tile_2": {
@@ -493,8 +489,7 @@
             "text": "Type in the batch code to see what was tested, how, and what the results mean. Reports are pending until the first batch has been tested.",
             "button": "View batch report",
             "link": "/pages/batch",
-            "concept": "vials",
-            "label": true
+            "concept": "vials"
           }
         }
       },

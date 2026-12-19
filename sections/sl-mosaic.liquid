@@ -12,7 +12,7 @@
             </li>
           {%- when 'picture' -%}
             <li class="sl-tile sl-tile--{{ block.settings.shape }}{% if block.settings.wide %} sl-tile--wide{% endif %}" {{ block.shopify_attributes }}>
-              {% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: block.settings.alt, sizes: '(min-width: 990px) 50vw, 80vw', label: block.settings.label %}
+              {% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: block.settings.alt, sizes: '(min-width: 990px) 50vw, 80vw' %}
             </li>
         {%- endcase -%}
       {%- endfor -%}
@@ -40,7 +40,6 @@
       { "type": "image_picker", "id": "image", "label": "Photo" },
       { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "spoon", "options": [ { "value": "spoon", "label": "Spoon of powder" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "leaf", "label": "Leaf close-up" }, { "value": "ing-butterfly-pea", "label": "Butterfly pea flower tea" }, { "value": "ing-chamomile", "label": "Chamomile tea" }, { "value": "ing-moringa", "label": "Moringa powder" }, { "value": "breakfast", "label": "Breakfast bowl" } ] },
       { "type": "text", "id": "alt", "label": "Description of the concept image" },
-      { "type": "checkbox", "id": "label", "label": "Show the concept image label", "default": true },
       { "type": "select", "id": "shape", "label": "Shape", "default": "soft", "options": [ { "value": "leaf", "label": "Leaf" }, { "value": "round", "label": "Circle" }, { "value": "soft", "label": "Soft corners" } ] },
       { "type": "checkbox", "id": "wide", "label": "Two columns wide", "default": false }
     ] }

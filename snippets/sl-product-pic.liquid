@@ -5,7 +5,6 @@
   @param {string} [role] - `main` or `cut` for the ingredient, `pack` for a plain pack, `life` for a kitchen shelf, `use` for the product in use. Defaults to `cut`.
   @param {string} [sizes] - The sizes attribute.
   @param {boolean} [eager] - Loads the picture straight away. Defaults to `false`.
-  @param {boolean} [label] - Shows the concept label. Defaults to `true`.
   @param {boolean} [decorative] - Leaves the description empty when the text beside it says the same. Defaults to `false`.
 
   @example
@@ -38,9 +37,5 @@
   if decorative or role == blank or role == 'cut'
     assign sl_alt = ''
   endif
-  assign sl_label = true
-  if label == false
-    assign sl_label = false
-  endif
 -%}
-{% render 'sl-image', concept: sl_pic, alt: sl_alt, sizes: sizes, eager: eager, label: sl_label %}
+{% render 'sl-image', concept: sl_pic, alt: sl_alt, sizes: sizes, eager: eager %}

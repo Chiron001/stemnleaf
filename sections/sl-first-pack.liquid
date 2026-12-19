@@ -19,7 +19,7 @@
           {%- endfor -%}
         </ol>
         <div class="sl-howto" data-sl-reveal>
-          <div class="sl-howto__pic">{% render 'sl-product-pic', handle: product.handle, role: 'cut', sizes: '120px', label: false %}</div>
+          <div class="sl-howto__pic">{% render 'sl-product-pic', handle: product.handle, role: 'cut', sizes: '120px' %}</div>
           <div>
             <h3>{{ 'stem_leaf.product.serving' | t }}</h3>
             <p>{% render 'sl-fact', value: sl.serving_instructions.value, name: 'how to use it', kind: 'MISSING' %}</p>
@@ -34,7 +34,7 @@
             {% render 'sl-product-pic', handle: product.handle, role: 'use', sizes: '(min-width: 990px) 40vw, 100vw' %}
           {%- endif -%}
         </div>
-        <div class="sl-collage__small">{% render 'sl-image', image: section.settings.image_2, concept: 'leaf', alt: '', sizes: '(min-width: 990px) 24vw, 60vw', label: false %}</div>
+        <div class="sl-collage__small">{% render 'sl-image', image: section.settings.image_2, concept: 'leaf', alt: '', sizes: '(min-width: 990px) 24vw, 60vw' %}</div>
         <div class="sl-collage__round">{% render 'sl-product-pic', handle: product.handle, role: 'pack', sizes: '(min-width: 990px) 16vw, 40vw' %}</div>
       </div>
     </div>

@@ -9,8 +9,7 @@
         "button": "View batch report",
         "link": "/pages/batch",
         "concept": "vials",
-        "alt": "Three sample vials of leaf powder beside a leaf in a glass dish",
-        "label": true
+        "alt": "Three sample vials of leaf powder beside a leaf in a glass dish"
       }
     },
     "tests": {
