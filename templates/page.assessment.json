@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "assessment": {
+      "type": "sl-assessment",
+      "settings": {
+        "heading": "Find a practical place to start",
+        "text": "<p>Answer a few short questions about your food habits and routine. It takes about three minutes and you can skip most of them.</p><p>This is general guidance. It does not diagnose anything or replace medical advice.</p>",
+        "color_scheme": "scheme-2"
+      }
+    }
+  },
+  "order": [
+    "assessment"
+  ]
+}

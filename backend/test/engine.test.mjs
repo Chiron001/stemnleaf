@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import vm from 'node:vm';
+const load = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
+const mod = { exports: {} };
+vm.runInNewContext(load('../../assets/sl-assessment-engine.js'), { module: mod, self: undefined });
+const { evaluate, savable } = mod.exports;
+const plain = (v) => JSON.parse(JSON.stringify(v));
+const rules = JSON.parse(load('../assessment-rules.json'));
+const base = { goal: 'variety', diet: 'vegetarian', allergies: ['none'], age: '18to64', safety: ['none'], wants_products: 'yes', budget: 'any', format: ['any'], current: ['none'] };
+const prod = (o = {}) => ({ handle: 'a', title: 'A', available: true, type: 'powder', goals: ['variety'], diet: ['vegan'], allergens: ['none'], costPerServing: 1000, servingsPerDay: 1, ...o });
+const run = (a, p = [prod()]) => plain(evaluate(rules, { ...base, ...a }, p));
+
+test('a clean profile gets a product with a reason and limits', () => {
+  const r = run({});
+  assert.equal(r.products.length, 1);
+  assert.ok(r.products[0].why && r.products[0].notes.length);
+  assert.equal(r.products[0].monthlyCost, 30000);
+});
+for (const s of ['pregnant', 'medicine', 'condition', 'child', 'unwell', 'undisclosed']) {
+  test(`safety answer "${s}" pauses products`, () => { const r = run({ safety: [s] }); assert.equal(r.status, 'paused'); assert.equal(r.products.length, 0); assert.ok(r.pauses.length); });
+}
+test('under 18 pauses products', () => assert.equal(run({ age: 'under18' }).status, 'paused'));
+test('missing safety answers pause products', () => { assert.equal(run({ safety: undefined }).status, 'paused'); assert.equal(run({ age: undefined }).status, 'paused'); });
+test('several safety answers list every reason', () => assert.equal(run({ safety: ['pregnant', 'medicine'] }).pauses.length, 2));
+test('65 or over adds a note', () => assert.equal(run({ age: '65plus' }).products[0].notes.length, 2));
+test('a declared allergy excludes the product', () => { const r = run({ allergies: ['nuts'] }, [prod({ allergens: ['nuts'] })]); assert.equal(r.products.length, 0); assert.equal(r.leftOut[0].reason, 'allergy'); assert.equal(r.noProductReason, 'fit'); });
+test('an unknown allergy suggests nothing', () => assert.equal(run({ allergies: ['other', 'nuts'] }).noProductReason, 'allergy'));
+test('missing allergen or diet data is never treated as safe', () => { for (const p of [prod({ allergens: null }), prod({ allergens: [] }), prod({ diet: null })]) assert.equal(run({}, [p]).leftOut[0].reason, 'unknown'); });
+test('diet is respected', () => { assert.equal(run({ diet: 'vegan' }, [prod({ diet: ['vegetarian'] })]).leftOut[0].reason, 'diet'); assert.equal(run({ diet: 'eggetarian' }, [prod({ diet: ['contains_egg'] })]).products.length, 1); });
+test('saying no to products gives none', () => assert.equal(run({ wants_products: 'no' }).noProductReason, 'declined'));
+test('budget, format, current intake and stock are respected', () => {
+  assert.equal(run({ budget: '300' }, [prod({ costPerServing: 1100 })]).leftOut[0].reason, 'budget');
+  assert.equal(run({ budget: '300' }, [prod({ costPerServing: 0 })]).leftOut[0].reason, 'unknown');
+  assert.equal(run({ format: ['tea'] }).leftOut[0].reason, 'format');
+  assert.equal(run({ current: ['powder'] }).leftOut[0].reason, 'current');
+  assert.equal(run({}, [prod({ available: false })]).leftOut[0].reason, 'stock');
+});
+test('never more than the product limit', () => assert.equal(run({}, [1, 2, 3, 4].map((i) => prod({ handle: 'p' + i }))).products.length, rules.products.max));
+test('every combination gives two or three ideas', () => {
+  const q = (id) => rules.modules.flatMap((m) => m.questions).find((x) => x.id === id).options.map((o) => o.value);
+  for (const goal of q('goal')) for (const meals of [undefined, ...q('meals')]) for (const work of [undefined, ...q('work')]) for (const produce of [undefined, ...q('produce')]) for (const activity of [undefined, ...q('activity')]) {
+    const n = run({ goal, meals, work, produce, activity }).suggestions.length;
+    assert.ok(n >= 2 && n <= 3, `${n} ideas`);
+  }
+});
+test('safety answers are never saved, and diet needs its own consent', () => {
+  const a = { ...base, safety: ['pregnant'] };
+  assert.equal(savable(a, { profile: false, sensitive: true }), null);
+  const p = plain(savable(a, { profile: true })); assert.ok(!('safety' in p) && !('age' in p) && !('diet' in p) && !('allergies' in p));
+  assert.ok('allergies' in plain(savable(a, { profile: true, sensitive: true })));
+});
