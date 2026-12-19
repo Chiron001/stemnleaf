@@ -1,0 +1,66 @@
+{% doc %}
+  The open-and-close panels beside the buy button: at a glance, how to use it, who should check first and the batch lookup.
+
+  @param {product} product - The product.
+
+  @example
+  {% render 'sl-panels', product: product %}
+{% enddoc %}
+{%- liquid
+  assign sl = product.metafields.stem_leaf
+  assign sl_latest = sl.latest_batch.value
+-%}
+{%- capture not_stated -%}{{ 'stem_leaf.product.not_stated' | t }}{%- endcapture -%}
+<div class="sl-faq sl-panels">
+  <details open>
+    <summary>{{ 'stem_leaf.product.glance' | t }}</summary>
+    <div>
+      <ul>
+        {%- if sl.ingredient_identity.value != blank -%}
+          <li>
+            {{ 'stem_leaf.product.ingredients' | t }}:
+            {% for item in sl.ingredient_identity.value -%}
+              {{- item.name | escape -}}
+              {%- unless forloop.last %}, {% endunless -%}
+            {%- endfor -%}
+          </li>
+        {%- endif -%}
+        {%- for tag in sl.diet_tags.value -%}
+          {%- assign sl_key = 'stem_leaf.product.diets.' | append: tag -%}
+          <li>{{ sl_key | t }}</li>
+        {%- endfor -%}
+        <li>
+          {{ 'stem_leaf.product.allergens' | t }}:
+          {% if sl.allergen_statement.value != blank %}{{ sl.allergen_statement.value | escape }}{% else %}{{ not_stated }}{% endif %}
+        </li>
+      </ul>
+      <p><a class="sl-link" href="#label">{{ 'stem_leaf.product.see_label' | t }} {% render 'sl-icon', name: 'arrow' %}</a></p>
+    </div>
+  </details>
+  <details>
+    <summary>{{ 'stem_leaf.product.serving' | t }}</summary>
+    <div>
+      <p>{% if sl.serving_instructions.value != blank %}{{ sl.serving_instructions.value | escape | newline_to_br }}{% else %}{{ not_stated }}{% endif %}</p>
+    </div>
+  </details>
+  <details>
+    <summary>{{ 'stem_leaf.product.who' | t }}</summary>
+    <div>
+      <p>{% if sl.warnings.value != blank %}{{ sl.warnings.value | escape | newline_to_br }}{% else %}{{ not_stated }}{% endif %}</p>
+      <p>{{ 'stem_leaf.product.food_note' | t }}</p>
+    </div>
+  </details>
+  <details>
+    <summary>{{ 'stem_leaf.product.batch_title' | t }}</summary>
+    <div>
+      <p>{{ 'stem_leaf.product.batch_text' | t }}</p>
+      {%- if sl_latest != blank -%}
+        <p>
+          <a class="sl-link" href="{{ settings.sl_batch_page }}?code={{ sl_latest.batch_code.value | url_encode }}">
+            {{- 'stem_leaf.product.batch_latest' | t }}:&nbsp;<span class="sl-code">{{ sl_latest.batch_code.value | escape }}</span></a>
+        </p>
+      {%- endif -%}
+      <p><a class="sl-link" href="{{ settings.sl_batch_page }}">{{ 'stem_leaf.product.batch_enter' | t }}</a></p>
+    </div>
+  </details>
+</div>

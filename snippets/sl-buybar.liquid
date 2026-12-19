@@ -1,0 +1,22 @@
+{% doc %}
+  The buy bar that slides in once the main button has scrolled away. Its button submits the main product form, so the chosen option and quantity are kept.
+
+  @param {product} product - The product.
+  @param {string} section_id - The main product section id.
+
+  @example
+  {% render 'sl-buybar', product: product, section_id: section.id %}
+{% enddoc %}
+{%- if product.available -%}
+<div class="sl-buybar" data-sl-buybar="ProductSubmitButton-{{ section_id }}" role="region" aria-label="{{ 'stem_leaf.product.buybar' | t: title: product.title | escape }}" inert>
+  <span class="sl-buybar__pic" aria-hidden="true">
+    {%- if product.featured_media != blank -%}
+      {{ product.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', sizes: '48px', widths: '60, 120', alt: '', class: 'sl-img' }}
+    {%- else -%}
+      {% render 'sl-product-pic', product: product, role: 'main', sizes: '48px', label: false, decorative: true %}
+    {%- endif -%}
+  </span>
+  <span class="sl-buybar__name">{{ product.title | escape }}</span>
+  <button type="submit" form="product-form-{{ section_id }}" class="button"><span>{{ 'products.product.add_to_cart' | t }}</span></button>
+</div>
+{%- endif -%}

@@ -17,7 +17,7 @@
     assign sl_limit = 4
   endif
 -%}
-<article class="sl-sheet sl-report" data-sl-report>
+<article class="sl-sheet sl-report{% if compact %} sl-report--short{% endif %}" data-sl-report>
   {%- if report.is_sample.value -%}
     <p class="sl-note"><strong>{{ 'stem_leaf.batch.sample_title' | t }}</strong> {{ 'stem_leaf.batch.sample_text' | t }}</p>
   {%- endif -%}
@@ -60,7 +60,7 @@
     <p>{{ 'stem_leaf.batch.no_tests' | t }}</p>
   {%- endif -%}
   {%- if report.interpretation.value != blank -%}
-    <div class="sl-prose"><h3 class="h4">{{ 'stem_leaf.batch.meaning' | t }}</h3><p>{{ report.interpretation.value | escape | newline_to_br }}</p></div>
+    <div class="sl-prose sl-report__meaning"><h3 class="h4">{{ 'stem_leaf.batch.meaning' | t }}</h3><p>{{ report.interpretation.value | escape | newline_to_br }}</p></div>
   {%- endif -%}
   <div class="sl-prose"><h3 class="h4">{{ 'stem_leaf.batch.limits' | t }}</h3>{%- if report.limitations_note.value != blank -%}<p>{{ report.limitations_note.value | escape | newline_to_br }}</p>{%- else -%}<p>{{ 'stem_leaf.batch.limits_default' | t }}</p>{%- endif -%}</div>
   {%- unless compact -%}

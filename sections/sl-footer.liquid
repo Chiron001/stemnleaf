@@ -1,12 +1,12 @@
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width">
-    {%- if section.settings.closing != blank -%}
-      <p class="sl-close" style="--sl-close-img: url('{{ 'sl-img-leaf-1600.webp' | asset_url }}')"><span>{{ section.settings.closing }}</span></p>
-    {%- endif -%}
+    {%- capture icon_origin -%}{% render 'sl-icon', name: 'origin' %}{%- endcapture -%}
+    {%- capture icon_contents -%}{% render 'sl-icon', name: 'contents' %}{%- endcapture -%}
+    {%- capture icon_leaf -%}{% render 'sl-icon', name: 'leaf' %}{%- endcapture -%}
     <div class="sl-foot">
-      <div>
+      <div class="sl-foot__say">
         {% render 'sl-wordmark' %}
-        <p>{{ section.settings.text }}</p>
+        <p>{{ section.settings.text | replace: '[origin]', icon_origin | replace: '[contents]', icon_contents | replace: '[leaf]', icon_leaf }}</p>
       </div>
       <nav aria-label="{{ section.settings.title_1 | escape }}">
         <h2>{{ section.settings.title_1 }}</h2>
@@ -24,7 +24,7 @@
           {%- endfor -%}
         </ul>
       </nav>
-      <div>
+      <div class="sl-foot__care">
         <h2>Customer care</h2>
         <p>{% render 'sl-fact', value: settings.sl_care_phone, name: 'customer care phone' %}</p>
         <p>{% render 'sl-fact', value: settings.sl_care_email, name: 'customer care email' %}</p>
@@ -39,7 +39,7 @@
           {%- endfor -%}
         </ul>
       {%- endif -%}
-      <p>{{ 'stem_leaf.product.food_note' | t }}</p>
+      <p class="sl-foot__box">{{ 'stem_leaf.product.food_note' | t }}</p>
       {%- if section.settings.picture_note -%}<p>{{ 'stem_leaf.general.picture_note' | t }}</p>{%- endif -%}
       <p>
         FSSAI licence: {% render 'sl-fact', value: settings.sl_fssai, name: 'FSSAI licence number' %}
@@ -47,6 +47,12 @@
       </p>
     </div>
   </div>
+  {%- if section.settings.closing != blank -%}
+    <div class="sl-close">
+      {% render 'sl-image', concept: 'leaf', alt: '', label: false %}
+      <p>{{ section.settings.closing }}</p>
+    </div>
+  {%- endif -%}
 </div>
 
 {% schema %}
@@ -57,7 +63,7 @@
   "settings": [
     { "type": "text", "id": "closing", "label": "Large closing line", "default": "Better Health. Made Simple." },
     { "type": "checkbox", "id": "picture_note", "label": "Say that some pictures are concept images", "info": "Turn this off once every picture is a real photo.", "default": true },
-    { "type": "textarea", "id": "text", "label": "Text", "default": "Accessible nutrition, transparently sourced and clearly explained." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Accessible nutrition, [origin] transparently sourced and [contents] clearly explained.", "info": "Write [origin], [contents] or [leaf] to place a small icon." },
     { "type": "text", "id": "title_1", "label": "First menu title", "default": "Explore" },
     { "type": "link_list", "id": "menu_1", "label": "First menu" },
     { "type": "text", "id": "title_2", "label": "Second menu title", "default": "Help" },

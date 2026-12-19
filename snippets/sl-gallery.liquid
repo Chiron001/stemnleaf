@@ -1,0 +1,54 @@
+{% doc %}
+  Product pictures: one large picture above a grid on wide screens, a swipe row with a progress bar on phones.
+  Uses concept pictures until the product has its own photos. The last tile prints the nutrition facts.
+
+  @param {product} product - The product.
+
+  @example
+  {% render 'sl-gallery', product: product %}
+{% enddoc %}
+{%- liquid
+  assign sl = product.metafields.stem_leaf
+  assign sl_rows = sl.nutrition.value
+-%}
+<div class="sl-gal" data-sl-gallery>
+  <ul class="sl-list sl-gal__list" role="list" aria-label="{{ 'stem_leaf.product.pictures_of' | t: title: product.title | escape }}">
+    <li class="sl-gal__item sl-gal__item--main">
+      {% render 'sl-product-pic', product: product, role: 'main', eager: true, sizes: '(min-width: 1300px) 780px, (min-width: 990px) 62vw, 88vw', label: false %}
+      <span class="sl-concept">{{ 'stem_leaf.product.illustration' | t }}</span>
+    </li>
+    {%- assign sl_roles = 'close,box,life' | split: ',' -%}
+    {%- for role in sl_roles -%}
+      <li class="sl-gal__item">
+        {% render 'sl-product-pic', product: product, role: role, sizes: '(min-width: 990px) 31vw, 88vw' %}
+      </li>
+    {%- endfor -%}
+    <li class="sl-gal__item sl-gal__label">
+      <div class="sl-mini sl-num">
+        <p class="sl-mini__title">{{ 'stem_leaf.product.nutrition' | t }}</p>
+        {%- if sl.serving_size.value != blank -%}
+          <p>{{ 'stem_leaf.product.serving_size' | t }}: {{ sl.serving_size.value | escape }}</p>
+        {%- endif -%}
+        {%- if sl_rows != blank -%}
+          <table class="sl-plain">
+            <thead>
+              <tr>
+                <th scope="col">{{ 'stem_leaf.product.nutrient' | t }}</th>
+                <th scope="col">{{ 'stem_leaf.product.per_serving_col' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for row in sl_rows limit: 5 -%}
+                <tr><th scope="row">{{ row.name | escape }}</th><td>{{ row.per_serving | escape }}</td></tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        {%- else -%}
+          <p>{{ 'stem_leaf.product.not_stated' | t }}</p>
+        {%- endif -%}
+        <p><a href="#label">{{ 'stem_leaf.product.see_label' | t }}</a></p>
+      </div>
+    </li>
+  </ul>
+  <div class="sl-gal__bar" aria-hidden="true"><span></span></div>
+</div>

@@ -12,7 +12,15 @@
     el.classList.add('sl-wait');
     io.observe(el);
   });
+  const passed = new IntersectionObserver((list) => list.forEach((e) => {
+    e.target.classList.toggle('is-on', e.isIntersecting || e.boundingClientRect.top < 0);
+  }), { rootMargin: '0px 0px -38% 0px' });
+  const lines = (root) => root.querySelectorAll('[data-sl-line]').forEach((line) => {
+    line.classList.add('is-live');
+    [...line.children].forEach((step) => passed.observe(step));
+  });
   scan(document);
-  document.addEventListener('shopify:section:load', (e) => scan(e.target));
+  lines(document);
+  document.addEventListener('shopify:section:load', (e) => { scan(e.target); lines(e.target); });
   document.addEventListener('focusin', (e) => e.target.closest('.sl-wait')?.classList.remove('sl-wait'));
 })();

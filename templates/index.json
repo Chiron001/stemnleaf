@@ -13,14 +13,15 @@
         "batch_note": "Sample code SL-HBP-2612-01",
         "link_3": "/pages/batch?code=SL-HBP-2612-01",
         "concept": true,
-        "color_scheme": "scheme-3"
+        "color_scheme": "scheme-3",
+        "tag": "Powder, tea and small trial packs"
       }
     },
     "trust": {
       "type": "sl-trust-strip",
       "settings": {
         "heading": "What you can check before you buy",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-2"
       },
       "blocks": {
         "item_1": {
@@ -28,7 +29,7 @@
           "settings": {
             "icon": "contents",
             "title": "What is in it",
-            "text": "Every ingredient and allergen, on the product page.",
+            "text": "Every ingredient and allergen, on the page.",
             "confirmed": true
           }
         },
@@ -37,7 +38,7 @@
           "settings": {
             "icon": "price",
             "title": "What it costs",
-            "text": "The price per serving, not only per pack. No subscription needed.",
+            "text": "The price of one serving, not only the pack.",
             "confirmed": true
           }
         },
@@ -46,7 +47,7 @@
           "settings": {
             "icon": "batch",
             "title": "Which batch it is",
-            "text": "Enter the code on a pack to open its report.",
+            "text": "A report for the code on your pack.",
             "confirmed": true
           }
         },
@@ -55,7 +56,7 @@
           "settings": {
             "icon": "advice",
             "title": "If you need it",
-            "text": "A free assessment that can end with no product at all.",
+            "text": "A free assessment that can end with no product.",
             "confirmed": true
           }
         },
@@ -116,7 +117,7 @@
         "text": "See the price, the serving size and what each serving costs, side by side.",
         "limit": 4,
         "button": "Shop all products",
-        "color_scheme": "scheme-5"
+        "color_scheme": "scheme-2"
       }
     },
     "anatomy": {
@@ -183,7 +184,7 @@
         "link_text": "See how we verify every batch",
         "link": "/pages/quality-and-testing",
         "report_handle": "sl-hbp-2612-01",
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "concept": true,
         "alt": "Hands holding a phone up to the pack on a kitchen counter"
       }
@@ -498,6 +499,19 @@
         "question_4",
         "question_5"
       ]
+    },
+    "bundle": {
+      "type": "sl-bundle",
+      "settings": {
+        "tag": "Bundle",
+        "heading": "A powder and a tea, in one box.",
+        "text": "For people who already use both. Buying them together is simpler. It does not change what either one does.",
+        "button": "See the bundle",
+        "product": "sample-routine-bundle",
+        "name_1": "Powder",
+        "name_2": "Tea",
+        "color_scheme": "scheme-1"
+      }
     }
   },
   "order": [
@@ -508,6 +522,7 @@
     "anatomy",
     "transparency",
     "origin",
+    "bundle",
     "promises",
     "how",
     "education",

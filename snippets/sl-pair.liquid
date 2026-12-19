@@ -1,0 +1,45 @@
+{% doc %}
+  A small card that offers a second product, usually the bundle, with its own add button.
+
+  @param {product} [product] - The product to offer. Nothing shows when it is empty, sold out or the product being viewed.
+  @param {product} current - The product being viewed.
+  @param {string} [heading] - Card heading.
+  @param {string} [text] - One plain sentence.
+  @param {string} section_id - The main product section id.
+  @param {block} block - The block this card belongs to.
+
+  @example
+  {% render 'sl-pair', product: block.settings.product, heading: block.settings.heading, current: product, section_id: section.id, block: block %}
+{% enddoc %}
+{%- if product != blank and product.id != current.id and product.available -%}
+{%- assign sl_pair_form = 'product-form-pair-' | append: section_id -%}
+<div class="sl-pair" {{ block.shopify_attributes }}>
+  <div class="sl-pair__pic" aria-hidden="true">
+    {%- if product.featured_media != blank -%}
+      {{ product.featured_media | image_url: width: 240 | image_tag: loading: 'lazy', sizes: '90px', widths: '120, 240', alt: '', class: 'sl-img' }}
+    {%- else -%}
+      {% render 'sl-product-pic', product: product, role: 'cut', sizes: '90px', label: false %}
+    {%- endif -%}
+  </div>
+  <div class="sl-pair__copy">
+    <h2>{{ heading }}</h2>
+    <p>{{ text }}</p>
+    <div class="sl-pair__row">
+      <a class="sl-link sl-num" href="{{ product.url }}">{{ product.title | escape }}</a>
+      <span class="sl-num">{{ product.price | money }}</span>
+      <product-form data-section-id="{{ section_id }}">
+        {%- form 'product', product, id: sl_pair_form, novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button type="submit" name="add" class="sl-minibtn" aria-label="{{ 'stem_leaf.product.add_named' | t: title: product.title | escape }}">
+            <span>{{ 'stem_leaf.product.add' | t }}</span>
+            {%- render 'loading-spinner' -%}
+          </button>
+        {%- endform -%}
+        <div class="product-form__error-message-wrapper" role="alert" hidden>
+          <span class="product-form__error-message"></span>
+        </div>
+      </product-form>
+    </div>
+  </div>
+</div>
+{%- endif -%}

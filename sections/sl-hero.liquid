@@ -4,6 +4,7 @@
     assign has_photo = true
   endif
 -%}
+<div class="color-{{ section.settings.next_scheme }} gradient">
 <div class="sl-hero color-{{ section.settings.color_scheme }} gradient{% if has_photo %} sl-hero--photo{% endif %}">
   {%- if has_photo -%}
     <div class="sl-hero__media">
@@ -37,6 +38,7 @@
   {%- endif -%}
   <div class="page-width sl-hero__inner">
     <div class="sl-hero__copy">
+      {%- if section.settings.tag != blank -%}<p class="sl-hero__tag">{{ section.settings.tag }}</p>{%- endif -%}
       <h1 class="sl-display">{{ section.settings.heading }}</h1>
       <p class="sl-lede">{{ section.settings.text }}</p>
       <div class="sl-actions">
@@ -44,7 +46,7 @@
           <a class="button" href="{{ section.settings.link_1 | default: routes.all_products_collection_url }}">{{ section.settings.button_1 }}</a>
         {%- endif -%}
         {%- if section.settings.button_2 != blank -%}
-          <a class="button button--secondary" href="{{ section.settings.link_2 | default: settings.sl_assessment_page }}">{{ section.settings.button_2 }}</a>
+          <a class="button button--secondary sl-hero__second" href="{{ section.settings.link_2 | default: settings.sl_assessment_page }}">{{ section.settings.button_2 }}</a>
         {%- endif -%}
       </div>
     </div>
@@ -58,6 +60,7 @@
     {%- if has_photo and section.settings.image == blank -%}<span class="sl-concept">{{ 'stem_leaf.general.concept' | t }}</span>{%- endif -%}
   </div>
 </div>
+</div>
 
 {% schema %}
 {
@@ -65,6 +68,7 @@
   "tag": "section",
   "class": "sl-hero-section",
   "settings": [
+    { "type": "text", "id": "tag", "label": "Small label above the heading" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Make better nutrition choices, without the confusion." },
     { "type": "textarea", "id": "text", "label": "Text", "default": "Explore thoughtfully sourced products, understand what's in them and access practical guidance at a fair price." },
     { "type": "text", "id": "button_1", "label": "First button", "default": "Shop products" },
@@ -79,7 +83,8 @@
     { "type": "image_picker", "id": "image_tall", "label": "Tall photo for phones" },
     { "type": "checkbox", "id": "concept", "label": "Use the concept image until there is a photo", "default": true },
     { "type": "text", "id": "concept_alt", "label": "Description of the concept image", "default": "A green Stem & Leaf pouch on a dark stone table, beside a glass of water and a spoon of leaf powder" },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" }
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" },
+    { "type": "color_scheme", "id": "next_scheme", "label": "Color behind the rounded corners", "info": "Match the section below.", "default": "scheme-2" }
   ],
   "presets": [ { "name": "SL hero" } ]
 }

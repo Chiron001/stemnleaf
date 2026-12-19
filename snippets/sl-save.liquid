@@ -1,0 +1,20 @@
+{% doc %}
+  The "Save for later" button. Saved products are listed on the account page.
+
+  @param {product} product - The product.
+
+  @example
+  {% render 'sl-save', product: product %}
+{% enddoc %}
+<button
+  type="button"
+  class="sl-save"
+  data-sl-save="{{ product.handle }}"
+  data-title="{{ product.title | escape }}"
+  data-on="{{ 'stem_leaf.product.saved' | t | escape }}"
+  data-off="{{ 'stem_leaf.product.save' | t | escape }}"
+  aria-pressed="false"
+>
+  {{ 'stem_leaf.product.save' | t }}
+</button>
+<script src="{{ 'sl-saved.js' | asset_url }}" defer="defer"></script>

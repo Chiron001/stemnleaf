@@ -80,7 +80,7 @@
           {%- if product.media.size > 0 -%}
             {% render 'product-media-gallery', variant_images: variant_images %}
           {%- else -%}
-            <div class="sl-pack-frame">{% render 'sl-pack-art', product: product, large: true %}</div>
+            {% render 'sl-gallery', product: product %}
           {%- endif -%}
         </div>
         <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
@@ -102,7 +102,10 @@
                     {{- block.settings.text -}}
                   </p>
                 {%- when 'title' -%}
-                  <div class="product__title" {{ block.shopify_attributes }}>
+                  <div class="product__title sl-name" {{ block.shopify_attributes }}>
+                    {%- if product.metafields.stem_leaf.format.value != blank -%}
+                      <p class="sl-fpill">{{ product.metafields.stem_leaf.format.value | escape }}</p>
+                    {%- endif -%}
                     <h1>{{ product.title | escape }}</h1>
                     <a href="{{ product.url }}" class="product__title">
                       <h2 class="h1">
@@ -118,6 +121,7 @@
                       show_badges: true,
                       price_class: 'price--large'
                     -%}
+                    {% render 'sl-cost-tag', product: product %}
                   </div>
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
@@ -145,41 +149,25 @@
                       {{ form | payment_terms }}
                     {%- endform -%}
                   </div>
+                {%- when 'sl_summary' -%}
+                  <div class="sl-summary" {{ block.shopify_attributes }}>
+                    {%- if product.metafields.stem_leaf.is_sample.value -%}
+                      <p><span class="sl-sample">{{ 'stem_leaf.general.sample_product' | t }}</span></p>
+                    {%- endif -%}
+                    <p>{{ product.description | split: '</p>' | first | strip_html | truncatewords: 40 }}</p>
+                  </div>
+                {%- when 'sl_assure' -%}
+                  <p class="sl-assureline" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+                {%- when 'sl_panels' -%}
+                  <div {{ block.shopify_attributes }}>{% render 'sl-panels', product: product %}</div>
+                {%- when 'sl_pair' -%}
+                  {% render 'sl-pair', product: block.settings.product, current: product, heading: block.settings.heading, text: block.settings.text, section_id: section.id, block: block %}
                 {%- when 'sl_facts' -%}
                   <div id="Sl-Facts-{{ section.id }}" {{ block.shopify_attributes }}>
                     {% render 'sl-buy-facts', product: product %}
                   </div>
-                {%- when 'sl_batch' -%}
-                  <div class="sl-note" {{ block.shopify_attributes }}>
-                    <p><strong>{{ 'stem_leaf.product.batch_title' | t }}</strong></p>
-                    <p>{{ 'stem_leaf.product.batch_text' | t }}</p>
-                    {%- assign sl_latest = product.metafields.stem_leaf.latest_batch.value -%}
-                    {%- if sl_latest != blank -%}
-                      <p>
-                        <a
-                          class="sl-link"
-                          href="{{ settings.sl_batch_page }}?code={{ sl_latest.batch_code.value | url_encode }}"
-                        >
-                          {{- 'stem_leaf.product.batch_latest' | t }}:&nbsp;<span class="sl-code">{{ sl_latest.batch_code.value | escape }}</span></a>
-                      </p>
-                    {%- endif -%}
-                    <p><a class="sl-link" href="{{ settings.sl_batch_page }}">{{ 'stem_leaf.product.batch_enter' | t }}</a></p>
-                  </div>
                 {%- when 'sl_save' -%}
-                  <div {{ block.shopify_attributes }}>
-                    <button
-                      type="button"
-                      class="sl-save"
-                      data-sl-save="{{ product.handle }}"
-                      data-title="{{ product.title | escape }}"
-                      data-on="{{ 'stem_leaf.product.saved' | t | escape }}"
-                      data-off="{{ 'stem_leaf.product.save' | t | escape }}"
-                      aria-pressed="false"
-                    >
-                      {{ 'stem_leaf.product.save' | t }}
-                    </button>
-                    <script src="{{ 'sl-saved.js' | asset_url }}" defer="defer"></script>
-                  </div>
+                  <div {{ block.shopify_attributes }}>{% render 'sl-save', product: product %}</div>
                 {%- when 'inventory' -%}
                   <p
                     class="product__inventory{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.inventory_management != 'shopify' %} visibility-hidden{% endif %}"
@@ -788,6 +776,8 @@
     </div>
   </product-component>
 </product-info>
+{% render 'sl-buybar', product: product, section_id: section.id %}
+<script src="{{ 'sl-product.js' | asset_url }}" defer="defer"></script>
 
 {% schema %}
 {
@@ -798,8 +788,17 @@
     {
       "type": "@app"
     },
+    { "type": "sl_summary", "name": "SL short description", "limit": 1 },
     { "type": "sl_facts", "name": "SL key facts", "limit": 1 },
-    { "type": "sl_batch", "name": "SL batch check", "limit": 1 },
+    { "type": "sl_assure", "name": "SL small print", "limit": 1, "settings": [
+      { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Delivery is shown at checkout for your PIN code." }
+    ] },
+    { "type": "sl_panels", "name": "SL open and close panels", "limit": 1 },
+    { "type": "sl_pair", "name": "SL bundle card", "limit": 1, "settings": [
+      { "type": "product", "id": "product", "label": "Product" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Also in a bundle" },
+      { "type": "text", "id": "text", "label": "Text" }
+    ] },
     { "type": "sl_save", "name": "SL save for later", "limit": 1 },
     {
       "type": "text",

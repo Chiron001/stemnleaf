@@ -1,0 +1,59 @@
+{% doc %}
+  A concept picture for a product, chosen from its format. Used until the product has its own photos.
+
+  @param {product} product - The product.
+  @param {string} [role] - `main` on dark green, `cut` for light pages, `close`, `life`, `box`, `use` or `tall`. Defaults to `cut`.
+  @param {string} [sizes] - The sizes attribute.
+  @param {boolean} [eager] - Loads the picture straight away. Defaults to `false`.
+  @param {boolean} [label] - Shows the concept label. Defaults to `true`.
+  @param {boolean} [decorative] - Leaves the description empty when the text beside it says the same. Defaults to `false`.
+
+  @example
+  {% render 'sl-product-pic', product: product, role: 'main', eager: true %}
+{% enddoc %}
+{%- liquid
+  assign sl_format = product.metafields.stem_leaf.format.value | downcase
+  assign sl_kind = 'powder'
+  if sl_format contains 'tea'
+    assign sl_kind = 'tea'
+  elsif sl_format contains 'bundle'
+    assign sl_kind = 'bundle'
+  elsif sl_format contains 'pack' or sl_format contains 'sachet'
+    assign sl_kind = 'trial'
+  endif
+  assign sl_key = role | default: 'cut' | append: '-' | append: sl_kind
+  case sl_key
+    when 'main-powder', 'main-tea', 'main-trial', 'main-bundle'
+      assign sl_pic = sl_key | replace: 'main', 'dark'
+    when 'close-powder'
+      assign sl_pic = 'spoon'
+    when 'close-tea', 'use-tea', 'tall-tea', 'box-bundle'
+      assign sl_pic = 'cup'
+    when 'close-trial', 'tall-trial'
+      assign sl_pic = 'torn'
+    when 'close-bundle', 'box-powder', 'box-tea', 'box-trial'
+      assign sl_pic = 'box'
+    when 'life-powder', 'life-bundle'
+      assign sl_pic = 'shelf'
+    when 'life-tea'
+      assign sl_pic = 'desk'
+    when 'life-trial', 'use-powder', 'use-trial', 'use-bundle'
+      assign sl_pic = 'stir'
+    when 'tall-powder', 'tall-bundle'
+      assign sl_pic = 'hero-tall'
+    else
+      assign sl_pic = sl_key
+  endcase
+  assign sl_alt = ''
+  if role == 'main'
+    assign sl_alt = product.title
+  elsif role != blank and role != 'cut' and decorative != true
+    assign sl_alt_key = 'stem_leaf.pictures.' | append: sl_pic | replace: '-', '_'
+    assign sl_alt = sl_alt_key | t
+  endif
+  assign sl_label = true
+  if label == false
+    assign sl_label = false
+  endif
+-%}
+{% render 'sl-image', concept: sl_pic, alt: sl_alt, sizes: sizes, eager: eager, label: sl_label %}

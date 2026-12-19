@@ -1,0 +1,66 @@
+{%- liquid
+  assign sl_batch = product.metafields.stem_leaf.latest_batch.value
+  assign sl_href = section.settings.link | default: settings.sl_batch_page
+  if sl_batch != blank and section.settings.use_batch
+    assign sl_href = settings.sl_batch_page | append: '?code=' | append: sl_batch.batch_code.value
+  endif
+-%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width sl-callwrap">
+    <div class="sl-call__side" style="--sl-tex: url('{{ 'sl-img-leaf-800.webp' | asset_url }}')" data-sl-reveal>
+      <div class="sl-call__tall">
+        {%- if section.settings.image != blank -%}
+          {% render 'sl-image', image: section.settings.image, sizes: '(min-width: 990px) 25vw, 100vw' %}
+        {%- else -%}
+          {% render 'sl-product-pic', product: product, role: 'tall', sizes: '(min-width: 990px) 25vw, 100vw' %}
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="sl-call color-scheme-3" data-sl-reveal>
+      <div class="sl-call__copy">
+        <h2 class="sl-h3">{{ section.settings.heading }}</h2>
+        <p>{{ section.settings.text }}</p>
+        {%- if section.settings.link_text != blank -%}
+          <a class="sl-link" href="{{ sl_href }}">{{ section.settings.link_text }} {% render 'sl-icon', name: 'arrow' %}</a>
+        {%- endif -%}
+      </div>
+      <div class="sl-call__pack">
+        {% render 'sl-product-pic', product: product, role: 'main', sizes: '(min-width: 990px) 40vw, 90vw', label: false, decorative: true %}
+        <span class="sl-concept">{{ 'stem_leaf.general.concept' | t }}</span>
+      </div>
+      <ul class="sl-list sl-call__list" role="list">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.text }}</p>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SL pack callouts",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "One code links your pack to its report." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "link_text", "label": "Link text" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "checkbox", "id": "use_batch", "label": "Link to this product's latest batch when there is one", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Photo for the narrow card" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ],
+  "blocks": [
+    { "type": "callout", "name": "Callout", "settings": [
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "max_blocks": 2,
+  "presets": [ { "name": "SL pack callouts" } ]
+}
+{% endschema %}

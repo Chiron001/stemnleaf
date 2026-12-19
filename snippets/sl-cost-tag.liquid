@@ -1,0 +1,12 @@
+{% doc %}
+  The cost per serving as a small label beside the price. Prints nothing when it cannot be worked out.
+
+  @param {product} product - The product.
+
+  @example
+  {% render 'sl-cost-tag', product: product %}
+{% enddoc %}
+{%- capture sl_cost -%}{% render 'sl-cost-per-serving', product: product, variant: product.selected_or_first_available_variant %}{%- endcapture -%}
+{%- if sl_cost != blank -%}
+  <span class="sl-tag sl-num">{{ sl_cost }} {{ 'stem_leaf.product.per_serving' | t }}</span>
+{%- endif -%}

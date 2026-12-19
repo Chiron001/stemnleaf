@@ -1,0 +1,56 @@
+<div class="sl-compare color-scheme-3">
+  <div class="sl-compare__bg" aria-hidden="true">
+    {%- if product != blank -%}
+      {% render 'sl-product-pic', product: product, role: 'main', sizes: '100vw', label: false, decorative: true %}
+    {%- else -%}
+      {% render 'sl-image', concept: 'dark-powder', alt: '', label: false %}
+    {%- endif -%}
+  </div>
+  <div class="page-width sl-section sl-compare__inner">
+    <div class="sl-stack" data-sl-reveal>
+      <h2 class="sl-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+    <div class="sl-glass sl-compare__card" data-sl-reveal>
+      <table class="sl-plain">
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><span>{{ shop.name | escape }}</span></th>
+            <th scope="col">{{ section.settings.other }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ block.settings.row }}</th>
+              <td><span class="sl-dot" aria-hidden="true"></span><span class="visually-hidden">{{ 'stem_leaf.product.shown_here' | t }}</span></td>
+              <td>{{ block.settings.tip }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SL what to check",
+  "tag": "section",
+  "settings": [
+    { "type": "paragraph", "content": "The last column helps people read any label. Do not use it to make claims about other brands." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What to check on any label" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "other", "label": "Heading of the last column", "default": "On any other label" }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Row", "settings": [
+      { "type": "text", "id": "row", "label": "What to check" },
+      { "type": "text", "id": "tip", "label": "What to do with any other label" }
+    ] }
+  ],
+  "max_blocks": 7,
+  "presets": [ { "name": "SL what to check" } ]
+}
+{% endschema %}

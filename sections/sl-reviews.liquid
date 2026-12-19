@@ -1,13 +1,13 @@
 <div class="color-{{ section.settings.color_scheme }} gradient" id="reviews">
   <div class="page-width sl-section">
-    <div class="sl-head">
+    <div class="sl-head{% if section.settings.center %} sl-head--mid{% endif %}">
       <h2>{{ section.settings.heading }}</h2>
       <p class="sl-lede">{{ section.settings.text }}</p>
     </div>
     {%- for block in section.blocks -%}
       {% render block %}
     {%- else -%}
-      <p>{{ section.settings.empty }}</p>
+      <p class="sl-empty{% if section.settings.center %} sl-empty--mid{% endif %}">{{ section.settings.empty }}</p>
     {%- endfor -%}
   </div>
 </div>
@@ -21,6 +21,7 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "What customers say" },
     { "type": "textarea", "id": "text", "label": "Text", "default": "Only reviews from verified orders appear here. We do not publish reviews that claim to treat or cure a condition." },
     { "type": "text", "id": "empty", "label": "Text when there are no reviews", "default": "There are no reviews yet. We will show them here once customers have bought and tried the products." },
+    { "type": "checkbox", "id": "center", "label": "Centre the heading", "default": false },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-5" }
   ],
   "blocks": [ { "type": "@app" } ],

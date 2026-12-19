@@ -6,16 +6,16 @@
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
         "media_position": "left",
-        "gallery_layout": "thumbnail",
-        "media_size": "medium",
+        "gallery_layout": "columns",
+        "media_size": "large",
         "constrain_to_viewport": true,
-        "media_fit": "contain",
+        "media_fit": "cover",
         "image_zoom": "lightbox",
         "mobile_thumbnails": "hide",
         "hide_variants": true,
         "enable_video_looping": false,
-        "padding_top": 36,
-        "padding_bottom": 48
+        "padding_top": 28,
+        "padding_bottom": 64
       },
       "blocks": {
         "title": {
@@ -56,28 +56,50 @@
           "type": "sl_save",
           "settings": {}
         },
-        "batch": {
-          "type": "sl_batch",
+        "summary": {
+          "type": "sl_summary",
           "settings": {}
+        },
+        "assure": {
+          "type": "sl_assure",
+          "settings": {
+            "text": "Delivery is shown at checkout for your PIN code. Nothing renews on its own."
+          }
+        },
+        "panels": {
+          "type": "sl_panels",
+          "settings": {}
+        },
+        "pair": {
+          "type": "sl_pair",
+          "settings": {
+            "product": "sample-routine-bundle",
+            "heading": "Also in a bundle",
+            "text": "The powder and the tea in one box. For convenience only."
+          }
         }
       },
       "block_order": [
         "title",
         "rating",
+        "summary",
         "price",
         "facts",
         "variant_picker",
         "quantity",
         "buy",
-        "save",
-        "batch"
+        "assure",
+        "panels",
+        "pair",
+        "save"
       ]
     },
     "details": {
       "type": "sl-product-details",
       "settings": {
         "delivery": "<p>Delivery charges are shown at checkout for your PIN code. Your order confirmation includes the expected delivery date.</p><p>If a pack arrives damaged or the batch code does not match our records, do not use it. Contact customer care and we will put it right.</p><p><a href=\"/pages/policies\">Read the delivery and returns policy</a></p>",
-        "color_scheme": "scheme-5"
+        "color_scheme": "scheme-2",
+        "heading": "What is in it, and what we do not know yet."
       }
     },
     "disclosures": {
@@ -93,14 +115,16 @@
         "heading": "Reviews",
         "text": "Only reviews from verified orders appear here. We do not publish reviews that make medical claims.",
         "empty": "There are no reviews for this product yet.",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-5",
+        "center": true
       }
     },
     "faq": {
       "type": "sl-faq",
       "settings": {
-        "heading": "Common questions",
-        "color_scheme": "scheme-2"
+        "heading": "Questions? We are here to help.",
+        "color_scheme": "scheme-1",
+        "open_first": true
       },
       "blocks": {
         "question_1": {
@@ -139,31 +163,271 @@
         "question_4"
       ]
     },
-    "related": {
-      "type": "related-products",
+    "band": {
+      "type": "sl-band",
       "settings": {
-        "heading": "Other products",
-        "heading_size": "h2",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": false,
-        "show_vendor": false,
-        "show_rating": true,
-        "columns_mobile": "2",
-        "padding_top": 64,
-        "padding_bottom": 64
-      }
+        "heading": "Know what you are buying.",
+        "concept": "product",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "contents",
+            "title": "Every ingredient named",
+            "text": "The common name, the botanical name and the part of the plant."
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "price",
+            "title": "Cost per serving",
+            "cost": true,
+            "text": "Worked out from the pack price, so you can compare any two sizes."
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "batch",
+            "title": "One report per batch",
+            "text": "Type in the code on the pack to see what was tested, and how."
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "icon": "advice",
+            "title": "You may not need it",
+            "text": "Our free assessment can end with no product at all."
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ]
+    },
+    "callouts": {
+      "type": "sl-callouts",
+      "settings": {
+        "heading": "One code links your pack to its report.",
+        "text": "A claim is only useful if you can check it. Keep the pack until you have looked up its code.",
+        "link_text": "See a batch report",
+        "use_batch": true,
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "callout_1": {
+          "type": "callout",
+          "settings": {
+            "title": "Front of the pack",
+            "text": "What it is, the format and the net quantity."
+          }
+        },
+        "callout_2": {
+          "type": "callout",
+          "settings": {
+            "title": "Back of the pack",
+            "text": "Ingredients, allergens, the batch code and a QR code."
+          }
+        }
+      },
+      "block_order": [
+        "callout_1",
+        "callout_2"
+      ]
+    },
+    "first": {
+      "type": "sl-first-pack",
+      "settings": {
+        "heading": "Your first pack, step by step",
+        "text": "We cannot promise what you will feel, or when. This is a sensible way to try something new.",
+        "link_text": "Take the free assessment",
+        "link": "/pages/assessment",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "when": "Before",
+            "title": "Read the label",
+            "text": "Check the ingredients and allergens. If you take medicine, are pregnant or have a health condition, ask a professional first."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "when": "Day 1",
+            "title": "Start with one serving",
+            "text": "Use the amount on the label. More is not better."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "when": "Week 1",
+            "title": "See if it fits",
+            "text": "Do you like the taste? Is it easy to keep up? If it does not suit you, stop."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "when": "Last serving",
+            "title": "Decide again",
+            "text": "You may not need another pack. If you do want one, you choose when."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
+    },
+    "compare": {
+      "type": "sl-compare",
+      "settings": {
+        "heading": "What to check on any label",
+        "text": "You should be able to find all of this before you pay, whoever you buy from.",
+        "other": "On any other label"
+      },
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "row": "Common and botanical names",
+            "tip": "Look for both"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "row": "Cost per serving",
+            "tip": "Divide price by servings"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "row": "Allergens, with \"may contain\"",
+            "tip": "Read the small print"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "row": "A report for the batch in your hand",
+            "tip": "Ask for it"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "row": "What the evidence does not show",
+            "tip": "Ask what is not known"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ]
+    },
+    "sizes": {
+      "type": "sl-choices",
+      "settings": {
+        "heading": "Start with the size that suits you.",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "To find out if you like it",
+            "text": "Smaller packs, so a first try costs less.",
+            "concept": "torn",
+            "alt": "An opened sachet with green powder spilling out",
+            "product_1": "sample-discovery-trial-pack",
+            "product_2": "sample-everyday-nutrition-tea"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Once you know it suits you",
+            "text": "Full-size packs for regular use.",
+            "concept": "box",
+            "alt": "An open green box holding a pouch and a tea carton",
+            "product_1": "sample-hero-botanical-powder",
+            "product_2": "sample-routine-bundle"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2"
+      ]
+    },
+    "testing": {
+      "type": "sl-testing",
+      "settings": {
+        "heading": "What a batch report covers",
+        "text": "One batch, and only the tests listed. It cannot prove every quality of a product, and it says so.",
+        "link_text": "View batch report",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "test",
+            "text": "Each test, with the method used"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "contents",
+            "text": "The result, next to the limit"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "advice",
+            "text": "What the report cannot tell you"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ]
     }
   },
   "order": [
     "main",
+    "band",
+    "callouts",
+    "first",
     "details",
     "disclosures",
-    "reviews",
+    "compare",
+    "sizes",
+    "testing",
     "faq",
-    "related"
+    "reviews"
   ]
 }

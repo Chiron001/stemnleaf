@@ -1,0 +1,48 @@
+{%- assign item = section.settings.product -%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width sl-section sl-bundle">
+    <div class="sl-stack" data-sl-reveal>
+      {%- if section.settings.tag != blank -%}<p class="sl-tag">{{ section.settings.tag }}</p>{%- endif -%}
+      <h2 class="sl-h2">{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.text }}</p>
+      {%- if section.settings.button != blank -%}
+        <a class="button" href="{{ item.url | default: routes.all_products_collection_url }}">{{ section.settings.button }}</a>
+      {%- endif -%}
+    </div>
+    <div class="sl-bundle__pics" data-sl-reveal="group">
+      <div class="sl-bundle__wide">
+        {%- if section.settings.image != blank -%}
+          {% render 'sl-image', image: section.settings.image, sizes: '(min-width: 990px) 50vw, 100vw' %}
+        {%- else -%}
+          {% render 'sl-image', concept: 'cut-bundle', alt: 'A green pouch and a green tea carton side by side', sizes: '(min-width: 990px) 50vw, 100vw', label: false %}
+          {%- if section.settings.name_1 != blank -%}<span class="sl-pin" style="--x: 34%">{{ section.settings.name_1 }}</span>{%- endif -%}
+          {%- if section.settings.name_2 != blank -%}<span class="sl-pin" style="--x: 66.5%">{{ section.settings.name_2 }}</span>{%- endif -%}
+          <span class="sl-pack__cap">{{ 'stem_leaf.general.concept' | t }}</span>
+        {%- endif -%}
+      </div>
+      <div class="sl-bundle__half">{% render 'sl-image', image: section.settings.image_2, concept: 'cup', alt: 'A glass cup of pale tea with the bag still in it', sizes: '(min-width: 990px) 25vw, 50vw' %}</div>
+      <div class="sl-bundle__half">{% render 'sl-image', image: section.settings.image_3, concept: 'box', alt: 'An open green box holding a pouch and a tea carton', sizes: '(min-width: 990px) 25vw, 50vw' %}</div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SL bundle",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "tag", "label": "Small label", "default": "Bundle" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A powder and a tea, in one box." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button", "label": "Button", "default": "See the bundle" },
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "name_1", "label": "Name on the left pack", "default": "Powder" },
+    { "type": "text", "id": "name_2", "label": "Name on the right pack", "default": "Tea" },
+    { "type": "image_picker", "id": "image", "label": "Wide photo" },
+    { "type": "image_picker", "id": "image_2", "label": "First small photo" },
+    { "type": "image_picker", "id": "image_3", "label": "Second small photo" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [ { "name": "SL bundle" } ]
+}
+{% endschema %}

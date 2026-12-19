@@ -539,7 +539,8 @@
       "guides_soon": "Our first guides are drafted. We will publish each one only after a qualified nutrition professional has checked it.",
       "concept": "Concept image",
       "in_review": "Waiting for review",
-      "picture_note": "Some pictures on this site are concept images made for design. They do not show our real packs, ingredients, suppliers or laboratory."
+      "picture_note": "Some pictures on this site are concept images made for design. They do not show our real packs, ingredients, suppliers or laboratory.",
+      "cart": "Cart"
     },
     "product": {
       "per_serving": "per serving",
@@ -574,7 +575,38 @@
       "delivery": "Delivery and returns",
       "packer": "Importer and packer",
       "not_stated": "Not stated yet. Please ask customer care before buying if you need this.",
-      "food_note": "Our products are foods, not medicines. If you are pregnant, breastfeeding, buying for a child, taking medicine or living with a health condition, speak to a qualified professional first."
+      "food_note": "Our products are foods, not medicines. If you are pregnant, breastfeeding, buying for a child, taking medicine or living with a health condition, speak to a qualified professional first.",
+      "view": "View product",
+      "pictures_of": "Pictures of {{ title }}",
+      "buybar": "Buy {{ title }}",
+      "glance": "At a glance",
+      "who": "Who should check first",
+      "see_label": "See the full label details",
+      "see_report": "See the latest batch report",
+      "ingredients_full": "Full ingredient list",
+      "servings_count": "{{ count }} servings in a pack",
+      "no_allergens": "No allergens declared",
+      "may_contain": "May contain: {{ list }}",
+      "shown_here": "Shown on this page",
+      "add": "Add",
+      "add_named": "Add {{ title }} to the cart",
+      "diets": {
+        "vegan": "Vegan",
+        "vegetarian": "Vegetarian",
+        "contains_egg": "Contains egg",
+        "non_vegetarian": "Not vegetarian"
+      },
+      "allergen_names": {
+        "none_declared": "none declared",
+        "gluten": "gluten",
+        "milk": "milk",
+        "nuts": "nuts",
+        "soy": "soy",
+        "sesame": "sesame",
+        "egg": "egg",
+        "fish": "fish",
+        "sulphites": "sulphites"
+      }
     },
     "batch": {
       "pass": "Pass",
@@ -668,6 +700,16 @@
       "data_confirm": "Delete your saved result, serving log, saved products and consent choices? This cannot be undone.",
       "data_deleted": "Your saved data has been deleted.",
       "data_requested": "We have received your request. Customer care will confirm by email."
+    },
+    "pictures": {
+      "spoon": "A brass spoon of green leaf powder",
+      "cup": "A glass cup of pale tea with the bag still in it",
+      "torn": "An opened sachet with green powder spilling out",
+      "box": "An open green box holding a pouch and a tea carton",
+      "shelf": "A green pouch on a kitchen shelf beside jars of dal and rice",
+      "desk": "An open notebook on a wooden table beside a cup of tea and cut guava",
+      "stir": "Green powder being stirred into a glass of curd drink",
+      "hero_tall": "A green pouch on a dark stone table beside a glass of water"
     }
   }
 }

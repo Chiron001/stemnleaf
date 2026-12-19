@@ -1,30 +1,12 @@
 {% doc %}
-  A concept picture of the pack, used until real product photography exists. Always captioned, so it is never mistaken for a photo of the real product.
+  The concept picture on a product card, used until real product photography exists. Always captioned, so it is never mistaken for a photo of the real product.
 
   @param {product} product - The product.
-  @param {boolean} [large] - Uses the larger picture and the longer caption on the product page. Defaults to `false`.
 
   @example
   {% render 'sl-pack-art', product: product %}
 {% enddoc %}
-{%- liquid
-  assign sl_format = product.metafields.stem_leaf.format.value | downcase
-  assign sl_art = 'pack-powder'
-  if sl_format contains 'tea'
-    assign sl_art = 'pack-tea'
-  elsif sl_format contains 'bundle'
-    assign sl_art = 'pack-bundle'
-  elsif sl_format contains 'pack' or sl_format contains 'sachet'
-    assign sl_art = 'pack-trial'
-  endif
--%}
 <div class="sl-pack">
-  {%- if large -%}
-    {% render 'sl-image', concept: sl_art, alt: product.title, sizes: '(min-width: 750px) 55vw, 100vw', eager: true, label: false %}
-    <span class="sl-pack__cap">{{ 'stem_leaf.product.illustration' | t }}</span>
-  {%- else -%}
-    {% render 'sl-image', concept: sl_art, alt: '', sizes: '(min-width: 990px) 25vw, 50vw', label: false %}
-    {%- if sl_format != blank -%}<span class="sl-pill">{{ product.metafields.stem_leaf.format.value | escape }}</span>{%- endif -%}
-    <span class="sl-pack__cap">{{ 'stem_leaf.general.concept' | t }}</span>
-  {%- endif -%}
+  {% render 'sl-product-pic', product: product, role: 'cut', sizes: '(min-width: 990px) 25vw, 50vw', label: false %}
+  <span class="sl-pack__cap">{{ 'stem_leaf.general.concept' | t }}</span>
 </div>
