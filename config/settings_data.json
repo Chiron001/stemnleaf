@@ -59,9 +59,7 @@
         }
       }
     },
-    "type_header_font": "eczar_n6",
     "heading_scale": 110,
-    "type_body_font": "anek_tamil_n4",
     "body_scale": 110,
     "page_width": 1300,
     "spacing_sections": 0,
@@ -256,9 +254,7 @@
           }
         }
       },
-      "type_header_font": "eczar_n6",
       "heading_scale": 110,
-      "type_body_font": "anek_tamil_n4",
       "body_scale": 110,
       "page_width": 1300,
       "spacing_sections": 0,

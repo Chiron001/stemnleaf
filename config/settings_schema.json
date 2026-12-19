@@ -208,10 +208,8 @@
         "content": "t:settings_schema.typography.settings.header__1.content"
       },
       {
-        "type": "font_picker",
-        "id": "type_header_font",
-        "default": "assistant_n4",
-        "label": "t:settings_schema.typography.settings.type_header_font.label"
+        "type": "paragraph",
+        "content": "Headlines use Fraunces. All other text uses Inter, with Noto Sans Devanagari for Hindi. These are set in the sl-fonts snippet."
       },
       {
         "type": "range",
@@ -226,12 +224,6 @@
       {
         "type": "header",
         "content": "t:settings_schema.typography.settings.header__2.content"
-      },
-      {
-        "type": "font_picker",
-        "id": "type_body_font",
-        "default": "assistant_n4",
-        "label": "t:settings_schema.typography.settings.type_body_font.label"
       },
       {
         "type": "range",

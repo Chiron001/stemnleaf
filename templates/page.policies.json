@@ -12,7 +12,8 @@
       "type": "sl-rows",
       "settings": {
         "heading": "",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "legal": true
       },
       "blocks": {
         "row_1": {
