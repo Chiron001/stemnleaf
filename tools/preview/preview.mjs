@@ -1,5 +1,6 @@
 // Local preview of the theme with the catalogue in backend/catalogue. An approximation of Shopify's renderer, for layout checks only.
 // By default it shows the shop as it will look once the products and guides are approved. Add ?drafts to any address to see it as it is today.
+// The cart works: it lives in a cookie of this preview only. Add ?cart to any address to start with two products in it. Made-up codes: TEST10 (10% off) and TESTDEL (delivery).
 import { Liquid } from 'liquidjs'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
 import { products as catalogue } from '../../backend/scripts/catalogue.mjs';
 const R = path.resolve(import.meta.dirname, '../..'); const rd = (p) => fs.readFileSync(path.join(R, p), 'utf8'); const js = (p) => JSON.parse(rd(p).replace(/^\s*\/\*[\s\S]*?\*\//, ''));
@@ -22,7 +23,7 @@ F('money_without_trailing_zeros', (c) => money(c).replace(/\.00$/, ''));
 F('asset_url', (f) => `/assets/${f}`); F('shopify_asset_url', (f) => `/vendor/${path.basename(f)}`); F('stylesheet_tag', (u) => `<link rel="stylesheet" href="${u}">`); F('script_tag', (u) => `<script src="${u}"></script>`);
 F('inline_asset_content', (f) => { try { return rd('assets/' + f); } catch { missing.add('asset ' + f); return ''; } });
 F('image_url', () => ''); F('image_tag', () => ''); F('placeholder_svg_tag', (n, c) => `<svg class="${c || ''}" viewBox="0 0 10 10"></svg>`); F('font_modify', (f) => f); F('font_face', () => ''); F('font_url', () => ''); F('preload_tag', () => '');
-F('json', (v) => JSON.stringify(v === undefined ? null : v)); F('structured_data', () => '{}'); F('link_to', (t, u) => `<a href="${u}">${t}</a>`); F('handle', (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-')); F('handleize', (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+F('standard_event_data', () => '{}'); F('json', (v) => JSON.stringify(v === undefined ? null : v)); F('structured_data', () => '{}'); F('link_to', (t, u) => `<a href="${u}">${t}</a>`); F('handle', (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-')); F('handleize', (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-'));
 F('color_to_rgb', (c) => c); F('color_brightness', () => 200); F('payment_button', () => ''); F('payment_terms', () => ''); F('payment_type_svg_tag', () => ''); F('default_errors', () => ''); F('hmac_sha256', () => ''); F('md5', (s) => 'x'); F('within', (u) => u); F('time_tag', (d) => d); F('login_button', () => ''); F('customer_login_link', (x) => x); F('item_count_for_variant', () => 0); F('camelcase', (s) => s); F('avatar', () => ''); F('unit_price_with_measurement', money); F('metafield_tag', (x) => x); F('external_video_tag', () => ''); F('weight_with_unit', (x) => x); F('color_modify', (c) => c); F('global_asset_url', (f) => '/assets/' + f);
 const block = (name, open, close, hook) => eng.registerTag(name, {
   parse(tok, rest) { this.args = tok.args; this.tpls = []; const s = this.liquid.parser.parseStream(rest); s.on(`tag:end${name}`, () => s.stop()).on('template', (t) => this.tpls.push(t)).on('end', () => { throw new Error(name + ' not closed'); }); s.start(); },
@@ -54,14 +55,42 @@ const shown = { live: groups(products), drafts: groups([]) };
 const articles = rows('catalogue/explainers.json').map((e) => ({ id: e.handle, title: e.title, handle: e.handle, url: `/blogs/learn/${e.handle}`, excerpt: e.summary, excerpt_or_content: e.summary, content: e.sections.map(([h, x]) => `<h2>${h}</h2><p>${x}</p>`).join(''), image: null, author: 'STEM & LEAF', published_at: '2026-12-19', comments_count: 0, comments: [], tags: [] }));
 const blogOf = (list) => ({ articles: list, articles_count: list.length, title: 'Learn', url: '/blogs/learn', handle: 'learn', comments_enabled: false, all_tags: [], tags: [] });
 const learn = { live: blogOf(articles), drafts: blogOf([]) };
-let state = 'live'; let posted = false; let queue = Promise.resolve();
+let state = 'live'; let posted = false; let bag = { lines: [], codes: [] }; let queue = Promise.resolve();
 const hex = (h) => { if (!/^#[0-9a-f]{6}$/i.test(h || '')) return h; const n = parseInt(h.slice(1), 16); const o = { red: n >> 16, green: (n >> 8) & 255, blue: n & 255, rgb: `${n >> 16} ${(n >> 8) & 255} ${n & 255}`, alpha: 1 }; o.toString = () => h; return o; };
 const sd = js('config/settings_data.json'); const cur = typeof sd.current === 'string' ? sd.presets[sd.current] : sd.current;
 const defs = {}; for (const g of js('config/settings_schema.json')) for (const s of g.settings || []) if (s.id && s.default !== undefined) defs[s.id] = s.default;
 const settings = { ...defs, ...cur };
 settings.color_schemes = Object.entries(cur.color_schemes).map(([id, s]) => ({ id, settings: Object.fromEntries(Object.entries(s.settings).map(([k, v]) => [k, hex(v)])) }));
 const port = Number(process.env.PORT) || 4599;
-const base = (over) => ({ settings, theme: { role: process.env.SL_THEME_ROLE || 'development' }, products, collections: Object.assign(Object.values(shown[state]), shown[state]), blogs: { learn: learn[state] }, linklists: menus, shop: { name: 'Stem & Leaf', url: 'https://shop.example', policies: [], money_format: '₹{{amount}}', customer_accounts_enabled: true, brand: {}, enabled_payment_types: [], permanent_domain: 'shop.example', metaobjects: {} }, cart: { equals: () => true, gt: () => false, geq: () => false, lt: () => false, leq: () => false, item_count: 0, items: [], currency: { iso_code: 'INR' }, attributes: {}, total_price: 0, cart_level_discount_applications: [], taxes_included: true, note: '' }, customer: null, request: { locale: { iso_code: 'en' }, page_type: 'index', origin: 'https://shop.example', path: '/', design_mode: false }, routes: { root_url: '/', all_products_collection_url: '/collections/all', collections_url: '/collections', account_url: '/account', account_login_url: '/account/login', storefront_login_url: '/login', cart_url: '/cart', cart_add_url: '/cart/add', cart_change_url: '/cart/change', cart_update_url: '/cart/update', search_url: '/search', predictive_search_url: '/search/suggest' }, localization: { available_countries: [], available_languages: [], country: { iso_code: 'IN', name: 'India', currency: { iso_code: 'INR', symbol: '₹' } }, language: { iso_code: 'en', endonym_name: 'English' } }, metaobjects: { need_category: { values: [] }, batch_report: Object.assign({ values: Object.values(batches) }, batches), supplier: { values: [] } }, content_for_header: "<script>window.Shopify={designMode:false,routes:{root:'/'},currency:{active:'INR'},formatMoney:(c)=>c,bind:(f,s)=>()=>f.apply(s,arguments)}</script>", canonical_url: 'https://shop.example/', page_title: 'Preview', page_description: '', template: { name: 'index', suffix: null }, scheme: null, predictive_search: null, ...over });
+// The cart, shaped like Shopify's own. A line is [variant id, quantity], newest first.
+const CODES = { TEST10: 'order', TESTDEL: 'delivery' };
+const readBag = (cookie = '') => { try { const b = JSON.parse(decodeURIComponent(cookie.match(/(?:^|; )sl_bag=([^;]*)/)?.[1] || '')); return { lines: b.lines, codes: b.codes }; } catch { return { lines: [], codes: [] }; } };
+const bagCookie = () => `sl_bag=${encodeURIComponent(JSON.stringify(bag))}; Path=/; SameSite=Lax`;
+const byV = (id) => products.find((p) => p.variants[0].id === Number(id));
+function cartOf() {
+  const items = bag.lines.map(([id, quantity], index) => { const product = byV(id); const variant = product.variants[0]; const line = variant.price * quantity;
+    return { index, id: variant.id, key: `${variant.id}:preview`, quantity, product, variant, product_id: product.id, variant_id: variant.id, title: product.title, url: product.url, image: null, price: variant.price, original_price: variant.price, final_price: variant.price, original_line_price: line, final_line_price: line, line_level_discount_allocations: [], properties: [], options_with_values: [], parent_relationship: { parent: null }, instructions: null }; });
+  const sum = items.reduce((a, i) => a + i.final_line_price, 0); const off = bag.codes.includes('TEST10') ? Math.round(sum / 10) : 0;
+  const apps = off ? [{ type: 'discount_code', title: 'TEST10', total_allocated_amount: off, target_type: 'line_item' }] : [];
+  const full = items.length > 0;
+  return { equals: () => !full, gt: () => false, geq: () => false, lt: () => false, leq: () => false, item_count: items.reduce((a, i) => a + i.quantity, 0), items, currency: { iso_code: 'INR' }, attributes: {}, original_total_price: sum, items_subtotal_price: sum, total_price: sum - off, total_discount: off, discount_applications: apps, cart_level_discount_applications: apps, taxes_included: true, duties_included: false, note: '' };
+}
+const cartJson = () => { const c = cartOf(); return { token: 'preview', note: '', item_count: c.item_count, currency: 'INR', total_price: c.total_price, total_discount: c.total_discount, items: c.items.map((i) => ({ id: i.id, variant_id: i.id, product_id: i.product_id, key: i.key, quantity: i.quantity, title: i.title, price: i.price, line_price: i.original_line_price, final_price: i.final_price, final_line_price: i.final_line_price, url: i.url })), discount_codes: bag.codes.map((code) => ({ code, applicable: Boolean(CODES[code]) })), cart_level_discount_applications: c.cart_level_discount_applications }; };
+const oneSection = async (id) => { const g = base({}); const inCart = js('templates/cart.json').sections[id]; return inCart ? section(inCart.type, id, inCart, g) : section(id, id, {}, g); };
+async function cartCall(q, p) {
+  const raw = Buffer.concat(await Array.fromAsync(q)); const type = q.headers['content-type'] || '';
+  const b = type.includes('json') ? JSON.parse(raw) : Object.fromEntries(await new Response(raw, { headers: { 'content-type': type } }).formData());
+  const want = Array.isArray(b.sections) ? b.sections : String(b.sections || '').split(',').filter(Boolean); let out = null;
+  if (p === '/cart/add') { const list = b.items || [{ id: b.id, quantity: b.quantity }];
+    if (!list.every((x) => byV(x.id))) return [422, { status: 422, message: 'Cart Error', description: 'This product cannot be added.' }];
+    for (const x of list) { const old = bag.lines.find(([id]) => id === Number(x.id)); bag.lines = [[Number(x.id), (old?.[1] || 0) + (Number(x.quantity) || 1)], ...bag.lines.filter((l) => l !== old)]; }
+    const made = cartJson().items[0]; out = b.items ? { items: [made] } : made; }
+  if (p === '/cart/change') { const line = bag.lines[b.line - 1]; if (line) line[1] = Number(b.quantity); bag.lines = bag.lines.filter((l) => l[1] > 0); }
+  if (p === '/cart/update' && b.discount !== undefined) bag.codes = [...new Set(String(b.discount).split(',').map((c) => c.trim().toUpperCase()).filter(Boolean))];
+  out ||= cartJson(); if (want.length) { out.sections = {}; for (const id of want) out.sections[id] = await oneSection(id); }
+  return [200, out];
+}
+const base = (over) => ({ settings, theme: { role: process.env.SL_THEME_ROLE || 'development' }, products, collections: Object.assign(Object.values(shown[state]), shown[state]), blogs: { learn: learn[state] }, linklists: menus, shop: { name: 'Stem & Leaf', url: 'https://shop.example', policies: [], money_format: '₹{{amount}}', customer_accounts_enabled: true, brand: {}, enabled_payment_types: [], permanent_domain: 'shop.example', metaobjects: {} }, cart: cartOf(), customer: null, request: { locale: { iso_code: 'en' }, page_type: 'index', origin: 'https://shop.example', path: '/', design_mode: false }, routes: { root_url: '/', all_products_collection_url: '/collections/all', collections_url: '/collections', account_url: '/account', account_login_url: '/account/login', storefront_login_url: '/login', cart_url: '/cart', cart_add_url: '/cart/add', cart_change_url: '/cart/change', cart_update_url: '/cart/update', search_url: '/search', predictive_search_url: '/search/suggest' }, localization: { available_countries: [], available_languages: [], country: { iso_code: 'IN', name: 'India', currency: { iso_code: 'INR', symbol: '₹' } }, language: { iso_code: 'en', endonym_name: 'English' } }, metaobjects: { need_category: { values: [] }, batch_report: Object.assign({ values: Object.values(batches) }, batches), supplier: { values: [] } }, content_for_header: "<script>window.Shopify={designMode:false,routes:{root:'/'},currency:{active:'INR'},formatMoney:(c)=>c,bind:(f,s)=>()=>f.apply(s,arguments)}</script>", canonical_url: 'https://shop.example/', page_title: 'Preview', page_description: '', template: { name: 'index', suffix: null }, scheme: null, predictive_search: null, ...over });
 const pick = (type, v) => type === 'link_list' ? menus[v] : type === 'collection' ? shown[state][v] : type === 'blog' ? (v ? learn[state] : undefined) : type === 'product' ? byH(v) : type === 'color' ? hex(v) : v;
 const resolve = (defsList = [], vals = {}) => Object.fromEntries(defsList.filter((s) => s.id).map((s) => [s.id, pick(s.type, vals[s.id] ?? s.default)]));
 async function section(type, id, conf, globals) {
@@ -101,7 +130,14 @@ http.createServer(async (q, s) => { const u = new URL(q.url, 'http://x'); try {
   const turn = queue; let done; queue = new Promise((r) => { done = r; }); await turn;
   try {
   state = u.searchParams.has('drafts') ? 'drafts' : 'live'; posted = u.searchParams.has('posted');
+  bag = readBag(q.headers.cookie); const head = { 'content-type': 'text/html; charset=utf-8' };
+  if (u.searchParams.has('cart')) { bag = { lines: [[104, 1], [100, 1]], codes: [] }; head['set-cookie'] = bagCookie(); }
+  const at = u.pathname.replace(/\.js(on)?$/, '');
+  if (q.method === 'POST' && ['/cart/add', '/cart/change', '/cart/update'].includes(at)) { const [code, out] = await cartCall(q, at); s.writeHead(code, { 'content-type': 'application/json', 'set-cookie': bagCookie() }); return s.end(JSON.stringify(out)); }
+  if (at === '/cart' && at !== u.pathname) { s.writeHead(200, { 'content-type': 'application/json' }); return s.end(JSON.stringify(cartJson())); }
+  if (u.pathname === '/cart' && q.method === 'POST') { s.writeHead(200, head); return s.end('<!doctype html><title>Preview</title><body style="font:18px sans-serif;max-width:32em;margin:4em auto"><h1>Checkout opens here</h1><p>Shopify runs the checkout, so it is not part of this local preview.</p><p><a href="/">Back to the shop</a></p>'); }
+  const one = u.searchParams.get('section_id'); if (one?.startsWith('cart-')) { const h = await oneSection(one); s.writeHead(200, head); return s.end(h); }
   const r = route(u); if (!r) { s.writeHead(404, { 'content-type': 'text/html' }); return s.end(await page('404', { template: { name: '404' } })); }
-  const h = await page(...r); s.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); s.end(h);
+  const h = await page(...r); s.writeHead(200, head); s.end(h);
   } finally { done(); }
-} catch (e) { console.error(u.pathname, e.stack?.slice(0, 900)); s.writeHead(500); s.end('ERR ' + e.message); } }).listen(port, '127.0.0.1', () => console.log(`Preview: http://localhost:${port}`));
+} catch (e) { console.error(u.pathname, e.stack?.slice(0, 900)); if (!s.headersSent) s.writeHead(500); s.end('ERR ' + e.message); } }).listen(port, '127.0.0.1', () => console.log(`Preview: http://localhost:${port}`));

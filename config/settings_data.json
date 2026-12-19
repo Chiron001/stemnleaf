@@ -171,7 +171,9 @@
     "cart_type": "drawer",
     "show_vendor": false,
     "show_cart_note": false,
-    "cart_drawer_collection": "",
+    "sl_cart_message": "Pay once. No subscription, no auto-refill.",
+    "sl_cart_more_title": "Add another product",
+    "sl_cart_promo": true,
     "cart_color_scheme": "scheme-1",
     "sections": {
       "main-password-header": {
@@ -377,7 +379,9 @@
       "cart_type": "drawer",
       "show_vendor": false,
       "show_cart_note": false,
-      "cart_drawer_collection": "",
+      "sl_cart_message": "Pay once. No subscription, no auto-refill.",
+      "sl_cart_more_title": "Add another product",
+      "sl_cart_promo": true,
       "cart_color_scheme": "scheme-1",
       "sections": {
         "main-password-header": {

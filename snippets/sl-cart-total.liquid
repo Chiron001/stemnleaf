@@ -1,0 +1,23 @@
+{% doc %}
+  The total of the cart, what a discount takes off, and what is still to come at checkout.
+
+  @example
+  {% render 'sl-cart-total' %}
+{% enddoc %}
+{%- if cart.total_discount > 0 -%}
+  <p class="sl-bag__saved">
+    <span>{{ 'stem_leaf.cart.saved' | t }}</span>
+    <span class="sl-num">{{ cart.total_discount | money }}</span>
+  </p>
+{%- endif -%}
+<div class="totals" role="status">
+  <h2 class="totals__total">{{ 'stem_leaf.cart.total' | t }}</h2>
+  <p class="totals__total-value sl-num">{{ cart.total_price | money }}</p>
+</div>
+<p class="sl-bag__note">
+  {%- if cart.taxes_included -%}
+    {{ 'stem_leaf.cart.note_tax_in' | t }}
+  {%- else -%}
+    {{ 'stem_leaf.cart.note_tax_out' | t }}
+  {%- endif -%}
+</p>

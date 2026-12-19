@@ -294,7 +294,8 @@
       {{ 'accessibility.skip_to_text' | t }}
     </a>
 
-    {%- if settings.cart_type == 'drawer' -%}
+    {%- comment -%}The cart page is the cart already. A second copy in a drawer would go out of date there.{%- endcomment -%}
+    {%- if settings.cart_type == 'drawer' and template.name != 'cart' -%}
       {%- render 'cart-drawer' -%}
     {%- endif -%}
 

@@ -1,0 +1,78 @@
+{% doc %}
+  Products to add from inside the cart drawer. Shows real prices only: a crossed-out price appears when the product has a compare-at price in Shopify. Hidden when there is nothing to add.
+
+  @param {string} [title] - The heading.
+
+  @example
+  {% render 'sl-cart-more', title: settings.sl_cart_more_title %}
+{% enddoc %}
+{%- liquid
+  assign source = settings.sl_cart_more_collection
+  if source == blank
+    assign source = collections.all
+  endif
+  assign in_cart = ','
+  for item in cart.items
+    assign in_cart = in_cart | append: item.product_id | append: ','
+  endfor
+  assign shown = 0
+-%}
+{%- capture cards -%}
+  {%- for p in source.products limit: 20 -%}
+    {%- liquid
+      assign key = ',' | append: p.id | append: ','
+      if p.available == false or in_cart contains key
+        continue
+      endif
+      if shown == 8
+        break
+      endif
+      assign shown = shown | plus: 1
+      assign variant = p.selected_or_first_available_variant
+    -%}
+    <li class="sl-more__card">
+      <a class="sl-more__pic" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+        {%- if p.featured_media -%}
+          {{ p.featured_media | image_url: width: 240 | image_tag: loading: 'lazy', sizes: '72px', widths: '72, 144, 240', alt: '' }}
+        {%- else -%}
+          {% render 'sl-product-pic', handle: p.handle, role: 'cut', sizes: '72px' %}
+        {%- endif -%}
+      </a>
+      <a class="sl-more__name" href="{{ p.url }}">{{ p.title | escape }}</a>
+      <p class="sl-more__price sl-num">
+        {%- if variant.compare_at_price > variant.price -%}
+          <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+          <span>{{ variant.price | money }}</span>
+          <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+          <s>{{ variant.compare_at_price | money }}</s>
+        {%- else -%}
+          <span>{{ variant.price | money }}</span>
+        {%- endif -%}
+      </p>
+      {%- if p.has_only_default_variant -%}
+        <product-form class="sl-more__form">
+          {%- form 'product', p, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+            <input type="hidden" name="id" value="{{ variant.id }}">
+            <button type="submit" name="add" class="sl-more__add" aria-label="{{ 'stem_leaf.cart.add_title' | t: title: p.title | escape }}">
+              <span>{{ 'stem_leaf.cart.add' | t }}</span>
+              {%- render 'loading-spinner' -%}
+            </button>
+            <div class="product-form__error-message-wrapper sl-more__error" role="alert" hidden>
+              <span class="product-form__error-message"></span>
+            </div>
+          {%- endform -%}
+        </product-form>
+      {%- else -%}
+        <a class="sl-more__add" href="{{ p.url }}" aria-label="{{ 'stem_leaf.cart.choose_title' | t: title: p.title | escape }}">{{ 'stem_leaf.cart.choose' | t }}</a>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+  <section class="sl-bag__part sl-more">
+    {%- if title != blank -%}<h3 class="sl-more__title">{{ title | escape }}</h3>{%- endif -%}
+    <ul class="sl-more__row sl-list" role="list">
+      {{- cards -}}
+    </ul>
+  </section>
+{%- endif -%}

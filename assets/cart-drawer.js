@@ -91,8 +91,19 @@ class CartDrawer extends HTMLElement {
 
     setTimeout(() => {
       this.querySelector('#CartDrawer-Overlay').addEventListener('click', this.close.bind(this));
+      if (this.classList.contains('active')) return this.stayOpen(parsedState.product_title || parsedState.title);
       this.open();
     });
+  }
+
+  // A product was added from inside the open drawer. The button that was pressed is gone, so the focus goes to the next one.
+  stayOpen(title) {
+    const inner = this.querySelector('.drawer__inner');
+    trapFocus(inner, inner.querySelector('.sl-more__add') || document.getElementById('CartDrawer-Checkout'));
+    const bag = inner.querySelector('.sl-bag');
+    bag.scrollTop = 0;
+    const status = bag.querySelector('[data-sl-status]');
+    if (status && title) setTimeout(() => (status.textContent = status.dataset.added.replace('[title]', title)), 150);
   }
 
   getSectionInnerHTML(html, selector = '.shopify-section') {
@@ -116,6 +127,7 @@ class CartDrawer extends HTMLElement {
   }
 
   setActiveElement(element) {
+    if (this.contains(element)) return;
     this.activeElement = element;
   }
 }

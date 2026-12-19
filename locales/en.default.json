@@ -543,6 +543,28 @@
       "cart": "Cart",
       "assessment": "Take the free assessment"
     },
+    "cart": {
+      "total": "Total",
+      "note_tax_in": "Taxes included. Shipping is calculated at checkout.",
+      "note_tax_out": "Shipping and taxes are calculated at checkout.",
+      "checkout": "Checkout",
+      "saved": "You save",
+      "each": "{{ price }} each",
+      "add": "Add",
+      "add_title": "Add {{ title }}",
+      "added": "{{ title }} is in your cart.",
+      "choose": "Choose",
+      "choose_title": "Choose a {{ title }} option",
+      "start": "Start with one of these",
+      "promo_open": "Apply promo code",
+      "promo_label": "Promo code",
+      "promo_apply": "Apply",
+      "promo_on": "Code {{ code }} is applied.",
+      "promo_off": "Code {{ code }} is removed.",
+      "promo_remove": "Remove code {{ code }}",
+      "promo_bad": "This code does not work for the products in your cart.",
+      "promo_later": "Code saved. It changes the delivery charge, which you see at checkout."
+    },
     "nav": {
       "label": "Main",
       "account": "Account",

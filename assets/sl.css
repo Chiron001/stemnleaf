@@ -862,7 +862,8 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-nav.is-open .sl-nav__toggle span:last-child { transform: translateY(-0.4rem) rotate(-45deg); }
 }
 @media (max-width: 359px) {
-  .sl-nav { --sl-mark: 1.8rem; }
+  .sl-nav { --sl-mark: 1.7rem; gap: 0; }
+  .sl-nav .sl-cart:has(.cart-count-bubble) { gap: 0.5rem; padding-inline: 1.1rem 0.7rem; }
   .sl-nav.is-open .sl-nav__logo { display: none; }
 }
 

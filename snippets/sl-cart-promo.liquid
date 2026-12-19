@@ -1,0 +1,48 @@
+{% doc %}
+  The promo code box in the cart drawer, and the codes in use. sl-cart.js sends the code to the cart.
+
+  @example
+  {% render 'sl-cart-promo' %}
+{% enddoc %}
+{%- assign codes = cart.discount_applications | where: 'type', 'discount_code' -%}
+<div
+  class="sl-bag__part sl-promo"
+  data-sl-promo
+  data-bad="{{ 'stem_leaf.cart.promo_bad' | t | escape }}"
+  data-later="{{ 'stem_leaf.cart.promo_later' | t | escape }}"
+  data-on="{{ 'stem_leaf.cart.promo_on' | t: code: '[code]' | escape }}"
+  data-off="{{ 'stem_leaf.cart.promo_off' | t: code: '[code]' | escape }}"
+  data-error="{{ 'stem_leaf.general.error' | t | escape }}"
+>
+  <details>
+    <summary>{{ 'stem_leaf.cart.promo_open' | t }}</summary>
+    <form class="sl-promo__form" novalidate>
+      <label class="visually-hidden" for="SlPromo">{{ 'stem_leaf.cart.promo_label' | t }}</label>
+      <input
+        id="SlPromo"
+        class="sl-input"
+        type="text"
+        name="code"
+        placeholder="{{ 'stem_leaf.cart.promo_label' | t }}"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        aria-describedby="SlPromoNote"
+      >
+      <button type="submit" class="sl-promo__go">{{ 'stem_leaf.cart.promo_apply' | t }}</button>
+    </form>
+    <p id="SlPromoNote" class="sl-promo__note" role="status"></p>
+  </details>
+  {%- if codes.size > 0 -%}
+    <ul class="sl-promo__codes sl-list" role="list">
+      {%- for code in codes -%}
+        <li>
+          <span>{{ code.title | escape }}</span>
+          <button type="button" data-sl-code="{{ code.title | escape }}" aria-label="{{ 'stem_leaf.cart.promo_remove' | t: code: code.title | escape }}">
+            {{- 'icon-close.svg' | inline_asset_content -}}
+          </button>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
