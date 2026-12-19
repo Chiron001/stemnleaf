@@ -1,0 +1,160 @@
+{%- liquid
+  assign sl = product.metafields.stem_leaf
+  assign ingredients = sl.ingredient_identity.value
+  assign nutrition = sl.nutrition.value
+-%}
+{%- capture not_stated -%}{{ 'stem_leaf.product.not_stated' | t }}{%- endcapture -%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width sl-section">
+    <div class="sl-rows">
+      {%- if product.description != blank -%}
+        <div class="sl-row">
+          <h2 class="sl-row__title">{{ 'stem_leaf.product.what' | t }}</h2>
+          <div class="sl-prose rte">{{ product.description }}</div>
+        </div>
+      {%- endif -%}
+      <div class="sl-row">
+        <h2 class="sl-row__title">{{ 'stem_leaf.product.ingredients' | t }}</h2>
+        <div class="sl-row__body">
+          {%- if sl.ingredients_full.value != blank -%}
+            <p>{{ sl.ingredients_full.value | escape | newline_to_br }}</p>
+          {%- elsif ingredients == blank -%}
+            <p>{{ not_stated }}</p>
+          {%- endif -%}
+          {%- if ingredients != blank -%}
+            <table class="sl-table sl-table--stack">
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'stem_leaf.product.ingredient' | t }}</th>
+                  <th scope="col">{{ 'stem_leaf.product.botanical' | t }}</th>
+                  <th scope="col">{{ 'stem_leaf.product.plant_part' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for item in ingredients -%}
+                  <tr>
+                    <th scope="row">{{ item.name | escape }}</th>
+                    <td data-label="{{ 'stem_leaf.product.botanical' | t }}">{{ item.botanical_name | default: '-' | escape }}</td>
+                    <td data-label="{{ 'stem_leaf.product.plant_part' | t }}">{{ item.plant_part | default: '-' | escape }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="sl-row">
+        <h2 class="sl-row__title">{{ 'stem_leaf.product.nutrition' | t }}</h2>
+        <div class="sl-row__body">
+          {%- if nutrition != blank -%}
+            <table class="sl-table sl-num">
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'stem_leaf.product.nutrient' | t }}</th>
+                  <th scope="col">{{ 'stem_leaf.product.per_serving_col' | t }}</th>
+                  <th scope="col">{{ 'stem_leaf.product.per_100g' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for item in nutrition -%}
+                  <tr>
+                    <th scope="row">{{ item.name | escape }}</th>
+                    <td>{{ item.per_serving | escape }}</td>
+                    <td>{{ item.per_100g | escape }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          {%- else -%}
+            <p>{{ not_stated }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="sl-row">
+        <h2 class="sl-row__title">{{ 'stem_leaf.product.serving' | t }}</h2>
+        <p>
+          {%- if sl.serving_instructions.value != blank -%}
+            {{- sl.serving_instructions.value | escape | newline_to_br -}}
+          {%- else -%}
+            {{- not_stated -}}
+          {%- endif -%}
+        </p>
+      </div>
+      <div class="sl-row">
+        <h2 class="sl-row__title">{{ 'stem_leaf.product.origin' | t }}</h2>
+        <div class="sl-row__body">
+          <p>{% render 'sl-fact', value: sl.origin_note.value, name: 'verified origin' %}</p>
+          <p>{% render 'sl-fact', value: sl.processing_note.value, name: 'processing method' %}</p>
+        </div>
+      </div>
+      <div class="sl-row">
+        <h2 class="sl-row__title">{{ 'stem_leaf.product.safety' | t }}</h2>
+        <div class="sl-row__body">
+          <p>
+            {%- if sl.warnings.value != blank -%}
+              {{- sl.warnings.value | escape | newline_to_br -}}
+            {%- else -%}
+              {{- not_stated -}}
+            {%- endif -%}
+          </p>
+          <p class="sl-note">{{ 'stem_leaf.product.food_note' | t }}</p>
+        </div>
+      </div>
+      <div class="sl-row">
+        <h2 class="sl-row__title">{{ 'stem_leaf.product.allergens' | t }}</h2>
+        <p>
+          {%- if sl.allergen_statement.value != blank -%}
+            {{- sl.allergen_statement.value | escape -}}
+          {%- else -%}
+            {{- not_stated -}}
+          {%- endif -%}
+        </p>
+      </div>
+      <div class="sl-row">
+        <h2 class="sl-row__title">{{ 'stem_leaf.product.storage' | t }}</h2>
+        <p>
+          {%- if sl.storage.value != blank -%}
+            {{- sl.storage.value | escape -}}
+          {%- else -%}
+            {{- not_stated -}}
+          {%- endif -%}
+        </p>
+      </div>
+      <div class="sl-row">
+        <h2 class="sl-row__title">{{ 'stem_leaf.product.evidence' | t }}</h2>
+        <p>
+          {%- if sl.evidence_note.value != blank -%}
+            {{- sl.evidence_note.value | escape | newline_to_br -}}
+          {%- else -%}
+            {{- not_stated -}}
+          {%- endif -%}
+        </p>
+      </div>
+      <div class="sl-row">
+        <h2 class="sl-row__title">{{ 'stem_leaf.product.delivery' | t }}</h2>
+        <div class="sl-row__body sl-prose">{{ section.settings.delivery }}</div>
+      </div>
+      <div class="sl-row">
+        <h2 class="sl-row__title">{{ 'stem_leaf.product.packer' | t }}</h2>
+        <div class="sl-row__body">
+          <p>{% render 'sl-fact', value: settings.sl_importer, name: 'importer name and address' %}</p>
+          <p>{% render 'sl-fact', value: settings.sl_packer, name: 'packer name and address' %}</p>
+          <p>FSSAI: {% render 'sl-fact', value: settings.sl_fssai, name: 'FSSAI licence number' %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SL product details",
+  "tag": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "richtext", "id": "delivery", "label": "Delivery and returns", "default": "<p>Delivery charges are shown at checkout for your PIN code.</p>" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-5" }
+  ],
+  "presets": [ { "name": "SL product details" } ]
+}
+{% endschema %}

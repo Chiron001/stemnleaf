@@ -1,0 +1,31 @@
+{% doc %}
+  Key facts under a product card: format, quantity, serving size and cost per serving.
+
+  @param {product} product - The product.
+
+  @example
+  {% render 'sl-card-facts', product: card_product %}
+{% enddoc %}
+{%- liquid
+  assign sl = product.metafields.stem_leaf
+  capture sl_cost
+    render 'sl-cost-per-serving', product: product
+  endcapture
+  assign sl_cost = sl_cost | strip
+-%}
+{%- if sl.format.value != blank or sl_cost != blank -%}
+  <div class="sl-cardfacts sl-num">
+    {%- if sl.format.value != blank -%}
+      <p>{{ sl.format.value | escape }}{% if sl.net_quantity.value != blank %}, {{ sl.net_quantity.value | escape }}{% endif %}</p>
+    {%- endif -%}
+    {%- if sl_cost != blank -%}
+      <p>
+        <strong>{{ sl_cost }}</strong> {{ 'stem_leaf.product.per_serving' | t }}
+        {%- if sl.serving_size.value != blank %} ({{ sl.serving_size.value | escape }}){% endif -%}
+      </p>
+    {%- endif -%}
+    {%- if sl.is_sample.value -%}
+      <p><span class="sl-sample">{{ 'stem_leaf.general.sample_product' | t }}</span></p>
+    {%- endif -%}
+  </div>
+{%- endif -%}

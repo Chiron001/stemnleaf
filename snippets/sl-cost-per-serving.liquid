@@ -1,0 +1,20 @@
+{% doc %}
+  Prints the cost per serving. Worked out from the live variant price so it can never drift from the price shown.
+  The cost_per_serving metafield is used only when servings per pack is not set.
+
+  @param {product} product - The product.
+  @param {variant} [variant] - The variant. Defaults to the selected or first available one.
+
+  @example
+  {% render 'sl-cost-per-serving', product: product %}
+{% enddoc %}
+{%- liquid
+  assign sl_variant = variant | default: product.selected_or_first_available_variant
+  assign sl_servings = sl_variant.metafields.stem_leaf.servings_per_pack.value | default: product.metafields.stem_leaf.servings_per_pack.value | default: 0
+  if sl_servings > 0
+    assign sl_cost = sl_variant.price | times: 1.0 | divided_by: sl_servings | round
+    echo sl_cost | money
+  elsif product.metafields.stem_leaf.cost_per_serving.value != blank
+    echo product.metafields.stem_leaf.cost_per_serving.value | money
+  endif
+-%}

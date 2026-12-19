@@ -2,19 +2,37 @@
   "sections": {
     "main": {
       "type": "main-product",
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_position": "left",
+        "gallery_layout": "thumbnail",
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "hide",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 48
+      },
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
-          }
-        },
         "title": {
-          "type": "title"
+          "type": "title",
+          "settings": {}
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {}
         },
         "price": {
-          "type": "price"
+          "type": "price",
+          "settings": {}
+        },
+        "facts": {
+          "type": "sl_facts",
+          "settings": {}
         },
         "variant_picker": {
           "type": "variant_picker",
@@ -23,81 +41,129 @@
             "swatch_shape": "circle"
           }
         },
-        "quantity_selector": {
-          "type": "quantity_selector"
+        "quantity": {
+          "type": "quantity_selector",
+          "settings": {}
         },
-        "buy_buttons": {
+        "buy": {
           "type": "buy_buttons",
           "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
           }
         },
-        "description": {
-          "type": "description"
+        "save": {
+          "type": "sl_save",
+          "settings": {}
         },
-        "share": {
-          "type": "share",
-          "settings": {
-            "share_label": "Share"
-          }
+        "batch": {
+          "type": "sl_batch",
+          "settings": {}
         }
       },
       "block_order": [
-        "vendor",
         "title",
+        "rating",
         "price",
+        "facts",
         "variant_picker",
-        "quantity_selector",
-        "buy_buttons",
-        "description",
-        "share"
-      ],
+        "quantity",
+        "buy",
+        "save",
+        "batch"
+      ]
+    },
+    "details": {
+      "type": "sl-product-details",
       "settings": {
-        "enable_sticky_info": true,
-        "color_scheme": "scheme-1",
-        "media_position": "left",
-        "gallery_layout": "stacked",
-        "media_size": "large",
-        "constrain_to_viewport": true,
-        "media_fit": "contain",
-        "image_zoom": "lightbox",
-        "mobile_thumbnails": "hide",
-        "hide_variants": true,
-        "enable_video_looping": false,
-        "padding_top": 36,
-        "padding_bottom": 12
+        "delivery": "<p>Delivery charges are shown at checkout for your PIN code. Your order confirmation includes the expected delivery date.</p><p>If a pack arrives damaged or the batch code does not match our records, do not use it. Contact customer care and we will put it right.</p><p><a href=\"/pages/policies\">Read the delivery and returns policy</a></p>",
+        "color_scheme": "scheme-5"
       }
     },
     "disclosures": {
       "type": "disclosures",
       "settings": {
         "padding_top": 36,
-        "padding_bottom": 0
+        "padding_bottom": 36
       }
     },
-    "related-products": {
+    "reviews": {
+      "type": "sl-reviews",
+      "settings": {
+        "heading": "Reviews",
+        "text": "Only reviews from verified orders appear here. We do not publish reviews that make medical claims.",
+        "empty": "There are no reviews for this product yet.",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "faq": {
+      "type": "sl-faq",
+      "settings": {
+        "heading": "Common questions",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need supplements?",
+            "answer": "<p>Many people do not. A varied diet comes first. If you are unsure, start with the free assessment. It can end with no product at all, and that is a good result.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "What does a batch report tell me?",
+            "answer": "<p>It lists the tests done on one batch, the method, the result and the limit. It cannot prove every possible quality of a product, and it does not cover other batches.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use your products if I take medicine or am pregnant?",
+            "answer": "<p>Please speak to a doctor, pharmacist or dietitian first. The same applies if you are breastfeeding, buying for a child or living with a health condition.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Do I have to subscribe?",
+            "answer": "<p>No. You can buy once, in the smallest size we offer.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ]
+    },
+    "related": {
       "type": "related-products",
       "settings": {
-        "heading": "You may also like",
+        "heading": "Other products",
         "heading_size": "h2",
         "products_to_show": 4,
         "columns_desktop": 4,
         "color_scheme": "scheme-1",
         "image_ratio": "square",
         "image_shape": "default",
-        "show_secondary_image": true,
+        "show_secondary_image": false,
         "show_vendor": false,
-        "show_rating": false,
+        "show_rating": true,
         "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 28
+        "padding_top": 64,
+        "padding_bottom": 64
       }
     }
   },
   "order": [
     "main",
+    "details",
     "disclosures",
-    "related-products"
+    "reviews",
+    "faq",
+    "related"
   ]
 }

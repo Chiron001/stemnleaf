@@ -1,0 +1,29 @@
+{% doc %}
+  A plain pack outline used until real product photography exists. Captioned so it is never mistaken for a photo.
+
+  @param {product} product - The product.
+
+  @example
+  {% render 'sl-pack-art', product: product %}
+{% enddoc %}
+{%- assign sl_format = product.metafields.stem_leaf.format.value | downcase -%}
+<div class="sl-pack">
+  <svg viewBox="0 0 200 240" aria-hidden="true" focusable="false">
+    {%- if sl_format contains 'tea' -%}
+      <rect x="36" y="40" width="128" height="176" rx="4" fill="#17382a"/>
+      <path d="M36 40 60 20h128l-24 20z" fill="#24523d"/><path d="M164 40l24-20v172l-24 24z" fill="#102a1f"/>
+      <rect x="52" y="78" width="96" height="84" fill="#fbfaf4"/>
+      <path d="M100 152V96M100 138c0-16 10-24 26-24 0 16-10 24-26 24M100 124c0-16-10-24-26-24 0 16 10 24 26 24" stroke="#456137" stroke-width="3" fill="#8faa7a"/>
+    {%- elsif sl_format contains 'pack' or sl_format contains 'sachet' -%}
+      {%- for i in (0..2) -%}
+        {%- assign x = i | times: 34 | plus: 22 -%}{%- assign y = i | times: 14 | plus: 40 -%}
+        <g transform="translate({{ x }} {{ y }})"><rect width="88" height="132" rx="3" fill="{% cycle '#24523d', '#1d4634', '#17382a' %}"/><path d="M0 12h88M0 120h88" stroke="#8faa7a" stroke-width="2"/><rect x="12" y="34" width="64" height="62" fill="#fbfaf4"/><path d="M44 88V46M44 78c0-12 8-18 20-18 0 12-8 18-20 18M44 68c0-12-8-18-20-18 0 12 8 18 20 18" stroke="#456137" stroke-width="2.5" fill="#8faa7a"/></g>
+      {%- endfor -%}
+    {%- else -%}
+      <path d="M44 28h112l8 188a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8z" fill="#17382a"/><path d="M43 46h114" stroke="#8faa7a" stroke-width="2" stroke-dasharray="4 4"/>
+      <rect x="54" y="84" width="92" height="96" fill="#fbfaf4"/>
+      <path d="M100 170v-66M100 154c0-18 12-27 30-27 0 18-12 27-30 27M100 138c0-18-12-27-30-27 0 18 12 27 30 27" stroke="#456137" stroke-width="3" fill="#8faa7a"/>
+    {%- endif -%}
+  </svg>
+  <span class="sl-pack__cap">{{ 'stem_leaf.product.illustration' | t }}</span>
+</div>

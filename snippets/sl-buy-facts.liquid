@@ -1,0 +1,34 @@
+{% doc %}
+  Key facts beside the buy button.
+
+  @param {product} product - The product.
+
+  @example
+  {% render 'sl-buy-facts', product: product %}
+{% enddoc %}
+{%- liquid
+  assign sl = product.metafields.stem_leaf
+  assign sl_variant = product.selected_or_first_available_variant
+  assign sl_servings = sl_variant.metafields.stem_leaf.servings_per_pack.value | default: sl.servings_per_pack.value
+-%}
+{%- capture sl_cost -%}{% render 'sl-cost-per-serving', product: product, variant: sl_variant %}{%- endcapture -%}
+{%- if sl.is_sample.value -%}
+  <p><span class="sl-sample">{{ 'stem_leaf.general.sample_product' | t }}</span></p>
+{%- endif -%}
+<dl class="sl-buyfacts sl-num">
+  {%- if sl.format.value != blank -%}
+    <div><dt>{{ 'stem_leaf.product.format' | t }}</dt><dd>{{ sl.format.value | escape }}</dd></div>
+  {%- endif -%}
+  {%- if sl.net_quantity.value != blank -%}
+    <div><dt>{{ 'stem_leaf.product.net_quantity' | t }}</dt><dd>{{ sl.net_quantity.value | escape }}</dd></div>
+  {%- endif -%}
+  {%- if sl.serving_size.value != blank -%}
+    <div><dt>{{ 'stem_leaf.product.serving_size' | t }}</dt><dd>{{ sl.serving_size.value | escape }}</dd></div>
+  {%- endif -%}
+  {%- if sl_servings != blank -%}
+    <div><dt>{{ 'stem_leaf.product.servings' | t }}</dt><dd>{{ sl_servings }}</dd></div>
+  {%- endif -%}
+  {%- if sl_cost != blank -%}
+    <div><dt>{{ 'stem_leaf.product.cost_per_serving' | t }}</dt><dd>{{ sl_cost }}</dd></div>
+  {%- endif -%}
+</dl>

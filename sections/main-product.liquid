@@ -77,7 +77,11 @@
     <div class="page-width">
       <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
-          {% render 'product-media-gallery', variant_images: variant_images %}
+          {%- if product.media.size > 0 -%}
+            {% render 'product-media-gallery', variant_images: variant_images %}
+          {%- else -%}
+            <div class="sl-pack-frame">{% render 'sl-pack-art', product: product %}</div>
+          {%- endif -%}
         </div>
         <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           <section
@@ -140,6 +144,41 @@
                       <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
                       {{ form | payment_terms }}
                     {%- endform -%}
+                  </div>
+                {%- when 'sl_facts' -%}
+                  <div id="Sl-Facts-{{ section.id }}" {{ block.shopify_attributes }}>
+                    {% render 'sl-buy-facts', product: product %}
+                  </div>
+                {%- when 'sl_batch' -%}
+                  <div class="sl-note" {{ block.shopify_attributes }}>
+                    <p><strong>{{ 'stem_leaf.product.batch_title' | t }}</strong></p>
+                    <p>{{ 'stem_leaf.product.batch_text' | t }}</p>
+                    {%- assign sl_latest = product.metafields.stem_leaf.latest_batch.value -%}
+                    {%- if sl_latest != blank -%}
+                      <p>
+                        <a
+                          class="sl-link"
+                          href="{{ settings.sl_batch_page }}?code={{ sl_latest.batch_code.value | url_encode }}"
+                        >
+                          {{- 'stem_leaf.product.batch_latest' | t }}:&nbsp;<span class="sl-code">{{ sl_latest.batch_code.value | escape }}</span></a>
+                      </p>
+                    {%- endif -%}
+                    <p><a class="sl-link" href="{{ settings.sl_batch_page }}">{{ 'stem_leaf.product.batch_enter' | t }}</a></p>
+                  </div>
+                {%- when 'sl_save' -%}
+                  <div {{ block.shopify_attributes }}>
+                    <button
+                      type="button"
+                      class="sl-save"
+                      data-sl-save="{{ product.handle }}"
+                      data-title="{{ product.title | escape }}"
+                      data-on="{{ 'stem_leaf.product.saved' | t | escape }}"
+                      data-off="{{ 'stem_leaf.product.save' | t | escape }}"
+                      aria-pressed="false"
+                    >
+                      {{ 'stem_leaf.product.save' | t }}
+                    </button>
+                    <script src="{{ 'sl-saved.js' | asset_url }}" defer="defer"></script>
                   </div>
                 {%- when 'inventory' -%}
                   <p
@@ -759,6 +798,9 @@
     {
       "type": "@app"
     },
+    { "type": "sl_facts", "name": "SL key facts", "limit": 1 },
+    { "type": "sl_batch", "name": "SL batch check", "limit": 1 },
+    { "type": "sl_save", "name": "SL save for later", "limit": 1 },
     {
       "type": "text",
       "name": "t:sections.main-product.blocks.text.name",

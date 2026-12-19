@@ -110,7 +110,10 @@
               </div>
             </div>
           {%- endif -%}
-          <div class="card__content">
+          {%- if card_product.featured_media == blank -%}
+            {% render 'sl-pack-art', product: card_product %}
+          {%- endif -%}
+          <div class="card__content{% if card_product.featured_media == blank %} visually-hidden{% endif %}" {% if card_product.featured_media == blank %}inert{% endif %}>
             <div class="card__information">
               <h3
                 class="card__heading"
@@ -209,6 +212,7 @@
               {%- endif -%}
 
               {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
+              {% render 'sl-card-facts', product: card_product %}
               {%- if card_product.quantity_price_breaks_configured? -%}
                 {% if card_product.variants_count == 1 and quick_add == 'bulk' %}
                   {% liquid
