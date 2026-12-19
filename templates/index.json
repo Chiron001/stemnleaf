@@ -1,75 +1,345 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "hero": {
+      "type": "sl-hero",
+      "settings": {
+        "heading": "Make better nutrition choices, without the confusion.",
+        "text": "Explore thoughtfully sourced products, understand what's in them and access practical guidance at a fair price.",
+        "button_1": "Shop products",
+        "link_1": "/collections/all",
+        "button_2": "Take the free assessment",
+        "link_2": "/pages/assessment",
+        "button_3": "View batch report",
+        "link_3": "/pages/batch",
+        "plot_label": "What we set out for every product",
+        "color_scheme": "scheme-3"
+      },
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "leaf_1": {
+          "type": "leaf",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "label": "Contents",
+            "text": "Every ingredient, with its botanical name",
+            "link": "/collections/all"
           }
         },
-        "button": {
-          "type": "buttons",
+        "leaf_2": {
+          "type": "leaf",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "label": "Origin",
+            "text": "Where it was grown, once verified",
+            "link": "/pages/our-sourcing"
+          }
+        },
+        "leaf_3": {
+          "type": "leaf",
+          "settings": {
+            "label": "Batch",
+            "text": "Tests, methods, results and limits",
+            "link": "/pages/batch"
+          }
+        },
+        "leaf_4": {
+          "type": "leaf",
+          "settings": {
+            "label": "Price",
+            "text": "Cost per serving",
+            "link": "/collections/all"
+          }
+        },
+        "leaf_5": {
+          "type": "leaf",
+          "settings": {
+            "label": "Evidence",
+            "text": "What research supports, and what it cannot tell us",
+            "link": "/pages/quality-and-testing"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
-      ],
+        "leaf_1",
+        "leaf_2",
+        "leaf_3",
+        "leaf_4",
+        "leaf_5"
+      ]
+    },
+    "trust": {
+      "type": "sl-trust-strip",
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "text": "Ingredients and allergens on every product page",
+            "confirmed": true
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "text": "Cost per serving shown before you buy",
+            "confirmed": true
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "text": "No subscription needed",
+            "confirmed": true
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "text": "Every batch tested",
+            "confirmed": false
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "text": "Documented sourcing",
+            "confirmed": false
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "text": "Customer care you can reach",
+            "confirmed": false
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6"
+      ]
+    },
+    "needs": {
+      "type": "sl-needs",
+      "settings": {
+        "heading": "Shop by need",
+        "text": "Start with what you want to make easier. Each page explains the basics first and suggests a product only where one makes sense.",
+        "limit": 4,
+        "color_scheme": "scheme-1"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "products": {
+      "type": "sl-featured-products",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "heading": "A small range, clearly explained",
+        "text": "See the price, the serving size and what each serving costs, side by side.",
+        "limit": 4,
+        "button": "Shop all products",
+        "color_scheme": "scheme-5"
       }
+    },
+    "transparency": {
+      "type": "sl-transparency",
+      "settings": {
+        "heading": "How transparency works",
+        "text": "<p>Every pack carries a batch code and a QR code. Scan it, or type in the code, to see what was tested, how, and what the results mean.</p><p>We show what we know, explain what we test and are honest about what the evidence cannot tell us.</p>",
+        "button": "View batch report",
+        "link_text": "See how we verify every batch",
+        "link": "/pages/quality-and-testing",
+        "report_handle": "sl-hbp-2612-01",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "origin": {
+      "type": "sl-origin",
+      "settings": {
+        "heading": "From a supplier in Nepal to a code on your pack",
+        "text": "<p>We record each step so that a claim about origin can be traced back to a document. Nepal origin is a sourcing fact. It is not proof that a product is better or safer.</p>",
+        "button": "Explore our sourcing standards",
+        "link": "/pages/our-sourcing",
+        "color_scheme": "scheme-3"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Supplier lot",
+            "text": "What was bought, from whom, and the region where that can be verified."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Processing lot",
+            "text": "How the ingredient was cleaned, dried, milled or blended."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Import lot",
+            "text": "Country of origin and import papers for the shipment."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Packing batch",
+            "text": "The batch code printed on your pack, with packing and best before dates."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Your QR record",
+            "text": "The report you can open at home by scanning the code."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
+      ]
+    },
+    "how": {
+      "type": "sl-columns",
+      "settings": {
+        "heading": "How Stem &amp; Leaf works",
+        "columns": "4",
+        "ordered": true,
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "title": "Learn",
+            "text": "<p>Read short guides to ingredients, labels and serving sizes.</p>",
+            "link_text": "Read the guides",
+            "link": "/blogs/learn"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "title": "Choose",
+            "text": "<p>Answer a few questions, or browse on your own. No account needed.</p>",
+            "link_text": "Take the free assessment",
+            "link": "/pages/assessment"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "title": "Verify",
+            "text": "<p>Check the report for the batch in your hand.</p>",
+            "link_text": "View batch report",
+            "link": "/pages/batch"
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "title": "Build a routine",
+            "text": "<p>Keep a simple log if it helps you. No streaks, no pressure.</p>",
+            "link_text": "Open my account",
+            "link": "/pages/my-account"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ]
+    },
+    "education": {
+      "type": "sl-education",
+      "settings": {
+        "heading": "Nutrition made simple",
+        "text": "Short, plain guides. Each one says who reviewed it and when.",
+        "blog": "learn",
+        "color_scheme": "scheme-5"
+      }
+    },
+    "reviews": {
+      "type": "sl-reviews",
+      "settings": {
+        "heading": "What customers say",
+        "text": "Only reviews from verified orders appear here. We do not publish reviews that make medical claims.",
+        "empty": "There are no reviews yet. We will show them here once customers have bought and tried the products.",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "faq": {
+      "type": "sl-faq",
+      "settings": {
+        "heading": "Common questions",
+        "color_scheme": "scheme-2"
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need supplements?",
+            "answer": "<p>Many people do not. A varied diet comes first. If you are unsure, start with the free assessment. It can end with no product at all, and that is a good result.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is a product better because it comes from Nepal?",
+            "answer": "<p>Not for that reason alone. Origin tells you where an ingredient was grown. It does not prove that a product is more nutritious or safer.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What does a batch report tell me?",
+            "answer": "<p>It lists the tests done on one batch, the method, the result and the limit. It cannot prove every possible quality of a product, and it does not cover other batches.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use your products if I take medicine or am pregnant?",
+            "answer": "<p>Please speak to a doctor, pharmacist or dietitian first. The same applies if you are breastfeeding, buying for a child or living with a health condition.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Do I have to subscribe?",
+            "answer": "<p>No. You can buy once, in the smallest size we offer.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ]
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "hero",
+    "trust",
+    "needs",
+    "products",
+    "transparency",
+    "origin",
+    "how",
+    "education",
+    "reviews",
+    "faq"
   ]
 }

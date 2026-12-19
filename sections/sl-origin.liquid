@@ -1,0 +1,38 @@
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width sl-section">
+    <div class="sl-head">
+      <h2>{{ section.settings.heading }}</h2>
+      <div class="sl-lede sl-prose">{{ section.settings.text }}</div>
+    </div>
+    <ol class="sl-chain" role="list" style="--n: {{ section.blocks.size | at_least: 1 }}">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}><h3>{{ block.settings.title }}</h3><p class="sl-small">{{ block.settings.text }}</p></li>
+      {%- endfor -%}
+    </ol>
+    {%- if section.settings.button != blank -%}
+      <p style="margin: 4rem 0 0"><a class="sl-link" href="{{ section.settings.link }}">{{ section.settings.button }}</a></p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SL origin",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Where it comes from, step by step" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Nepal origin is a sourcing fact. It is not proof that a product is better or safer.</p>" },
+    { "type": "text", "id": "button", "label": "Link text", "default": "Explore our sourcing standards" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Supplier lot" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "SL origin" } ]
+}
+{% endschema %}

@@ -1,0 +1,42 @@
+{%- liquid
+  assign has_items = false
+  for block in section.blocks
+    if block.settings.confirmed or request.design_mode
+      assign has_items = true
+    endif
+  endfor
+-%}
+{%- if has_items -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="page-width sl-section--tight">
+      <ul class="sl-list sl-trust" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.confirmed -%}
+            <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+          {%- elsif request.design_mode -%}
+            <li {{ block.shopify_attributes }}><mark class="sl-ph">Hidden until confirmed: {{ block.settings.text }}</mark></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SL trust strip",
+  "tag": "section",
+  "settings": [
+    { "type": "paragraph", "content": "Show a statement only if it is true in day-to-day operations. Unconfirmed items stay hidden from customers." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Statement", "settings": [
+      { "type": "text", "id": "text", "label": "Statement", "default": "Cost per serving on every product" },
+      { "type": "checkbox", "id": "confirmed", "label": "Confirmed true in operations", "default": false }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "SL trust strip" } ]
+}
+{% endschema %}
