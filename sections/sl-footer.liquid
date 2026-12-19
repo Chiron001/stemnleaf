@@ -26,9 +26,9 @@
       </nav>
       <div class="sl-foot__care">
         <h2>Customer care</h2>
-        <p>{% render 'sl-fact', value: settings.sl_care_phone, name: 'customer care phone' %}</p>
-        <p>{% render 'sl-fact', value: settings.sl_care_email, name: 'customer care email' %}</p>
-        <p>Grievance officer: {% render 'sl-fact', value: settings.sl_grievance_name, name: 'grievance officer name' %}</p>
+        <p>{% render 'sl-fact', value: settings.sl_care_phone, legal: true, name: 'customer care phone' %}</p>
+        <p>{% render 'sl-fact', value: settings.sl_care_email, legal: true, name: 'customer care email' %}</p>
+        <p>Grievance officer: {% render 'sl-fact', value: settings.sl_grievance_name, legal: true, name: 'grievance officer name' %}</p>
       </div>
     </div>
     <div class="sl-foot__legal">
@@ -42,8 +42,8 @@
       <p class="sl-foot__box">{{ 'stem_leaf.product.food_note' | t }}</p>
       {%- if section.settings.picture_note -%}<p>{{ 'stem_leaf.general.picture_note' | t }}</p>{%- endif -%}
       <p>
-        FSSAI licence: {% render 'sl-fact', value: settings.sl_fssai, name: 'FSSAI licence number' %}
-        &copy; {{ 'now' | date: '%Y' }} {% render 'sl-fact', value: settings.sl_legal_entity, name: 'registered business name' %}
+        FSSAI licence: {% render 'sl-fact', value: settings.sl_fssai, legal: true, name: 'FSSAI licence number' %}
+        &copy; {{ 'now' | date: '%Y' }} {% render 'sl-fact', value: settings.sl_legal_entity, legal: true, name: 'registered business name' %}
       </p>
     </div>
   </div>

@@ -539,6 +539,7 @@
       "guides_soon": "Our first guides are drafted. We will publish each one only after a qualified nutrition professional has checked it.",
       "in_review": "Waiting for review",
       "picture_note": "Some pictures on this site are concept images made for design. They do not show our real packs, ingredients, suppliers or laboratory.",
+      "to_follow": "Details to follow",
       "cart": "Cart",
       "assessment": "Take the free assessment"
     },
@@ -564,6 +565,8 @@
       "nutrient": "Nutrient",
       "per_serving_col": "Per serving",
       "per_100g": "Per 100 g",
+      "per_100ml": "Per 100 ml",
+      "nutrition_short": "Typical values, not a lab result.",
       "serving": "How to use it",
       "origin": "Origin and processing",
       "safety": "Warnings and suitability",
@@ -608,6 +611,7 @@
       "not_on_sale": "Not on sale yet",
       "diet": "Vegetarian or vegan",
       "origin_short": "Origin",
+      "origin_later": "Origin details will be published once supplier documents are verified.",
       "shelf_life": "Shelf life"
     },
     "batch": {
@@ -633,7 +637,9 @@
       "sample_title": "Sample report.",
       "sample_text": "These are made-up figures that show how a report will look. They are not real test results.",
       "qr_label": "QR code that opens the report for batch {{ code }}",
-      "none_yet": "We have no batch reports to show yet. A product stays marked as pending until its own report is ready.",
+      "none_yet": "Batch reports are published as each batch is released.",
+      "not_yet": "not published yet",
+      "with_batch": "With each batch",
       "code_label": "Batch code",
       "code_help": "Printed on your pack, near the best before date. Letters, numbers and hyphens.",
       "check": "View batch report",

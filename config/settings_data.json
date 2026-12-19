@@ -187,6 +187,17 @@
         }
       }
     },
+    "sl_test_facts": true,
+    "sl_fssai": "1220012536889",
+    "sl_legal_entity": "STEM & LEAF",
+    "sl_manufacturer": "New Delhi 110001, India",
+    "sl_importer": "New Delhi 110001, India",
+    "sl_packer": "New Delhi 110001, India",
+    "sl_care_phone": "+91 00000 00000",
+    "sl_care_email": "care@stemandleaf.com",
+    "sl_care_hours": "Mon–Sat, 10:00–18:00 IST",
+    "sl_grievance_name": "Test Officer",
+    "sl_grievance_contact": "grievance@stemandleaf.com",
     "sl_backend_enabled": false,
     "sl_proxy_path": "/apps/stem-leaf",
     "sl_batch_page": "/pages/batch",

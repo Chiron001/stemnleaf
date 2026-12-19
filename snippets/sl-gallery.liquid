@@ -9,7 +9,6 @@
 {% enddoc %}
 {%- liquid
   assign sl = product.metafields.stem_leaf
-  assign sl_rows = sl.nutrition.value
 -%}
 <div class="sl-gal" data-sl-gallery>
   <ul class="sl-list sl-gal__list" role="list" aria-label="{{ 'stem_leaf.product.pictures_of' | t: title: product.title | escape }}">
@@ -23,23 +22,7 @@
       <div class="sl-mini sl-num">
         <p class="sl-mini__title">{{ 'stem_leaf.product.nutrition' | t }}</p>
         <p>{{ 'stem_leaf.product.serving_size' | t }}: {% render 'sl-fact', value: sl.serving_size.value, name: 'serving size', kind: 'MISSING' %}</p>
-        {%- if sl_rows != blank -%}
-          <table class="sl-plain">
-            <thead>
-              <tr>
-                <th scope="col">{{ 'stem_leaf.product.nutrient' | t }}</th>
-                <th scope="col">{{ 'stem_leaf.product.per_serving_col' | t }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {%- for row in sl_rows limit: 5 -%}
-                <tr><th scope="row">{{ row.name | escape }}</th><td>{{ row.per_serving | escape }}</td></tr>
-              {%- endfor -%}
-            </tbody>
-          </table>
-        {%- else -%}
-          <p>{% render 'sl-fact', name: 'nutrition information', kind: 'MISSING' %}</p>
-        {%- endif -%}
+        {% render 'sl-nutrition', product: product, mini: true %}
         <p><a href="#label">{{ 'stem_leaf.product.see_label' | t }}</a></p>
       </div>
     </li>

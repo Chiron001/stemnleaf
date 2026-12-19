@@ -1,7 +1,6 @@
 {%- liquid
   assign sl = product.metafields.stem_leaf
   assign ingredients = sl.ingredient_identity.value
-  assign nutrition = sl.nutrition.value
   assign allergens = sl.allergens.value
   assign batch = sl.latest_batch.value
   assign servings = sl.servings_per_pack.value
@@ -49,27 +48,8 @@
           <details>
             <summary><span>{{ 'stem_leaf.product.nutrition' | t }}</span></summary>
             <div>
-              {%- if nutrition != blank -%}
-                <table class="sl-table sl-num">
-                  <thead>
-                    <tr>
-                      <th scope="col">{{ 'stem_leaf.product.nutrient' | t }}</th>
-                      <th scope="col">{{ 'stem_leaf.product.per_serving_col' | t }}</th>
-                      <th scope="col">{{ 'stem_leaf.product.per_100g' | t }}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {%- for item in nutrition -%}
-                      <tr><th scope="row">{{ item.name | escape }}</th><td>{{ item.per_serving | escape }}</td><td>{{ item.per_100g | escape }}</td></tr>
-                    {%- endfor -%}
-                  </tbody>
-                </table>
-              {%- else -%}
-                <p>
-                  {{ 'stem_leaf.product.serving_size' | t }}: {% render 'sl-fact', value: sl.serving_size.value, name: 'serving size', kind: 'MISSING' %}<br>
-                  {% render 'sl-fact', name: 'nutrition information', kind: 'MISSING' %}
-                </p>
-              {%- endif -%}
+              <p>{{ 'stem_leaf.product.serving_size' | t }}: {% render 'sl-fact', value: sl.serving_size.value, name: 'serving size', kind: 'MISSING' %}</p>
+              {% render 'sl-nutrition', product: product %}
             </div>
           </details>
           <details>
@@ -106,9 +86,9 @@
           <details>
             <summary><span>{{ 'stem_leaf.product.packer' | t }}</span></summary>
             <div>
-              <p>{% render 'sl-fact', value: settings.sl_importer, name: 'importer name and address' %}</p>
-              <p>{% render 'sl-fact', value: settings.sl_packer, name: 'packer name and address' %}</p>
-              <p>FSSAI: {% render 'sl-fact', value: settings.sl_fssai, name: 'FSSAI licence number' %}</p>
+              <p>{% render 'sl-fact', value: settings.sl_importer, legal: true, name: 'importer name and address' %}</p>
+              <p>{% render 'sl-fact', value: settings.sl_packer, legal: true, name: 'packer name and address' %}</p>
+              <p>FSSAI: {% render 'sl-fact', value: settings.sl_fssai, legal: true, name: 'FSSAI licence number' %}</p>
             </div>
           </details>
         </div>

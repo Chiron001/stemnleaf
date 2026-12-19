@@ -1,0 +1,64 @@
+{% doc %}
+  The nutrition table of a product, with a note that says where the values come from. Shows only the columns that have values.
+
+  @param {product} product - The product.
+  @param {boolean} [mini] - The short version for the picture gallery: three rows, one column and a shorter note. Defaults to `false`.
+
+  @example
+  {% render 'sl-nutrition', product: product %}
+{% enddoc %}
+{%- liquid
+  assign rows = product.metafields.stem_leaf.nutrition.value
+  assign note = product.metafields.stem_leaf.nutrition_note.value
+  assign first = rows | first
+  assign limit = 30
+  assign class = 'sl-table sl-num'
+  if mini
+    assign limit = 3
+    assign class = 'sl-plain'
+  endif
+  assign serving = false
+  if first.per_serving != blank
+    assign serving = true
+  endif
+  assign base = 'per_100g'
+  if first.per_100ml != blank
+    assign base = 'per_100ml'
+  endif
+  assign hundred = true
+  if first[base] == blank
+    assign hundred = false
+  endif
+  if mini and serving
+    assign hundred = false
+  endif
+  assign base_key = 'stem_leaf.product.' | append: base
+  if mini and note != blank and rows != blank
+    assign note = 'stem_leaf.product.nutrition_short' | t
+  endif
+-%}
+{%- if rows != blank -%}
+  <table class="{{ class }}">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'stem_leaf.product.nutrient' | t }}</th>
+        {%- if serving -%}<th scope="col">{{ 'stem_leaf.product.per_serving_col' | t }}</th>{%- endif -%}
+        {%- if hundred -%}<th scope="col">{{ base_key | t }}</th>{%- endif -%}
+      </tr>
+    </thead>
+    <tbody>
+      {%- for row in rows limit: limit -%}
+        <tr>
+          <th scope="row">{{ row.name | escape }}</th>
+          {%- if serving -%}<td>{{ row.per_serving | escape }}</td>{%- endif -%}
+          {%- if hundred -%}<td>{{ row[base] | escape }}</td>{%- endif -%}
+        </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+{%- endif -%}
+{%- if note != blank -%}
+  <p class="sl-nutri__note">{{ note | escape }}</p>
+{%- elsif rows == blank -%}
+  <p>{% render 'sl-fact', name: 'nutrition information', kind: 'MISSING' %}</p>
+{%- endif -%}

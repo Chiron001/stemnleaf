@@ -48,7 +48,7 @@
         <div class="sl-sheet sl-stack">
           <h2 tabindex="-1" data-sl-report-heading>{{ 'stem_leaf.batch.missing_title' | t }}</h2>
           <p data-text></p>
-          <p>{% render 'sl-fact', value: settings.sl_care_email, name: 'customer care email' %}</p>
+          <p>{% render 'sl-fact', value: settings.sl_care_email, legal: true, name: 'customer care email' %}</p>
         </div>
       </template>
       <template data-tpl="error">

@@ -1,8 +1,8 @@
 {
   "version": "0.2.0",
   "status": "draft",
-  "reviewed_by": "PLACEHOLDER: qualified nutrition professional",
-  "reviewed_on": "PLACEHOLDER: review date",
+  "written_by": "STEM & LEAF team",
+  "last_updated": "2026-12-20",
   "how_to_edit": "Edit this file, then run: npm run sync-rules (in /backend). A suggestion or pause shows when its 'when' matches. 'when' takes a question id and a list of answer values. All questions listed in one 'when' must match. An empty 'when' always matches. Higher 'priority' shows first. Products are never matched to symptoms or conditions. Only the products listed under products.items can ever be suggested. 'label_checked' stays false until the allergens, warnings and diet mark have been copied from the approved label into the product. While it is false the product is never suggested.",
   "modules": [
     {

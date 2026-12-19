@@ -59,7 +59,7 @@
                 {%- if shown -%}
                   <span class="sl-dot" aria-hidden="true"></span><span class="visually-hidden">{{ 'stem_leaf.product.shown_here' | t }}</span>
                 {%- else -%}
-                  <span class="sl-soon">{{ 'stem_leaf.product.not_shown_yet' | t }}</span>
+                  <span class="sl-soon">{% if block.settings.check == 'report' %}{{ 'stem_leaf.batch.with_batch' | t }}{% else %}{{ 'stem_leaf.product.not_shown_yet' | t }}{% endif %}</span>
                 {%- endif -%}
               </td>
               <td>{{ block.settings.tip }}</td>

@@ -15,6 +15,13 @@
         "content": "Empty fields show a visible PLACEHOLDER marker on the storefront. Fill them in from verified documents only."
       },
       {
+        "type": "checkbox",
+        "id": "sl_test_facts",
+        "label": "These are test values",
+        "info": "While this is ticked, the values below show only in themes that are not live. A live theme shows \"Details to follow\" instead. Untick it once every value is real.",
+        "default": false
+      },
+      {
         "type": "text",
         "id": "sl_fssai",
         "label": "FSSAI licence number"

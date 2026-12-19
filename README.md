@@ -58,4 +58,8 @@ The rules are a draft until a qualified nutrition professional has reviewed them
 
 Anything in yellow on the site is a fact that still has to be supplied: `{{PLACEHOLDER: ...}}`, `{{MISSING: ...}}`, `{{TO BE VERIFIED}}` or `{{BATCH REPORT PENDING}}`. Do not guess these.
 
+The facts supplied on 20 December 2026 are working values. Check each one before the products go on sale: pack sizes, serving sizes, botanical names, processing, allergens, storage and shelf life against the labels, and the nutrition table against a lab report or the supplier specification.
+
+The licence number, addresses and contact details in the theme settings are test values. While "These are test values" is ticked there, a live theme shows "Details to follow" instead of them. Untick it only when every value is real. `npm test` fails if the test values are still there and the box is not ticked.
+
 The "Shop by need" pages are switched off until their evidence has been reviewed. The files are kept: `sections/sl-need.liquid` and `templates/metaobject/need_category.json`.

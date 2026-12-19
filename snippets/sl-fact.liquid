@@ -4,6 +4,7 @@
   @param {string} [value] - The verified fact.
   @param {string} name - What the fact is, shown in the marker.
   @param {string} [kind] - The first word of the marker: `PLACEHOLDER` or `MISSING`. Defaults to `PLACEHOLDER`.
+  @param {boolean} [legal] - The fact comes from the legal facts in the theme settings. While those are ticked as test values, a live theme shows a short note instead of them. Defaults to `false`.
 
   @example
   {% render 'sl-fact', value: settings.sl_fssai, name: 'FSSAI licence number' %}
@@ -13,9 +14,15 @@
   assign sl_close = '}' | append: '}'
   assign sl_mark_open = '<mark class="sl-ph">' | append: sl_open
   assign sl_mark_close = sl_close | append: '</mark>'
+  assign sl_value = value
+  if legal and settings.sl_test_facts
+    unless theme.role == 'unpublished' or theme.role == 'development'
+      assign sl_value = 'stem_leaf.general.to_follow' | t
+    endunless
+  endif
 -%}
-{%- if value != blank -%}
-  {{- value | escape | newline_to_br | replace: sl_open, sl_mark_open | replace: sl_close, sl_mark_close -}}
+{%- if sl_value != blank -%}
+  {{- sl_value | escape | newline_to_br | replace: sl_open, sl_mark_open | replace: sl_close, sl_mark_close -}}
 {%- else -%}
   <mark class="sl-ph">{{ sl_open }}{{ kind | default: 'PLACEHOLDER' }}: {{ name | escape }}{{ sl_close }}</mark>
 {%- endif -%}

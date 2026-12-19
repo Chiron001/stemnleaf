@@ -35,7 +35,7 @@
           "type": "row",
           "settings": {
             "title": "Transparency",
-            "text": "<p>We show the facts we hold for each product, and mark the ones we are still confirming.</p>"
+            "text": "<p>We show the facts we hold for each product, and say which documents are still to come.</p>"
           }
         },
         "row_4": {

@@ -1,5 +1,5 @@
 {% doc %}
-  Every product in the range with its batch report, or a pending marker until a real report exists.
+  Every product in the range with its batch report, or a short note until a real report exists.
 
   @param {boolean} [origin] - Also shows the origin of each product. Defaults to `false`.
 
@@ -10,7 +10,7 @@
   {%- for item in collections.all.products limit: 24 -%}
     <li>
       <a href="{{ item.url }}">{{ item.title | escape }}</a>
-      {% render 'sl-report-state', product: item, origin: origin %}
+      {% render 'sl-report-state', product: item, origin: origin, short: true %}
     </li>
   {%- else -%}
     {% render 'sl-range', view: 'pending', origin: origin %}

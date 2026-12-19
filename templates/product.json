@@ -90,7 +90,7 @@
       "settings": {
         "delivery": "<p>Delivery charges are shown at checkout for your PIN code. Your order confirmation includes the expected delivery date.</p><p>If a pack arrives damaged or the batch code does not match our records, do not use it. Contact customer care and we will put it right.</p><p><a href=\"/pages/policies\">Read the delivery and returns policy</a></p>",
         "color_scheme": "scheme-2",
-        "heading": "What is in it, and what we do not know yet."
+        "heading": "What is in it, line by line."
       }
     },
     "disclosures": {
@@ -151,7 +151,7 @@
           "settings": {
             "icon": "contents",
             "title": "Every ingredient named",
-            "text": "The common name, the part of the plant and, once confirmed, the botanical name."
+            "text": "The common name, the botanical name and the part of the plant."
           }
         },
         "fact_2": {
@@ -168,7 +168,7 @@
           "settings": {
             "icon": "batch",
             "title": "One report per batch",
-            "text": "Each batch gets its own report. This page says so while one is pending."
+            "text": "Each batch gets its own report, published as the batch is released."
           }
         },
         "fact_4": {
@@ -294,7 +294,7 @@
         "row_3": {
           "type": "row",
           "settings": {
-            "row": "Allergens, with \"may contain\"",
+            "row": "Allergen statement",
             "check": "allergens",
             "tip": "Read the small print"
           }

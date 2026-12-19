@@ -34,7 +34,15 @@
                   <p class="sl-fpill">{{ f[3] | escape }}</p>
                   <div class="sl-cardfacts sl-num">
                     <p>{{ 'stem_leaf.product.pack_size' | t }}: {{ f[4] | escape }}</p>
-                    <p>{{ 'stem_leaf.product.cost_per_serving' | t }}: {% render 'sl-fact', name: 'servings per pack', kind: 'MISSING' %}</p>
+                    {%- assign sl_servings = f[8] | times: 1 -%}
+                    <p>
+                      {%- if sl_servings > 0 -%}
+                        {%- assign sl_cost = f[2] | times: 1.0 | divided_by: sl_servings | round -%}
+                        <strong>{{ sl_cost | money }}</strong> {{ 'stem_leaf.product.per_serving' | t }}
+                      {%- else -%}
+                        {{ 'stem_leaf.product.cost_per_serving' | t }}: {% render 'sl-fact', name: 'servings per pack', kind: 'MISSING' %}
+                      {%- endif -%}
+                    </p>
                   </div>
                   <p class="sl-tag">{{ 'stem_leaf.product.not_on_sale' | t }}</p>
                 </div>

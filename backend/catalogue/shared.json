@@ -1,14 +1,19 @@
 {
-  "how_to_edit": "Text that every product shares. Anything in {{ }} is a fact that still has to be supplied. Do not guess it. When a fact is confirmed for one product, put it in that product's to_confirm block in products.json and it replaces the text here.",
+  "how_to_edit": "Text that every product shares. Supplied on 20 December 2026 and still to be checked against the pack labels and supplier documents. To change a line for one product only, put it in that product's to_confirm block in products.json and it replaces the text here. A value of null is simply left out.",
   "vendor": "STEM & LEAF",
   "standard_line": "Food supplement. Not a substitute for a balanced diet or medical advice.",
   "serving_size": "{{MISSING: serving size}}",
-  "allergen_statement": "{{MISSING: allergen statement}}",
-  "storage": "{{MISSING: storage instructions}}",
-  "shelf_life": "{{MISSING: shelf life}}",
-  "origin_note": "{{TO BE VERIFIED}}",
+  "allergen_statement": "No added allergens.",
+  "diet_tags": [
+    "vegetarian"
+  ],
+  "storage": "Store in a cool, dry place away from direct sunlight. Keep the jar tightly closed. Use a dry spoon.",
+  "shelf_life": "12 months from the date of packing.",
+  "origin_note": "Origin details will be published once supplier documents are verified.",
   "evidence_note": "General ingredient research only; not product-specific evidence.",
+  "nutrition_note": "Typical published values for this ingredient, not a lab result for this pack.",
+  "nutrition_note_tea": "Typical published values for 100 ml of prepared tea, not a lab result for this pack.",
+  "nutrition_later": "Nutrition values will be added from the supplier specification.",
   "warnings": "Speak to a qualified professional before you use this product if you are pregnant or breastfeeding, if it is for a child, if you take medicine, or if you have a health condition.",
-  "label_warnings": "{{MISSING: warnings from the label}}",
-  "faq_store": "{{MISSING: storage instructions}} Until this is confirmed, follow the storage line and the best before date printed on your pack."
+  "guide_byline": "Written by the STEM & LEAF team. Not medical advice. Last updated 20 December 2026."
 }

@@ -10,7 +10,7 @@
         "button_2": "Take the free assessment",
         "link_2": "/pages/assessment",
         "button_3": "View batch report",
-        "batch_note": "Pending for all six products",
+        "batch_note": "Published as each batch is released",
         "link_3": "/pages/batch",
         "concept": true,
         "color_scheme": "scheme-3",
@@ -38,7 +38,7 @@
           "settings": {
             "icon": "price",
             "title": "What it costs",
-            "text": "The price and the pack size, side by side.",
+            "text": "The price and the cost per serving, side by side.",
             "confirmed": true
           }
         },
@@ -46,8 +46,8 @@
           "type": "item",
           "settings": {
             "icon": "batch",
-            "title": "What is still missing",
-            "text": "Anything we have not confirmed is marked in yellow.",
+            "title": "What comes next",
+            "text": "Batch reports, as each batch is released.",
             "confirmed": true
           }
         },
@@ -143,7 +143,7 @@
       "type": "sl-featured-products",
       "settings": {
         "heading": "Six products, clearly explained",
-        "text": "See the price, the pack size and the cost per serving, side by side. A yellow mark means we are still confirming that detail.",
+        "text": "See the price, the pack size and the cost per serving, side by side.",
         "limit": 6,
         "button": "Shop all products",
         "color_scheme": "scheme-2"
@@ -154,7 +154,7 @@
       "settings": {
         "heading": "What the label tells you",
         "text": "A label should answer your questions, not raise new ones. Here is how to read ours.",
-        "note": "These are the label details we hold for our Moringa Powder today. Anything in yellow is still being confirmed."
+        "note": "The example is our Moringa Powder."
       },
       "blocks": {
         "row_1": {
@@ -170,29 +170,27 @@
           "type": "row",
           "settings": {
             "key": "Net quantity",
-            "value": "125 g",
+            "value": "100 g",
             "title": "How much is in the pack",
-            "text": "The weight of the powder alone, without the pouch. Use it to compare two packs of different sizes."
+            "text": "The weight of the powder alone, without the pack. Use it to compare two packs of different sizes."
           }
         },
         "row_3": {
           "type": "row",
           "settings": {
             "key": "Serving size",
-            "value": "",
-            "mark": "MISSING: serving size",
+            "value": "1 teaspoon (3 g)",
             "title": "The amount that counts",
-            "text": "Divide the price by the servings in a pack to get the cost of one. We will do that for you once the serving size is confirmed."
+            "text": "Divide the price by the servings in a pack to get the cost of one. We show it next to every price."
           }
         },
         "row_4": {
           "type": "row",
           "settings": {
             "key": "Batch code",
-            "value": "",
-            "mark": "BATCH REPORT PENDING",
+            "value": "Printed on your pack",
             "title": "The code for this pack",
-            "text": "Type it in to see the tests done on that batch, the results and their limits. We have no reports to show yet.",
+            "text": "Type it in to see the tests done on that batch, the results and their limits. Reports are published as each batch is released.",
             "link_text": "View batch report",
             "link": "/pages/batch"
           }
@@ -223,7 +221,7 @@
       "type": "sl-origin",
       "settings": {
         "heading": "From a supplier to a code on your pack",
-        "text": "<p>We have not confirmed the origin of any product yet, so we do not state one. When we can show the document behind it, we will. Origin is a sourcing fact. It is not proof that a product is better or safer.</p>",
+        "text": "<p>Origin details will be published once supplier documents are verified. Origin is a sourcing fact. It is not proof that a product is better or safer.</p>",
         "button": "Explore our sourcing standards",
         "link": "/pages/our-sourcing",
         "color_scheme": "scheme-3",
@@ -399,7 +397,7 @@
       "type": "sl-education",
       "settings": {
         "heading": "Nutrition made simple",
-        "text": "Short, plain guides. Each one says who reviewed it and when.",
+        "text": "Short, plain guides. Each one says who wrote it and when it was last updated.",
         "blog": "learn",
         "color_scheme": "scheme-5"
       },
@@ -486,7 +484,7 @@
           "type": "tile",
           "settings": {
             "title": "Already have a pack?",
-            "text": "Type in the batch code to see what was tested, how, and what the results mean. Reports are pending until the first batch has been tested.",
+            "text": "Type in the batch code to see what was tested, how, and what the results mean. Reports are published as each batch is released.",
             "button": "View batch report",
             "link": "/pages/batch",
             "concept": "vials"
@@ -516,7 +514,7 @@
           "type": "question",
           "settings": {
             "question": "Where do the ingredients come from?",
-            "answer": "<p>We have not confirmed the origin of any product yet, and each product page says so. Origin tells you where an ingredient was grown. It does not prove that a product is more nutritious or safer.</p>"
+            "answer": "<p>Origin details will be published once supplier documents are verified. Origin tells you where an ingredient was grown. It does not prove that a product is more nutritious or safer.</p>"
           }
         },
         "question_3": {

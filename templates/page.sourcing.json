@@ -4,7 +4,7 @@
       "type": "sl-page-intro",
       "settings": {
         "heading": "Our sourcing",
-        "text": "<p>We publish where an ingredient comes from only when we can show the document behind it. We have not confirmed the origin of any product yet.</p>",
+        "text": "<p>We publish where an ingredient comes from only when we can show the document behind it.</p>",
         "color_scheme": "scheme-2",
         "concept": "stages",
         "alt": "Four bowls in a row: fresh leaves, dried leaves, crushed leaves and fine powder"
@@ -119,7 +119,7 @@
       "type": "sl-pending",
       "settings": {
         "heading": "What we can show today",
-        "text": "<p>Origin and batch report for each product. Both stay marked until the documents have been checked.</p>",
+        "text": "<p>Origin details will be published once supplier documents are verified. Batch reports are published as each batch is released.</p>",
         "origin": true,
         "color_scheme": "scheme-2"
       }

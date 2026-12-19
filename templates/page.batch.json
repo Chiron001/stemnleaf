@@ -13,7 +13,7 @@
       "type": "sl-pending",
       "settings": {
         "heading": "Where each report stands",
-        "text": "<p>No batch has a report yet. A link appears here as soon as a product has one.</p>",
+        "text": "<p>Batch reports are published as each batch is released. A link appears here as soon as a product has one.</p>",
         "color_scheme": "scheme-1"
       }
     },

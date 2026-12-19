@@ -15,26 +15,26 @@
       <div class="sl-row">
         <h3>Customer care</h3>
         <div class="sl-row__body">
-          <p>Phone: {% render 'sl-fact', value: settings.sl_care_phone, name: 'customer care phone' %}</p>
-          <p>Email: {% render 'sl-fact', value: settings.sl_care_email, name: 'customer care email' %}</p>
-          <p>Hours: {% render 'sl-fact', value: settings.sl_care_hours, name: 'customer care hours' %}</p>
+          <p>Phone: {% render 'sl-fact', value: settings.sl_care_phone, legal: true, name: 'customer care phone' %}</p>
+          <p>Email: {% render 'sl-fact', value: settings.sl_care_email, legal: true, name: 'customer care email' %}</p>
+          <p>Hours: {% render 'sl-fact', value: settings.sl_care_hours, legal: true, name: 'customer care hours' %}</p>
         </div>
       </div>
       <div class="sl-row">
         <h3>Grievance officer</h3>
         <div class="sl-row__body">
-          <p>Name: {% render 'sl-fact', value: settings.sl_grievance_name, name: 'grievance officer name' %}</p>
-          <p>Contact: {% render 'sl-fact', value: settings.sl_grievance_contact, name: 'grievance officer contact' %}</p>
+          <p>Name: {% render 'sl-fact', value: settings.sl_grievance_name, legal: true, name: 'grievance officer name' %}</p>
+          <p>Contact: {% render 'sl-fact', value: settings.sl_grievance_contact, legal: true, name: 'grievance officer contact' %}</p>
         </div>
       </div>
       <div class="sl-row">
         <h3>Business and food licence details</h3>
         <div class="sl-row__body">
-          <p>Business: {% render 'sl-fact', value: settings.sl_legal_entity, name: 'registered business name' %}</p>
-          <p>FSSAI licence: {% render 'sl-fact', value: settings.sl_fssai, name: 'FSSAI licence number' %}</p>
-          <p>Manufacturer: {% render 'sl-fact', value: settings.sl_manufacturer, name: 'manufacturer name and address' %}</p>
-          <p>Importer: {% render 'sl-fact', value: settings.sl_importer, name: 'importer name and address' %}</p>
-          <p>Packer: {% render 'sl-fact', value: settings.sl_packer, name: 'packer name and address' %}</p>
+          <p>Business: {% render 'sl-fact', value: settings.sl_legal_entity, legal: true, name: 'registered business name' %}</p>
+          <p>FSSAI licence: {% render 'sl-fact', value: settings.sl_fssai, legal: true, name: 'FSSAI licence number' %}</p>
+          <p>Manufacturer: {% render 'sl-fact', value: settings.sl_manufacturer, legal: true, name: 'manufacturer name and address' %}</p>
+          <p>Importer: {% render 'sl-fact', value: settings.sl_importer, legal: true, name: 'importer name and address' %}</p>
+          <p>Packer: {% render 'sl-fact', value: settings.sl_packer, legal: true, name: 'packer name and address' %}</p>
         </div>
       </div>
     </div>

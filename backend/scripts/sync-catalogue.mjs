@@ -1,5 +1,5 @@
 // Sends the products, collections, pages, guides and menus to the store. Shows the plan; add --apply to make the changes.
-// New products are drafts and new guides are hidden. This script never changes a product's status and never deletes anything.
+// New products are drafts and new guides are hidden. This script never changes a product's status, never shows a hidden guide and never deletes anything.
 import { gql, mutate } from './shopify.mjs';
 import { products, read } from './catalogue.mjs';
 const apply = process.argv.includes('--apply');
@@ -54,11 +54,12 @@ if (!blog) {
   blog = { id: r?.blog.id, articles: { nodes: [] } };
 }
 ids.blog[content.blog.handle] = blog.id;
-const review = '<p><strong>Draft. Reviewed by: {{PLACEHOLDER: qualified reviewer}} on {{PLACEHOLDER: date}}.</strong></p>';
-const guides = [...content.guides, ...explainers.map((e) => ({ handle: e.handle, title: e.title, summary: e.summary, body: review + e.sections.map(([h, t]) => `<h2>${h}</h2><p>${t}</p>`).join('') }))];
+const byline = `<p><strong>${read('catalogue/shared.json').guide_byline.replace('&', '&amp;')}</strong></p>`;
+const guides = [...content.guides.map((g) => ({ ...g, body: byline + g.body })), ...explainers.map((e) => ({ handle: e.handle, title: e.title, summary: e.summary, body: byline + e.sections.map(([h, t]) => `<h2>${h}</h2><p>${t}</p>`).join('') }))];
 for (const g of guides) {
-  if (blog.articles.nodes.some((a) => a.handle === g.handle)) continue;
-  run(`create guide ${g.handle}, hidden until it is reviewed`, { a: { blogId: blog.id, ...g, author: { name: 'STEM & LEAF' }, isPublished: false } }, 'articleCreate', '$a:ArticleCreateInput!', 'article{id}', 'article:$a');
+  const there = blog.articles.nodes.find((a) => a.handle === g.handle);
+  if (there) run(`update the words of guide ${g.handle}`, { id: there.id, a: { title: g.title, summary: g.summary, body: g.body } }, 'articleUpdate', '$id:ID!,$a:ArticleUpdateInput!', 'article{id}', 'id:$id,article:$a');
+  else run(`create guide ${g.handle}, hidden until it is reviewed`, { a: { blogId: blog.id, ...g, author: { name: 'STEM & LEAF' }, isPublished: false } }, 'articleCreate', '$a:ArticleCreateInput!', 'article{id}', 'article:$a');
 }
 for (const m of content.menus) {
   const items = m.items.map(([title, to]) => {
