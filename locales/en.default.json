@@ -535,7 +535,8 @@
   "stem_leaf": {
     "general": {
       "sample_product": "Sample product, not for sale",
-      "error": "Something went wrong on our side. Please try again."
+      "error": "Something went wrong on our side. Please try again.",
+      "guides_soon": "Our first guides are with a reviewer. We will publish them here once a qualified nutrition professional has checked them."
     },
     "product": {
       "per_serving": "per serving",

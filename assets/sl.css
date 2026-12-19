@@ -24,6 +24,15 @@ p, li, dd { text-wrap: pretty; }
 .color-scheme-3 :focus-visible { outline-color: #e3b368; }
 .header__menu-item { font-size: 1.5rem; padding: 1.2rem 1rem; }
 .header { --sl-mark: 2.4rem; }
+@media screen and (max-width: 749px) {
+  .header { --sl-mark: 2.1rem; grid-template-columns: auto minmax(0, 1fr) auto; }
+  .header__heading-link { padding-inline: 0.4rem; margin-left: 0; }
+  .header__icons { padding-right: 0; }
+}
+@media screen and (max-width: 359px) {
+  .header { --sl-mark: 1.8rem; }
+  .header__icon--account { display: none !important; }
+}
 
 /* ---------- Shared ---------- */
 .sl-section { padding-block: clamp(4.8rem, 7vw, 9.6rem); }
@@ -44,6 +53,7 @@ p, li, dd { text-wrap: pretty; }
 .sl-small { font-size: 1.4rem; color: rgba(var(--color-foreground), 0.82); }
 .sl-num { font-variant-numeric: tabular-nums lining-nums; }
 .sl-code { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; font-size: 0.94em; letter-spacing: 0.02em; overflow-wrap: anywhere; }
+.sl-report .h2 .sl-code { display: inline-block; white-space: nowrap; }
 .sl-ph { background: #fff0c9; color: #4a2c05; padding: 0.1em 0.4em; border-radius: 0.2rem; font-family: ui-monospace, Consolas, monospace; font-size: 0.86em; overflow-wrap: anywhere; box-decoration-break: clone; }
 .sl-sample { display: inline-block; background: #fff0c9; color: #4a2c05; font-size: 1.3rem; font-weight: 600; padding: 0.3rem 0.9rem; border-radius: 0.2rem; line-height: 1.4; }
 .sl-note { border-left: 0.3rem solid var(--sl-accent); padding: 0.4rem 0 0.4rem 1.6rem; }
@@ -93,6 +103,7 @@ a.sl-leaf:hover { background: var(--sl-paper); }
 .sl-row:has(.sl-row__title a):hover .sl-row__title { text-decoration: underline; text-decoration-color: var(--sl-leaf); text-decoration-thickness: 0.3rem; text-underline-offset: 0.2em; }
 .sl-row__body > * { margin: 0 0 1rem; }
 .sl-row__body > :last-child { margin: 0; }
+.sl-prose a:not(.button):not(.sl-link), .sl-row__body a:not(.button):not(.sl-link), .sl-lede a { color: inherit; text-underline-offset: 0.3em; }
 
 /* ---------- Columns ---------- */
 .sl-cols { display: grid; gap: 3.2rem var(--sl-gap); }
@@ -134,7 +145,7 @@ a.sl-leaf:hover { background: var(--sl-paper); }
 .sl-qr svg, .sl-qr img, .sl-qr canvas { width: 100%; height: 100%; display: block; }
 @media (max-width: 749px) {
   .sl-table--stack thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-  .sl-table--stack, .sl-table--stack tbody, .sl-table--stack tr, .sl-table--stack th, .sl-table--stack td { display: block; }
+  .sl-table--stack, .sl-table--stack caption, .sl-table--stack tbody, .sl-table--stack tr, .sl-table--stack th, .sl-table--stack td { display: block; }
   .sl-table--stack tr { border-bottom: 0.1rem solid var(--sl-rule); padding-block: 1.2rem; }
   .sl-table--stack th, .sl-table--stack td { border: 0; padding: 0.3rem 0; }
   .sl-table--stack td[data-label]::before { content: attr(data-label) ": "; color: rgba(var(--color-foreground), 0.82); font-weight: 400; }
@@ -176,6 +187,12 @@ a.sl-leaf:hover { background: var(--sl-paper); }
 .sl-pack { position: absolute; inset: 0; display: grid; place-items: center; padding: 10%; }
 .sl-pack svg { height: 100%; width: auto; max-width: 100%; }
 .sl-pack__cap { position: absolute; left: 1.2rem; bottom: 1rem; font-size: 1.2rem; color: #33443a; }
+/* Dawn hides the name on cards without a photo. Ours show pack art there, so the name must stay. */
+.card-wrapper .card--standard.card--text:not(.card--horizontal) > .card__content .card__heading:not(.card__heading--placeholder) { display: block; }
+@media screen and (max-width: 749px) { .product__media-wrapper .sl-pack-frame { margin-bottom: 2.4rem; } }
+.card .sl-pack { padding: 8% 8% 3.6rem; }
+.card .sl-pack__cap { left: 0.8rem; bottom: 0.8rem; font-size: 1.1rem; }
+.sl-cardfacts .sl-sample { line-height: 1.3; }
 .sl-pack-frame { position: relative; aspect-ratio: 1; background: #e9efdc; border-radius: 0.4rem; }
 .card--standard.card--text .card__inner > .card__content:has(.sl-pack) { padding: 0; }
 .sl-buyfacts { display: grid; gap: 0; margin: 0; border-top: 0.1rem solid var(--sl-rule); }

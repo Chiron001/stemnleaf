@@ -21,8 +21,10 @@
     {%- if sl_cost != blank -%}
       <p>
         <strong>{{ sl_cost }}</strong> {{ 'stem_leaf.product.per_serving' | t }}
-        {%- if sl.serving_size.value != blank %} ({{ sl.serving_size.value | escape }}){% endif -%}
       </p>
+      {%- if sl.serving_size.value != blank -%}
+        <p>{{ 'stem_leaf.product.serving_size' | t }}: {{ sl.serving_size.value | escape }}</p>
+      {%- endif -%}
     {%- endif -%}
     {%- if sl.is_sample.value -%}
       <p><span class="sl-sample">{{ 'stem_leaf.general.sample_product' | t }}</span></p>

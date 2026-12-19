@@ -13,6 +13,8 @@
             <p>{{ article.excerpt_or_content | strip_html | truncatewords: 28 }}</p>
           </li>
         {%- endfor -%}
+      {%- elsif section.blocks.size == 0 -%}
+        <li>{{ 'stem_leaf.general.guides_soon' | t }}</li>
       {%- else -%}
         {%- for block in section.blocks -%}
           <li class="sl-col" {{ block.shopify_attributes }}>
