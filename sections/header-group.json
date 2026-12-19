@@ -18,8 +18,6 @@
           "type": "announcement",
           "settings": {
             "text": "Delivery charges are shown at checkout for your PIN code",
-            "text_alignment": "center",
-            "color_scheme": "scheme-2",
             "link": ""
           }
         }
