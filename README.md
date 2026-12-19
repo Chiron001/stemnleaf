@@ -26,6 +26,12 @@ Open http://localhost:4599. Refresh the page after a change. It renders the real
 - Add `?drafts` to an address to see it as shoppers would see it today, while the products and guides are still drafts.
 - Add `?customer` to the account page to see it signed in.
 
+## Change the navbar
+
+The navbar is in the theme, not in the Shopify menus, so a change only affects the theme you are editing. In the theme editor, open Header. Each "Menu" block is one word in the navbar. The "Picture row" and "Plain link" blocks below it go in its panel. To use a Shopify menu instead, change the desktop menu type to dropdown, mega menu or drawer.
+
+The same settings are in `sections/header-group.json`.
+
 ## Change a product
 
 1. Edit `backend/catalogue/products.json`. Text that every product shares is in `shared.json`.

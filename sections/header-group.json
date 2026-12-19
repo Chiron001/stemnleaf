@@ -30,12 +30,148 @@
     },
     "header": {
       "type": "header",
+      "blocks": {
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "title": "Shop",
+            "products": true,
+            "link_label": "Shop all products",
+            "link": "/collections/all"
+          }
+        },
+        "shop_teas": {
+          "type": "link",
+          "settings": {
+            "title": "Teas",
+            "link": "/collections/teas"
+          }
+        },
+        "shop_powders": {
+          "type": "link",
+          "settings": {
+            "title": "Powders",
+            "link": "/collections/daily-powders"
+          }
+        },
+        "quality": {
+          "type": "menu",
+          "settings": {
+            "title": "Quality",
+            "products": false,
+            "links_label": "Reference"
+          }
+        },
+        "quality_testing": {
+          "type": "row",
+          "settings": {
+            "title": "Quality and testing",
+            "text": "What we check, and what a report cannot tell you.",
+            "link": "/pages/quality-and-testing",
+            "concept": "vials"
+          }
+        },
+        "quality_sourcing": {
+          "type": "row",
+          "settings": {
+            "title": "Our sourcing",
+            "text": "How we trace an ingredient, step by step.",
+            "link": "/pages/our-sourcing",
+            "concept": "stages"
+          }
+        },
+        "quality_batch": {
+          "type": "row",
+          "settings": {
+            "title": "Batch reports",
+            "text": "Look up the code on your pack.",
+            "link": "/pages/batch",
+            "concept": "scan"
+          }
+        },
+        "quality_about": {
+          "type": "row",
+          "settings": {
+            "title": "About us",
+            "text": "How we work, and how to reach us.",
+            "link": "/pages/about",
+            "concept": "shelf"
+          }
+        },
+        "quality_policies": {
+          "type": "link",
+          "settings": {
+            "title": "Policies",
+            "link": "/pages/policies"
+          }
+        },
+        "quality_types": {
+          "type": "link",
+          "settings": {
+            "title": "How we group products",
+            "link": "/pages/shop-by-type"
+          }
+        },
+        "quality_contact": {
+          "type": "link",
+          "settings": {
+            "title": "Contact",
+            "link": "/pages/contact"
+          }
+        },
+        "learn": {
+          "type": "menu",
+          "settings": {
+            "title": "Learn",
+            "products": false,
+            "blog": "learn",
+            "blog_label": "Guides",
+            "link_label": "All guides",
+            "link": "/blogs/learn"
+          }
+        },
+        "learn_assessment": {
+          "type": "row",
+          "settings": {
+            "title": "Free assessment",
+            "text": "About three minutes. It can end with no product.",
+            "link": "/pages/assessment",
+            "concept": "desk"
+          }
+        },
+        "learn_report": {
+          "type": "row",
+          "settings": {
+            "title": "How to read a batch report",
+            "text": "What the words and numbers mean.",
+            "link": "/pages/batch#reading",
+            "concept": "leaf"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "shop_teas",
+        "shop_powders",
+        "quality",
+        "quality_testing",
+        "quality_sourcing",
+        "quality_batch",
+        "quality_about",
+        "quality_policies",
+        "quality_types",
+        "quality_contact",
+        "learn",
+        "learn_assessment",
+        "learn_report"
+      ],
       "settings": {
         "color_scheme": "scheme-1",
         "menu_color_scheme": "scheme-1",
         "logo_position": "middle-left",
         "menu": "stem-leaf-main",
-        "menu_type_desktop": "dropdown",
+        "menu_type_desktop": "panels",
+        "account_link": "/pages/my-account",
         "sticky_header_type": "on-scroll-up",
         "show_line_separator": true,
         "enable_country_selector": false,

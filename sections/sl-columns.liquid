@@ -1,4 +1,4 @@
-<div class="color-{{ section.settings.color_scheme }} gradient">
+<div class="color-{{ section.settings.color_scheme }} gradient"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
   <div class="page-width sl-section">
     {%- if section.settings.heading != blank or section.settings.text != blank -%}
       <div class="sl-head" data-sl-reveal>
@@ -29,6 +29,7 @@
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "select", "id": "columns", "label": "Columns on desktop", "default": "4", "options": [ { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ] },
     { "type": "checkbox", "id": "ordered", "label": "These are steps in order", "default": false },
+    { "type": "text", "id": "anchor", "label": "Anchor", "info": "A short word. Links that end with # and this word go straight to this section." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "blocks": [

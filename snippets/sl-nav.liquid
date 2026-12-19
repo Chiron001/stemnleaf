@@ -1,0 +1,160 @@
+{% doc %}
+  The navbar with picture panels. On a computer each menu opens a panel under the logo. On a phone the bar turns into tabs with one panel below it.
+
+  The panels come from the header section's blocks. A "Menu" block starts a panel. The "Picture row" and "Plain link" blocks after it belong to that panel.
+
+  @param {string} [apps] - Ready-made HTML of any app blocks in the header.
+
+  @example
+  {% render 'sl-nav', apps: sl_apps %}
+{% enddoc %}
+{%- capture sl_data -%}{% render 'sl-range-data' %}{%- endcapture -%}
+{%- assign sl_range = sl_data | strip | split: '~' -%}
+<sl-nav class="sl-nav page-width">
+  <a class="sl-nav__logo" href="{{ routes.root_url }}">
+    <span class="sl-nav__word">
+      {%- if settings.logo != blank -%}
+        {%- assign sl_logo_alt = settings.logo.alt | default: shop.name -%}
+        {%- assign sl_logo_height = settings.logo_width | divided_by: settings.logo.aspect_ratio | round -%}
+        {%- capture sl_logo_widths -%}{{ settings.logo_width }}, {{ settings.logo_width | times: 2 }}{%- endcapture -%}
+        {%- capture sl_logo_sizes -%}{{ settings.logo_width }}px{%- endcapture -%}
+        {{ settings.logo | image_url: width: 600 | image_tag: width: settings.logo_width, height: sl_logo_height, widths: sl_logo_widths, sizes: sl_logo_sizes, alt: sl_logo_alt, preload: true }}
+      {%- else -%}
+        {% render 'sl-wordmark' %}
+      {%- endif -%}
+    </span>
+    <span class="sl-nav__leaf" aria-hidden="true"></span>
+  </a>
+
+  <nav class="sl-nav__main" id="SlNavMain" aria-label="{{ 'stem_leaf.nav.label' | t }}">
+    <ul class="sl-nav__tabs" role="list">
+      {%- for menu in section.blocks -%}
+        {%- if menu.type != 'menu' -%}{%- continue -%}{%- endif -%}
+        {%- liquid
+          assign sl_at = forloop.index
+          assign sl_inside = false
+          assign sl_guides = menu.settings.blog.articles
+          assign sl_guide_count = sl_guides.size | default: 0
+        -%}
+
+        {%- comment -%} Products, then the rows and links that follow this menu block {%- endcomment -%}
+        {%- capture sl_rows -%}
+          {%- if menu.settings.products -%}
+            {%- assign sl_group = menu.settings.collection | default: collections.all -%}
+            {%- if sl_group.products.size > 0 -%}
+              {%- for product in sl_group.products limit: 8 -%}
+                {%- liquid
+                  assign sl_above = product.price | money_without_trailing_zeros
+                  assign sl_net = product.metafields.stem_leaf.net_quantity.value | escape
+                  if sl_net != blank
+                    assign sl_above = sl_above | append: ', ' | append: sl_net
+                  endif
+                  assign sl_pic = 'cut-powder'
+                  for line in sl_range
+                    assign f = line | strip | split: '|'
+                    if f[0] == product.handle
+                      assign sl_pic = f[5]
+                    endif
+                  endfor
+                -%}
+                <li>{% render 'sl-nav-row', title: product.title, link: product.url, above: sl_above, image: product.featured_media, concept: sl_pic %}</li>
+              {%- endfor -%}
+            {%- else -%}
+              {%- comment -%} Nothing on sale yet. A draft has no page, so each row goes to its card on the shop page. {%- endcomment -%}
+              {%- for line in sl_range -%}
+                {%- assign f = line | strip | split: '|' -%}
+                {%- if f.size < 8 -%}{%- continue -%}{%- endif -%}
+                {%- capture sl_above -%}{{ f[2] | times: 1 | money_without_trailing_zeros }}, {{ f[4] | escape }}{%- endcapture -%}
+                {%- capture sl_to -%}{{ routes.all_products_collection_url }}#sl-{{ f[0] }}{%- endcapture -%}
+                <li>{% render 'sl-nav-row', title: f[1], link: sl_to, above: sl_above, concept: f[5] %}</li>
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endif -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'menu' -%}
+              {%- assign sl_inside = false -%}
+              {%- if forloop.index == sl_at -%}{%- assign sl_inside = true -%}{%- endif -%}
+            {%- elsif sl_inside and block.type == 'row' -%}
+              <li {{ block.shopify_attributes }}>{% render 'sl-nav-row', title: block.settings.title, link: block.settings.link, below: block.settings.text, image: block.settings.image, concept: block.settings.concept %}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- capture sl_links -%}
+          {%- assign sl_inside = false -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'menu' -%}
+              {%- assign sl_inside = false -%}
+              {%- if forloop.index == sl_at -%}{%- assign sl_inside = true -%}{%- endif -%}
+            {%- elsif sl_inside and block.type == 'link' -%}
+              <li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}"{% if block.settings.link == request.path %} aria-current="page"{% endif %}>{{ block.settings.title | escape }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+
+        <li class="sl-nav__item" {{ menu.shopify_attributes }}>
+          {%- if sl_rows == blank and sl_links == blank and sl_guide_count == 0 -%}
+            <a class="sl-nav__tab" href="{{ menu.settings.link }}">{{ menu.settings.title | escape }}</a>
+          {%- else -%}
+            <button type="button" class="sl-nav__tab" aria-expanded="false" aria-controls="SlNav-{{ menu.id }}">{{ menu.settings.title | escape }}</button>
+            <div class="sl-nav__panel" id="SlNav-{{ menu.id }}" hidden>
+              <div class="sl-nav__scroll">
+                {%- if sl_rows != blank -%}
+                  <ul class="sl-nav__rows" role="list">{{ sl_rows }}</ul>
+                {%- endif -%}
+                {%- if sl_guide_count > 0 -%}
+                  <p class="sl-nav__label">{{ menu.settings.blog_label | escape }}</p>
+                  <ul class="sl-nav__rows" role="list">
+                    {%- for article in sl_guides limit: 3 -%}
+                      {%- liquid
+                        assign sl_minutes = article.content | strip_html | split: ' ' | size | divided_by: 200 | floor | plus: 1
+                        assign sl_read = 'stem_leaf.nav.minutes' | t: count: sl_minutes
+                        assign sl_pic = 'spoon'
+                        for line in sl_range
+                          assign f = line | strip | split: '|'
+                          assign sl_name = f[5] | remove_first: 'ing-'
+                          if sl_name != blank and article.handle contains sl_name
+                            assign sl_pic = f[5]
+                          endif
+                        endfor
+                      -%}
+                      <li>{% render 'sl-nav-row', title: article.title, link: article.url, below: sl_read, image: article.image, concept: sl_pic %}</li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+                {%- if sl_links != blank and menu.settings.links_label != blank -%}
+                  <p class="sl-nav__label">{{ menu.settings.links_label | escape }}</p>
+                  <ul class="sl-nav__links" role="list">{{ sl_links }}</ul>
+                  {%- assign sl_links = '' -%}
+                {%- endif -%}
+                {%- if sl_links != blank or menu.settings.link_label != blank -%}
+                  <div class="sl-nav__foot">
+                    {%- if sl_links != blank -%}<ul class="sl-nav__side-links" role="list">{{ sl_links }}</ul>{%- endif -%}
+                    {%- if menu.settings.link_label != blank -%}
+                      <a class="sl-nav__all" href="{{ menu.settings.link }}">{{ menu.settings.link_label | escape }}{% render 'sl-icon', name: 'arrow' %}</a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+
+  <div class="sl-nav__side">
+    {% render 'header-search', input_id: 'Search-In-Modal' %}
+    {{ apps }}
+    {%- if shop.customer_accounts_enabled and section.settings.account_link != blank -%}
+      <a class="sl-nav__tab sl-nav__account" href="{{ section.settings.account_link }}">
+        {%- if customer -%}{{ 'stem_leaf.nav.account' | t }}{%- else -%}{{ 'stem_leaf.account.sign_in' | t }}{%- endif -%}
+      </a>
+    {%- endif -%}
+    <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+      {%- render 'sl-cart-pill' -%}
+    </a>
+    <button type="button" class="sl-nav__toggle" data-nav-toggle aria-expanded="false" aria-controls="SlNavMain" aria-label="{{ 'sections.header.menu' | t }}" data-close="{{ 'accessibility.close' | t }}">
+      <span></span><span></span>
+    </button>
+  </div>
+</sl-nav>

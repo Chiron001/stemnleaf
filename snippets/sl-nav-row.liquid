@@ -1,0 +1,27 @@
+{% doc %}
+  One line with a small picture in a navbar panel.
+
+  @param {string} title - The name of the page or product.
+  @param {string} link - Where the line goes.
+  @param {string} [above] - Small text above the name, such as the price and pack size.
+  @param {string} [below] - Small text below the name.
+  @param {image} [image] - A photo. Wins over the concept image.
+  @param {string} [concept] - Concept image name, used when there is no photo.
+
+  @example
+  {% render 'sl-nav-row', title: 'Our sourcing', link: '/pages/our-sourcing', below: 'What we record.', concept: 'stages' %}
+{% enddoc %}
+<a class="sl-nav__row" href="{{ link }}"{% if link == request.path %} aria-current="page"{% endif %}>
+  <span class="sl-nav__pic" aria-hidden="true">
+    {%- if image != blank -%}
+      {{ image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '100, 200', sizes: '60px', alt: '' }}
+    {%- elsif concept != blank and concept != 'none' -%}
+      <img src="{{ 'sl-img-' | append: concept | append: '-400.webp' | asset_url }}" width="60" height="60" alt="" loading="lazy" decoding="async">
+    {%- endif -%}
+  </span>
+  <span class="sl-nav__text">
+    {%- if above != blank -%}<small class="sl-num">{{ above }}</small>{%- endif -%}
+    <strong>{{ title | escape }}</strong>
+    {%- if below != blank -%}<small>{{ below | escape }}</small>{%- endif -%}
+  </span>
+</a>

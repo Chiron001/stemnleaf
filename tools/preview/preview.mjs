@@ -17,7 +17,8 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const F = (n, f) => eng.registerFilter(n, f);
 F('t', (k, ...a) => { const n = named(a); let v = get(loc, k); if (v && typeof v === 'object') v = n.count == 1 ? v.one : v.other; if (v == null) { missing.add('text ' + k); return k; } return v.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, x) => n[x] ?? ''); });
 const money = (c) => '₹' + (Number(c) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-for (const m of ['money', 'money_with_currency', 'money_without_trailing_zeros', 'money_without_currency']) F(m, money);
+for (const m of ['money', 'money_with_currency', 'money_without_currency']) F(m, money);
+F('money_without_trailing_zeros', (c) => money(c).replace(/\.00$/, ''));
 F('asset_url', (f) => `/assets/${f}`); F('shopify_asset_url', (f) => `/vendor/${path.basename(f)}`); F('stylesheet_tag', (u) => `<link rel="stylesheet" href="${u}">`); F('script_tag', (u) => `<script src="${u}"></script>`);
 F('inline_asset_content', (f) => { try { return rd('assets/' + f); } catch { missing.add('asset ' + f); return ''; } });
 F('image_url', () => ''); F('image_tag', () => ''); F('placeholder_svg_tag', (n, c) => `<svg class="${c || ''}" viewBox="0 0 10 10"></svg>`); F('font_modify', (f) => f); F('font_face', () => ''); F('font_url', () => ''); F('preload_tag', () => '');

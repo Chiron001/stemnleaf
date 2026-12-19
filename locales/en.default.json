@@ -543,6 +543,14 @@
       "cart": "Cart",
       "assessment": "Take the free assessment"
     },
+    "nav": {
+      "label": "Main",
+      "account": "Account",
+      "minutes": {
+        "one": "{{ count }} minute read",
+        "other": "{{ count }} minutes read"
+      }
+    },
     "product": {
       "per_serving": "per serving",
       "format": "Format",

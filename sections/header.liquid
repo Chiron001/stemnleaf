@@ -12,6 +12,10 @@
   <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- endif -%}
 
+{%- if section.settings.menu_type_desktop == 'panels' -%}
+  <script src="{{ 'sl-nav.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
 {%- if section.settings.menu_type_desktop == 'mega' -%}
   <link rel="stylesheet" href="{{ 'component-mega-menu.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- endif -%}
@@ -105,6 +109,11 @@
     padding: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px 3rem {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px 3rem;
   }
 
+  .sl-nav {
+    padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+  }
+
   .section-header {
     position: sticky; /* This is for fixing a Safari z-index issue. PR #2147 */
     margin-bottom: {{ section.settings.margin_bottom | times: 0.75 | round: 0 }}px;
@@ -117,7 +126,8 @@
   }
 
   @media screen and (min-width: 990px) {
-    .header {
+    .header,
+    .sl-nav {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
@@ -164,6 +174,16 @@
       assign language_selector = true
     endif
   -%}
+  {%- if section.settings.menu_type_desktop == 'panels' -%}
+  {%- capture sl_apps -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  <header>
+    {% render 'sl-nav', apps: sl_apps %}
+  </header>
+  {%- else -%}
   <header class="header header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
     {%- liquid
       assign render_search_left = false
@@ -304,6 +324,7 @@
       </a>
     </div>
   </header>
+  {%- endif -%}
 </{{ header_tag }}>
 
 {%- if settings.cart_type == 'notification' -%}
@@ -423,6 +444,7 @@
     closeMenuDisclosure() {
       this.disclosures = this.disclosures || this.header.querySelectorAll('header-menu');
       this.disclosures.forEach((disclosure) => disclosure.close());
+      this.header.querySelector('sl-nav')?.close?.();
     }
 
     closeSearchModal() {
@@ -493,7 +515,7 @@
 {
   "name": "t:sections.header.name",
   "class": "section-header",
-  "max_blocks": 3,
+  "max_blocks": 40,
   "settings": [
     {
       "type": "select",
@@ -547,6 +569,10 @@
       "id": "menu_type_desktop",
       "options": [
         {
+          "value": "panels",
+          "label": "Picture panels"
+        },
+        {
           "value": "dropdown",
           "label": "t:sections.header.settings.menu_type_desktop.options__1.label"
         },
@@ -560,7 +586,14 @@
         }
       ],
       "default": "dropdown",
-      "label": "t:sections.header.settings.menu_type_desktop.label"
+      "label": "t:sections.header.settings.menu_type_desktop.label",
+      "info": "Picture panels use the Menu blocks of this section. The other styles use the menu chosen above."
+    },
+    {
+      "type": "url",
+      "id": "account_link",
+      "label": "Sign in link",
+      "info": "Used by the picture panels style. Leave empty to hide it."
     },
     {
       "type": "select",
@@ -672,6 +705,57 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        { "type": "paragraph", "content": "One word in the navbar. The picture rows and plain links below it, up to the next menu, go in its panel." },
+        { "type": "text", "id": "title", "label": "Name", "default": "Shop" },
+        { "type": "checkbox", "id": "products", "label": "List products with picture and price", "default": false },
+        { "type": "collection", "id": "collection", "label": "Products to list", "info": "Leave empty for all products. Up to 8 are shown." },
+        { "type": "blog", "id": "blog", "label": "Show the three newest articles from" },
+        { "type": "text", "id": "blog_label", "label": "Heading above the articles", "default": "Guides" },
+        { "type": "text", "id": "links_label", "label": "Heading above the plain links", "info": "Leave empty to put the plain links in the last line of the panel." },
+        { "type": "text", "id": "link_label", "label": "Last link of the panel" },
+        { "type": "url", "id": "link", "label": "Where the last link goes", "info": "If the panel is empty, the word in the navbar goes here." }
+      ]
+    },
+    {
+      "type": "row",
+      "name": "Picture row",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Name", "default": "About" },
+        { "type": "text", "id": "text", "label": "Text", "info": "Plain facts only. No health promises." },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "leaf", "options": [
+          { "value": "vials", "label": "Glass vials" },
+          { "value": "stages", "label": "Three bowls: leaf to powder" },
+          { "value": "scan", "label": "Phone beside a pack" },
+          { "value": "shelf", "label": "Kitchen shelf" },
+          { "value": "desk", "label": "Open notebook" },
+          { "value": "leaf", "label": "Leaves" },
+          { "value": "spoon", "label": "Spoon of powder" },
+          { "value": "breakfast", "label": "Breakfast bowl" },
+          { "value": "stir", "label": "Glass being stirred" },
+          { "value": "ing-ashwagandha", "label": "Ashwagandha powder" },
+          { "value": "ing-butterfly-pea", "label": "Butterfly pea flower tea" },
+          { "value": "ing-chamomile", "label": "Chamomile tea" },
+          { "value": "ing-milk-thistle", "label": "Milk thistle powder" },
+          { "value": "ing-moringa", "label": "Moringa powder" },
+          { "value": "ing-spirulina", "label": "Spirulina powder" },
+          { "value": "none", "label": "None" }
+        ] }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Plain link",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Name", "default": "Contact" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
     }
   ]
 }

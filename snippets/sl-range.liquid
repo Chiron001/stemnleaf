@@ -22,7 +22,7 @@
   -%}
   {%- case view -%}
     {%- when 'cards' -%}
-      <li class="grid__item">
+      <li class="grid__item" id="sl-{{ f[0] }}">
         <div class="card-wrapper product-card-wrapper sl-planned">
           <div class="card card--standard card--text" style="--ratio-percent: 100%;">
             <div class="card__inner ratio" style="--ratio-percent: 100%;">{% render 'sl-pack-art', handle: f[0] %}</div>
