@@ -1,0 +1,111 @@
+{%- assign live = settings.sl_backend_enabled -%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width sl-section">
+    {%- if customer == null -%}
+      <div class="sl-stack">
+        <h1 class="sl-display">{{ 'stem_leaf.account.signed_out_title' | t }}</h1>
+        <p class="sl-lede">{{ 'stem_leaf.account.signed_out_text' | t }}</p>
+        <a class="button" href="{{ routes.storefront_login_url | default: routes.account_login_url }}" rel="nofollow">{{ 'stem_leaf.account.sign_in' | t }}</a>
+      </div>
+    {%- else -%}
+      <sl-account data-backend="{{ live }}" data-proxy="{{ settings.sl_proxy_path | escape }}" data-root="{{ routes.root_url }}">
+        <div class="sl-head">
+          <h1 class="sl-display">{{ 'stem_leaf.account.title' | t }}</h1>
+          {%- unless live -%}
+            <p class="sl-note">{{ 'stem_leaf.account.not_ready' | t }}</p>
+          {%- endunless -%}
+          <p role="status" class="sl-status" data-status></p>
+        </div>
+        <section class="sl-panel">
+          <h2>{{ 'stem_leaf.account.orders' | t }}</h2>
+          <p>{{ 'stem_leaf.account.orders_text' | t }}</p>
+          <p><a class="button button--secondary" href="{{ routes.account_url }}">{{ 'stem_leaf.account.orders_link' | t }}</a></p>
+        </section>
+        <section class="sl-panel">
+          <h2>{{ 'stem_leaf.account.saved_products' | t }}</h2>
+          <ul class="sl-list sl-log" role="list" data-saved></ul>
+        </section>
+        {%- if live -%}
+          <section class="sl-panel">
+            <h2>{{ 'stem_leaf.account.assessment' | t }}</h2>
+            <p data-assessment></p>
+            <div class="sl-actions">
+              <a class="sl-link" href="{{ settings.sl_assessment_page }}">{{ 'stem_leaf.account.assessment_link' | t }}</a>
+              <button type="button" class="sl-textbtn" data-do="forget" hidden>{{ 'stem_leaf.account.assessment_delete' | t }}</button>
+            </div>
+          </section>
+          <section class="sl-panel">
+            <h2>{{ 'stem_leaf.account.log' | t }}</h2>
+            <p>{{ 'stem_leaf.account.log_text' | t }}</p>
+            <form class="sl-form" data-form="log">
+              <div class="sl-inline">
+                <div class="sl-field">
+                  <label for="LogProduct">{{ 'stem_leaf.account.log_product' | t }}</label>
+                  <input class="sl-input" id="LogProduct" name="product" maxlength="120" required>
+                </div>
+                <div class="sl-field">
+                  <label for="LogServings">{{ 'stem_leaf.account.log_servings' | t }}</label>
+                  <input class="sl-input" id="LogServings" name="servings" type="number" min="0.25" max="20" step="0.25" value="1" required>
+                </div>
+                <div class="sl-field">
+                  <label for="LogAt">{{ 'stem_leaf.account.log_when' | t }}</label>
+                  <input class="sl-input" id="LogAt" name="at" type="datetime-local" required>
+                </div>
+                <button class="button" type="submit">{{ 'stem_leaf.account.log_add' | t }}</button>
+              </div>
+            </form>
+            <ul class="sl-list sl-log" role="list" data-log></ul>
+          </section>
+          <section class="sl-panel">
+            <h2>{{ 'stem_leaf.account.consent' | t }}</h2>
+            <p>{{ 'stem_leaf.account.consent_text' | t }}</p>
+            <form class="sl-form" data-form="consent">
+              <div class="sl-opts">
+                <label class="sl-opt"><input type="checkbox" name="profile"><span>{{ 'stem_leaf.account.c_profile' | t }}<small>{{ 'stem_leaf.account.c_profile_help' | t }}</small></span></label>
+                <label class="sl-opt"><input type="checkbox" name="sensitive"><span>{{ 'stem_leaf.account.c_sensitive' | t }}<small>{{ 'stem_leaf.account.c_sensitive_help' | t }}</small></span></label>
+                <label class="sl-opt"><input type="checkbox" name="sharing"><span>{{ 'stem_leaf.account.c_sharing' | t }}<small>{{ 'stem_leaf.account.c_sharing_help' | t }}</small></span></label>
+                <label class="sl-opt"><input type="checkbox" name="marketing"><span>{{ 'stem_leaf.account.c_marketing' | t }}<small>{{ 'stem_leaf.account.c_marketing_help' | t }}</small></span></label>
+              </div>
+              <div><button class="button" type="submit">{{ 'stem_leaf.account.consent_save' | t }}</button></div>
+            </form>
+          </section>
+          <section class="sl-panel">
+            <h2>{{ 'stem_leaf.account.data' | t }}</h2>
+            <p>{{ 'stem_leaf.account.data_text' | t }}</p>
+            <div class="sl-actions">
+              <button type="button" class="button button--secondary" data-do="export">{{ 'stem_leaf.account.data_export' | t }}</button>
+              <button type="button" class="button button--secondary" data-do="wipe">{{ 'stem_leaf.account.data_delete' | t }}</button>
+              <button type="button" class="sl-textbtn" data-do="request">{{ 'stem_leaf.account.data_request' | t }}</button>
+            </div>
+          </section>
+        {%- endif -%}
+        <script type="application/json" data-strings>
+          {
+            "error": {{ 'stem_leaf.general.error' | t | json }},
+            "remove": {{ 'stem_leaf.account.remove' | t | json }},
+            "saved_none": {{ 'stem_leaf.account.saved_none' | t | json }},
+            "log_none": {{ 'stem_leaf.account.log_none' | t | json }},
+            "log_delete": {{ 'stem_leaf.account.log_delete' | t | json }},
+            "assessment_none": {{ 'stem_leaf.account.assessment_none' | t | json }},
+            "consent_saved": {{ 'stem_leaf.account.consent_saved' | t | json }},
+            "data_confirm": {{ 'stem_leaf.account.data_confirm' | t | json }},
+            "data_deleted": {{ 'stem_leaf.account.data_deleted' | t | json }},
+            "data_requested": {{ 'stem_leaf.account.data_requested' | t | json }}
+          }
+        </script>
+      </sl-account>
+      <script src="{{ 'sl-saved.js' | asset_url }}" defer="defer"></script>
+      <script src="{{ 'sl-account.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SL my account",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}
