@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "report": {
+      "type": "sl-batch-report",
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
+    }
+  },
+  "order": [
+    "report"
+  ]
+}

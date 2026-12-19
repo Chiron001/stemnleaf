@@ -1,0 +1,19 @@
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width sl-section">
+    {% render 'sl-report', report: metaobject, heading_tag: 'h1' %}
+    <p class="sl-noprint sl-after">
+      <a class="sl-link" href="{{ settings.sl_batch_page }}">{{ 'stem_leaf.batch.another' | t }}</a>
+    </p>
+  </div>
+</div>
+<script src="{{ 'sl-qr.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "SL batch report",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ]
+}
+{% endschema %}

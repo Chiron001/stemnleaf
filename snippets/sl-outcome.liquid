@@ -1,0 +1,16 @@
+{% doc %}
+  A pass or fail outcome with an icon and a word, so colour is never the only signal.
+
+  @param {string} outcome - `Pass` or `Fail`.
+
+  @example
+  {% render 'sl-outcome', outcome: test.outcome.value %}
+{% enddoc %}
+{%- assign sl_o = outcome | downcase -%}
+{%- if sl_o == 'pass' -%}
+  <span class="sl-outcome"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 9l4 4 8-10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>{{ 'stem_leaf.batch.pass' | t }}</span>
+{%- elsif sl_o == 'fail' -%}
+  <span class="sl-outcome sl-outcome--fail"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>{{ 'stem_leaf.batch.fail' | t }}</span>
+{%- else -%}
+  <span>{{ 'stem_leaf.batch.not_stated' | t }}</span>
+{%- endif -%}

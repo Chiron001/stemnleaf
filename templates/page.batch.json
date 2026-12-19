@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "lookup": {
+      "type": "sl-batch-lookup",
+      "settings": {
+        "heading": "Check your batch",
+        "heading_tag": "h1",
+        "text": "<p>Scan the QR code on your pack, or type in the batch code, to see what was tested and what the results mean.</p>",
+        "sample_code": "SL-HBP-2612-01",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "help": {
+      "type": "sl-columns",
+      "settings": {
+        "heading": "Reading your report",
+        "columns": "3",
+        "ordered": false,
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "title": "Result and limit",
+            "text": "<p>The result is what the lab measured. The limit is the most, or least, that the specification allows.</p>"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "title": "Pass or fail",
+            "text": "<p>A pass means the result was within the limit for that test on that batch. It says nothing about tests that are not listed.</p>"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "title": "Code not found",
+            "text": "<p>Check each letter and number. If it still does not match, do not use the product. Send customer care a photo of the code.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3"
+      ]
+    }
+  },
+  "order": [
+    "lookup",
+    "help"
+  ]
+}

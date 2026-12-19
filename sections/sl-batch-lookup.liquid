@@ -1,0 +1,79 @@
+{%- assign h = section.settings.heading_tag -%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width sl-section">
+    <sl-batch-lookup
+      data-root="{{ routes.root_url }}"
+      data-checking="{{ 'stem_leaf.batch.checking' | t | escape }}"
+      data-found="{{ 'stem_leaf.batch.found' | t: code: '[code]' | escape }}"
+      data-missing="{{ 'stem_leaf.batch.missing_text' | t: code: '[code]' | escape }}"
+      data-invalid="{{ 'stem_leaf.batch.invalid' | t | escape }}"
+    >
+      <div class="sl-head sl-noprint">
+        <{{ h }} class="sl-h2">{{ section.settings.heading }}</{{ h }}>
+        {%- if section.settings.text != blank -%}
+          <div class="sl-lede sl-prose">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+      <form class="sl-form sl-noprint" action="{{ settings.sl_batch_page }}" method="get" novalidate>
+        <div class="sl-inline">
+          <div class="sl-field">
+            <label for="Code-{{ section.id }}">{{ 'stem_leaf.batch.code_label' | t }}</label>
+            <input
+              class="sl-input sl-code"
+              id="Code-{{ section.id }}"
+              name="code"
+              type="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              maxlength="60"
+              required
+              aria-describedby="Help-{{ section.id }} Err-{{ section.id }}"
+            >
+          </div>
+          <button class="button" type="submit">{{ 'stem_leaf.batch.check' | t }}</button>
+        </div>
+        <p class="sl-error" id="Err-{{ section.id }}" data-error></p>
+        <p class="sl-small" id="Help-{{ section.id }}">
+          {{ 'stem_leaf.batch.code_help' | t }}
+          {% if section.settings.sample_code != blank %}Try <span class="sl-code">{{ section.settings.sample_code | escape }}</span>.{% endif %}
+        </p>
+      </form>
+      <noscript>
+        <p>{{ 'stem_leaf.batch.noscript' | t }}</p>
+      </noscript>
+      <p class="sl-status" role="status" data-status></p>
+      <div data-result></div>
+      <template data-tpl="missing">
+        <div class="sl-sheet sl-stack">
+          <h2 tabindex="-1" data-sl-report-heading>{{ 'stem_leaf.batch.missing_title' | t }}</h2>
+          <p data-text></p>
+          <p>{% render 'sl-fact', value: settings.sl_care_email, name: 'customer care email' %}</p>
+        </div>
+      </template>
+      <template data-tpl="error">
+        <div class="sl-sheet sl-stack">
+          <h2 tabindex="-1" data-sl-report-heading>{{ 'stem_leaf.batch.error_title' | t }}</h2>
+          <p>{{ 'stem_leaf.batch.error_text' | t }}</p>
+        </div>
+      </template>
+    </sl-batch-lookup>
+  </div>
+</div>
+<script src="{{ 'sl-qr.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'sl-batch.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "SL batch lookup",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Check your batch" },
+    { "type": "select", "id": "heading_tag", "label": "Heading level", "default": "h1", "options": [ { "value": "h1", "label": "Page title" }, { "value": "h2", "label": "Section heading" } ] },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "sample_code", "label": "Sample code to suggest", "info": "Clear this before launch." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ],
+  "presets": [ { "name": "SL batch lookup" } ]
+}
+{% endschema %}

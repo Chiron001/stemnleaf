@@ -1,0 +1,73 @@
+{% doc %}
+  One batch report: facts, tests, plain-language interpretation and limits.
+
+  @param {metaobject} report - A batch_report metaobject.
+  @param {boolean} [compact] - Hides the PDF link and shows the first tests only. Defaults to `false`.
+  @param {string} [heading_tag] - `h1`, `h2` or `h3`. Defaults to `h2`.
+
+  @example
+  {% render 'sl-report', report: metaobject %}
+{% enddoc %}
+{%- liquid
+  assign sl_tag = heading_tag | default: 'h2'
+  assign sl_code = report.batch_code.value
+  assign sl_product = report.product.value
+  assign sl_limit = 50
+  if compact
+    assign sl_limit = 4
+  endif
+-%}
+<article class="sl-sheet sl-report" data-sl-report>
+  {%- if report.is_sample.value -%}
+    <p class="sl-note"><strong>{{ 'stem_leaf.batch.sample_title' | t }}</strong> {{ 'stem_leaf.batch.sample_text' | t }}</p>
+  {%- endif -%}
+  <div class="sl-report__top">
+    <div>
+      <{{ sl_tag }} class="h2" tabindex="-1" data-sl-report-heading>{{ 'stem_leaf.batch.report_for' | t }} <span class="sl-code">{{ sl_code | escape }}</span></{{ sl_tag }}>
+      {%- if sl_product != blank -%}
+        <p style="margin:0"><a class="sl-link" href="{{ sl_product.url }}">{{ sl_product.title | escape }}</a></p>
+      {%- endif -%}
+    </div>
+    {%- capture sl_qr_url -%}{{ shop.url }}{{ settings.sl_batch_page | default: '/pages/batch' }}?code={{ sl_code | url_encode }}{%- endcapture -%}
+    <div class="sl-qr" data-sl-qr="{{ sl_qr_url | escape }}" data-sl-qr-lib="{{ 'vendor/qrcode.js' | shopify_asset_url }}" role="img" aria-label="{{ 'stem_leaf.batch.qr_label' | t: code: sl_code | escape }}"></div>
+  </div>
+  <dl class="sl-facts sl-num">
+    <div><dt>{{ 'stem_leaf.batch.packed' | t }}</dt><dd>{{ report.packed_date.value | date: '%-d %b %Y' | default: '-' }}</dd></div>
+    <div><dt>{{ 'stem_leaf.batch.expires' | t }}</dt><dd>{{ report.expiry_date.value | date: '%-d %b %Y' | default: '-' }}</dd></div>
+    <div><dt>{{ 'stem_leaf.batch.lab' | t }}</dt><dd>{{ report.lab_name.value | default: '-' | escape }}</dd></div>
+  </dl>
+  {%- assign sl_tests = report.tests.value -%}
+  {%- if sl_tests != blank -%}
+    <table class="sl-table sl-table--stack sl-num">
+      <caption>{{ 'stem_leaf.batch.what_tested' | t }}</caption>
+      <thead><tr>
+        <th scope="col">{{ 'stem_leaf.batch.parameter' | t }}</th><th scope="col">{{ 'stem_leaf.batch.method' | t }}</th>
+        <th scope="col">{{ 'stem_leaf.batch.result' | t }}</th><th scope="col">{{ 'stem_leaf.batch.limit' | t }}</th><th scope="col">{{ 'stem_leaf.batch.outcome' | t }}</th>
+      </tr></thead>
+      <tbody>
+        {%- for test in sl_tests limit: sl_limit -%}
+          <tr>
+            <th scope="row">{{ test.parameter.value | escape }}</th>
+            <td data-label="{{ 'stem_leaf.batch.method' | t }}">{{ test.method.value | escape }}</td>
+            <td data-label="{{ 'stem_leaf.batch.result' | t }}">{{ test.result.value | escape }}</td>
+            <td data-label="{{ 'stem_leaf.batch.limit' | t }}">{{ test.limit.value | escape }}</td>
+            <td data-label="{{ 'stem_leaf.batch.outcome' | t }}">{% render 'sl-outcome', outcome: test.outcome.value %}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  {%- else -%}
+    <p>{{ 'stem_leaf.batch.no_tests' | t }}</p>
+  {%- endif -%}
+  {%- if report.interpretation.value != blank -%}
+    <div class="sl-prose"><h3 class="h4">{{ 'stem_leaf.batch.meaning' | t }}</h3><p>{{ report.interpretation.value | escape | newline_to_br }}</p></div>
+  {%- endif -%}
+  <div class="sl-prose"><h3 class="h4">{{ 'stem_leaf.batch.limits' | t }}</h3>{%- if report.limitations_note.value != blank -%}<p>{{ report.limitations_note.value | escape | newline_to_br }}</p>{%- else -%}<p>{{ 'stem_leaf.batch.limits_default' | t }}</p>{%- endif -%}</div>
+  {%- unless compact -%}
+    {%- if report.report_pdf.value != blank -%}
+      <p><a class="button button--secondary" href="{{ report.report_pdf.value.url }}">{{ 'stem_leaf.batch.open_pdf' | t }}</a></p>
+    {%- else -%}
+      <p>{{ 'stem_leaf.batch.no_pdf' | t }}</p>
+    {%- endif -%}
+  {%- endunless -%}
+</article>
