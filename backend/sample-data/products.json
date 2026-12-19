@@ -1,0 +1,64 @@
+[
+  {
+    "handle": "sample-hero-botanical-powder", "title": "Sample: Hero botanical powder", "type": "Botanical powder", "price": "499.00", "batch": "sl-hbp-2612-01",
+    "description": "<p>This is a sample product used to test the shop. It is not for sale and every detail on this page is dummy data.</p><p>The real page will describe one plant ingredient, what it is used for in food, and where it comes from once that has been verified.</p>",
+    "fields": {
+      "format": "Powder", "net_quantity": "150 g (sample)", "serving_size": "5 g, about 1 teaspoon (sample)", "servings_per_pack": 30,
+      "ingredient_identity": [{ "name": "Sample botanical", "botanical_name": "To be confirmed", "plant_part": "To be confirmed" }],
+      "ingredients_full": "Sample text. The full ingredient list will match the approved label.",
+      "nutrition": [{ "name": "Energy", "per_serving": "0 kcal (sample)", "per_100g": "0 kcal (sample)" }, { "name": "Protein", "per_serving": "0 g (sample)", "per_100g": "0 g (sample)" }, { "name": "Dietary fibre", "per_serving": "0 g (sample)", "per_100g": "0 g (sample)" }],
+      "serving_instructions": "Sample text. Stir one level teaspoon into curd, dal or a smoothie. Do not go over the amount on the label.",
+      "warnings": "Sample text. Speak to a doctor or pharmacist first if you are pregnant or breastfeeding, take medicine or have a health condition. Keep away from children.",
+      "allergens": ["none_declared"], "allergen_statement": "Sample text. No allergens declared. The real statement will come from the manufacturer.",
+      "storage": "Sample text. Keep sealed in a cool, dry place away from sunlight.",
+      "evidence_note": "Sample text. No evidence has been reviewed for this sample. The real note will say what is known and what is not.",
+      "diet_tags": ["vegan"], "assessment_goals": ["general", "variety"], "assessment_type": "powder", "servings_per_day": 1
+    }
+  },
+  {
+    "handle": "sample-everyday-nutrition-tea", "title": "Sample: Everyday nutrition tea", "type": "Tea", "price": "299.00",
+    "description": "<p>This is a sample product used to test the shop. It is not for sale and every detail on this page is dummy data.</p><p>The real page will describe a simple food-based tea, how it tastes and how to make it.</p>",
+    "fields": {
+      "format": "Tea", "net_quantity": "40 g, 20 bags (sample)", "serving_size": "1 bag, 2 g (sample)", "servings_per_pack": 20,
+      "ingredient_identity": [{ "name": "Sample leaf", "botanical_name": "To be confirmed", "plant_part": "To be confirmed" }],
+      "ingredients_full": "Sample text. The full ingredient list will match the approved label.",
+      "nutrition": [{ "name": "Energy", "per_serving": "0 kcal (sample)", "per_100g": "0 kcal (sample)" }],
+      "serving_instructions": "Sample text. Steep one bag in hot water for 4 minutes.",
+      "warnings": "Sample text. Speak to a doctor or pharmacist first if you are pregnant or breastfeeding, take medicine or have a health condition.",
+      "allergens": ["nuts"], "allergen_statement": "Sample text. May contain tree nuts. Added here to test that the assessment leaves it out for people who avoid nuts.",
+      "storage": "Sample text. Keep the box closed in a dry place.",
+      "evidence_note": "Sample text. No evidence has been reviewed for this sample. The real note will say what is known and what is not.",
+      "diet_tags": ["vegan"], "assessment_goals": ["general", "convenience"], "assessment_type": "tea", "servings_per_day": 1
+    }
+  },
+  {
+    "handle": "sample-discovery-trial-pack", "title": "Sample: Discovery trial pack", "type": "Trial pack", "price": "149.00",
+    "description": "<p>This is a sample product used to test the shop. It is not for sale and every detail on this page is dummy data.</p><p>The real trial pack will hold a few servings, so you can find out whether you like the taste before buying a full size.</p>",
+    "fields": {
+      "format": "Trial pack", "net_quantity": "35 g, 7 sachets (sample)", "serving_size": "1 sachet, 5 g (sample)", "servings_per_pack": 7,
+      "ingredient_identity": [{ "name": "Sample botanical", "botanical_name": "To be confirmed", "plant_part": "To be confirmed" }],
+      "ingredients_full": "Sample text. The full ingredient list will match the approved label.",
+      "serving_instructions": "Sample text. Use one sachet a day with food.",
+      "warnings": "Sample text. Speak to a doctor or pharmacist first if you are pregnant or breastfeeding, take medicine or have a health condition. Keep away from children.",
+      "allergens": ["none_declared"], "allergen_statement": "Sample text. No allergens declared. The real statement will come from the manufacturer.",
+      "storage": "Sample text. Keep in a cool, dry place. Use a sachet as soon as it is opened.",
+      "evidence_note": "Sample text. No evidence has been reviewed for this sample. The real note will say what is known and what is not.",
+      "diet_tags": ["vegan"], "assessment_goals": ["variety"], "assessment_type": "powder", "servings_per_day": 1
+    }
+  },
+  {
+    "handle": "sample-routine-bundle", "title": "Sample: Routine bundle", "type": "Bundle", "price": "719.00",
+    "description": "<p>This is a sample product used to test the shop. It is not for sale and every detail on this page is dummy data.</p><p>The real bundle will put a powder and a tea together for convenience. Buying them together does not change what either one does.</p>",
+    "fields": {
+      "format": "Bundle", "net_quantity": "150 g powder and 20 tea bags (sample)", "serving_size": "5 g powder or 1 tea bag (sample)", "servings_per_pack": 50,
+      "ingredient_identity": [{ "name": "Sample botanical", "botanical_name": "To be confirmed", "plant_part": "To be confirmed" }, { "name": "Sample leaf", "botanical_name": "To be confirmed", "plant_part": "To be confirmed" }],
+      "ingredients_full": "Sample text. Each item in the bundle will carry its own full ingredient list.",
+      "serving_instructions": "Sample text. Follow the label on each item. There is no need to use both on the same day.",
+      "warnings": "Sample text. Speak to a doctor or pharmacist first if you are pregnant or breastfeeding, take medicine or have a health condition. Keep away from children.",
+      "allergens": ["nuts"], "allergen_statement": "Sample text. The tea may contain tree nuts.",
+      "storage": "Sample text. Keep both items sealed in a cool, dry place.",
+      "evidence_note": "Sample text. We make no claim that these two items work better together.",
+      "diet_tags": ["vegan"], "assessment_goals": [], "servings_per_day": 1
+    }
+  }
+]

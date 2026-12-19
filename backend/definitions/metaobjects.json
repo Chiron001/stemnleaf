@@ -1,0 +1,51 @@
+[
+  {
+    "type": "batch_test", "name": "Batch test", "displayNameKey": "parameter",
+    "description": "One test on one batch. Copy values exactly as they appear in the laboratory report.",
+    "fields": [
+      { "key": "parameter", "name": "What was tested", "type": "single_line_text_field", "required": true },
+      { "key": "method", "name": "Method", "type": "single_line_text_field" },
+      { "key": "result", "name": "Result, with unit", "type": "single_line_text_field", "required": true },
+      { "key": "limit", "name": "Limit, with unit", "type": "single_line_text_field" },
+      { "key": "outcome", "name": "Outcome", "type": "single_line_text_field", "required": true, "choices": ["Pass", "Fail"] }
+    ]
+  },
+  {
+    "type": "batch_report", "name": "Batch report", "displayNameKey": "batch_code",
+    "description": "One report per packed batch. The entry handle must be the batch code in lower case, for example sl-abc-2612-01.",
+    "page": { "urlHandle": "batch-report", "title": "batch_code", "description": "interpretation" },
+    "fields": [
+      { "key": "batch_code", "name": "Batch code, as printed", "type": "single_line_text_field", "required": true },
+      { "key": "product", "name": "Product", "type": "product_reference" },
+      { "key": "packed_date", "name": "Packed on", "type": "date" },
+      { "key": "expiry_date", "name": "Expires on", "type": "date" },
+      { "key": "lab_name", "name": "Laboratory", "type": "single_line_text_field" },
+      { "key": "report_pdf", "name": "Laboratory report (PDF)", "type": "file_reference" },
+      { "key": "tests", "name": "Tests", "type": "list.metaobject_reference", "references": "batch_test" },
+      { "key": "interpretation", "name": "What the results mean", "type": "multi_line_text_field" },
+      { "key": "limitations_note", "name": "What the results do not show", "type": "multi_line_text_field" },
+      { "key": "is_sample", "name": "Sample data, not a real batch", "type": "boolean" }
+    ]
+  },
+  {
+    "type": "supplier", "name": "Supplier", "displayNameKey": "name",
+    "description": "Add a supplier only when the origin has been verified and they agree to be named. Everything here can be read by the public.",
+    "fields": [
+      { "key": "name", "name": "Name", "type": "single_line_text_field", "required": true },
+      { "key": "region", "name": "Verified region", "type": "single_line_text_field" },
+      { "key": "verified_origin_notes", "name": "How origin was verified", "type": "multi_line_text_field" },
+      { "key": "documents", "name": "Documents cleared for publishing", "type": "list.file_reference" }
+    ]
+  },
+  {
+    "type": "need_category", "name": "Need category", "displayNameKey": "title",
+    "description": "An everyday need in plain words. Never name a disease, symptom or medical condition.",
+    "page": { "urlHandle": "need", "title": "title", "description": "explainer" },
+    "fields": [
+      { "key": "title", "name": "Title", "type": "single_line_text_field", "required": true },
+      { "key": "explainer", "name": "Plain-language explainer", "type": "multi_line_text_field", "required": true },
+      { "key": "evidence_note", "name": "What the evidence does and does not say", "type": "multi_line_text_field" },
+      { "key": "related_products", "name": "Related products", "type": "list.product_reference" }
+    ]
+  }
+]

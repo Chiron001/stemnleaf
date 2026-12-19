@@ -1,0 +1,26 @@
+{
+  "pages": [
+    { "handle": "batch", "title": "View a batch report", "template": "batch" },
+    { "handle": "assessment", "title": "Free assessment", "template": "assessment" },
+    { "handle": "my-account", "title": "My account", "template": "account" },
+    { "handle": "our-sourcing", "title": "Our sourcing", "template": "sourcing" },
+    { "handle": "quality-and-testing", "title": "Quality and testing", "template": "quality" },
+    { "handle": "shop-by-need", "title": "Shop by need", "template": "needs" },
+    { "handle": "about", "title": "About", "template": "about" },
+    { "handle": "policies", "title": "Policies", "template": "policies" }
+  ],
+  "blog": { "handle": "learn", "title": "Learn" },
+  "articles": [
+    { "handle": "how-to-read-a-nutrition-label", "title": "How to read a nutrition label", "summary": "Start with the serving size. Everything else on the label depends on it.",
+      "body": "<p><strong>Draft. Reviewed by: {{PLACEHOLDER: qualified reviewer}} on {{PLACEHOLDER: date}}.</strong></p><h2>Start with the serving size</h2><p>The numbers on a label describe one serving, 100 g, or both. Two packs can look very different only because they use different serving sizes. Compare the 100 g column when you can.</p><h2>Read the ingredient list in order</h2><p>Ingredients are listed by weight, with the largest first. If the ingredient on the front of the pack is near the end of the list, there is not much of it inside.</p><h2>Check allergens and warnings</h2><p>Look for both the allergen statement and any “may contain” line. If you take medicine or have a health condition, ask a doctor or pharmacist before adding something new.</p><h2>Work out the cost of one serving</h2><p>Divide the price by the number of servings. A cheaper pack can cost more for each use.</p>" },
+    { "handle": "what-a-lab-report-can-tell-you", "title": "What a lab report can and cannot tell you", "summary": "A good report answers a narrow question well. Here is how to read one.",
+      "body": "<p><strong>Draft. Reviewed by: {{PLACEHOLDER: qualified reviewer}} on {{PLACEHOLDER: date}}.</strong></p><h2>What it can tell you</h2><p>A report shows what a laboratory measured in one sample from one batch, which method it used, and how the result compares with a limit.</p><h2>What it cannot tell you</h2><p>It does not show that a product will improve your health. It does not cover anything that was not tested. It does not describe other batches.</p><h2>What to look for</h2><p>Match the batch code on the pack with the code on the report. Check the date, the laboratory name, the method and the unit. If something is missing, ask.</p>" },
+    { "handle": "do-you-need-a-supplement", "title": "Do you need a supplement?", "summary": "Often, no. A few questions to ask before you buy anything, including from us.",
+      "body": "<p><strong>Draft. Reviewed by: {{PLACEHOLDER: qualified reviewer}} on {{PLACEHOLDER: date}}.</strong></p><h2>Start with food</h2><p>If you eat regular meals with a range of grains, dal or other protein, vegetables and fruit, you may not need anything extra.</p><h2>Ask what problem you are solving</h2><p>If the answer is a symptom, see a doctor. A product from a shop is not the right tool for that.</p><h2>When a professional may suggest one</h2><p>Some people are advised to take a specific nutrient after a test or at a certain stage of life. That advice should come from someone who knows your history.</p>" }
+  ],
+  "menus": [
+    { "handle": "stem-leaf-main", "title": "Stem & Leaf main", "items": [["Shop", "catalog"], ["Shop by Need", "page:shop-by-need"], ["Our Sourcing", "page:our-sourcing"], ["Quality & Testing", "page:quality-and-testing"], ["Learn", "blog:learn"], ["About", "page:about"], ["My Account", "page:my-account"]] },
+    { "handle": "stem-leaf-explore", "title": "Stem & Leaf footer: explore", "items": [["Shop all", "catalog"], ["Shop by Need", "page:shop-by-need"], ["Free assessment", "page:assessment"], ["Our Sourcing", "page:our-sourcing"], ["Learn", "blog:learn"], ["About", "page:about"]] },
+    { "handle": "stem-leaf-help", "title": "Stem & Leaf footer: help", "items": [["View batch report", "page:batch"], ["Quality & Testing", "page:quality-and-testing"], ["My Account", "page:my-account"], ["Policies", "page:policies"], ["Contact", "page:contact"]] }
+  ]
+}
