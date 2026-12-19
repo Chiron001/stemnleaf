@@ -4,14 +4,217 @@
   "sections": {
     "footer": {
       "type": "sl-footer",
+      "blocks": {
+        "products": {
+          "type": "column",
+          "settings": {
+            "title": "Products",
+            "fill": "links"
+          }
+        },
+        "products_all": {
+          "type": "link",
+          "settings": {
+            "title": "Shop all",
+            "link": "/collections/all"
+          }
+        },
+        "products_teas": {
+          "type": "link",
+          "settings": {
+            "title": "Teas",
+            "link": "/collections/teas"
+          }
+        },
+        "products_powders": {
+          "type": "link",
+          "settings": {
+            "title": "Daily powders",
+            "link": "/collections/daily-powders"
+          }
+        },
+        "products_types": {
+          "type": "link",
+          "settings": {
+            "title": "Shop by type",
+            "link": "/pages/shop-by-type"
+          }
+        },
+        "about": {
+          "type": "column",
+          "settings": {
+            "title": "About",
+            "fill": "links"
+          }
+        },
+        "about_us": {
+          "type": "link",
+          "settings": {
+            "title": "About us",
+            "link": "/pages/about"
+          }
+        },
+        "about_sourcing": {
+          "type": "link",
+          "settings": {
+            "title": "Our sourcing",
+            "link": "/pages/our-sourcing"
+          }
+        },
+        "about_quality": {
+          "type": "link",
+          "settings": {
+            "title": "Quality and testing",
+            "link": "/pages/quality-and-testing"
+          }
+        },
+        "learn": {
+          "type": "column",
+          "settings": {
+            "title": "Learn",
+            "fill": "links"
+          }
+        },
+        "learn_guides": {
+          "type": "link",
+          "settings": {
+            "title": "Guides",
+            "link": "/blogs/learn"
+          }
+        },
+        "learn_assessment": {
+          "type": "link",
+          "settings": {
+            "title": "Free assessment",
+            "link": "/pages/assessment"
+          }
+        },
+        "learn_report": {
+          "type": "link",
+          "settings": {
+            "title": "Read a batch report",
+            "link": "/pages/batch#reading"
+          }
+        },
+        "help": {
+          "type": "column",
+          "settings": {
+            "title": "Help",
+            "fill": "links"
+          }
+        },
+        "help_batch": {
+          "type": "link",
+          "settings": {
+            "title": "View batch report",
+            "link": "/pages/batch"
+          }
+        },
+        "help_account": {
+          "type": "link",
+          "settings": {
+            "title": "My account",
+            "link": "/pages/my-account"
+          }
+        },
+        "help_contact": {
+          "type": "link",
+          "settings": {
+            "title": "Contact",
+            "link": "/pages/contact"
+          }
+        },
+        "care": {
+          "type": "column",
+          "settings": {
+            "title": "Customer care",
+            "fill": "care"
+          }
+        },
+        "legal": {
+          "type": "column",
+          "settings": {
+            "title": "Legal",
+            "fill": "policies"
+          }
+        },
+        "legal_privacy": {
+          "type": "link",
+          "settings": {
+            "title": "Privacy",
+            "link": "/pages/policies#privacy"
+          }
+        },
+        "legal_terms": {
+          "type": "link",
+          "settings": {
+            "title": "Terms of sale",
+            "link": "/pages/policies#terms-of-sale"
+          }
+        },
+        "legal_delivery": {
+          "type": "link",
+          "settings": {
+            "title": "Delivery",
+            "link": "/pages/policies#delivery"
+          }
+        },
+        "legal_returns": {
+          "type": "link",
+          "settings": {
+            "title": "Returns and refunds",
+            "link": "/pages/policies#returns-and-refunds"
+          }
+        },
+        "legal_complaints": {
+          "type": "link",
+          "settings": {
+            "title": "Complaints",
+            "link": "/pages/policies#complaints"
+          }
+        },
+        "social": {
+          "type": "column",
+          "settings": {
+            "title": "Social",
+            "fill": "social"
+          }
+        }
+      },
+      "block_order": [
+        "products",
+        "products_all",
+        "products_teas",
+        "products_powders",
+        "products_types",
+        "about",
+        "about_us",
+        "about_sourcing",
+        "about_quality",
+        "learn",
+        "learn_guides",
+        "learn_assessment",
+        "learn_report",
+        "help",
+        "help_batch",
+        "help_account",
+        "help_contact",
+        "care",
+        "legal",
+        "legal_privacy",
+        "legal_terms",
+        "legal_delivery",
+        "legal_returns",
+        "legal_complaints",
+        "social"
+      ],
       "settings": {
-        "closing": "Better Health. Made Simple.",
+        "text": "Accessible [leaf] nutrition, transparently [origin] sourced and clearly [contents] explained.",
         "picture_note": true,
-        "text": "Accessible nutrition, [origin] transparently sourced and [contents] clearly explained.",
-        "title_1": "Explore",
-        "menu_1": "stem-leaf-explore",
-        "title_2": "Help",
-        "menu_2": "stem-leaf-help",
+        "signup": true,
+        "signup_title": "New guides and batch reports, by email.",
+        "signup_note": "By signing up you agree to get emails from us. You can unsubscribe at any time. <a href=\"/pages/policies#privacy\">Privacy</a>",
+        "closing": "Better Health. Made Simple.",
         "color_scheme": "scheme-3"
       }
     }

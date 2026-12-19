@@ -6,53 +6,123 @@
     <div class="sl-foot">
       <div class="sl-foot__say">
         {% render 'sl-wordmark' %}
-        <p>{{ section.settings.text | replace: '[origin]', icon_origin | replace: '[contents]', icon_contents | replace: '[leaf]', icon_leaf }}</p>
+        <p class="sl-foot__line">{{ section.settings.text | escape | replace: '[origin]', icon_origin | replace: '[contents]', icon_contents | replace: '[leaf]', icon_leaf }}</p>
+
+        {%- if section.settings.signup -%}
+          <div class="sl-foot__signup">
+            <h2 id="FootSignupTitle">{{ section.settings.signup_title | escape }}</h2>
+            <p class="sl-small" id="FootSignupNote">{{ section.settings.signup_note }}</p>
+            {%- form 'customer', id: 'FootSignup' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <div class="sl-foot__field">
+                <label class="visually-hidden" for="FootEmail">{{ 'newsletter.label' | t }}</label>
+                <input
+                  id="FootEmail"
+                  type="email"
+                  name="contact[email]"
+                  value="{{ form.email | escape }}"
+                  placeholder="{{ 'newsletter.label' | t }}"
+                  autocomplete="email"
+                  autocapitalize="off"
+                  autocorrect="off"
+                  required
+                  aria-describedby="FootSignupNote{% if form.errors %} FootSignupError{% endif %}"
+                  {% if form.errors %}
+                    aria-invalid="true"
+                  {% endif %}
+                >
+                <button type="submit" aria-label="{{ 'newsletter.button_label' | t }}">{% render 'sl-icon', name: 'arrow' %}</button>
+              </div>
+              {%- if form.errors -%}
+                <p class="sl-error" id="FootSignupError" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+              {%- elsif form.posted_successfully? -%}
+                <p class="sl-foot__done" role="status">{{ 'newsletter.success' | t }}</p>
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+        {%- endif -%}
       </div>
-      <nav aria-label="{{ section.settings.title_1 | escape }}">
-        <h2>{{ section.settings.title_1 }}</h2>
-        <ul class="sl-list" role="list">
-          {%- for link in section.settings.menu_1.links -%}
-            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+
+      <div class="sl-foot__right">
+        <div class="sl-foot__groups">
+          {%- for column in section.blocks -%}
+            {%- if column.type != 'column' -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign sl_at = forloop.index
+              assign sl_inside = false
+              assign sl_fill = column.settings.fill
+            -%}
+            {%- capture sl_items -%}
+              {%- if sl_fill == 'social' -%}
+                {%- liquid
+                  assign sl_social = 'instagram,facebook,youtube,twitter,pinterest,tiktok,snapchat,tumblr,vimeo' | split: ','
+                -%}
+                {%- for name in sl_social -%}
+                  {%- assign sl_key = 'social_' | append: name | append: '_link' -%}
+                  {%- assign sl_word = 'general.social.links.' | append: name -%}
+                  {%- if settings[sl_key] != blank -%}<li><a href="{{ settings[sl_key] }}">{{ sl_word | t }}</a></li>{%- endif -%}
+                {%- endfor -%}
+              {%- elsif sl_fill == 'policies' and shop.policies.size > 0 -%}
+                {%- for policy in shop.policies -%}
+                  <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+                {%- endfor -%}
+              {%- elsif sl_fill == 'care' -%}
+                {%- comment -%} Phone and email become links once the real details are in. {%- endcomment -%}
+                {%- assign sl_real = true -%}
+                {%- if settings.sl_test_facts -%}{%- assign sl_real = false -%}{%- endif -%}
+                {%- capture sl_email -%}{% render 'sl-fact', value: settings.sl_care_email, legal: true, name: 'customer care email' %}{%- endcapture -%}
+                {%- assign sl_email = sl_email | replace: '@', '@<wbr>' -%}
+                <li>
+                  {%- if sl_real and settings.sl_care_phone != blank -%}
+                    <a href="tel:{{ settings.sl_care_phone | remove: ' ' | escape }}">{{ settings.sl_care_phone | escape }}</a>
+                  {%- else -%}
+                    <span>{% render 'sl-fact', value: settings.sl_care_phone, legal: true, name: 'customer care phone' %}</span>
+                  {%- endif -%}
+                </li>
+                <li>
+                  {%- if sl_real and settings.sl_care_email != blank -%}
+                    <a href="mailto:{{ settings.sl_care_email | escape }}"><span>{{ sl_email }}</span></a>
+                  {%- else -%}
+                    <span>{{ sl_email }}</span>
+                  {%- endif -%}
+                </li>
+                <li><span>Grievance officer: {% render 'sl-fact', value: settings.sl_grievance_name, legal: true, name: 'grievance officer name' %}</span></li>
+              {%- else -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'column' -%}
+                    {%- assign sl_inside = false -%}
+                    {%- if forloop.index == sl_at -%}{%- assign sl_inside = true -%}{%- endif -%}
+                  {%- elsif sl_inside and block.type == 'link' -%}
+                    <li {{ block.shopify_attributes }}><a href="{{ block.settings.link }}">{{ block.settings.title | escape }}</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endcapture -%}
+            {%- if sl_items != blank -%}
+              <div class="sl-foot__group" {{ column.shopify_attributes }}>
+                <h2>{{ column.settings.title | escape }}</h2>
+                <ul class="sl-list" role="list">{{ sl_items }}</ul>
+              </div>
+            {%- endif -%}
           {%- endfor -%}
-        </ul>
-      </nav>
-      <nav aria-label="{{ section.settings.title_2 | escape }}">
-        <h2>{{ section.settings.title_2 }}</h2>
-        <ul class="sl-list" role="list">
-          {%- for link in section.settings.menu_2.links -%}
-            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
-          {%- endfor -%}
-        </ul>
-      </nav>
-      <div class="sl-foot__care">
-        <h2>Customer care</h2>
-        <p>{% render 'sl-fact', value: settings.sl_care_phone, legal: true, name: 'customer care phone' %}</p>
-        <p>{% render 'sl-fact', value: settings.sl_care_email, legal: true, name: 'customer care email' %}</p>
-        <p>Grievance officer: {% render 'sl-fact', value: settings.sl_grievance_name, legal: true, name: 'grievance officer name' %}</p>
+        </div>
+          {%- if localization.country.name != blank -%}
+            <p class="sl-foot__place">{% render 'sl-icon', name: 'globe' %}<span class="visually-hidden">Prices are shown for: </span>{{ localization.country.currency.iso_code }} / {{ localization.country.name | escape }}</p>
+          {%- endif -%}
       </div>
-    </div>
-    <div class="sl-foot__legal">
-      {%- if shop.policies.size > 0 -%}
-        <ul class="sl-list sl-foot__policies" role="list">
-          {%- for policy in shop.policies -%}
-            <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
-          {%- endfor -%}
-        </ul>
-      {%- endif -%}
-      <p class="sl-foot__box">{{ 'stem_leaf.product.food_note' | t }}</p>
-      {%- if section.settings.picture_note -%}<p>{{ 'stem_leaf.general.picture_note' | t }}</p>{%- endif -%}
-      <p>
-        FSSAI licence: {% render 'sl-fact', value: settings.sl_fssai, legal: true, name: 'FSSAI licence number' %}
-        &copy; {{ 'now' | date: '%Y' }} {% render 'sl-fact', value: settings.sl_legal_entity, legal: true, name: 'registered business name' %}
-      </p>
+
+      <div class="sl-foot__notes">
+        <p>FSSAI licence: {% render 'sl-fact', value: settings.sl_fssai, legal: true, name: 'FSSAI licence number' %}</p>
+        {%- if section.settings.picture_note -%}<p>{{ 'stem_leaf.general.picture_note' | t }}</p>{%- endif -%}
+        <p class="sl-foot__box">{{ 'stem_leaf.product.food_note' | t }}</p>
+      </div>
     </div>
   </div>
-  {%- if section.settings.closing != blank -%}
-    <div class="sl-close">
-      {% render 'sl-image', concept: 'leaf', alt: '' %}
-      <p>{{ section.settings.closing }}</p>
-    </div>
-  {%- endif -%}
+  <div class="sl-close">
+    {% render 'sl-image', image: section.settings.image, concept: 'leaf', alt: '' %}
+    {%- if section.settings.closing != blank -%}<p class="sl-close__line">{{ section.settings.closing | escape }}</p>{%- endif -%}
+    <p class="sl-close__owner">&copy; {{ 'now' | date: '%Y' }} {% render 'sl-fact', value: settings.sl_legal_entity, legal: true, name: 'registered business name' %}</p>
+  </div>
 </div>
 
 {% schema %}
@@ -61,15 +131,28 @@
   "tag": "footer",
   "enabled_on": { "groups": ["footer"] },
   "settings": [
-    { "type": "text", "id": "closing", "label": "Large closing line", "default": "Better Health. Made Simple." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Accessible [leaf] nutrition, transparently [origin] sourced and clearly [contents] explained.", "info": "Write [origin], [contents] or [leaf] to place a small icon." },
     { "type": "checkbox", "id": "picture_note", "label": "Say that some pictures are concept images", "info": "Turn this off once every picture is a real photo.", "default": true },
-    { "type": "textarea", "id": "text", "label": "Text", "default": "Accessible nutrition, [origin] transparently sourced and [contents] clearly explained.", "info": "Write [origin], [contents] or [leaf] to place a small icon." },
-    { "type": "text", "id": "title_1", "label": "First menu title", "default": "Explore" },
-    { "type": "link_list", "id": "menu_1", "label": "First menu" },
-    { "type": "text", "id": "title_2", "label": "Second menu title", "default": "Help" },
-    { "type": "link_list", "id": "menu_2", "label": "Second menu" },
+    { "type": "header", "content": "Email sign-up" },
+    { "type": "checkbox", "id": "signup", "label": "Show the email sign-up", "info": "Addresses are saved in Shopify under Customers, as subscribed to email.", "default": true },
+    { "type": "text", "id": "signup_title", "label": "Heading", "default": "New guides and batch reports, by email." },
+    { "type": "inline_richtext", "id": "signup_note", "label": "Consent line", "default": "By signing up you agree to get emails from us. You can unsubscribe at any time." },
+    { "type": "header", "content": "Closing picture" },
+    { "type": "text", "id": "closing", "label": "Large closing line", "default": "Better Health. Made Simple." },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Leave empty for the leaf picture." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" }
   ],
+  "blocks": [
+    { "type": "column", "name": "Column", "settings": [
+      { "type": "text", "id": "title", "label": "Heading", "default": "About" },
+      { "type": "select", "id": "fill", "label": "What it lists", "default": "links", "info": "Social links come from Theme settings, Social media. The column stays hidden until there is at least one.", "options": [ { "value": "links", "label": "The links below it" }, { "value": "care", "label": "Customer care details" }, { "value": "policies", "label": "Shopify policies, or the links below it if there are none" }, { "value": "social", "label": "Social links" } ] }
+    ] },
+    { "type": "link", "name": "Link", "settings": [
+      { "type": "text", "id": "title", "label": "Name", "default": "About us" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] }
+  ],
+  "max_blocks": 50,
   "presets": [ { "name": "SL footer" } ]
 }
 {% endschema %}

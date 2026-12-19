@@ -32,6 +32,10 @@ The navbar is in the theme, not in the Shopify menus, so a change only affects t
 
 The same settings are in `sections/header-group.json`.
 
+## Change the footer
+
+The footer works the same way. Open Footer in the theme editor. Each "Column" block is one heading, and the "Link" blocks below it are its links. Social links appear once they are filled in under Theme settings, Social media. Email sign-ups are saved in Shopify under Customers. The settings are in `sections/footer-group.json`. Add `?posted` to a preview address to see the message after signing up.
+
 ## Change a product
 
 1. Edit `backend/catalogue/products.json`. Text that every product shares is in `shared.json`.
