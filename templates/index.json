@@ -103,7 +103,7 @@
       "settings": {
         "color_scheme": "scheme-1",
         "heading": "Shop by type",
-        "wide": true,
+        "large": true,
         "text": "Two teas and four powders. Choose by how you would like to use them.",
         "note": "Not sure you need any of them?",
         "button": "Take the free assessment",

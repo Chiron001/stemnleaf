@@ -1,18 +1,18 @@
 {%- liquid
   assign pic_sizes = '(min-width: 990px) 25vw, 100vw'
-  if section.settings.wide
-    assign pic_sizes = '(min-width: 750px) 50vw, 100vw'
+  if section.settings.large
+    assign pic_sizes = '(min-width: 1300px) 540px, (min-width: 750px) 50vw, 100vw'
   endif
 -%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="{% if section.settings.wide %}sl-wide{% else %}page-width{% endif %} sl-section">
+  <div class="page-width sl-section">
     {%- if section.settings.heading != blank or section.settings.text != blank -%}
       <div class="sl-head" data-sl-reveal>
         {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
         {%- if section.settings.text != blank -%}<p class="sl-lede">{{ section.settings.text }}</p>{%- endif -%}
       </div>
     {%- endif -%}
-    <ul class="sl-list sl-choices{% if section.settings.wide %} sl-choices--big{% endif %}" role="list" data-sl-reveal="group">
+    <ul class="sl-list sl-choices{% if section.settings.large %} sl-choices--big{% endif %}" role="list" data-sl-reveal="group">
       {%- for block in section.blocks -%}
         {%- assign group = block.settings.collection -%}
         <li class="sl-choice" {{ block.shopify_attributes }}>
@@ -74,7 +74,7 @@
     { "type": "text", "id": "note", "label": "Text above the button" },
     { "type": "text", "id": "button", "label": "Button" },
     { "type": "url", "id": "link", "label": "Button link", "info": "Leave empty for the free assessment." },
-    { "type": "checkbox", "id": "wide", "label": "Large pictures, full width", "default": false, "info": "Puts a wide picture above the text." },
+    { "type": "checkbox", "id": "large", "label": "Large pictures above the text", "default": false },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "blocks": [
