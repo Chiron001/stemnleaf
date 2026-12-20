@@ -49,22 +49,8 @@
           <span>{{ variant.price | money }}</span>
         {%- endif -%}
       </p>
-      {%- if p.has_only_default_variant -%}
-        <product-form class="sl-more__form">
-          {%- form 'product', p, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
-            <input type="hidden" name="id" value="{{ variant.id }}">
-            <button type="submit" name="add" class="sl-more__add" aria-label="{{ 'stem_leaf.cart.add_title' | t: title: p.title | escape }}">
-              <span>{{ 'stem_leaf.cart.add' | t }}</span>
-              {%- render 'loading-spinner' -%}
-            </button>
-            <div class="product-form__error-message-wrapper sl-more__error" role="alert" hidden>
-              <span class="product-form__error-message"></span>
-            </div>
-          {%- endform -%}
-        </product-form>
-      {%- else -%}
-        <a class="sl-more__add" href="{{ p.url }}" aria-label="{{ 'stem_leaf.cart.choose_title' | t: title: p.title | escape }}">{{ 'stem_leaf.cart.choose' | t }}</a>
-      {%- endif -%}
+      {%- assign sl_add_text = 'stem_leaf.cart.add' | t -%}
+      {% render 'sl-add', product: p, key: 'more', class: 'sl-more__add', text: sl_add_text %}
     </li>
   {%- endfor -%}
 {%- endcapture -%}

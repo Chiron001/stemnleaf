@@ -1,10 +1,12 @@
 {% doc %}
-  What a product card shows besides the name and price: type, pack size, cost per serving and a button.
+  What a product card shows besides the name and price: type, pack size, cost per serving and the Add to cart button.
 
   @param {product} product - The product.
+  @param {string} key - Keeps the form's id unique on the page.
+  @param {string} [quick_add] - Dawn's quick add setting. With `standard` or `bulk` the card already has a button, so this one is left out.
 
   @example
-  {% render 'sl-card-facts', product: card_product %}
+  {% render 'sl-card-facts', product: card_product, key: section_id %}
 {% enddoc %}
 {%- liquid
   assign sl = product.metafields.stem_leaf
@@ -27,4 +29,6 @@
     <p><span class="sl-sample">{{ 'stem_leaf.general.sample_product' | t }}</span></p>
   {%- endif -%}
 </div>
-<span class="button sl-cardbtn" aria-hidden="true">{{ 'stem_leaf.product.view' | t }}</span>
+{%- unless quick_add == 'standard' or quick_add == 'bulk' -%}
+  <div class="sl-cardadd">{% render 'sl-add', product: product, key: key, class: 'button sl-cardbtn' %}</div>
+{%- endunless -%}

@@ -1,0 +1,35 @@
+{% doc %}
+  A working Add to cart button. It adds one pack and the cart opens by itself. A product with options gets a link to its page, and a sold-out product gets plain words.
+
+  @param {product} product - The product.
+  @param {string} key - Keeps the form's id unique on the page, for example the section id.
+  @param {string} [class] - CSS classes for the button.
+  @param {string} [text] - The words on the button. Defaults to "Add to cart".
+
+  @example
+  {% render 'sl-add', product: product, key: section.id, class: 'button' %}
+{% enddoc %}
+{%- liquid
+  assign form_id = 'sl-add-' | append: key | append: '-' | append: product.id
+  assign variant = product.selected_or_first_available_variant
+  assign default_text = 'products.product.add_to_cart' | t
+  assign words = text | default: default_text
+-%}
+{%- if product.available == false -%}
+  <p class="sl-add__out">{{ 'products.product.sold_out' | t }}</p>
+{%- elsif product.has_only_default_variant -%}
+  <product-form class="sl-add">
+    {%- form 'product', product, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+      <input type="hidden" name="id" value="{{ variant.id }}">
+      <button type="submit" name="add" class="{{ class }}" aria-label="{{ words }}: {{ product.title | escape }}">
+        <span>{{ words }}</span>
+        {%- render 'loading-spinner' -%}
+      </button>
+      <div class="product-form__error-message-wrapper sl-add__error" role="alert" hidden>
+        <span class="product-form__error-message"></span>
+      </div>
+    {%- endform -%}
+  </product-form>
+{%- else -%}
+  <a class="{{ class }} sl-add__pick" href="{{ product.url }}" aria-label="{{ 'stem_leaf.cart.choose' | t }}: {{ product.title | escape }}">{{ 'stem_leaf.cart.choose' | t }}</a>
+{%- endif -%}

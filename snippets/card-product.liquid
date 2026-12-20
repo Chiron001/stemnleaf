@@ -212,7 +212,7 @@
               {%- endif -%}
 
               {% render 'price', product: card_product, price_class: '', show_compare_at_price: true %}
-              {% render 'sl-card-facts', product: card_product %}
+              {% render 'sl-card-facts', product: card_product, key: section_id, quick_add: quick_add %}
               {%- if card_product.quantity_price_breaks_configured? -%}
                 {% if card_product.variants_count == 1 and quick_add == 'bulk' %}
                   {% liquid

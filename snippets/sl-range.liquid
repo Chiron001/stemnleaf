@@ -1,7 +1,7 @@
 {% doc %}
   The approved range, shown while the products are still drafts and the shop has none to list. Nothing here links to a product, because a draft has no page.
 
-  @param {string} view - `cards`, `rows` or `pending`.
+  @param {string} view - `cards`, `wide`, `rows` or `pending`.
   @param {string} [type] - Only products of this type: `Powder` or `Tea`. Leave empty for all.
   @param {boolean} [origin] - In the `pending` view, also shows the origin. Defaults to `false`.
 
@@ -48,6 +48,21 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </li>
+    {%- when 'wide' -%}
+      <li id="sl-{{ f[0] }}">
+        <div class="sl-good">
+          <div class="sl-good__pic sl-good__pic--near">{% render 'sl-product-pic', handle: f[0], role: 'main', sizes: '(min-width: 990px) 280px, 40vw' %}</div>
+          <div class="sl-good__copy">
+            <div class="sl-good__name"><p class="sl-fpill">{{ f[3] | escape }}</p><h2>{{ f[1] | escape }}</h2></div>
+            <p class="sl-good__text">{{ f[7] | escape }}</p>
+            <div class="sl-good__price sl-num">
+              <p class="price">{{ f[2] | times: 1 | money }}</p>
+              <p class="sl-good__size">{{ f[4] | escape }}</p>
+            </div>
+            <div class="sl-good__acts"><p class="sl-tag">{{ 'stem_leaf.product.not_on_sale' | t }}</p></div>
           </div>
         </div>
       </li>

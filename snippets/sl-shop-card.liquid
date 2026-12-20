@@ -1,0 +1,55 @@
+{% doc %}
+  One product on a collection page: picture on the left, words and buttons on the right.
+
+  @param {product} product - The product.
+  @param {string} key - The section id.
+  @param {boolean} [big] - The large card at the top. Defaults to `false`.
+  @param {string} [tag] - A small tag on the picture of the large card.
+
+  @example
+  {% render 'sl-shop-card', product: product, key: section.id, big: true %}
+{% enddoc %}
+{%- liquid
+  assign sl = product.metafields.stem_leaf
+  assign sizes = '(min-width: 990px) 280px, (min-width: 750px) 40vw, 36vw'
+  assign load = 'lazy'
+  if big
+    assign sizes = '(min-width: 990px) 380px, (min-width: 750px) 40vw, 92vw'
+    assign load = 'eager'
+  endif
+  capture cost
+    render 'sl-cost-per-serving', product: product
+  endcapture
+  assign cost = cost | strip
+-%}
+<product-component class="sl-good{% if big %} sl-good--big{% endif %}" view-event-payload="{{ product | standard_event_data: 'view', context: 'collection' | escape }}">
+  <div class="sl-good__pic{% unless product.featured_media %} sl-good__pic--near{% endunless %}">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 1100 | image_tag: loading: load, sizes: sizes, widths: '240, 360, 550, 750, 1100', class: 'sl-img' }}
+    {%- else -%}
+      {% render 'sl-product-pic', handle: product.handle, role: 'main', sizes: sizes, eager: big %}
+    {%- endif -%}
+    {%- if big and tag != blank -%}<p class="sl-tag sl-good__tag">{{ tag | escape }}</p>{%- endif -%}
+  </div>
+  <div class="sl-good__copy">
+    <div class="sl-good__name">
+      {%- if sl.format.value != blank -%}<p class="sl-fpill">{{ sl.format.value | escape }}</p>{%- endif -%}
+      <h2>{{ product.title | escape }}</h2>
+    </div>
+    {%- if sl.short_description.value != blank -%}<p class="sl-good__text">{{ sl.short_description.value | escape }}</p>{%- endif -%}
+    <div class="sl-good__price sl-num">
+      {% render 'price', product: product, show_compare_at_price: true %}
+      {%- if sl.net_quantity.value != blank -%}
+        <p class="sl-good__size">
+          {{- sl.net_quantity.value | escape -}}
+          {%- if cost != blank -%}, {{ cost }} {{ 'stem_leaf.product.per_serving' | t }}{%- endif -%}
+        </p>
+      {%- endif -%}
+      {%- if sl.is_sample.value -%}<p class="sl-good__size"><span class="sl-sample">{{ 'stem_leaf.general.sample_product' | t }}</span></p>{%- endif -%}
+    </div>
+    <div class="sl-good__acts">
+      <a class="sl-go" href="{{ product.url }}" aria-label="{{ 'stem_leaf.product.more' | t }}: {{ product.title | escape }}">{{ 'stem_leaf.product.more' | t }}</a>
+      {% render 'sl-add', product: product, key: key, class: 'sl-textbtn' %}
+    </div>
+  </div>
+</product-component>

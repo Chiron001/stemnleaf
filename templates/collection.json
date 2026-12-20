@@ -1,36 +1,25 @@
 {
   "sections": {
-    "banner": {
-      "type": "main-collection-banner",
+    "goods": {
+      "type": "sl-collection",
       "settings": {
-        "show_collection_description": true,
-        "show_collection_image": false,
-        "color_scheme": "scheme-2"
-      }
-    },
-    "product-grid": {
-      "type": "main-collection-product-grid",
-      "settings": {
-        "products_per_page": 16,
-        "columns_desktop": 3,
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": false,
-        "show_vendor": false,
-        "show_rating": true,
-        "quick_add": "none",
-        "enable_filtering": true,
-        "filter_type": "vertical",
-        "enable_sorting": true,
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 72
+        "concept": true,
+        "featured": "moringa-powder",
+        "tag": "Featured",
+        "ask": "Not sure where to start?",
+        "ask_button": "Take the free assessment",
+        "ask_concept": "stir",
+        "batch_title": "Check your batch",
+        "batch_text": "Each pack will carry a batch code. Enter it to see what we have published for that batch.",
+        "batch_button": "View batch report",
+        "batch_alt": "Hands holding a phone, its screen showing the pack on the kitchen counter",
+        "products_per_page": 24,
+        "color_scheme": "scheme-3",
+        "sheet_scheme": "scheme-5"
       }
     }
   },
   "order": [
-    "banner",
-    "product-grid"
+    "goods"
   ]
 }

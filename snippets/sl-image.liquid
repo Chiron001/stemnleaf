@@ -2,7 +2,7 @@
   A picture: the merchant's own photo when one is chosen, otherwise a concept image that ships with the theme.
 
   @param {image} [image] - The merchant's photo.
-  @param {string} [concept] - Concept image name: `hero`, `leaf`, `breakfast`, `stages`, `vials`, `desk`, `shelf`, `spoon`, `scan`, `hero-tall`, `stir`, `dark-powder`, `cut-powder`, or `ing-` followed by an ingredient.
+  @param {string} [concept] - Concept image name: `hero`, `leaf`, `breakfast`, `stages`, `vials`, `desk`, `shelf`, `spoon`, `scan`, `range`, `hero-tall`, `stir`, `dark-powder`, `cut-powder`, or `ing-` followed by an ingredient.
   @param {string} [alt] - Alternative text for the concept image. Leave empty when the picture is decorative.
   @param {string} [sizes] - The sizes attribute. Defaults to `100vw`.
   @param {boolean} [eager] - Loads the picture straight away. Defaults to `false`.
@@ -32,6 +32,10 @@
       assign sl_small = 750
       assign sl_large = 1200
       assign sl_height = 1600
+    when 'range'
+      assign sl_small = 1200
+      assign sl_large = 2400
+      assign sl_height = 1350
     when 'scan'
       assign sl_height = 1750
     when 'spoon'
