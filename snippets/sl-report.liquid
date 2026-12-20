@@ -2,6 +2,7 @@
   One batch report: facts, tests, plain-language interpretation and limits.
 
   @param {metaobject} report - A batch_report metaobject.
+  @param {boolean} [compact] - Hides the PDF link and shows the first tests only. Defaults to `false`.
   @param {string} [heading_tag] - `h1`, `h2` or `h3`. Defaults to `h2`.
 
   @example
@@ -11,8 +12,12 @@
   assign sl_tag = heading_tag | default: 'h2'
   assign sl_code = report.batch_code.value
   assign sl_product = report.product.value
+  assign sl_limit = 50
+  if compact
+    assign sl_limit = 4
+  endif
 -%}
-<article class="sl-sheet sl-report" data-sl-report>
+<article class="sl-sheet sl-report{% if compact %} sl-report--short{% endif %}" data-sl-report>
   {%- if report.is_sample.value -%}
     <p class="sl-note"><strong>{{ 'stem_leaf.batch.sample_title' | t }}</strong> {{ 'stem_leaf.batch.sample_text' | t }}</p>
   {%- endif -%}
@@ -40,7 +45,7 @@
         <th scope="col">{{ 'stem_leaf.batch.result' | t }}</th><th scope="col">{{ 'stem_leaf.batch.limit' | t }}</th><th scope="col">{{ 'stem_leaf.batch.outcome' | t }}</th>
       </tr></thead>
       <tbody>
-        {%- for test in sl_tests limit: 50 -%}
+        {%- for test in sl_tests limit: sl_limit -%}
           <tr>
             <th scope="row">{{ test.parameter.value | escape }}</th>
             <td data-label="{{ 'stem_leaf.batch.method' | t }}">{{ test.method.value | escape }}</td>
@@ -58,9 +63,11 @@
     <div class="sl-prose sl-report__meaning"><h3 class="h4">{{ 'stem_leaf.batch.meaning' | t }}</h3><p>{{ report.interpretation.value | escape | newline_to_br }}</p></div>
   {%- endif -%}
   <div class="sl-prose"><h3 class="h4">{{ 'stem_leaf.batch.limits' | t }}</h3>{%- if report.limitations_note.value != blank -%}<p>{{ report.limitations_note.value | escape | newline_to_br }}</p>{%- else -%}<p>{{ 'stem_leaf.batch.limits_default' | t }}</p>{%- endif -%}</div>
-  {%- if report.report_pdf.value != blank -%}
-    <p><a class="button button--secondary" href="{{ report.report_pdf.value.url }}">{{ 'stem_leaf.batch.open_pdf' | t }}</a></p>
-  {%- else -%}
-    <p>{{ 'stem_leaf.batch.no_pdf' | t }}</p>
-  {%- endif -%}
+  {%- unless compact -%}
+    {%- if report.report_pdf.value != blank -%}
+      <p><a class="button button--secondary" href="{{ report.report_pdf.value.url }}">{{ 'stem_leaf.batch.open_pdf' | t }}</a></p>
+    {%- else -%}
+      <p>{{ 'stem_leaf.batch.no_pdf' | t }}</p>
+    {%- endif -%}
+  {%- endunless -%}
 </article>

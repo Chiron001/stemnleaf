@@ -16,62 +16,10 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
-    },
-    "faq": {
-      "type": "sl-faq",
-      "settings": {
-        "heading": "Common questions",
-        "color_scheme": "scheme-5"
-      },
-      "blocks": {
-        "question_1": {
-          "type": "question",
-          "settings": {
-            "question": "Do I need supplements?",
-            "answer": "<p>Many people do not. A varied diet comes first. If you are unsure, start with the free assessment. It can end with no product at all, and that is a good result.</p>"
-          }
-        },
-        "question_2": {
-          "type": "question",
-          "settings": {
-            "question": "Where do the ingredients come from?",
-            "answer": "<p>Origin details will be published once supplier documents are verified. Origin tells you where an ingredient was grown. It does not prove that a product is more nutritious or safer.</p>"
-          }
-        },
-        "question_3": {
-          "type": "question",
-          "settings": {
-            "question": "What does a batch report tell me?",
-            "answer": "<p>It lists the tests done on one batch, the method, the result and the limit. It cannot prove every possible quality of a product, and it does not cover other batches.</p>"
-          }
-        },
-        "question_4": {
-          "type": "question",
-          "settings": {
-            "question": "Can I use your products if I take medicine or am pregnant?",
-            "answer": "<p>Please speak to a doctor, pharmacist or dietitian first. The same applies if you are breastfeeding, buying for a child or living with a health condition.</p>"
-          }
-        },
-        "question_5": {
-          "type": "question",
-          "settings": {
-            "question": "Do I have to subscribe?",
-            "answer": "<p>No. You can buy once. Nothing renews on its own.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "question_1",
-        "question_2",
-        "question_3",
-        "question_4",
-        "question_5"
-      ]
     }
   },
   "order": [
     "main",
-    "form",
-    "faq"
+    "form"
   ]
 }

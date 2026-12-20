@@ -9,7 +9,9 @@
         "link_1": "/collections/all",
         "button_2": "Take the free assessment",
         "link_2": "/pages/assessment",
-        "button_3": "",
+        "button_3": "View batch report",
+        "batch_note": "Published as each batch is released",
+        "link_3": "/pages/batch",
         "concept": true,
         "color_scheme": "scheme-3",
         "tag": "Daily powders and flower teas"
@@ -96,105 +98,188 @@
         "item_7"
       ]
     },
-    "label": {
-      "type": "sl-label-glass",
+    "types": {
+      "type": "sl-choices",
       "settings": {
-        "label": "On every pack",
-        "heading": "What the label tells you",
-        "text": "A label should answer your questions, not raise new ones.",
-        "button": "See what we check",
-        "link": "/pages/quality-and-testing",
-        "fact_label": "Every pack",
-        "fact": "holds one ingredient",
-        "fact_number": "1",
-        "pack_alt": "A green Stem & Leaf pouch with a plain cream label",
-        "note": "The example is our Moringa Powder."
+        "color_scheme": "scheme-1",
+        "heading": "Shop by type",
+        "text": "Two teas and four powders. Choose by how you would like to use them.",
+        "note": "Not sure you need any of them?",
+        "button": "Take the free assessment",
+        "link": "/pages/assessment"
       },
       "blocks": {
-        "note_1": {
-          "type": "note",
+        "teas": {
+          "type": "card",
           "settings": {
-            "title": "The plant, by both names",
-            "text": "Moringa (Moringa oleifera). The leaf is the part used."
+            "title": "Teas",
+            "text": "Whole dried flowers, sold loose. Naturally free from caffeine.",
+            "collection": "teas",
+            "button": "See both teas",
+            "type": "Tea",
+            "concept": "ing-butterfly-pea",
+            "alt": "A glass cup of bright blue butterfly pea flower tea beside a small pile of dried flowers"
           }
         },
-        "note_2": {
-          "type": "note",
+        "powders": {
+          "type": "card",
           "settings": {
-            "title": "One serving",
-            "text": "1 teaspoon (3 g). We show its cost next to the price."
-          }
-        },
-        "note_3": {
-          "type": "note",
-          "settings": {
-            "title": "The weight",
-            "text": "100 g of powder, without the pack."
-          }
-        },
-        "note_4": {
-          "type": "note",
-          "settings": {
-            "title": "The batch code",
-            "text": "Type it in to open the report for that batch."
+            "title": "Daily powders",
+            "text": "Single-ingredient powders to stir into food or drinks.",
+            "collection": "daily-powders",
+            "button": "See all four powders",
+            "type": "Powder",
+            "concept": "ing-moringa",
+            "alt": "Soft green moringa leaf powder in a white bowl, with a sprig of fresh moringa beside it"
           }
         }
       },
       "block_order": [
-        "note_1",
-        "note_2",
-        "note_3",
-        "note_4"
+        "teas",
+        "powders"
       ]
     },
     "products": {
       "type": "sl-featured-products",
       "settings": {
         "heading": "Six products, clearly explained",
-        "text": "The price, the pack size and the cost per serving, side by side.",
+        "text": "See the price, the pack size and the cost per serving, side by side.",
         "limit": 6,
-        "button": "Shop all",
+        "button": "Shop all products",
         "color_scheme": "scheme-2"
       }
     },
-    "proof": {
-      "type": "sl-feature",
+    "anatomy": {
+      "type": "sl-anatomy",
       "settings": {
-        "label": "Batch reports",
-        "icon": "batch",
-        "heading": "How transparency works",
-        "text": "<p>Each pack will carry a batch code and a QR code. Scan it, or type in the code, to see what was tested, how, and what the results mean.</p><p>We show what we know, explain what we test and are honest about what the evidence cannot tell us.</p>",
-        "button": "View batch report",
-        "link": "/pages/batch",
-        "concept": "scan",
-        "alt": "Hands holding a phone, its screen showing the pack on the kitchen counter",
-        "color_scheme": "scheme-1"
+        "heading": "What the label tells you",
+        "text": "A label should answer your questions, not raise new ones. Here is how to read ours.",
+        "note": "The example is our Moringa Powder.",
+        "label": "On every pack",
+        "pack_alt": "A green Stem & Leaf pouch with a plain cream label"
       },
       "blocks": {
-        "link_1": {
-          "type": "link",
+        "row_1": {
+          "type": "row",
           "settings": {
-            "text": "What we check, and why",
-            "link": "/pages/quality-and-testing"
+            "key": "Ingredient",
+            "value": "Moringa (Moringa oleifera), leaf",
+            "title": "The plant, by both names",
+            "text": "Common names change from place to place. The botanical name and the part used tell you exactly what it is."
           }
         },
-        "link_2": {
-          "type": "link",
+        "row_2": {
+          "type": "row",
           "settings": {
-            "text": "Our sourcing",
-            "link": "/pages/our-sourcing"
+            "key": "Net quantity",
+            "value": "100 g",
+            "title": "How much is in the pack",
+            "text": "The weight of the powder alone, without the pack. Use it to compare two packs of different sizes."
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "key": "Serving size",
+            "value": "1 teaspoon (3 g)",
+            "title": "The amount that counts",
+            "text": "Divide the price by the servings in a pack to get the cost of one. We show it next to every price."
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "key": "Batch code",
+            "value": "Printed on your pack",
+            "title": "The code for this pack",
+            "text": "Type it in to see the tests done on that batch, the results and their limits. Reports are published as each batch is released.",
+            "link_text": "View batch report",
+            "link": "/pages/batch"
           }
         }
       },
       "block_order": [
-        "link_1",
-        "link_2"
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ]
+    },
+    "transparency": {
+      "type": "sl-transparency",
+      "settings": {
+        "heading": "How transparency works",
+        "text": "<p>Each pack will carry a batch code and a QR code. Scan it, or type in the code, to see what was tested, how, and what the results mean.</p><p>We show what we know, explain what we test and are honest about what the evidence cannot tell us.</p>",
+        "button": "View batch report",
+        "link_text": "See what we check, and why",
+        "link": "/pages/quality-and-testing",
+        "report_handle": "",
+        "color_scheme": "scheme-1",
+        "concept": true,
+        "alt": "Hands holding a phone, its screen showing the pack on the kitchen counter",
+        "label": "Batch reports"
+      }
+    },
+    "origin": {
+      "type": "sl-origin",
+      "settings": {
+        "heading": "From a supplier to a code on your pack",
+        "text": "<p>Origin details will be published once supplier documents are verified. Origin is a sourcing fact. It is not proof that a product is better or safer.</p>",
+        "button": "Explore our sourcing standards",
+        "link": "/pages/our-sourcing",
+        "color_scheme": "scheme-3",
+        "concept": "stages",
+        "alt": "Four bowls in a row: fresh leaves, dried leaves, crushed leaves and fine powder"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Supplier lot",
+            "text": "What was bought, from whom, and the region where that can be verified."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Processing lot",
+            "text": "How the ingredient was cleaned, dried, milled or blended."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Import lot",
+            "text": "Country of origin and import papers for the shipment."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Packing batch",
+            "text": "The batch code printed on your pack, with packing and best before dates."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "title": "Your QR record",
+            "text": "The report you can open at home by scanning the code."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
       ]
     },
     "range": {
       "type": "sl-group",
       "settings": {
-        "tag": "Shop by type",
+        "tag": "How to use them",
         "heading": "Two flower teas and four daily powders.",
         "text": "Each is a single ingredient. Steep the flowers in hot water, or stir a powder into food or drinks.",
         "button_1": "See all four powders",
@@ -217,8 +302,8 @@
         "picture_2": {
           "type": "picture",
           "settings": {
-            "concept": "stages",
-            "alt": "Four bowls in a row: fresh leaves, dried leaves, crushed leaves and fine powder"
+            "concept": "ing-chamomile",
+            "alt": "A glass cup of pale gold chamomile tea beside a small pile of dried flowers"
           }
         },
         "picture_3": {
@@ -235,79 +320,10 @@
         "picture_3"
       ]
     },
-    "guides": {
-      "type": "sl-reel",
-      "settings": {
-        "heading": "Nutrition made simple",
-        "text": "Each guide says who wrote it and when it was updated.",
-        "link_text": "All guides",
-        "button": "Read the guide",
-        "blog": "learn",
-        "color_scheme": "scheme-1"
-      },
-      "blocks": {
-        "topic_1": {
-          "type": "topic",
-          "settings": {
-            "title": "Ashwagandha: what it is and how to use it",
-            "text": "A plant root, ground to an earthy powder that is often stirred into warm milk.",
-            "concept": "guide-ashwagandha"
-          }
-        },
-        "topic_2": {
-          "type": "topic",
-          "settings": {
-            "title": "Butterfly pea flower: the tea that changes colour",
-            "text": "Deep blue flowers that colour hot water, then turn purple with lemon.",
-            "concept": "guide-butterfly-pea-flower"
-          }
-        },
-        "topic_3": {
-          "type": "topic",
-          "settings": {
-            "title": "Chamomile: a simple flower tea",
-            "text": "Small daisy-like flowers that make a pale gold tea without caffeine.",
-            "concept": "guide-chamomile"
-          }
-        },
-        "topic_4": {
-          "type": "topic",
-          "settings": {
-            "title": "Milk thistle: what the seed powder is",
-            "text": "A spiny purple-flowered plant whose seeds are ground to a nutty powder.",
-            "concept": "guide-milk-thistle"
-          }
-        },
-        "topic_5": {
-          "type": "topic",
-          "settings": {
-            "title": "Moringa: from drumstick tree to green powder",
-            "text": "The leaves of the drumstick tree, dried and ground for everyday cooking.",
-            "concept": "guide-moringa"
-          }
-        },
-        "topic_6": {
-          "type": "topic",
-          "settings": {
-            "title": "Spirulina: a blue-green alga, not a plant leaf",
-            "text": "A water-grown alga, dried to a dark green powder with a strong taste.",
-            "concept": "guide-spirulina"
-          }
-        }
-      },
-      "block_order": [
-        "topic_1",
-        "topic_2",
-        "topic_3",
-        "topic_4",
-        "topic_5",
-        "topic_6"
-      ]
-    },
     "promises": {
       "type": "sl-mosaic",
       "settings": {
-        "heading": "What you can hold us to.",
+        "heading": "What you can hold us to",
         "color_scheme": "scheme-1"
       },
       "blocks": {
@@ -401,96 +417,6 @@
         "pic_6"
       ]
     },
-    "start": {
-      "type": "sl-tiles",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "join": true
-      },
-      "blocks": {
-        "tile_1": {
-          "type": "tile",
-          "settings": {
-            "title": "Not sure where to start?",
-            "text": "Answer a few questions about your food habits. It takes about three minutes, and you do not need an account.",
-            "button": "Take the free assessment",
-            "link": "/pages/assessment",
-            "concept": "desk"
-          }
-        },
-        "tile_2": {
-          "type": "tile",
-          "settings": {
-            "title": "Already have a pack?",
-            "text": "Type in the batch code to see what was tested, how, and what the results mean. Reports are published as each batch is released.",
-            "button": "View batch report",
-            "link": "/pages/batch",
-            "concept": "vials"
-          }
-        }
-      },
-      "block_order": [
-        "tile_1",
-        "tile_2"
-      ]
-    },
-    "origin": {
-      "type": "sl-origin",
-      "settings": {
-        "heading": "From a supplier to a code on your pack",
-        "text": "<p>Origin details will be published once supplier documents are verified. Origin is a sourcing fact. It is not proof that a product is better or safer.</p>",
-        "button": "Explore our sourcing standards",
-        "link": "/pages/our-sourcing",
-        "color_scheme": "scheme-3",
-        "concept": "stages",
-        "alt": "Four bowls in a row: fresh leaves, dried leaves, crushed leaves and fine powder"
-      },
-      "blocks": {
-        "step_1": {
-          "type": "step",
-          "settings": {
-            "title": "Supplier lot",
-            "text": "What was bought, from whom, and the region where that can be verified."
-          }
-        },
-        "step_2": {
-          "type": "step",
-          "settings": {
-            "title": "Processing lot",
-            "text": "How the ingredient was cleaned, dried, milled or blended."
-          }
-        },
-        "step_3": {
-          "type": "step",
-          "settings": {
-            "title": "Import lot",
-            "text": "Country of origin and import papers for the shipment."
-          }
-        },
-        "step_4": {
-          "type": "step",
-          "settings": {
-            "title": "Packing batch",
-            "text": "The batch code printed on your pack, with packing and best before dates."
-          }
-        },
-        "step_5": {
-          "type": "step",
-          "settings": {
-            "title": "Your QR record",
-            "text": "The report you can open at home by scanning the code."
-          }
-        }
-      },
-      "block_order": [
-        "step_1",
-        "step_2",
-        "step_3",
-        "step_4",
-        "step_5"
-      ],
-      "disabled": true
-    },
     "how": {
       "type": "sl-columns",
       "settings": {
@@ -542,8 +468,76 @@
         "column_2",
         "column_3",
         "column_4"
-      ],
-      "disabled": true
+      ]
+    },
+    "education": {
+      "type": "sl-reel",
+      "settings": {
+        "heading": "Nutrition made simple",
+        "text": "Short, plain guides. Each one says who wrote it and when it was last updated.",
+        "link_text": "All guides",
+        "button": "Read the guide",
+        "blog": "learn",
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "topic_1": {
+          "type": "topic",
+          "settings": {
+            "title": "Ashwagandha: what it is and how to use it",
+            "text": "A plant root, ground to an earthy powder that is often stirred into warm milk.",
+            "concept": "guide-ashwagandha"
+          }
+        },
+        "topic_2": {
+          "type": "topic",
+          "settings": {
+            "title": "Butterfly pea flower: the tea that changes colour",
+            "text": "Deep blue flowers that colour hot water, then turn purple with lemon.",
+            "concept": "guide-butterfly-pea-flower"
+          }
+        },
+        "topic_3": {
+          "type": "topic",
+          "settings": {
+            "title": "Chamomile: a simple flower tea",
+            "text": "Small daisy-like flowers that make a pale gold tea without caffeine.",
+            "concept": "guide-chamomile"
+          }
+        },
+        "topic_4": {
+          "type": "topic",
+          "settings": {
+            "title": "Milk thistle: what the seed powder is",
+            "text": "A spiny purple-flowered plant whose seeds are ground to a nutty powder.",
+            "concept": "guide-milk-thistle"
+          }
+        },
+        "topic_5": {
+          "type": "topic",
+          "settings": {
+            "title": "Moringa: from drumstick tree to green powder",
+            "text": "The leaves of the drumstick tree, dried and ground for everyday cooking.",
+            "concept": "guide-moringa"
+          }
+        },
+        "topic_6": {
+          "type": "topic",
+          "settings": {
+            "title": "Spirulina: a blue-green alga, not a plant leaf",
+            "text": "A water-grown alga, dried to a dark green powder with a strong taste.",
+            "concept": "guide-spirulina"
+          }
+        }
+      },
+      "block_order": [
+        "topic_1",
+        "topic_2",
+        "topic_3",
+        "topic_4",
+        "topic_5",
+        "topic_6"
+      ]
     },
     "reviews": {
       "type": "sl-reviews",
@@ -551,23 +545,109 @@
         "heading": "What customers say",
         "text": "Only reviews from verified orders appear here. We do not publish reviews that make medical claims.",
         "empty": "There are no reviews yet. We will show them here once customers have bought and tried the products.",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "center": true
+      }
+    },
+    "start": {
+      "type": "sl-tiles",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "join": true
       },
-      "disabled": true
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "title": "Not sure where to start?",
+            "text": "Answer a few questions about your food habits. It takes about three minutes, and you do not need an account.",
+            "button": "Take the free assessment",
+            "link": "/pages/assessment",
+            "concept": "desk"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "title": "Already have a pack?",
+            "text": "Type in the batch code to see what was tested, how, and what the results mean. Reports are published as each batch is released.",
+            "button": "View batch report",
+            "link": "/pages/batch",
+            "concept": "vials"
+          }
+        }
+      },
+      "block_order": [
+        "tile_1",
+        "tile_2"
+      ]
+    },
+    "faq": {
+      "type": "sl-faq",
+      "settings": {
+        "heading": "Common questions",
+        "color_scheme": "scheme-5"
+      },
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need supplements?",
+            "answer": "<p>Many people do not. A varied diet comes first. If you are unsure, start with the free assessment. It can end with no product at all, and that is a good result.</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Where do the ingredients come from?",
+            "answer": "<p>Origin details will be published once supplier documents are verified. Origin tells you where an ingredient was grown. It does not prove that a product is more nutritious or safer.</p>"
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "What does a batch report tell me?",
+            "answer": "<p>It lists the tests done on one batch, the method, the result and the limit. It cannot prove every possible quality of a product, and it does not cover other batches.</p>"
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use your products if I take medicine or am pregnant?",
+            "answer": "<p>Please speak to a doctor, pharmacist or dietitian first. The same applies if you are breastfeeding, buying for a child or living with a health condition.</p>"
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Do I have to subscribe?",
+            "answer": "<p>No. You can buy once. Nothing renews on its own.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5"
+      ]
     }
   },
   "order": [
     "hero",
     "trust",
-    "label",
+    "types",
     "products",
-    "proof",
-    "range",
-    "guides",
-    "promises",
-    "start",
+    "anatomy",
+    "transparency",
     "origin",
+    "range",
+    "promises",
     "how",
-    "reviews"
+    "education",
+    "reviews",
+    "start",
+    "faq"
   ]
 }
