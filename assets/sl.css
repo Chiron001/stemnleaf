@@ -79,11 +79,12 @@ p, li, dd { text-wrap: pretty; }
 :root { --sl-logo-ink: #10291f; --sl-logo-leaf: #10291f; --sl-logo-and: #6b8a2a; }
 .color-scheme-3, .color-scheme-4 { --sl-logo-ink: #f7f7f3; --sl-logo-leaf: #9dbb55; --sl-logo-and: #9dbb55; }
 .sl-logo { display: block; flex: none; height: auto; overflow: visible; }
-.sl-logo--wide { --sl-logo-line: 3.1; width: 228px; }
+.sl-logo--wide { --sl-logo-line: 4; width: 170px; }
 .sl-logo--stacked { --sl-logo-line: 3.2; width: 230px; }
 .sl-logo--symbol { --sl-logo-line: 5; width: 18px; }
 .sl-logo--symbol .sl-logo__vein { display: none; }
-@media (max-width: 989px) { .sl-logo--wide { --sl-logo-line: 3.8; width: 180px; } .sl-nav .sl-logo__vein { display: none; } }
+.sl-nav .sl-logo__vein { display: none; }
+@media (min-width: 750px) { .sl-nav__logo .sl-logo--wide { translate: 0 -0.09rem; } } /* its letters stand on the same line as the menu words */
 
 /* ---------- Rows: a ruled index, used where a card grid would add nothing ---------- */
 .sl-rows { border-top: 0.2rem solid rgb(var(--color-foreground)); }
@@ -1065,14 +1066,17 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-tone--ochre { background: #8a4c0c; color: #fffaf0; }
 
 /* Two ways to start */
-.sl-tiles { display: grid; gap: 1.4rem; }
-.sl-big { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--sl-r-lg); min-height: 40rem; display: grid; place-items: center; background: #17382a; color: #fbfaf4; }
-.sl-big__pic { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-.sl-big__pic::after { content: ""; position: absolute; inset: 0; background: #3b664d; mix-blend-mode: multiply; }
-.sl-big__pic { background: #fff; isolation: isolate; }
-.sl-big__copy { padding: 2.4rem; max-width: 38rem; display: grid; gap: 1.4rem; justify-items: center; text-align: center; }
+.sl-tiles { display: grid; gap: 1.6rem; }
+.sl-big { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--sl-r-lg); min-height: 46rem; display: grid; align-items: end; background: #17382a; color: #fbfaf4; }
+.sl-big__pic { position: absolute; inset: 0 0 28%; z-index: -1; overflow: hidden; }
+.sl-big__pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23, 56, 42, 0) 34%, rgba(23, 56, 42, 0.86) 70%, #17382a); }
+.sl-big__copy { padding: clamp(2.4rem, 3.4vw, 4.4rem); display: grid; gap: 1.2rem; justify-items: start; }
 .sl-big__copy > * { margin: 0; }
 .sl-big__copy .button { margin-top: 0.8rem; }
+@media (max-width: 989px) {
+  .sl-big__pic::after { background: linear-gradient(180deg, rgba(23, 56, 42, 0) 22%, rgba(23, 56, 42, 0.86) 58%, #17382a 88%); }
+  .sl-big__copy .button { padding-inline: 2.2rem; }
+}
 
 @media (min-width: 750px) {
   .sl-trust { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1091,7 +1095,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-proof .sl-pend { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4.8rem; border-top: 0; }
   .sl-proof .sl-pend > li { border-top: 0.1rem solid var(--sl-rule); border-bottom: 0; }
   .sl-tiles { grid-template-columns: 1fr 1fr; }
-  .sl-big { min-height: 0; aspect-ratio: 1; }
+  .sl-big { min-height: 52rem; }
   .sl-reel__list { --sl-slide: min(64.7vw, 120rem); gap: clamp(1.6rem, 2.1vw, 3.8rem); }
   .sl-reel__item { aspect-ratio: 16 / 9; }
   .sl-reel__item > .sl-img { object-position: 50% 50%; }
@@ -1103,11 +1107,10 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-reel__list { --sl-slide: 78vw; }
   .sl-reel__item { aspect-ratio: 16 / 10; }
   .sl-reel__copy { max-width: 48%; }
-  .sl-big { aspect-ratio: 4 / 5; }
-  .sl-big__copy { padding: 2rem 1.6rem; }
 }
 @media (min-width: 990px) {
   .sl-home .sl-hero__media img { object-position: 78% 42%; }
+  .sl-big { min-height: 0; aspect-ratio: 13 / 15; }
   .sl-assure { grid-template-columns: max(22rem, calc((100vw - 104.8rem) / 2 - var(--sl-side) - 2rem)) minmax(0, 1fr); align-items: center; column-gap: 2rem; }
   .sl-home .sl-assure .sl-h2 { max-width: 10.5em; }
   .sl-anatomy__panel { grid-template-columns: clamp(15rem, 15vw, 20rem) minmax(0, 1fr); gap: 3.6rem 5.2rem; padding: 5rem 5.6rem; }
