@@ -10,9 +10,7 @@
     <meta name="theme-color" content="{{ settings.color_background }}">
     <link rel="canonical" href="{{ canonical_url }}">
 
-    {%- if settings.favicon != blank -%}
-      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
-    {%- endif -%}
+    {% render 'sl-favicon' %}
 
     {% render 'sl-fonts' %}
 
@@ -67,6 +65,8 @@
         --inputs-shadow-vertical-offset: {{ settings.inputs_shadow_vertical_offset }}px;
         --inputs-shadow-blur-radius: {{ settings.inputs_shadow_blur }}px;
       }
+
+      .sl-logo { display: block; width: 200px; margin-inline: auto; overflow: visible; }
     {% endstyle %}
 
     {{ 'template-giftcard.css' | asset_url | stylesheet_tag }}
@@ -110,7 +110,7 @@
           >
         {%- endif %}
       </div>
-      <h2>{{ shop.name }}</h2>
+      <h2>{% render 'sl-logo' %}</h2>
       <div class="gift-card__text-wrapper">
         <p class="gift-card__text">{{ 'gift_cards.issued.how_to_use_gift_card' | t }}</p>
       </div>

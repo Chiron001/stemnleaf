@@ -39,15 +39,10 @@ p, li, dd { text-wrap: pretty; }
 :focus-visible { outline: 0.3rem solid var(--sl-ochre); outline-offset: 0.3rem; box-shadow: none; }
 .color-scheme-3 :focus-visible { outline-color: #e3b368; }
 .header__menu-item { font-size: 1.5rem; padding: 1.2rem 1rem; }
-.header { --sl-mark: 2.4rem; }
 @media screen and (max-width: 749px) {
-  .header { --sl-mark: 2.2rem; }
   .header__heading-link { margin-left: 0; }
   .header__icon--account { display: none !important; }
   .header__icons { padding-right: 0; }
-}
-@media screen and (max-width: 359px) {
-  .header { --sl-mark: 1.8rem; }
 }
 
 /* ---------- Shared ---------- */
@@ -78,7 +73,17 @@ p, li, dd { text-wrap: pretty; }
 .sl-note > :last-child { margin-bottom: 0; }
 .sl-sheet { background: #fff; color: #1b2a21; border: 0.1rem solid rgba(27, 42, 33, 0.22); padding: clamp(2rem, 3vw, 3.6rem); --color-foreground: 27, 42, 33; --color-background: 255, 255, 255; --sl-accent: var(--sl-ochre); --sl-leaf-ink: #456137; --sl-fail: #9b2c1f; }
 
-.sl-mark { font-family: var(--font-heading-family); font-weight: 600; font-size: var(--sl-mark, 2.4rem); line-height: 1.2; display: inline-block; color: rgb(var(--color-foreground)); white-space: nowrap; }
+/* ---------- Logo (snippets/sl-logo.liquid) ----------
+   Sizes are in px because the logo guide sets its limits in px. The line gets heavier as the symbol gets smaller, and under 32px tall the vein goes.
+   Keep a margin of the leaf's height (two fifths of the symbol) clear on every side. */
+:root { --sl-logo-ink: #1e2b24; --sl-logo-and: #7d8c72; }
+.color-scheme-3, .color-scheme-4 { --sl-logo-ink: #f3f1ec; --sl-logo-and: #a9b79d; }
+.sl-logo { display: block; flex: none; height: auto; overflow: visible; }
+.sl-logo--wide { --sl-logo-line: 3.8; width: 178px; }
+.sl-logo--stacked { --sl-logo-line: 2.8; width: 230px; }
+.sl-logo--symbol { --sl-logo-line: 5.3; width: 10px; }
+.sl-logo--symbol .sl-logo__vein { display: none; }
+@media (max-width: 989px) { .sl-logo--wide { --sl-logo-line: 4.3; width: 150px; } }
 
 /* ---------- Rows: a ruled index, used where a card grid would add nothing ---------- */
 .sl-rows { border-top: 0.2rem solid rgb(var(--color-foreground)); }
@@ -240,6 +245,7 @@ a:hover > .sl-arrow, .sl-row--go:hover .sl-arrow { transform: translateX(0.6rem)
   body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) { position: relative; }
   body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky, .menu-open) .header-wrapper { --color-foreground: 251, 250, 244; background: transparent; border-bottom-color: rgba(251, 250, 244, 0.18); }
   body:has(.sl-hero--photo) .section-header .search-modal { --color-foreground: 27, 42, 33; --color-background: 251, 250, 244; --gradient-background: #fbfaf4; color: #1b2a21; }
+  body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky, .menu-open) .sl-nav__logo { --sl-logo-ink: #f3f1ec; --sl-logo-and: #a9b79d; }
   .sl-hero--photo { --sl-hero-top: var(--header-height, var(--sl-header)); }
 }
 
@@ -258,9 +264,10 @@ a:hover > .sl-arrow, .sl-row--go:hover .sl-arrow { transform: translateX(0.6rem)
 .sl-hero__batch { display: flex; align-items: center; gap: 1.4rem; padding: 1.2rem 1.8rem 1.2rem 1.4rem; text-decoration: none; line-height: 1.35; position: absolute; left: 1.5rem; right: 1.5rem; bottom: 1.6rem; z-index: 1; }
 .sl-hero__batch .sl-icon { width: 3.6rem; height: 3.6rem; }
 .sl-hero__batch strong { display: block; font-size: 1.7rem; }
-.sl-hero__batch .sl-arrow { margin-left: auto; }
+.sl-hero__batch > span { min-width: 0; }
+.sl-hero__batch .sl-arrow { flex: none; margin-left: auto; }
 .sl-hero__batch:hover { background: rgba(14, 34, 24, 0.86); }
-.sl-hero__note { display: block; font-size: 1.36rem; white-space: nowrap; color: rgba(251, 250, 244, 0.86); }
+.sl-hero__note { display: block; font-size: 1.36rem; text-wrap: balance; color: rgba(251, 250, 244, 0.86); }
 
 /* ---------- Assurance row ---------- */
 .sl-assure { display: grid; gap: clamp(2.8rem, 4vw, 4.8rem); padding-bottom: clamp(1.6rem, 3vw, 4rem); }
@@ -614,7 +621,9 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 .sl-top { display: grid; background: #1c2a20; }
 .sl-top__pic { position: absolute; inset: 0; z-index: -1; }
 .sl-top__pic .sl-img { object-position: 100% 42%; }
-.sl-top__pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(13, 25, 18, 0.86), rgba(13, 25, 18, 0.5) 45%, rgba(13, 25, 18, 0.12) 75%, rgba(13, 25, 18, 0.5)); }
+/* --sl-top-shade keeps the logo and menu readable where they cross the cups and the window. */
+.sl-top__pic { --sl-top-shade: linear-gradient(180deg, rgba(13, 25, 18, 0.64) calc(var(--sl-hero-top, 0rem) * 0.75), rgba(13, 25, 18, 0) calc(var(--sl-hero-top, 0rem) + 9rem)); }
+.sl-top__pic::after { content: ""; position: absolute; inset: 0; background: var(--sl-top-shade), linear-gradient(0deg, rgba(13, 25, 18, 0.86), rgba(13, 25, 18, 0.5) 45%, rgba(13, 25, 18, 0.12) 75%); }
 .sl-top__copy { width: 100%; box-sizing: border-box; display: grid; align-content: end; gap: 0.8rem; min-height: calc(var(--sl-hero-top, 0rem) + 18rem); padding-block: calc(var(--sl-hero-top, 0rem) + 2rem) 2.4rem; }
 .sl-top__copy > * { margin: 0; }
 .sl-top h1 { font-size: clamp(2.5rem, 3.3vw, 4rem); line-height: 1.12; letter-spacing: -0.015em; max-width: 13em; color: #fbfaf4; text-wrap: balance; }
@@ -678,7 +687,7 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 .sl-foot { display: grid; gap: 4rem; padding-block: 5.6rem 4.8rem; }
 .sl-foot__say { display: grid; gap: 3.2rem; align-content: start; }
 .sl-foot__say > *, .sl-foot__signup > *, .sl-foot__notes > * { margin: 0; }
-.sl-foot__say .sl-mark { --sl-mark: 3.2rem; justify-self: center; }
+.sl-foot__say .sl-logo { --sl-logo-line: 3; width: 220px; justify-self: center; }
 .sl-foot__line { font-size: clamp(2.1rem, 2.1vw, 2.9rem); font-weight: 500; line-height: 1.4; max-width: 25em; color: rgb(var(--color-foreground)); }
 .sl-foot__line .sl-icon { width: 1.3em; height: 1.3em; vertical-align: -0.32em; margin-inline: 0.06em; }
 .sl-foot h2 { font-family: var(--font-body-family); font-size: 1.3rem; font-weight: 600; letter-spacing: 0.05em; line-height: 1.5; text-transform: uppercase; color: #b9cbab; margin: 0 0 1rem; }
@@ -733,7 +742,7 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
   .sl-good--big .sl-good__acts { column-gap: 2.2rem; }
   .sl-lead__box > .sl-ask { margin-top: 1.2rem; }
   .sl-top__pic .sl-img { object-position: 50% 58%; }
-  .sl-top__pic::after { background: linear-gradient(90deg, rgba(13, 25, 18, 0.66), rgba(13, 25, 18, 0.3) 45%, rgba(13, 25, 18, 0) 70%), linear-gradient(180deg, rgba(13, 25, 18, 0.55), rgba(13, 25, 18, 0) 45%); }
+  .sl-top__pic::after { background: linear-gradient(90deg, rgba(13, 25, 18, 0.66), rgba(13, 25, 18, 0.3) 45%, rgba(13, 25, 18, 0) 70%), var(--sl-top-shade); }
   .sl-top__copy { min-height: calc(var(--sl-hero-top, 0rem) + 23rem); padding-bottom: 3.6rem; }
   .sl-goods__sheet { padding-bottom: 4rem; }
 }
@@ -752,7 +761,7 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 }
 
 @media (min-width: 750px) {
-  .sl-foot__say .sl-mark { justify-self: start; }
+  .sl-foot__say .sl-logo { justify-self: start; }
   .sl-foot__groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 990px) {
@@ -904,10 +913,10 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 
 /* ---------- Navbar with picture panels (snippets/sl-nav.liquid) ----------
    The glass behind the phone bar is a pseudo-element, so that the panel can blur the page through its own glass. */
-.sl-nav { --sl-mark: 2.4rem; --sl-glass: rgba(20, 42, 30, 0.84); --sl-edge: rgba(251, 250, 244, 0.14); display: flex; align-items: center; gap: 1.2rem; }
+.sl-nav { --sl-glass: rgba(20, 42, 30, 0.84); --sl-edge: rgba(251, 250, 244, 0.14); display: flex; align-items: center; gap: 1.2rem; }
 .sl-nav__logo { display: flex; align-items: center; min-height: 4.4rem; color: inherit; text-decoration: none; }
 .sl-nav__word img { display: block; max-width: 100%; height: auto; }
-.sl-nav__leaf { display: none; width: 1.8rem; height: 1.8rem; border-radius: 1.4rem 0 1.4rem 0; background: #cfe0b4; }
+.sl-nav__symbol { display: none; }
 .sl-nav__tabs { display: flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
 .sl-nav__tab { display: inline-flex; align-items: center; min-height: 3.2rem; padding: 0 1.3rem; border: 0; border-radius: 2rem; background: none; color: rgb(var(--color-foreground)); font: inherit; font-size: 1.46rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; position: relative; transition: background-color 0.15s; }
 /* A taller area to press than the pill you see. */
@@ -938,7 +947,8 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 .sl-nav__foot .sl-nav__all { margin-left: auto; color: #fbfaf4; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(251, 250, 244, 0.6); text-decoration-thickness: 0.1rem; text-underline-offset: 0.35em; }
 .sl-nav__all .sl-arrow { width: 1.7rem; height: 1.7rem; }
 /* Over the dark photo on the home page the glass can be clearer and the text stays easy to read. */
-body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .sl-nav { --sl-glass: rgba(56, 78, 64, 0.56); }
+/* Lighter glass only over the tall home photo. The shop page has a short one, so the panel also covers the light page below it. */
+body:has(.sl-hero--photo:not(.sl-top)) .section-header:not(.shopify-section-header-sticky) .sl-nav { --sl-glass: rgba(56, 78, 64, 0.56); }
 body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .header-wrapper:has(sl-nav) { border-bottom-color: transparent; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sl-nav { --sl-glass: #17382a !important; } }
 .grid__item[id^="sl-"] { scroll-margin-top: 10rem; }
@@ -947,7 +957,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-nav__panel { left: max(2.8rem, calc((100% - var(--page-width)) / 2 + 2.8rem)); width: 34rem; }
 }
 @media (max-width: 749px) {
-  .sl-nav { --sl-mark: 2.2rem; gap: 0.4rem; }
+  .sl-nav { gap: 0.4rem; }
   .sl-nav__side .header__icon--cart { margin: 0; }
   .sl-nav__main, .sl-nav__account { display: none; }
   .sl-nav__toggle { display: grid; place-content: center; gap: 0.6rem; width: 4.4rem; height: 4.4rem; margin-right: -1rem; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
@@ -955,9 +965,9 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-nav__panel { left: 0.8rem; right: 0.8rem; top: calc(100% + 0.1rem); }
 
   /* Open: one floating glass bar with the tabs in it, and the panel below. */
-  body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .sl-nav { --sl-glass: rgba(40, 62, 49, 0.74); }
+  body:has(.sl-hero--photo:not(.sl-top)) .section-header:not(.shopify-section-header-sticky) .sl-nav { --sl-glass: rgba(40, 62, 49, 0.74); }
   .header-wrapper.sl-nav-open { background: transparent; border-bottom-color: transparent; }
-  .sl-nav.is-open { --color-foreground: 251, 250, 244; color: #fbfaf4; gap: 0; justify-content: space-between; padding-inline: 1.6rem 1rem; }
+  .sl-nav.is-open { --color-foreground: 251, 250, 244; --sl-logo-ink: #f3f1ec; color: #fbfaf4; gap: 0; justify-content: space-between; padding-inline: 1.6rem 1rem; }
   .sl-nav.is-open::before { content: ""; position: absolute; inset: 0.5rem 0.8rem; border: 0.1rem solid var(--sl-edge); border-radius: 2.4rem; background: var(--sl-glass); -webkit-backdrop-filter: blur(2.6rem) saturate(1.2); backdrop-filter: blur(2.6rem) saturate(1.2); }
   .sl-nav.is-open > * { position: relative; }
   .sl-nav.is-open > .sl-nav__main, .sl-nav.is-open > .sl-nav__side { position: static; }
@@ -968,16 +978,23 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-nav.is-open .sl-nav__tabs { gap: 0; flex: 1; justify-content: space-around; max-width: 40rem; }
   .sl-nav.is-open .sl-nav__side { margin-left: 0; }
   .sl-nav.is-open .sl-nav__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .sl-nav.is-open .sl-nav__leaf { display: block; }
-  .sl-nav.is-open .sl-nav__logo { padding: 0 0.4rem; }
+  .sl-nav.is-open .sl-nav__symbol { display: block; }
+  .sl-nav.is-open .sl-nav__logo { padding: 0 0.9rem 0 0.4rem; }
   .sl-nav.is-open :is(.header__search, .header__icon--cart) { display: none; }
   .sl-nav.is-open .sl-nav__toggle { margin-right: 0; }
   .sl-nav.is-open .sl-nav__toggle span:first-child { transform: translateY(0.4rem) rotate(45deg); }
   .sl-nav.is-open .sl-nav__toggle span:last-child { transform: translateY(-0.4rem) rotate(-45deg); }
 }
-@media (max-width: 359px) {
-  .sl-nav { --sl-mark: 1.7rem; gap: 0; }
+@media (max-width: 389px) {
   .sl-nav .sl-cart:has(.cart-count-bubble) { gap: 0.5rem; padding-inline: 1.1rem 0.7rem; }
+}
+@media (max-width: 374px) {
+  .sl-nav .sl-logo--wide { --sl-logo-line: 4.9; width: 128px; }
+  .sl-nav .sl-logo__vein { display: none; }
+}
+@media (max-width: 359px) {
+  .sl-nav { gap: 0; }
+  .sl-nav .sl-logo--wide { --sl-logo-line: 5.4; width: 114px; }
   .sl-nav.is-open .sl-nav__logo { display: none; }
 }
 

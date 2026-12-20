@@ -225,7 +225,7 @@
             }}
           </div>
         {%- else -%}
-          {% render 'sl-wordmark' %}
+          {% render 'sl-logo' %}
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -268,7 +268,7 @@
             }}
           </div>
         {%- else -%}
-          {% render 'sl-wordmark' %}
+          {% render 'sl-logo' %}
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -478,6 +478,8 @@
     "name": {{ shop.name | json }},
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
+    {% else %}
+      "logo": {{ 'sl-app-icon.png' | asset_url | prepend: "https:" | json }},
     {% endif %}
     "sameAs": [
       {{ settings.social_twitter_link | json }},

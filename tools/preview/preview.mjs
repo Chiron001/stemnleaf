@@ -105,7 +105,7 @@ async function section(type, id, conf, globals) {
 async function page(template, over) {
   const g = base(over); const t = js(`templates/${template}.json`); let out = '';
   for (const id of t.order) if (!t.sections[id].disabled) out += await section(t.sections[id].type, id, t.sections[id], g);
-  const lay = eng.parse(strip(rd('layout/theme.liquid')));
+  const lay = eng.parse(strip(rd(`layout/${t.layout || 'theme'}.liquid`)));
   const gl = { ...g, content_for_layout: out };
   return (await eng.render(lay, gl, { globals: gl })).replace('</head>', '<script src="/__section.js" defer></script></head>');
 }
@@ -119,8 +119,11 @@ const route = (u) => { const p = u.pathname; let m; const cust = u.searchParams.
   if ((m = p.match(/^\/pages\/batch-report\/(.+)/))) return batches[m[1]] ? ['metaobject/batch_report', { metaobject: batches[m[1]], template: { name: 'metaobject' } }] : null;
   if ((m = p.match(/^\/pages\/need\/(.+)/)) && needs[m[1]]) return ['metaobject/need_category', { metaobject: needs[m[1]], template: { name: 'metaobject' } }];
   if ((m = p.match(/^\/pages\/(.+)/))) { const c = content.pages.find((x) => x.handle === m[1]); if (c) return [`page.${c.template}`, { page: { title: c.title, content: '', handle: c.handle }, template: { name: 'page', suffix: c.template }, ...cust }]; }
+  if (p === '/password') return ['password', { template: { name: 'password' } }];
   if (p === '/cart') return ['cart', { template: { name: 'cart' } }]; return null; };
-const types = { '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+// The gift card page is one plain template with a layout of its own, so it is drawn with a made-up card.
+const giftCard = () => { const g = base({ gift_card: { balance: 100000, code: 'TESTTESTTESTTEST', enabled: true, expired: false, qr_identifier: 'test', url: '/' }, template: { name: 'gift_card' } }); return eng.render(eng.parse(strip(rd('templates/gift_card.liquid'))), g, { globals: g }); };
+const types = { '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png' };
 http.createServer(async (q, s) => { const u = new URL(q.url, 'http://x'); try {
   if (u.pathname.startsWith('/assets/')) { const f = path.join(R, u.pathname); if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); return s.end(fs.readFileSync(f)); }
   if (u.pathname.startsWith('/vendor/')) { const f = path.join(import.meta.dirname, 'vendor', path.basename(u.pathname)); s.writeHead(fs.existsSync(f) ? 200 : 404, { 'content-type': 'text/javascript' }); return s.end(fs.existsSync(f) ? fs.readFileSync(f) : ''); }
@@ -137,6 +140,7 @@ http.createServer(async (q, s) => { const u = new URL(q.url, 'http://x'); try {
   if (at === '/cart' && at !== u.pathname) { s.writeHead(200, { 'content-type': 'application/json' }); return s.end(JSON.stringify(cartJson())); }
   if (u.pathname === '/cart' && q.method === 'POST') { s.writeHead(200, head); return s.end('<!doctype html><title>Preview</title><body style="font:18px sans-serif;max-width:32em;margin:4em auto"><h1>Checkout opens here</h1><p>Shopify runs the checkout, so it is not part of this local preview.</p><p><a href="/">Back to the shop</a></p>'); }
   const one = u.searchParams.get('section_id'); if (one?.startsWith('cart-')) { const h = await oneSection(one); s.writeHead(200, head); return s.end(h); }
+  if (u.pathname === '/gift-card') { const h = await giftCard(); s.writeHead(200, head); return s.end(h); }
   const r = route(u); if (!r) { s.writeHead(404, { 'content-type': 'text/html' }); return s.end(await page('404', { template: { name: '404' } })); }
   const h = await page(...r); s.writeHead(200, head); s.end(h);
   } finally { done(); }

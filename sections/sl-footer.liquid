@@ -5,7 +5,7 @@
     {%- capture icon_leaf -%}{% render 'sl-icon', name: 'leaf' %}{%- endcapture -%}
     <div class="sl-foot">
       <div class="sl-foot__say">
-        {% render 'sl-wordmark' %}
+        {% render 'sl-logo' %}
         <p class="sl-foot__line">{{ section.settings.text | escape | replace: '[origin]', icon_origin | replace: '[contents]', icon_contents | replace: '[leaf]', icon_leaf }}</p>
 
         {%- if section.settings.signup -%}

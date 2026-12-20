@@ -20,10 +20,10 @@
         {%- capture sl_logo_sizes -%}{{ settings.logo_width }}px{%- endcapture -%}
         {{ settings.logo | image_url: width: 600 | image_tag: width: settings.logo_width, height: sl_logo_height, widths: sl_logo_widths, sizes: sl_logo_sizes, alt: sl_logo_alt, preload: true }}
       {%- else -%}
-        {% render 'sl-wordmark' %}
+        {% render 'sl-logo' %}
       {%- endif -%}
     </span>
-    <span class="sl-nav__leaf" aria-hidden="true"></span>
+    <span class="sl-nav__symbol">{% render 'sl-logo', view: 'symbol', quiet: true %}</span>
   </a>
 
   <nav class="sl-nav__main" id="SlNavMain" aria-label="{{ 'stem_leaf.nav.label' | t }}">

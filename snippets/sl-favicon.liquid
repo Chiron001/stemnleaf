@@ -1,0 +1,14 @@
+{% doc %}
+  The browser tab icon and the phone home-screen icon. Render once in the head of every layout.
+  A favicon chosen in Theme settings replaces the tab icon.
+
+  @example
+  {% render 'sl-favicon' %}
+{% enddoc %}
+{%- if settings.favicon != blank -%}
+  <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+{%- else -%}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ 'sl-favicon-32.png' | asset_url }}">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="{{ 'sl-favicon.svg' | asset_url }}">
+{%- endif -%}
+<link rel="apple-touch-icon" href="{{ 'sl-app-icon.png' | asset_url }}">
