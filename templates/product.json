@@ -328,7 +328,8 @@
       "type": "sl-choices",
       "settings": {
         "color_scheme": "scheme-1",
-        "heading": "The rest of the range"
+        "heading": "The rest of the range",
+        "large": true
       },
       "blocks": {
         "teas": {

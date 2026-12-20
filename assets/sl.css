@@ -519,6 +519,7 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 .sl-choice__text a { color: inherit; font-weight: 600; text-underline-offset: 0.3em; padding-block: 0.4rem; }
 .sl-choice__text a[aria-current] { text-decoration: none; }
 .sl-choice__text span { font-size: 1.46rem; color: rgba(var(--color-foreground), 0.84); }
+.sl-choice__text .sl-together { white-space: nowrap; }
 
 /* ---------- What a report covers ---------- */
 .sl-testing { display: grid; gap: 3.2rem var(--sl-gap); align-items: center; }

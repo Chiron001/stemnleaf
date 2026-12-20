@@ -17,7 +17,7 @@ const pos = (a) => a.filter((x) => !Array.isArray(x));
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const F = (n, f) => eng.registerFilter(n, f);
 F('t', (k, ...a) => { const n = named(a); let v = get(loc, k); if (v && typeof v === 'object') v = n.count == 1 ? v.one : v.other; if (v == null) { missing.add('text ' + k); return k; } return v.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, x) => n[x] ?? ''); });
-const money = (c) => '₹' + (Number(c) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = (c) => (process.env.SL_MONEY || '₹') + (Number(c) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 for (const m of ['money', 'money_with_currency', 'money_without_currency']) F(m, money);
 F('money_without_trailing_zeros', (c) => money(c).replace(/\.00$/, ''));
 F('asset_url', (f) => `/assets/${f}`); F('shopify_asset_url', (f) => `/vendor/${path.basename(f)}`); F('stylesheet_tag', (u) => `<link rel="stylesheet" href="${u}">`); F('script_tag', (u) => `<script src="${u}"></script>`);
