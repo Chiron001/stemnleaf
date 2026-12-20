@@ -466,7 +466,8 @@
     "start": {
       "type": "sl-tiles",
       "settings": {
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "join": true
       },
       "blocks": {
         "tile_1": {

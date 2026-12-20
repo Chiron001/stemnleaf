@@ -1,5 +1,5 @@
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width sl-section">
+  <div class="page-width sl-section{% if section.settings.join %} sl-section--join{% endif %}">
     <ul class="sl-list sl-tiles" role="list" data-sl-reveal="group">
       {%- for block in section.blocks -%}
         <li class="sl-big color-scheme-3" {{ block.shopify_attributes }}>
@@ -22,6 +22,7 @@
   "name": "SL two ways to start",
   "tag": "section",
   "settings": [
+    { "type": "checkbox", "id": "join", "label": "Sit close to the section above", "default": false },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "blocks": [
