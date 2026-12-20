@@ -8,7 +8,7 @@
 -%}
 {%- if has_items -%}
   <div class="color-{{ section.settings.color_scheme }} gradient">
-    <div class="page-width sl-section sl-assure">
+    <div class="sl-wide sl-assure">
       {%- if section.settings.heading != blank -%}<h2 class="sl-h2" data-sl-reveal>{{ section.settings.heading }}</h2>{%- endif -%}
       <ul class="sl-list sl-trust" role="list" data-sl-reveal="group">
         {%- for block in section.blocks -%}

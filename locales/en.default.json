@@ -543,6 +543,11 @@
       "cart": "Cart",
       "assessment": "Take the free assessment"
     },
+    "reel": {
+      "controls": "Move between the guides",
+      "previous": "Previous guide",
+      "next": "Next guide"
+    },
     "cart": {
       "total": "Total",
       "note_tax_in": "Taxes included. Shipping is calculated at checkout.",

@@ -119,6 +119,7 @@ const route = (u) => { const p = u.pathname; let m; const cust = u.searchParams.
   if ((m = p.match(/^\/pages\/batch-report\/(.+)/))) return batches[m[1]] ? ['metaobject/batch_report', { metaobject: batches[m[1]], template: { name: 'metaobject' } }] : null;
   if ((m = p.match(/^\/pages\/need\/(.+)/)) && needs[m[1]]) return ['metaobject/need_category', { metaobject: needs[m[1]], template: { name: 'metaobject' } }];
   if ((m = p.match(/^\/pages\/(.+)/))) { const c = content.pages.find((x) => x.handle === m[1]); if (c) return [`page.${c.template}`, { page: { title: c.title, content: '', handle: c.handle }, template: { name: 'page', suffix: c.template }, ...cust }]; }
+  if (p === '/pages/contact') return ['page.contact', { page: { title: 'Contact', content: '', handle: 'contact' }, template: { name: 'page', suffix: 'contact' } }]; // Shopify makes this page itself
   if (p === '/password') return ['password', { template: { name: 'password' } }];
   if (p === '/cart') return ['cart', { template: { name: 'cart' } }]; return null; };
 // The gift card page is one plain template with a layout of its own, so it is drawn with a made-up card.

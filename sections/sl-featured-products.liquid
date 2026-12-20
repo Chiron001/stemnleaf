@@ -2,15 +2,17 @@
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {%- assign list = section.settings.collection.products | default: collections.all.products -%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width sl-section">
-    <div class="sl-head sl-head--row" data-sl-reveal>
-      <h2>{{ section.settings.heading }}</h2>
-      {%- if section.settings.text != blank -%}<p class="sl-lede">{{ section.settings.text }}</p>{%- endif -%}
-      {%- if section.settings.button != blank -%}
-        <a class="button button--secondary" href="{{ section.settings.collection.url | default: routes.all_products_collection_url }}">{{ section.settings.button }}</a>
+  <div class="sl-wide sl-section">
+    <div class="sl-sub-head" data-sl-reveal>
+      <h2 class="sl-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank or section.settings.button != blank -%}
+        <p>
+          {{ section.settings.text }}
+          {%- if section.settings.button != blank %} <a class="sl-link" href="{{ section.settings.collection.url | default: routes.all_products_collection_url }}">{{ section.settings.button }}</a>{% endif -%}
+        </p>
       {%- endif -%}
     </div>
-    <ul class="grid product-grid grid--2-col-tablet-down grid--3-col-desktop" role="list" data-sl-reveal="group">
+    <ul class="sl-list sl-shelf" role="list" data-sl-reveal="group">
       {%- for product in list limit: section.settings.limit -%}
         <li class="grid__item">
           {% render 'card-product', card_product: product, media_aspect_ratio: 'square', show_rating: true, section_id: section.id, product_view_context: 'collection' %}
@@ -31,7 +33,7 @@
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "collection", "id": "collection", "label": "Collection" },
     { "type": "range", "id": "limit", "min": 2, "max": 8, "step": 1, "label": "Products to show", "default": 6 },
-    { "type": "text", "id": "button", "label": "Button", "default": "Shop all products" },
+    { "type": "text", "id": "button", "label": "Link after the text", "default": "Shop all products" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-5" }
   ],
   "presets": [ { "name": "SL featured products" } ]

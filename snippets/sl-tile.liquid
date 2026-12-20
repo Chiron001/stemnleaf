@@ -1,0 +1,23 @@
+{% doc %}
+  One tile of the promises row: a picture or a few words.
+
+  @param {block} block - A "words" or "picture" block of the sl-mosaic section.
+
+  @example
+  {% render 'sl-tile', block: block %}
+{% enddoc %}
+{%- liquid
+  assign size = block.settings.size | default: 'tall'
+  if block.settings.small
+    assign size = 'small'
+  endif
+-%}
+{%- if block.type == 'words' -%}
+  <div class="sl-tile sl-tile--{{ size }} sl-tile--words sl-tile--{{ block.settings.shape }} sl-tone--{{ block.settings.tone }}" {{ block.shopify_attributes }}>
+    <p>{{ block.settings.text }}</p>
+  </div>
+{%- else -%}
+  <div class="sl-tile sl-tile--{{ size }} sl-tile--{{ block.settings.shape }}" {{ block.shopify_attributes }}>
+    {% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: block.settings.alt, sizes: '(min-width: 1240px) 22vw, 320px' %}
+  </div>
+{%- endif -%}

@@ -1,20 +1,23 @@
 <div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width sl-section">
+  <div class="sl-section sl-mo">
     {%- if section.settings.heading != blank -%}
-      <div class="sl-head" data-sl-reveal><h2>{{ section.settings.heading }}</h2></div>
+      <div class="page-width" data-sl-reveal><h2 class="sl-h2">{{ section.settings.heading }}</h2></div>
     {%- endif -%}
     <ul class="sl-list sl-mosaic" role="list" data-sl-reveal="group">
+      {%- assign skip = false -%}
       {%- for block in section.blocks -%}
-        {%- case block.type -%}
-          {%- when 'words' -%}
-            <li class="sl-tile sl-tile--words sl-tile--{{ block.settings.shape }} sl-tone--{{ block.settings.tone }}{% if block.settings.wide %} sl-tile--wide{% endif %}" {{ block.shopify_attributes }}>
-              <p>{{ block.settings.text }}</p>
-            </li>
-          {%- when 'picture' -%}
-            <li class="sl-tile sl-tile--{{ block.settings.shape }}{% if block.settings.wide %} sl-tile--wide{% endif %}" {{ block.shopify_attributes }}>
-              {% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: block.settings.alt, sizes: '(min-width: 990px) 50vw, 80vw' %}
-            </li>
-        {%- endcase -%}
+        {%- if skip -%}
+          {%- assign skip = false -%}
+          {%- continue -%}
+        {%- endif -%}
+        <li{% if block.settings.small %} class="sl-mosaic__two"{% endif %}>
+          {% render 'sl-tile', block: block %}
+          {%- assign next = section.blocks[forloop.index] -%}
+          {%- if block.settings.small and next.settings.small -%}
+            {% render 'sl-tile', block: next %}
+            {%- assign skip = true -%}
+          {%- endif -%}
+        </li>
       {%- endfor -%}
     </ul>
   </div>
@@ -25,6 +28,7 @@
   "name": "SL promises and pictures",
   "tag": "section",
   "settings": [
+    { "type": "paragraph", "content": "One row across the whole screen. Small tiles stack in twos, so keep them in pairs next to each other." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "What you can hold us to" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
@@ -32,19 +36,20 @@
     { "type": "words", "name": "Words", "settings": [
       { "type": "paragraph", "content": "Use your own promises here. Do not write customer quotes by hand." },
       { "type": "textarea", "id": "text", "label": "Text", "default": "We show what we know." },
-      { "type": "select", "id": "shape", "label": "Shape", "default": "leaf", "options": [ { "value": "leaf", "label": "Leaf" }, { "value": "round", "label": "Circle" }, { "value": "soft", "label": "Soft corners" } ] },
+      { "type": "select", "id": "shape", "label": "Shape", "default": "leaf", "options": [ { "value": "leaf", "label": "Leaf" }, { "value": "round", "label": "Round" }, { "value": "soft", "label": "Soft corners" } ] },
       { "type": "select", "id": "tone", "label": "Colour", "default": "forest", "options": [ { "value": "forest", "label": "Forest" }, { "value": "leaf", "label": "Leaf" }, { "value": "ochre", "label": "Ochre" } ] },
-      { "type": "checkbox", "id": "wide", "label": "Two columns wide", "default": false }
+      { "type": "checkbox", "id": "small", "label": "Small, two in a stack", "default": false }
     ] },
     { "type": "picture", "name": "Picture", "settings": [
       { "type": "image_picker", "id": "image", "label": "Photo" },
-      { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "spoon", "options": [ { "value": "spoon", "label": "Spoon of powder" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "leaf", "label": "Leaf close-up" }, { "value": "ing-butterfly-pea", "label": "Butterfly pea flower tea" }, { "value": "ing-chamomile", "label": "Chamomile tea" }, { "value": "ing-moringa", "label": "Moringa powder" }, { "value": "breakfast", "label": "Breakfast bowl" } ] },
+      { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "spoon", "options": [ { "value": "spoon", "label": "Spoon of powder" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "leaf", "label": "Leaf close-up" }, { "value": "hands", "label": "Powder over curd" }, { "value": "pour", "label": "Tea being poured" }, { "value": "hero-tall", "label": "Pack on a dark table" }, { "value": "ing-butterfly-pea", "label": "Butterfly pea flower tea" }, { "value": "ing-chamomile", "label": "Chamomile tea" }, { "value": "ing-moringa", "label": "Moringa powder" }, { "value": "breakfast", "label": "Breakfast bowl" } ] },
       { "type": "text", "id": "alt", "label": "Description of the concept image" },
-      { "type": "select", "id": "shape", "label": "Shape", "default": "soft", "options": [ { "value": "leaf", "label": "Leaf" }, { "value": "round", "label": "Circle" }, { "value": "soft", "label": "Soft corners" } ] },
-      { "type": "checkbox", "id": "wide", "label": "Two columns wide", "default": false }
+      { "type": "select", "id": "shape", "label": "Shape", "default": "soft", "options": [ { "value": "leaf", "label": "Leaf" }, { "value": "round", "label": "Round" }, { "value": "soft", "label": "Soft corners" } ] },
+      { "type": "select", "id": "size", "label": "Size", "default": "tall", "options": [ { "value": "tall", "label": "Tall" }, { "value": "square", "label": "Square" } ] },
+      { "type": "checkbox", "id": "small", "label": "Small, two in a stack", "default": false }
     ] }
   ],
-  "max_blocks": 10,
+  "max_blocks": 12,
   "presets": [ { "name": "SL promises and pictures" } ]
 }
 {% endschema %}

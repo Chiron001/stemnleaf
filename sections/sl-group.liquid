@@ -1,0 +1,59 @@
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width sl-section sl-group">
+    <ul class="sl-list sl-group__pics" role="list" data-sl-reveal>
+      <li class="sl-group__big">
+        {% render 'sl-image', image: section.settings.image, concept: 'pair', alt: section.settings.alt, sizes: '(min-width: 990px) 570px, 100vw' %}
+        {%- if section.settings.image == blank -%}
+          {%- for side in (1..2) -%}
+            {%- assign mark = 'mark_' | append: side -%}
+            {%- if section.settings[mark] != blank -%}<span class="sl-group__mark sl-group__mark--{{ side }}" aria-hidden="true"><span class="sl-fpill">{{ section.settings[mark] }}</span></span>{%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </li>
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>{% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: block.settings.alt, sizes: '(min-width: 990px) 190px, 33vw' %}</li>
+      {%- endfor -%}
+    </ul>
+    <div class="sl-group__copy" data-sl-reveal>
+      {%- if section.settings.tag != blank -%}<p class="sl-hero__tag">{{ section.settings.tag }}</p>{%- endif -%}
+      <h2 class="sl-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+      <div class="sl-actions">
+        {%- if section.settings.button_1 != blank -%}<a class="button" href="{{ section.settings.link_1 }}">{{ section.settings.button_1 }}</a>{%- endif -%}
+        {%- if section.settings.button_2 != blank -%}<a class="sl-link" href="{{ section.settings.link_2 }}">{{ section.settings.button_2 }} {% render 'sl-icon', name: 'arrow' %}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SL pictures and words",
+  "tag": "section",
+  "settings": [
+    { "type": "paragraph", "content": "Group products by what they are. Do not group them by a health goal." },
+    { "type": "text", "id": "tag", "label": "Small label above the heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by type" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_1", "label": "Button" },
+    { "type": "url", "id": "link_1", "label": "Button link" },
+    { "type": "text", "id": "button_2", "label": "Text link" },
+    { "type": "url", "id": "link_2", "label": "Text link address" },
+    { "type": "header", "content": "Wide picture" },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "alt", "label": "Description of the concept image" },
+    { "type": "text", "id": "mark_1", "label": "Pill over the left item", "info": "Shown on the concept image only." },
+    { "type": "text", "id": "mark_2", "label": "Pill over the right item" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    { "type": "picture", "name": "Small picture", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "breakfast", "options": [ { "value": "breakfast", "label": "Breakfast bowl" }, { "value": "stages", "label": "Leaf to powder" }, { "value": "stir", "label": "Glass of buttermilk" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "spoon", "label": "Spoon of powder" }, { "value": "pour", "label": "Tea being poured" }, { "value": "hands", "label": "Powder over curd" } ] },
+      { "type": "text", "id": "alt", "label": "Description of the concept image" }
+    ] }
+  ],
+  "max_blocks": 3,
+  "presets": [ { "name": "SL pictures and words" } ]
+}
+{% endschema %}

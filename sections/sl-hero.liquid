@@ -46,7 +46,7 @@
           <a class="button" href="{{ section.settings.link_1 | default: routes.all_products_collection_url }}">{{ section.settings.button_1 }}</a>
         {%- endif -%}
         {%- if section.settings.button_2 != blank -%}
-          <a class="button button--secondary sl-hero__second" href="{{ section.settings.link_2 | default: settings.sl_assessment_page }}">{{ section.settings.button_2 }}</a>
+          <a class="sl-link sl-hero__second" href="{{ section.settings.link_2 | default: settings.sl_assessment_page }}">{{ section.settings.button_2 }} {% render 'sl-icon', name: 'arrow' %}</a>
         {%- endif -%}
       </div>
     </div>
@@ -72,9 +72,9 @@
     { "type": "textarea", "id": "text", "label": "Text", "default": "Explore thoughtfully sourced products, understand what's in them and access practical guidance at a fair price." },
     { "type": "text", "id": "button_1", "label": "First button", "default": "Shop products" },
     { "type": "url", "id": "link_1", "label": "First button link" },
-    { "type": "text", "id": "button_2", "label": "Second button", "default": "Take the free assessment" },
-    { "type": "url", "id": "link_2", "label": "Second button link" },
-    { "type": "text", "id": "button_3", "label": "Batch report link", "default": "View batch report" },
+    { "type": "text", "id": "button_2", "label": "Text link", "default": "Take the free assessment" },
+    { "type": "url", "id": "link_2", "label": "Text link address" },
+    { "type": "text", "id": "button_3", "label": "Batch report link on the picture", "info": "Leave empty to hide it." },
     { "type": "text", "id": "batch_note", "label": "Small text in the batch link" },
     { "type": "url", "id": "link_3", "label": "Batch report link address" },
     { "type": "header", "content": "Picture" },

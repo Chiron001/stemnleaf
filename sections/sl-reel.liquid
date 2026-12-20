@@ -1,0 +1,89 @@
+{%- liquid
+  assign articles = section.settings.blog.articles
+  assign known = '|ashwagandha|butterfly-pea-flower|chamomile|milk-thistle|moringa|spirulina|'
+  assign total = articles.size | at_most: 6
+  if total == 0
+    assign total = section.blocks.size
+  endif
+-%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="sl-section sl-reel" data-sl-reel>
+    <div class="page-width sl-sub-head" data-sl-reveal>
+      <h2 class="sl-h2">{{ section.settings.heading }}</h2>
+      <p>
+        {%- if articles.size > 0 -%}
+          {{ section.settings.text }}
+          {%- if section.settings.link_text != blank %} <a class="sl-link" href="{{ section.settings.blog.url }}">{{ section.settings.link_text }}</a>{% endif -%}
+        {%- else -%}
+          {{ 'stem_leaf.general.guides_soon' | t }}
+        {%- endif -%}
+      </p>
+    </div>
+    <ul class="sl-list sl-reel__list" role="list">
+      {%- if articles.size > 0 -%}
+        {%- for article in articles limit: 6 -%}
+          {%- liquid
+            assign key = '|' | append: article.handle | append: '|'
+            assign concept = 'leaf'
+            if known contains key
+              assign concept = 'guide-' | append: article.handle
+            endif
+          -%}
+          <li class="sl-reel__item color-scheme-3" data-sl-name="{{ article.title | split: ':' | first | escape }}">
+            {% render 'sl-image', image: article.image, concept: concept, alt: '', sizes: '(min-width: 750px) 65vw, 88vw' %}
+            <div class="sl-reel__copy">
+              <h3><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+              <p>{{ article.excerpt_or_content | strip_html | truncatewords: 22 }}</p>
+              <span class="button" aria-hidden="true">{{ section.settings.button }}</span>
+            </div>
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          <li class="sl-reel__item color-scheme-3" data-sl-name="{{ block.settings.title | split: ':' | first | escape }}" {{ block.shopify_attributes }}>
+            {% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: '', sizes: '(min-width: 750px) 65vw, 88vw' %}
+            <div class="sl-reel__copy">
+              <h3>{{ block.settings.title }}</h3>
+              <p>{{ block.settings.text }}</p>
+              <p><span class="sl-tag">{{ 'stem_leaf.general.in_review' | t }}</span></p>
+            </div>
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+    {%- if total > 1 -%}
+      <div class="sl-reel__bar" role="group" aria-label="{{ 'stem_leaf.reel.controls' | t }}" hidden>
+        <button type="button" data-sl-go="-1" aria-label="{{ 'stem_leaf.reel.previous' | t }}">{% render 'sl-icon', name: 'arrow' %}</button>
+        <p aria-live="polite"><span class="sl-reel__name"></span> <span class="sl-reel__count sl-num" data-sl-total="{{ total }}"></span></p>
+        <button type="button" data-sl-go="1" aria-label="{{ 'stem_leaf.reel.next' | t }}">{% render 'sl-icon', name: 'arrow' %}</button>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+<script src="{{ 'sl-reel.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "SL guides, wide pictures",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Nutrition made simple" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "link_text", "label": "Link after the text", "default": "All guides" },
+    { "type": "text", "id": "button", "label": "Button on each picture", "default": "Read the guide" },
+    { "type": "blog", "id": "blog", "label": "Blog", "info": "Shows the six newest guides. A guide's own picture is used when it has one." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    { "type": "topic", "name": "Guide in review", "settings": [
+      { "type": "paragraph", "content": "Shown only until the blog has a published guide." },
+      { "type": "text", "id": "title", "label": "Title", "default": "How to read a nutrition label" },
+      { "type": "textarea", "id": "text", "label": "Text" },
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "leaf", "options": [ { "value": "leaf", "label": "Leaf close-up" }, { "value": "guide-ashwagandha", "label": "Ashwagandha" }, { "value": "guide-butterfly-pea-flower", "label": "Butterfly pea flower" }, { "value": "guide-chamomile", "label": "Chamomile" }, { "value": "guide-milk-thistle", "label": "Milk thistle" }, { "value": "guide-moringa", "label": "Moringa" }, { "value": "guide-spirulina", "label": "Spirulina" } ] }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "SL guides, wide pictures" } ]
+}
+{% endschema %}

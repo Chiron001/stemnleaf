@@ -2,7 +2,7 @@
   A picture: the merchant's own photo when one is chosen, otherwise a concept image that ships with the theme.
 
   @param {image} [image] - The merchant's photo.
-  @param {string} [concept] - Concept image name: `hero`, `leaf`, `breakfast`, `stages`, `vials`, `desk`, `shelf`, `spoon`, `scan`, `range`, `hero-tall`, `stir`, `dark-powder`, `cut-powder`, or `ing-` followed by an ingredient.
+  @param {string} [concept] - Concept image name: `hero`, `leaf`, `breakfast`, `stages`, `vials`, `desk`, `shelf`, `spoon`, `scan`, `range`, `hero-tall`, `stir`, `dark-powder`, `cut-powder`, `pack`, `pair`, `hands`, `pour`, or `ing-` or `guide-` followed by an ingredient.
   @param {string} [alt] - Alternative text for the concept image. Leave empty when the picture is decorative.
   @param {string} [sizes] - The sizes attribute. Defaults to `100vw`.
   @param {boolean} [eager] - Loads the picture straight away. Defaults to `false`.
@@ -49,6 +49,19 @@
       assign sl_large = 800
       assign sl_height = 800
   endcase
+  if concept contains 'guide-' or concept == 'pair'
+    assign sl_small = 900
+    assign sl_large = 1800
+    assign sl_height = 1016
+  elsif concept == 'hands' or concept == 'pour'
+    assign sl_small = 450
+    assign sl_large = 900
+    assign sl_height = 1350
+  elsif concept == 'pack'
+    assign sl_small = 300
+    assign sl_large = 600
+    assign sl_height = 949
+  endif
   assign sl_three = false
   if concept contains 'ing-'
     assign sl_three = true
