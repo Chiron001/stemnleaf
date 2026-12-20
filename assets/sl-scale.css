@@ -1,0 +1,285 @@
+/* Stem & Leaf scale: every space, text size and side margin on the site comes from here.
+   Source: the UI spacing and type-size guide, December 2026.
+   1rem is 10px, so 1.6rem is 16px, and it still follows the text size set in the visitor's browser.
+   Loaded by the store, the password page and the gift card. */
+:root {
+  /* The only 12 spaces. Named by their size in px. Do not add values in between. */
+  --s4: 0.4rem;
+  --s8: 0.8rem;
+  --s12: 1.2rem;
+  --s16: 1.6rem;
+  --s24: 2.4rem;
+  --s32: 3.2rem;
+  --s40: 4rem;
+  --s48: 4.8rem;
+  --s64: 6.4rem;
+  --s80: 8rem;
+  --s96: 9.6rem;
+  --s128: 12.8rem;
+
+  /* Text sizes. Headings grow smoothly between phone and desktop; body text never shrinks. */
+  --t12: 1.2rem;
+  --t14: 1.4rem;
+  --t16: 1.6rem;
+  --t20: 2rem;
+  --t24: 2.4rem;
+  --t-display: clamp(4rem, 2.4rem + 3.2vw, 6.4rem);
+  --t-h1: clamp(3.2rem, 2.24rem + 2.4vw, 4.8rem);
+  --t-h2: clamp(2.8rem, 2.24rem + 1.4vw, 4rem);
+  --t-h3: clamp(2.4rem, 1.9rem + 1.33vw, 3.2rem);
+  --t-h4: clamp(2rem, 1.75rem + 0.66vw, 2.4rem);
+  --t-lede: var(--t16);
+  --t-price: var(--t16);
+  --t-card: var(--t14);
+  --t-meta: var(--t12);
+
+  /* Page level: phone first. */
+  --sl-side: var(--s16);
+  --sl-sec: var(--s48);
+  --sl-hero-pad: var(--s64);
+  --sl-under-head: var(--s40);
+  --sl-gutter: var(--s16);
+  --sl-gap: var(--s32);
+  --sl-last: var(--s64);
+  --sl-foot-pad: var(--s48);
+  /* Above the first line of a working page: product, cart, article, search, policies. */
+  --sl-page-top: var(--s24);
+
+  /* Between things inside a section. */
+  --e-meta: var(--s4);
+  --e-brow: var(--s8);
+  --e-h3: var(--s8);
+  --e-h2: var(--s16);
+  --e-list: var(--s8);
+  --e-act: var(--s24);
+  --e-btns: var(--s12);
+  --e-card: var(--s16);
+  --e-card-lg: var(--s16);
+  --e-pic: var(--s12);
+  --e-field: var(--s16);
+  --e-group: var(--s32);
+}
+@media (min-width: 768px) {
+  :root {
+    --t-lede: var(--t20);
+    --t-price: var(--t20);
+    --t-card: var(--t16);
+    --t-meta: var(--t14);
+
+    --sl-side: var(--s32);
+    --sl-sec: var(--s64);
+    --sl-hero-pad: var(--s80);
+    --sl-under-head: var(--s48);
+    --sl-gutter: var(--s24);
+    --sl-last: var(--s80);
+    --sl-foot-pad: var(--s64);
+    --sl-page-top: var(--s32);
+
+    --e-meta: var(--s8);
+    --e-brow: var(--s12);
+    --e-h3: var(--s12);
+    --e-h2: var(--s24);
+    --e-list: var(--s12);
+    --e-act: var(--s32);
+    --e-btns: var(--s16);
+    --e-card: var(--s24);
+    --e-card-lg: var(--s32);
+    --e-pic: var(--s16);
+    --e-field: var(--s24);
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --sl-side: var(--s64);
+    --sl-sec: var(--s96);
+    --sl-hero-pad: var(--s96);
+    --sl-under-head: var(--s64);
+    --sl-gap: var(--s48);
+    --sl-last: var(--s96);
+    --sl-foot-pad: var(--s80);
+    --sl-page-top: var(--s48);
+    --e-group: var(--s48);
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --sl-side: var(--s80);
+    --sl-sec: var(--s128);
+    --sl-hero-pad: var(--s128);
+    --sl-gutter: var(--s32);
+    --sl-gap: var(--s64);
+    --sl-last: var(--s128);
+    --sl-page-top: var(--s64);
+  }
+}
+
+/* The base theme reads these for its product and article grids. */
+:root:root {
+  --grid-mobile-horizontal-spacing: var(--sl-gutter);
+  --grid-desktop-horizontal-spacing: var(--sl-gutter);
+  --grid-mobile-vertical-spacing: var(--s32);
+  --grid-desktop-vertical-spacing: var(--s48);
+}
+
+/* ---------- Page ---------- */
+body { font-size: var(--t16); line-height: 1.6; letter-spacing: 0; }
+.page-width { padding-inline: var(--sl-side); }
+@media (min-width: 990px) { .page-width--narrow { max-width: 72rem; padding-inline: 0; } }
+/* Sections made with the base theme carry their own padding settings. They follow the same rhythm as ours. */
+[class*="section-"][class*="-padding"] { padding-block: var(--sl-sec); }
+
+/* ---------- Headings ---------- */
+h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 { text-wrap: balance; }
+h1, .h0, .h1 { font-size: var(--t-h1); line-height: 1.15; letter-spacing: -0.015em; }
+h2, .h2 { font-size: var(--t-h2); line-height: 1.2; letter-spacing: -0.01em; }
+h3, .h3 { font-size: var(--t-h3); line-height: 1.25; letter-spacing: 0; }
+h4, .h4 { font-size: var(--t-h4); line-height: 1.3; letter-spacing: 0; }
+h5, .h5 { font-size: var(--t20); line-height: 1.4; letter-spacing: 0; }
+h6, .h6 { font-size: var(--t16); line-height: 1.4; letter-spacing: 0; }
+
+/* ---------- Running text ---------- */
+.rte > p, .rte > ul, .rte > ol, .rte > table, .rte > blockquote { margin-block: 0 var(--s16); }
+.rte > :is(h1, h2) { margin-block: var(--s48) var(--e-h2); }
+.rte > :is(h3, h4, h5, h6) { margin-block: var(--s32) var(--e-h3); }
+.rte > :first-child { margin-top: 0; }
+.rte > :last-child { margin-bottom: 0; }
+.rte :is(ul, ol) { padding-left: var(--s24); }
+.rte li + li { margin-top: var(--e-list); }
+
+/* ---------- Buttons and fields: 48px tall, text 16px ---------- */
+.button, .shopify-challenge__button, .customer button { min-height: 4.8rem; padding: 0 var(--s24); font-size: var(--t16); font-weight: 600; line-height: 1.2; letter-spacing: 0; }
+.field__input, .customer .field input, .select__select, .customer select { height: 4.8rem; font-size: var(--t16); letter-spacing: 0; }
+.field__label, .customer .field label { font-size: var(--t16); letter-spacing: 0; }
+.form__message, .form-status, .product-form__error-message-wrapper { font-size: var(--t12); line-height: 1.4; letter-spacing: 0.01em; }
+@media (max-width: 767px) {
+  .rte .button, .contact__button .button { width: 100%; }
+}
+
+/* ---------- Base theme pages, moved onto the same scale ----------
+   The base theme loads its own files after this one, so these selectors are a little longer than they need to look. */
+body .utility-bar .utility-bar__grid.page-width { padding-inline: var(--sl-side); }
+.announcement-bar .announcement-bar__message { box-sizing: border-box; display: grid; align-content: center; min-height: 4rem; padding: 0; }
+
+/* The last section before the footer gets a little more room. */
+main > .shopify-section:last-child :is(.sl-section, [class*="section-"][class*="-padding"]) { padding-bottom: var(--sl-last); }
+/* Working pages start closer to the header. */
+main > .shopify-section:first-child:not(:has(.sl-section)) [class*="section-"][class*="-padding"] { padding-top: var(--sl-page-top); }
+main .page-width--narrow > .rte:is(div) :is(p, li), .article-template__content.rte :is(p, li), .shopify-policy__body .rte :is(p, li) { max-width: 34em; }
+
+/* Page titles */
+main .shopify-section:first-child > .page-width:has(> .title--primary) { padding-block: var(--sl-page-top) var(--sl-last); }
+main :is(.title--primary, .main-page-title, .template-search__header .h2) { margin: 0 0 var(--sl-under-head); }
+main .title-wrapper-with-link { gap: var(--s8) var(--s16); margin-block: 0 var(--sl-gap); }
+main .title-wrapper-with-link .title { margin: 0; }
+
+/* Fields: 48px tall, 16px text, and the small label above the text at 12px. */
+.field .field__input { padding: var(--s12) var(--s16); }
+.field .field__input:is(:focus, :not(:placeholder-shown), :-webkit-autofill) { padding: var(--s24) var(--s16) var(--s4); }
+.field .field__label { left: calc(var(--inputs-border-width) + var(--s16)); }
+.field .field__input:is(:focus, :not(:placeholder-shown), :-webkit-autofill) ~ .field__label { left: calc(var(--inputs-border-width) + var(--s16)); top: calc(var(--inputs-border-width) + var(--s4)); font-size: var(--t12); line-height: 1.4; letter-spacing: 0.01em; }
+.field .search__input.field__input { padding-right: var(--s96); }
+.field .form__label, .caption-large { font-size: var(--t14); line-height: 1.5; letter-spacing: 0; }
+.caption-with-letter-spacing { font-size: var(--t12); line-height: 1.4; letter-spacing: 0.08em; }
+.underlined-link:not(p .underlined-link) { display: inline-flex; align-items: center; min-height: 4.4rem; }
+
+/* Product column */
+main .product__info-container > * + * { margin-block: var(--s16); }
+main .product__info-container :is(.product-form, .product__description) { margin-block: var(--s16) 0; }
+main .product__info-container > .sl-summary { margin-block: var(--e-h3) var(--e-h2); }
+main .product__info-container > .product__tax { margin-block: var(--s4) 0; }
+main .product__info-container .price .price__container { margin-bottom: 0; }
+main .quantity { min-height: 4.8rem; }
+main .quantity .quantity__input { padding-inline: var(--s4); }
+.price.price, .quantity__label.form__label { letter-spacing: 0; }
+main .product__info-container > .sl-assureline { margin-block: var(--s12) var(--s24); }
+main .sl-save { padding-inline: var(--s8); }
+
+/* Product and article cards */
+.card-wrapper .card .card__information .card-information.card-information.card-information > * { margin-block: 0; }
+.card-wrapper .card .card__information .card-information.card-information.card-information > .sl-cardadd { margin-top: auto; }
+main .blog-articles .article-card .card__information { padding: var(--e-pic) 0 var(--s16); }
+main .article-card .card__heading { margin: 0 0 var(--e-h3); font-size: var(--t-h4); line-height: 1.3; }
+main .article-card .article-card__info { padding: 0; }
+main .article-card .article-card__excerpt { margin: var(--e-h3) 0 0; }
+
+/* Guides and collections without a picture: no empty picture space, text on the left like our other columns. */
+main :is(.article-card, .collection-list .card).card--text.card--text { border-top: 0.2rem solid var(--sl-leaf); }
+main :is(.article-card, .collection-list .card).card--text.card--text .card__inner::before { padding-bottom: 0; }
+main :is(.article-card, .collection-list .card).card--text.card--text :is(.card__inner, .card__content) { display: block; background: none; padding: 0; }
+main :is(.article-card, .collection-list .card).card--text.card--text > .card__content:not(:only-child) { display: none; }
+main :is(.article-card, .collection-list .card).card--text.card--text .card__information.card__information { display: block; padding: var(--s16) 0 0; text-align: left; }
+main .collection-list .card--text.card--text .card__heading { margin: 0 0 var(--e-h3); font-size: var(--t-h4); line-height: 1.3; }
+main .collection-list .card--text.card--text .card__caption { margin: 0; }
+@media (max-width: 749px) { main .collection-list:has(.card--text) > .grid__item { width: 100%; max-width: 100%; } }
+
+/* Article */
+main .article-template > *:first-child:not(.article-template__hero-container) { margin-top: var(--sl-page-top); }
+main .article-template header { margin-block: var(--sl-page-top) var(--s16); line-height: 1.4; }
+main .article-template .article-template__title { margin-bottom: var(--e-h3); }
+main .article-template .article-template__social-sharing { margin-block: var(--s16) 0; }
+main .article-template .article-template__content { margin-block: var(--s32) 0; }
+main .article-template .article-template__back { margin: var(--e-group) 0 var(--sl-last); }
+main .article-template__link { min-height: 4.4rem; font-size: var(--t16); }
+main .article-template__link .icon-wrap, .share-button .share-button__button .icon-share { margin-right: var(--s8); }
+main .share-button .share-button__button { padding-inline: 0 var(--s8); }
+
+/* Search */
+main .template-search__header { margin-block: var(--sl-page-top) var(--sl-under-head); }
+main .template-search__header .h2 { margin-bottom: var(--e-h2); }
+main .template-search__search { margin: 0 auto; }
+main .template-search__header > p { margin: var(--s16) auto 0; text-align: center; }
+main .template-search__search .search { margin-top: 0; }
+main .template-search__results { padding-bottom: var(--sl-last); }
+.search-modal .search-modal__content { padding: 0 var(--s48) 0 var(--s16); }
+@media (min-width: 750px) { .search-modal .search-modal__content { padding: 0 var(--s64); } }
+@media (min-width: 990px) { .search-modal .search-modal__close-button { margin-left: var(--s8); } }
+
+/* Cart page: the list and the total are two sections of the theme but one block to the visitor. */
+main cart-items[class*="section-"][class*="-padding"], main .sl-cartpage .cart__items { padding-bottom: 0; }
+main .cart__footer-wrapper .cart__footer[class*="-padding"] { padding-block: 0 var(--sl-last); }
+main .cart__ctas { gap: var(--s12); margin-top: var(--s16); }
+main .cart__warnings { padding: var(--sl-sec) 0 var(--sl-last); }
+main .cart__warnings .cart__empty-text { margin: 0 0 var(--e-act); }
+main .cart__warnings .cart__login-title { margin: var(--e-group) 0 var(--s4); font-size: var(--t20); line-height: 1.4; }
+main .cart__warnings .cart__login-paragraph { margin: 0; }
+.cart__login-paragraph a { display: inline-flex; align-items: center; min-height: 4.4rem; }
+
+/* Page not found */
+main .template-404 { margin-block: var(--sl-sec) var(--sl-last); }
+main .template-404 > p { margin: 0 0 var(--e-brow); }
+main .template-404 > .title { margin: 0; }
+main .template-404 > .title + .button { margin: var(--e-act) 0 0; }
+
+/* Password page */
+.password .password-header { gap: var(--s24); padding: var(--s24) var(--sl-side); }
+.password .sl-pass-logo { margin: 0; }
+.password .password-link .svg-wrapper { margin-right: var(--s8); }
+.password .password-link { min-height: 4.4rem; }
+.password .banner__content { padding: var(--sl-sec) var(--sl-side); }
+.password .email-signup-banner .banner__box.email-signup-banner__box { padding: var(--s40) var(--e-card); }
+.password .email-signup-banner__box > * + * { margin-top: var(--e-h2); }
+.password .email-signup-banner__box > .newsletter__subheading { margin-block: var(--s16) 0; }
+.password .newsletter-form__field-wrapper .field__input { padding-right: var(--s64); }
+.password .password-modal__content { padding: var(--s48) var(--s32); }
+.password .password-modal__content-heading { font-size: var(--t20); line-height: 1.4; }
+.password .password-form { margin-block: var(--s40) var(--s24); }
+.password .password-field .form__message { margin-top: var(--s16); }
+.password .password-button { margin-top: var(--s16); }
+@media (min-width: 750px) { .password .password-button { margin: 0 0 0 var(--s16); } }
+.password .password__footer { padding-block: var(--s40); }
+.password .password__footer-login { margin-top: var(--s4); padding-bottom: 0; }
+.password .password__footer-text, .password .password__footer-text a { font-size: var(--t14); line-height: 1.5; }
+.password .password__footer-text a { display: inline-flex; align-items: center; min-height: 4.4rem; }
+
+/* Gift card */
+.gift-card { padding: var(--s48) var(--s24); }
+.gift-card .gift-card__price { gap: var(--s8); letter-spacing: 0; opacity: 1; }
+.gift-card .gift-card__image-wrapper { margin-block: var(--s32); }
+.gift-card main > h2 { margin: 0 0 var(--s24); }
+.gift-card .gift-card__text { font-size: var(--t16); line-height: 1.6; opacity: 1; }
+.gift-card header .gift-card__text { margin-top: var(--s12); }
+.gift-card .gift-card__number { margin-block: var(--s32); font-size: var(--t20); line-height: 1.4; letter-spacing: 0.08em; opacity: 1; }
+.gift-card .gift-card__qr-code { margin-block: var(--s32); }
+.gift-card .gift_card__apple-wallet { margin-bottom: var(--s32); }
+.gift-card .gift-card__buttons { gap: var(--s12); }
+.gift-card .gift-card__buttons > .button { display: inline-flex; margin: 0; }

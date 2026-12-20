@@ -59,9 +59,9 @@
         }
       }
     },
-    "heading_scale": 110,
-    "body_scale": 110,
-    "page_width": 1300,
+    "heading_scale": 100,
+    "body_scale": 100,
+    "page_width": 1280,
     "spacing_sections": 0,
     "spacing_grid_horizontal": 24,
     "spacing_grid_vertical": 32,
@@ -267,9 +267,9 @@
           }
         }
       },
-      "heading_scale": 110,
-      "body_scale": 110,
-      "page_width": 1300,
+      "heading_scale": 100,
+      "body_scale": 100,
+      "page_width": 1280,
       "spacing_sections": 0,
       "spacing_grid_horizontal": 24,
       "spacing_grid_vertical": 32,
