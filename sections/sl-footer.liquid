@@ -120,7 +120,7 @@
   </div>
   <div class="sl-close">
     {% render 'sl-image', image: section.settings.image, concept: 'leaf', alt: '' %}
-    {%- if section.settings.closing != blank -%}<p class="sl-close__line">{{ section.settings.closing | escape }}</p>{%- endif -%}
+    {%- if section.settings.closing != blank -%}<div class="page-width sl-close__wrap"><p class="sl-close__line">{{ section.settings.closing | escape }}</p></div>{%- endif -%}
     <p class="sl-close__owner">&copy; {{ 'now' | date: '%Y' }} {% render 'sl-fact', value: settings.sl_legal_entity, legal: true, name: 'registered business name' %}</p>
   </div>
 </div>

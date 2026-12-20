@@ -646,6 +646,7 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 .sl-close::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(13, 40, 24, 0.5) 60%, rgba(13, 40, 24, 0.8)); }
 .sl-close p { margin: 0; }
 .sl-close__line { font-family: var(--font-heading-family); font-weight: 600; font-size: clamp(4.2rem, 7vw, 10.4rem); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.sl-close__wrap { box-sizing: border-box; width: 100%; padding-inline: 0; container-type: inline-size; }
 .sl-close__owner { grid-row: 2; font-size: 1.3rem; }
 @media (min-width: 750px) {
   .sl-good { grid-template-columns: 40% minmax(0, 1fr); padding: 0; }
@@ -687,6 +688,10 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 
 @media (min-width: 750px) {
   .sl-foot__say .sl-logo { justify-self: start; }
+  /* The closing line is as wide as the footer column above it: 1cqi is 1% of that column. */
+  .sl-close { padding-inline: 0; }
+  .sl-close__wrap { padding-inline: 5rem; }
+  .sl-close__line { font-size: 8.66cqi; }
   .sl-foot__groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 990px) {
