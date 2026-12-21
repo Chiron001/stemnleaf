@@ -1087,7 +1087,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-tile--words { box-sizing: border-box; display: grid; align-items: center; padding: calc(var(--sl-h) * 0.07); }
 .sl-tile--words p { margin: 0; font-family: var(--font-heading-family); font-weight: 500; font-size: max(1.55rem, calc(var(--sl-h) * 0.066)); line-height: 1.2; text-wrap: balance; }
 .sl-tile--small.sl-tile--words { justify-items: center; text-align: center; padding: 0.8rem calc(var(--sl-h) * 0.055); }
-.sl-tile--small.sl-tile--words p { font-size: max(1.36rem, calc(var(--sl-h) * 0.051)); }
+.sl-tile--small.sl-tile--words p { max-width: 10.5em; font-size: max(1.36rem, calc(var(--sl-h) * 0.051)); }
 .sl-tone--forest { background: #10291f; color: #f7f7f3; }
 .sl-tone--leaf { background: #c3d3b0; color: #10291f; }
 .sl-tone--ochre { background: #4c651b; color: #fffaf0; }
@@ -1346,8 +1346,8 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-reel__more { margin: 2.4rem auto 0; text-align: center; }
 
 /* Footer: tagline and badges */
-.sl-foot__tag { font-family: var(--sl-mono); font-size: clamp(1.7rem, 1.6vw, 2.1rem); line-height: 1.45; color: rgb(var(--color-foreground)); }
-.sl-foot__badges { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.sl-foot__tag { margin-top: -1rem; font-family: var(--sl-mono); font-size: clamp(1.5rem, 1.3vw, 1.8rem); line-height: 1.45; color: rgb(var(--color-foreground)); }
+.sl-foot__badges { margin-top: -1.6rem; display: flex; flex-wrap: wrap; gap: 0.8rem; }
 .sl-foot__badges li { padding: 0.5rem 1.3rem; border: 0.1rem solid rgba(157, 187, 85, 0.7); border-radius: 2rem; font-family: var(--sl-mono); font-size: 1.24rem; line-height: 1.5; color: #9dbb55; }
 .sl-foot h2 { color: #9dbb55; }
 

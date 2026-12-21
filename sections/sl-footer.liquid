@@ -6,6 +6,7 @@
     <div class="sl-foot">
       <div class="sl-foot__say">
         {% render 'sl-logo' %}
+        {%- if section.settings.text != blank -%}<p class="sl-foot__line">{{ section.settings.text | escape | replace: '[origin]', icon_origin | replace: '[contents]', icon_contents | replace: '[leaf]', icon_leaf }}</p>{%- endif -%}
         {%- if section.settings.tagline != blank -%}<p class="sl-foot__tag">{{ section.settings.tagline | escape }}</p>{%- endif -%}
         {%- assign badges = section.settings.badges | newline_to_br | strip_newlines | split: '<br />' -%}
         {%- if badges.size > 0 -%}
@@ -13,7 +14,6 @@
             {%- for badge in badges -%}<li>{{ badge | strip | escape }}</li>{%- endfor -%}
           </ul>
         {%- endif -%}
-        {%- if section.settings.text != blank -%}<p class="sl-foot__line">{{ section.settings.text | escape | replace: '[origin]', icon_origin | replace: '[contents]', icon_contents | replace: '[leaf]', icon_leaf }}</p>{%- endif -%}
 
         {%- if section.settings.signup -%}
           <div class="sl-foot__signup">

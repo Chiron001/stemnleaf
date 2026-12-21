@@ -55,7 +55,7 @@ The last command only shows what it would change in the store. Add `-- --apply` 
 
 ## The home page
 
-The sections and their order are in `templates/index.json`. Reviews and the earlier sections (product rows, promises, starting steps) are still there but switched off. Turn one on in the theme editor with the eye icon.
+The sections and their order are in `templates/index.json`. Reviews, the product rows and the four numbered proof cards are still there but switched off. Turn one on in the theme editor with the eye icon.
 
 - **Square brackets.** Text such as `[NABL-accredited]` or `[10+]` is a fact that still has to be confirmed. It shows in yellow. Type the real fact in its place, without the brackets.
 - **Shop by routine.** A product joins a tab when it has the tab's tag: `routine-morning`, `routine-afternoon`, `routine-evening` or `routine-kitchen`. A tab without products stays hidden, and so does the whole section.

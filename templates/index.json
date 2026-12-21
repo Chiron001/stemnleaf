@@ -19,50 +19,84 @@
     },
     "trust": {
       "type": "sl-trust-strip",
+      "settings": {
+        "heading": "What you can check before you buy",
+        "color_scheme": "scheme-2"
+      },
       "blocks": {
-        "card_1": {
-          "type": "card",
+        "item_1": {
+          "type": "item",
           "settings": {
-            "label": "01 · Lab tested",
-            "title": "Every batch tested.",
-            "text": "Tested by an independent [NABL-accredited] lab for heavy metals, microbes, pesticide residue and purity. Results shown against the legal limit."
+            "icon": "contents",
+            "title": "What is in it",
+            "text": "One ingredient in each product.",
+            "confirmed": true
           }
         },
-        "card_2": {
-          "type": "card",
+        "item_2": {
+          "type": "item",
           "settings": {
-            "label": "02 · Scan the code",
-            "title": "Every pack traceable.",
-            "text": "Scan the QR or type the batch code. See the lab report, where it was grown and when it was packed. No login needed."
+            "icon": "price",
+            "title": "What it costs",
+            "text": "The price and the cost per serving, side by side.",
+            "confirmed": true
           }
         },
-        "card_3": {
-          "type": "card",
+        "item_3": {
+          "type": "item",
           "settings": {
-            "label": "03 · Clean label",
-            "title": "One ingredient. Nothing else.",
-            "text": "No fillers, no added sugar, no flavours, no preservatives. The botanical name and plant part are on the front."
+            "icon": "batch",
+            "title": "What comes next",
+            "text": "Batch reports, as each batch is released.",
+            "confirmed": true
           }
         },
-        "card_4": {
-          "type": "card",
+        "item_4": {
+          "type": "item",
           "settings": {
-            "label": "04 · Expert backed",
-            "title": "Guidance when you want it.",
-            "text": "An AI guide for everyday questions. Registered dietitians and doctors for a 1-on-1 when you need one."
+            "icon": "advice",
+            "title": "If you need it",
+            "text": "A free assessment that can end with no product.",
+            "confirmed": true
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "icon": "test",
+            "title": "How it was tested",
+            "text": "Every batch tested",
+            "confirmed": false
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "icon": "origin",
+            "title": "Where it comes from",
+            "text": "Documented sourcing",
+            "confirmed": false
+          }
+        },
+        "item_7": {
+          "type": "item",
+          "settings": {
+            "icon": "care",
+            "title": "Who to ask",
+            "text": "Customer care you can reach",
+            "confirmed": false
           }
         }
       },
       "block_order": [
-        "card_1",
-        "card_2",
-        "card_3",
-        "card_4"
-      ],
-      "settings": {
-        "heading": "What you can check on every pack",
-        "color_scheme": "scheme-2"
-      }
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6",
+        "item_7"
+      ]
     },
     "types": {
       "type": "sl-choices",
@@ -780,7 +814,7 @@
         "words_3": {
           "type": "words",
           "settings": {
-            "text": "One ingredient in each pack.",
+            "text": "One ingredient. Nothing else.",
             "shape": "leaf",
             "tone": "ochre",
             "small": true
@@ -806,8 +840,7 @@
         "pic_5",
         "words_3",
         "pic_6"
-      ],
-      "disabled": true
+      ]
     },
     "start": {
       "type": "sl-tiles",
@@ -840,7 +873,54 @@
       "block_order": [
         "tile_1",
         "tile_2"
+      ]
+    },
+    "proof": {
+      "type": "sl-trust-strip",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "label": "01 · Lab tested",
+            "title": "Every batch tested.",
+            "text": "Tested by an independent [NABL-accredited] lab for heavy metals, microbes, pesticide residue and purity. Results shown against the legal limit."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "label": "02 · Scan the code",
+            "title": "Every pack traceable.",
+            "text": "Scan the QR or type the batch code. See the lab report, where it was grown and when it was packed. No login needed."
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "label": "03 · Clean label",
+            "title": "One ingredient. Nothing else.",
+            "text": "No fillers, no added sugar, no flavours, no preservatives. The botanical name and plant part are on the front."
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "label": "04 · Expert backed",
+            "title": "Guidance when you want it.",
+            "text": "An AI guide for everyday questions. Registered dietitians and doctors for a 1-on-1 when you need one."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
       ],
+      "settings": {
+        "heading": "What you can check on every pack",
+        "color_scheme": "scheme-2"
+      },
       "disabled": true
     }
   },
@@ -854,14 +934,15 @@
     "origin",
     "tools",
     "how",
+    "promises",
     "experts",
     "waitlist",
     "education",
     "reviews",
+    "start",
     "faq",
     "products",
     "range",
-    "promises",
-    "start"
+    "proof"
   ]
 }
