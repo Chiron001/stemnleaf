@@ -695,7 +695,7 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
   /* The closing line is as wide as the footer column above it: 1cqi is 1% of that column. */
   .sl-close { padding-inline: 0; }
   .sl-close__wrap { padding-inline: 5rem; }
-  .sl-close__line { font-size: 12cqi; }
+  .sl-close__line { font-size: 8.66cqi; }
   .sl-foot__groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 990px) {
