@@ -1,0 +1,9 @@
+{% doc %}
+  Prints text and highlights anything in [square brackets], which marks a fact that is still to be confirmed. Escape plain text before you pass it in.
+
+  @param {string} text - The text, plain or rich.
+
+  @example
+  {% render 'sl-text', text: section.settings.heading %}
+{% enddoc %}
+{{- text | replace: '[', '<mark class="sl-ph">[' | replace: ']', ']</mark>' -}}

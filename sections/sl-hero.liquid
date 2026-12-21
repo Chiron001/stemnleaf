@@ -38,9 +38,9 @@
   {%- endif -%}
   <div class="page-width sl-hero__inner">
     <div class="sl-hero__copy">
-      {%- if section.settings.tag != blank -%}<p class="sl-hero__tag">{{ section.settings.tag }}</p>{%- endif -%}
-      <h1 class="sl-display">{{ section.settings.heading }}</h1>
-      <p class="sl-lede">{{ section.settings.text }}</p>
+      {%- if section.settings.tag != blank -%}<p class="sl-eyebrow">{% render 'sl-text', text: section.settings.tag %}</p>{%- endif -%}
+      <h1 class="sl-display">{% render 'sl-text', text: section.settings.heading %}</h1>
+      <p class="sl-lede">{% render 'sl-text', text: section.settings.text %}</p>
       <div class="sl-actions">
         {%- if section.settings.button_1 != blank -%}
           <a class="button" href="{{ section.settings.link_1 | default: routes.all_products_collection_url }}">{{ section.settings.button_1 }}</a>

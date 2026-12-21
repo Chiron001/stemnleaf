@@ -20,12 +20,13 @@ for (const p of list) {
   const metafields = Object.entries(p.fields).map(([key, v]) => ({ namespace: 'stem_leaf', key, type: types[key], value: typeof v === 'string' ? v : JSON.stringify(v) }));
   const body = { title: p.title, handle: p.handle, descriptionHtml: p.descriptionHtml, productType: p.type, vendor: p.vendor, seo: { title: p.seo_title, description: p.seo_description }, metafields };
   if (!old) {
-    const r = run(`create product ${p.handle} as a draft, ${p.price}`, { i: { ...body, status: 'DRAFT', productOptions: [{ name: 'Title', values: [{ name: 'Default Title' }] }], variants: [{ optionValues: [{ optionName: 'Title', name: 'Default Title' }], price: p.price, inventoryItem: { tracked: false } }] } }, 'productSet', '$i:ProductSetInput!', 'product{id}', 'input:$i,synchronous:true');
+    const r = run(`create product ${p.handle} as a draft, ${p.price}`, { i: { ...body, status: 'DRAFT', tags: p.tags, productOptions: [{ name: 'Title', values: [{ name: 'Default Title' }] }], variants: [{ optionValues: [{ optionName: 'Title', name: 'Default Title' }], price: p.price, inventoryItem: { tracked: false } }] } }, 'productSet', '$i:ProductSetInput!', 'product{id}', 'input:$i,synchronous:true');
     if (r) publish(ids.product[p.handle] = r.product.id);
   } else {
     ids.product[p.handle] = old.id;
     run(`update product ${p.handle} (stays ${old.status.toLowerCase()})`, { p: { id: old.id, ...body } }, 'productUpdate', '$p:ProductUpdateInput!', 'product{id}', 'product:$p');
     run(`set price of ${p.handle} to ${p.price}`, { id: old.id, v: [{ id: old.variants.nodes[0].id, price: p.price, compareAtPrice: null }] }, 'productVariantsBulkUpdate', '$id:ID!,$v:[ProductVariantsBulkInput!]!', 'product{id}', 'productId:$id,variants:$v');
+    if (p.tags?.length) run(`add tags to ${p.handle}: ${p.tags.join(', ')} (its other tags stay)`, { id: old.id, t: p.tags }, 'tagsAdd', '$id:ID!,$t:[String!]!', 'node{id}', 'id:$id,tags:$t');
   }
 }
 for (const c of collections) {
@@ -55,11 +56,11 @@ if (!blog) {
 }
 ids.blog[content.blog.handle] = blog.id;
 const byline = `<p><strong>${read('catalogue/shared.json').guide_byline.replace('&', '&amp;')}</strong></p>`;
-const guides = [...content.guides.map((g) => ({ ...g, body: byline + g.body })), ...explainers.map((e) => ({ handle: e.handle, title: e.title, summary: e.summary, body: byline + e.sections.map(([h, t]) => `<h2>${h}</h2><p>${t}</p>`).join('') }))];
+const guides = [...content.guides.map((g) => ({ ...g, body: byline + g.body })), ...explainers.map((e) => ({ handle: e.handle, title: e.title, summary: e.summary, tags: e.tags, body: byline + e.sections.map(([h, t]) => `<h2>${h}</h2><p>${t}</p>`).join('') }))];
 for (const g of guides) {
   const there = blog.articles.nodes.find((a) => a.handle === g.handle);
-  if (there) run(`update the words of guide ${g.handle}`, { id: there.id, a: { title: g.title, summary: g.summary, body: g.body } }, 'articleUpdate', '$id:ID!,$a:ArticleUpdateInput!', 'article{id}', 'id:$id,article:$a');
-  else run(`create guide ${g.handle}, hidden until it is reviewed`, { a: { blogId: blog.id, ...g, author: { name: 'STEM & LEAF' }, isPublished: false } }, 'articleCreate', '$a:ArticleCreateInput!', 'article{id}', 'article:$a');
+  if (there) run(`update the words of guide ${g.handle}`, { id: there.id, a: { title: g.title, summary: g.summary, body: g.body, ...(g.tags && { tags: g.tags }) } }, 'articleUpdate', '$id:ID!,$a:ArticleUpdateInput!', 'article{id}', 'id:$id,article:$a');
+  else run(`create guide ${g.handle}, hidden until it is reviewed`, { a: { blogId: blog.id, ...g, author: { name: 'STEM & LEAF' }, isPublished: false, tags: g.tags || [] } }, 'articleCreate', '$a:ArticleCreateInput!', 'article{id}', 'article:$a');
 }
 for (const m of content.menus) {
   const items = m.items.map(([title, to]) => {

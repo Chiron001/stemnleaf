@@ -1,18 +1,28 @@
 {%- liquid
   assign has_items = false
+  assign has_cards = false
   for block in section.blocks
-    if block.settings.confirmed or request.design_mode
+    if block.type == 'card'
+      assign has_items = true
+      assign has_cards = true
+    elsif block.settings.confirmed or request.design_mode
       assign has_items = true
     endif
   endfor
 -%}
 {%- if has_items -%}
   <div class="color-{{ section.settings.color_scheme }} gradient">
-    <div class="sl-wide sl-assure">
+    <div class="sl-wide sl-assure{% if has_cards %} sl-assure--cards{% endif %}">
       {%- if section.settings.heading != blank -%}<h2 class="sl-h2" data-sl-reveal>{{ section.settings.heading }}</h2>{%- endif -%}
       <ul class="sl-list sl-trust" role="list" data-sl-reveal="group">
         {%- for block in section.blocks -%}
-          {%- if block.settings.confirmed or request.design_mode -%}
+          {%- if block.type == 'card' -%}
+            <li {{ block.shopify_attributes }}>
+              {%- if block.settings.label != blank -%}<p class="sl-eyebrow">{{ block.settings.label }}</p>{%- endif -%}
+              <h3>{% render 'sl-text', text: block.settings.title %}</h3>
+              <p>{% render 'sl-text', text: block.settings.text %}</p>
+            </li>
+          {%- elsif block.settings.confirmed or request.design_mode -%}
             <li {{ block.shopify_attributes }}>
               {% render 'sl-icon', name: block.settings.icon %}
               {%- if block.settings.title != blank -%}<h3>{{ block.settings.title }}</h3>{%- endif -%}
@@ -35,6 +45,12 @@
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "blocks": [
+    { "type": "card", "name": "Proof card", "settings": [
+      { "type": "paragraph", "content": "This is shown as a fact about every pack. Publish it only once it is true." },
+      { "type": "text", "id": "label", "label": "Small label", "default": "01 · Lab tested" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Every batch tested." },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] },
     { "type": "item", "name": "Statement", "settings": [
       { "type": "select", "id": "icon", "label": "Icon", "default": "contents", "options": [ { "value": "contents", "label": "Label" }, { "value": "price", "label": "Price" }, { "value": "batch", "label": "Batch code" }, { "value": "advice", "label": "Advice" }, { "value": "origin", "label": "Origin" }, { "value": "test", "label": "Testing" }, { "value": "care", "label": "Customer care" } ] },
       { "type": "text", "id": "title", "label": "Title" },

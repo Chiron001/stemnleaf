@@ -1,11 +1,22 @@
-{%- assign h = section.settings.heading_tag -%}
+{%- liquid
+  assign h = section.settings.heading_tag
+  assign missing_title = 'stem_leaf.batch.waiting_title' | t
+  assign missing_text = 'stem_leaf.batch.waiting_text' | t: code: '[code]'
+  for entry in metaobjects.batch_report.values
+    unless entry.is_sample.value
+      assign missing_title = 'stem_leaf.batch.missing_title' | t
+      assign missing_text = 'stem_leaf.batch.missing_text' | t: code: '[code]'
+      break
+    endunless
+  endfor
+-%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width sl-section">
     <sl-batch-lookup
       data-root="{{ routes.root_url }}"
       data-checking="{{ 'stem_leaf.batch.checking' | t | escape }}"
       data-found="{{ 'stem_leaf.batch.found' | t: code: '[code]' | escape }}"
-      data-missing="{{ 'stem_leaf.batch.missing_text' | t: code: '[code]' | escape }}"
+      data-missing="{{ missing_text | escape }}"
       data-invalid="{{ 'stem_leaf.batch.invalid' | t | escape }}"
     >
       <div class="sl-head sl-noprint">
@@ -36,6 +47,7 @@
         <p class="sl-error" id="Err-{{ section.id }}" data-error></p>
         <p class="sl-small" id="Help-{{ section.id }}">
           {{ 'stem_leaf.batch.code_help' | t }}
+          {% if section.settings.sample_link != blank %}<a href="{{ section.settings.sample_link }}">{{ 'stem_leaf.batch.see_sample' | t }}</a>{% endif %}
           {% if section.settings.sample_code != blank %}Try <span class="sl-code">{{ section.settings.sample_code | escape }}</span>.{% endif %}
         </p>
       </form>
@@ -46,7 +58,7 @@
       <div data-result></div>
       <template data-tpl="missing">
         <div class="sl-sheet sl-stack">
-          <h2 tabindex="-1" data-sl-report-heading>{{ 'stem_leaf.batch.missing_title' | t }}</h2>
+          <h2 tabindex="-1" data-sl-report-heading>{{ missing_title }}</h2>
           <p data-text></p>
           <p>{% render 'sl-fact', value: settings.sl_care_email, legal: true, name: 'customer care email' %}</p>
         </div>
@@ -71,6 +83,7 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Check your batch" },
     { "type": "select", "id": "heading_tag", "label": "Heading level", "default": "h1", "options": [ { "value": "h1", "label": "Page title" }, { "value": "h2", "label": "Section heading" } ] },
     { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "sample_link", "label": "Link to a sample report", "info": "For example #sample. Leave empty to hide it." },
     { "type": "text", "id": "sample_code", "label": "Sample code to suggest", "info": "Clear this before launch." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
   ],

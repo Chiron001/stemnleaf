@@ -1,0 +1,56 @@
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width sl-section">
+    {%- if section.settings.heading != blank -%}
+      <div class="sl-head" data-sl-reveal>
+        <h2>{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<p class="sl-lede">{% render 'sl-text', text: section.settings.text %}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <ul class="sl-list sl-experts" role="list" data-sl-reveal="group">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <div class="sl-experts__pic">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 33vw, 100vw', widths: '300, 450, 600, 900', class: 'sl-img' }}
+            {%- else -%}
+              <p class="sl-code">{% render 'sl-text', text: '[Photo]' %}</p>
+            {%- endif -%}
+          </div>
+          <h3>{% render 'sl-text', text: block.settings.name %}</h3>
+          <p>{% render 'sl-text', text: block.settings.role %}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.line != blank or section.settings.button != blank -%}
+      <div class="sl-experts__more" data-sl-reveal>
+        {%- if section.settings.line != blank -%}<p>{% render 'sl-text', text: section.settings.line %}</p>{%- endif -%}
+        {%- if section.settings.button != blank -%}<a class="button button--secondary" href="{{ section.settings.link }}">{{ section.settings.button }}</a>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SL expert panel",
+  "tag": "section",
+  "settings": [
+    { "type": "paragraph", "content": "Name a person only with their written permission, and only with a registration you have checked." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The people behind the science" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "textarea", "id": "line", "label": "Line below the cards" },
+    { "type": "text", "id": "button", "label": "Button" },
+    { "type": "url", "id": "link", "label": "Button link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    { "type": "person", "name": "Person", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "text", "id": "name", "label": "Name", "default": "[Name]" },
+      { "type": "text", "id": "role", "label": "Qualification", "default": "Registered Dietitian, [X] years" }
+    ] }
+  ],
+  "max_blocks": 12,
+  "presets": [ { "name": "SL expert panel", "blocks": [ { "type": "person" } ] } ]
+}
+{% endschema %}

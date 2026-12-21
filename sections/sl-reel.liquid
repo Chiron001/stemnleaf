@@ -1,32 +1,53 @@
 {%- liquid
   assign articles = section.settings.blog.articles
   assign known = '|ashwagandha|butterfly-pea-flower|chamomile|milk-thistle|moringa|spirulina|'
-  assign total = articles.size | at_most: 6
+  assign most = section.settings.limit
+  assign tag = section.settings.guide_tag
+  assign chosen = 0
+  if tag != blank
+    for article in articles
+      if article.tags contains tag
+        assign chosen = chosen | plus: 1
+      endif
+    endfor
+  endif
+  assign total = articles.size | at_most: most
+  if chosen > 0
+    assign total = chosen | at_most: most
+  endif
   if total == 0
     assign total = section.blocks.size
   endif
+  assign shown = 0
 -%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="sl-section sl-reel" data-sl-reel>
     <div class="page-width sl-sub-head" data-sl-reveal>
       <h2 class="sl-h2">{{ section.settings.heading }}</h2>
       <p>
-        {%- if articles.size > 0 -%}
-          {{ section.settings.text }}
-          {%- if section.settings.link_text != blank %} <a class="sl-link" href="{{ section.settings.blog.url }}">{{ section.settings.link_text }}</a>{% endif -%}
-        {%- else -%}
-          {{ 'stem_leaf.general.guides_soon' | t }}
-        {%- endif -%}
+        {{ section.settings.text }}
+        {%- if section.settings.link_text != blank %} <a class="sl-link" href="{{ section.settings.blog.url }}">{{ section.settings.link_text }}</a>{% endif -%}
       </p>
     </div>
     <ul class="sl-list sl-reel__list" role="list">
       {%- if articles.size > 0 -%}
-        {%- for article in articles limit: 6 -%}
+        {%- for article in articles -%}
           {%- liquid
+            if shown == most
+              break
+            endif
+            if chosen > 0
+              unless article.tags contains tag
+                continue
+              endunless
+            endif
+            assign shown = shown | plus: 1
             assign key = '|' | append: article.handle | append: '|'
             assign concept = 'leaf'
             if known contains key
               assign concept = 'guide-' | append: article.handle
+            elsif article.handle contains 'lab-report'
+              assign concept = 'vials'
             endif
           -%}
           <li class="sl-reel__item color-scheme-3" data-sl-name="{{ article.title | split: ':' | first | escape }}">
@@ -45,7 +66,6 @@
             <div class="sl-reel__copy">
               <h3>{{ block.settings.title }}</h3>
               <p>{{ block.settings.text }}</p>
-              <p><span class="sl-tag">{{ 'stem_leaf.general.in_review' | t }}</span></p>
             </div>
           </li>
         {%- endfor -%}
@@ -57,6 +77,9 @@
         <p aria-live="polite"><span class="sl-reel__name"></span> <span class="sl-reel__count sl-num" data-sl-total="{{ total }}"></span></p>
         <button type="button" data-sl-go="1" aria-label="{{ 'stem_leaf.reel.next' | t }}">{% render 'sl-icon', name: 'arrow' %}</button>
       </div>
+    {%- endif -%}
+    {%- if section.settings.more != blank -%}
+      <p class="page-width sl-reel__more"><a class="button button--secondary" href="{{ section.settings.blog.url | default: '/blogs/learn' }}">{{ section.settings.more }}</a></p>
     {%- endif -%}
   </div>
 </div>
@@ -71,16 +94,19 @@
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "text", "id": "link_text", "label": "Link after the text", "default": "All guides" },
     { "type": "text", "id": "button", "label": "Button on each picture", "default": "Read the guide" },
-    { "type": "blog", "id": "blog", "label": "Blog", "info": "Shows the six newest guides. A guide's own picture is used when it has one." },
+    { "type": "text", "id": "more", "label": "Button below the guides" },
+    { "type": "range", "id": "limit", "min": 2, "max": 8, "step": 1, "label": "Guides to show", "default": 6 },
+    { "type": "text", "id": "guide_tag", "label": "Show guides with this blog tag", "info": "If no published guide has the tag, the newest guides are shown." },
+    { "type": "blog", "id": "blog", "label": "Blog", "info": "A guide's own picture is used when it has one." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "blocks": [
-    { "type": "topic", "name": "Guide in review", "settings": [
+    { "type": "topic", "name": "Guide to come", "settings": [
       { "type": "paragraph", "content": "Shown only until the blog has a published guide." },
       { "type": "text", "id": "title", "label": "Title", "default": "How to read a nutrition label" },
       { "type": "textarea", "id": "text", "label": "Text" },
       { "type": "image_picker", "id": "image", "label": "Photo" },
-      { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "leaf", "options": [ { "value": "leaf", "label": "Leaf close-up" }, { "value": "guide-ashwagandha", "label": "Ashwagandha" }, { "value": "guide-butterfly-pea-flower", "label": "Butterfly pea flower" }, { "value": "guide-chamomile", "label": "Chamomile" }, { "value": "guide-milk-thistle", "label": "Milk thistle" }, { "value": "guide-moringa", "label": "Moringa" }, { "value": "guide-spirulina", "label": "Spirulina" } ] }
+      { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "leaf", "options": [ { "value": "leaf", "label": "Leaf close-up" }, { "value": "guide-ashwagandha", "label": "Ashwagandha" }, { "value": "guide-butterfly-pea-flower", "label": "Butterfly pea flower" }, { "value": "guide-chamomile", "label": "Chamomile" }, { "value": "guide-milk-thistle", "label": "Milk thistle" }, { "value": "guide-moringa", "label": "Moringa" }, { "value": "guide-spirulina", "label": "Spirulina" }, { "value": "vials", "label": "Sample vials" } ] }
     ] }
   ],
   "max_blocks": 6,

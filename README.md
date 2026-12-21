@@ -53,6 +53,16 @@ The last command only shows what it would change in the store. Add `-- --apply` 
 
 `check-claims` stops on wording we do not allow, such as health promises. Add `-- --store` to check the store as well.
 
+## The home page
+
+The sections and their order are in `templates/index.json`. Reviews and the earlier sections (product rows, promises, starting steps) are still there but switched off. Turn one on in the theme editor with the eye icon.
+
+- **Square brackets.** Text such as `[NABL-accredited]` or `[10+]` is a fact that still has to be confirmed. It shows in yellow. Type the real fact in its place, without the brackets.
+- **Shop by routine.** A product joins a tab when it has the tab's tag: `routine-morning`, `routine-afternoon`, `routine-evening` or `routine-kitchen`. A tab without products stays hidden, and so does the whole section.
+- **Batch codes.** The code field opens `/pages/batch?code=...`. Until the first real batch report is added, that page says reports are not live yet.
+- **Waitlists.** The app, guide, tracker, consult and "coming soon" forms save an email address in Shopify under Customers, with the tag `waitlist` and a second tag for the form. Shopify's form cannot save a phone number.
+- **Pages for tools that are not open yet.** `guide`, `nutrition-tracker`, `book-a-consult`, `expert-panel` and `coming-soon` each use their own template, such as `templates/page.guide.json`. Change the wording there when a tool opens.
+
 ## Change the assessment
 
 Edit `backend/assessment-rules.json`, then run this in `backend`:
@@ -66,7 +76,7 @@ The rules are a draft until a qualified nutrition professional has reviewed them
 
 ## Before launch
 
-Anything in yellow on the site is a fact that still has to be supplied: `{{PLACEHOLDER: ...}}`, `{{MISSING: ...}}`, `{{TO BE VERIFIED}}` or `{{BATCH REPORT PENDING}}`. Do not guess these.
+Anything in yellow on the site is a fact that still has to be supplied: `{{PLACEHOLDER: ...}}`, `{{MISSING: ...}}`, `{{TO BE VERIFIED}}`, `{{BATCH REPORT PENDING}}` or text in `[square brackets]`. Do not guess these.
 
 The facts supplied on 20 December 2026 are working values. Check each one before the products go on sale: pack sizes, serving sizes, botanical names, processing, allergens, storage and shelf life against the labels, and the nutrition table against a lab report or the supplier specification.
 

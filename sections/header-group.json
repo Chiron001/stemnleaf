@@ -8,7 +8,7 @@
         "color_scheme": "scheme-2",
         "show_line_separator": false,
         "show_social": false,
-        "auto_rotate": false,
+        "auto_rotate": true,
         "change_slides_speed": 5,
         "enable_country_selector": false,
         "enable_language_selector": false
@@ -17,13 +17,29 @@
         "announcement_1": {
           "type": "announcement",
           "settings": {
-            "text": "Delivery charges are shown at checkout for your PIN code",
+            "text": "Every batch lab tested. Scan the QR on your pack to see its report.",
+            "link": "/pages/batch"
+          }
+        },
+        "announcement_2": {
+          "type": "announcement",
+          "settings": {
+            "text": "Talk 1-on-1 with a registered dietitian. Book from ₹[___].",
+            "link": "/pages/book-a-consult"
+          }
+        },
+        "announcement_3": {
+          "type": "announcement",
+          "settings": {
+            "text": "Delivery charges shown at checkout for your PIN code.",
             "link": ""
           }
         }
       },
       "block_order": [
-        "announcement_1"
+        "announcement_1",
+        "announcement_2",
+        "announcement_3"
       ]
     },
     "header": {

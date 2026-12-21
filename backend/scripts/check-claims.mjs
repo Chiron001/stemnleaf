@@ -7,14 +7,16 @@ const rules = {
   organic: not('\\borganic(ally)?\\b'), 'clinically proven': not('clinical(ly)?[\\s-]+proven'), 'science-backed': not('(science|scientifically)[\\s-]+(backed|proven)|backed by science'),
   detox: not('\\bdetox'), cleanse: not('\\bcleans(e|es|ed|ing)\\b'), immunity: not('\\bimmun(e|ity)\\b'), liver: not('\\blivers?\\b'), stress: not('stress[\\s-]+(relief|reliever|buster|free)|\\brelieves? stress|reduces? stress'),
   sleep: not('sleep[\\s-]+aid|better sleep|\\b(aids|improves) sleep'), 'weight loss': not('weight[\\s-]+loss|lose weight|slimming'), 'fat burn': not('fat[\\s-]+burn|burns? fat'), energy: not('energy[\\s-]+boost|boosts? energy'),
-  'anti-ageing': not('anti[\\s-]?ag(e?)ing'), 'doctor recommended': not('doctor[\\s-]+recommended|recommended by doctors'), Himalayan: not('himalaya'), superfood: not('super[\\s-]?food'), cure: not('\\b(cures?|treats|heals?|prevents?) (disease|illness|diabetes|cancer|infection|anxiety|inflammation)'),
+  'anti-ageing': not('anti[\\s-]?ag(e?)ing'), 'doctor recommended': not('doctor[\\s-]+recommended|recommended by doctors'), Himalayan: not('himalaya'), cure: not('\\b(cures?|treats|heals?|prevents?) (disease|illness|diabetes|cancer|infection|anxiety|inflammation)'),
   'dummy product': not('sample[:\\s-]+(hero|everyday|discovery|routine|botanical|leaf)|hero[\\s-]botanical|everyday[\\s-]nutrition[\\s-]tea|discovery[\\s-]trial|routine[\\s-]bundle|trial[\\s-]pack|\\bSL-HBP'),
   Nepal: not('\\bnepal'),
 };
 // Dawn's own files use "energy" and the like in no claim. Only these files may name the words, because they list or forbid them.
 const allowed = new Set(['backend/scripts/check-claims.mjs']);
+// The user's brief of 21 December 2026 chose this tagline and the word "superfood". "Backed by science" stays banned everywhere else.
+const approved = /superfoods(,| ·) backed by science/gi;
 const hits = [];
-const look = (where, text) => { for (const [name, re] of Object.entries(rules)) { const m = re.exec(text); if (m) hits.push(`${where}: ${name}: "${text.slice(Math.max(0, m.index - 30), m.index + 50).replace(/\s+/g, ' ')}"`); } };
+const look = (where, raw) => { const text = raw.replace(approved, 'the approved tagline'); for (const [name, re] of Object.entries(rules)) { const m = re.exec(text); if (m) hits.push(`${where}: ${name}: "${text.slice(Math.max(0, m.index - 30), m.index + 50).replace(/\s+/g, ' ')}"`); } };
 if (process.argv.includes('--store')) {
   const { gql } = await import('./shopify.mjs');
   const d = gql(`{products(first:250){nodes{handle title descriptionHtml productType tags seo{title description} metafields(first:50){nodes{key value}}}} collections(first:100){nodes{handle title descriptionHtml seo{title description}}}

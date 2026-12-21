@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "Personalised packs",
+        "text": "<p>Combinations built from your nutrition plan and reviewed by our nutrition team. They are not on sale yet.</p>",
+        "color_scheme": "scheme-2",
+        "concept": "shelf",
+        "alt": "A green pouch on a kitchen shelf beside jars of dal and rice",
+        "button": "Shop the range",
+        "link": "/collections/all"
+      }
+    },
+    "waitlist": {
+      "type": "sl-waitlist",
+      "settings": {
+        "heading": "Join the waitlist for personalised packs.",
+        "text": "We will email you when the first packs are ready.",
+        "button": "Join the waitlist",
+        "tag": "waitlist-packs",
+        "note": "By joining you agree to get emails from us about this. You can unsubscribe at any time. <a href=\"/pages/policies#privacy\">Privacy</a>",
+        "done": "You are on the list. We will email you when the first packs are ready.",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "waitlist"
+  ]
+}

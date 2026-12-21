@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "Book a consult",
+        "text": "<p>Private video consults with registered dietitians and registered medical practitioners. Booking is not open yet.</p><p>Consults are with registered practitioners only. AI never replaces them. Your plan and tracker history are shared only if you choose to share them.</p><p>In an emergency in India, call 112.</p>",
+        "color_scheme": "scheme-2",
+        "concept": "desk",
+        "alt": "An open notebook on a wooden table in the morning sun"
+      }
+    },
+    "waitlist": {
+      "type": "sl-waitlist",
+      "settings": {
+        "heading": "Hear when booking opens.",
+        "text": "We will email you when the first slots are ready.",
+        "button": "Join the waitlist",
+        "tag": "waitlist-consult",
+        "note": "By joining you agree to get emails from us about this. You can unsubscribe at any time. <a href=\"/pages/policies#privacy\">Privacy</a>",
+        "done": "You are on the list. We will email you when booking opens.",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "waitlist"
+  ]
+}

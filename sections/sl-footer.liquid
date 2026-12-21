@@ -6,7 +6,14 @@
     <div class="sl-foot">
       <div class="sl-foot__say">
         {% render 'sl-logo' %}
-        <p class="sl-foot__line">{{ section.settings.text | escape | replace: '[origin]', icon_origin | replace: '[contents]', icon_contents | replace: '[leaf]', icon_leaf }}</p>
+        {%- if section.settings.tagline != blank -%}<p class="sl-foot__tag">{{ section.settings.tagline | escape }}</p>{%- endif -%}
+        {%- assign badges = section.settings.badges | newline_to_br | strip_newlines | split: '<br />' -%}
+        {%- if badges.size > 0 -%}
+          <ul class="sl-list sl-foot__badges" role="list">
+            {%- for badge in badges -%}<li>{{ badge | strip | escape }}</li>{%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}<p class="sl-foot__line">{{ section.settings.text | escape | replace: '[origin]', icon_origin | replace: '[contents]', icon_contents | replace: '[leaf]', icon_leaf }}</p>{%- endif -%}
 
         {%- if section.settings.signup -%}
           <div class="sl-foot__signup">
@@ -131,14 +138,16 @@
   "tag": "footer",
   "enabled_on": { "groups": ["footer"] },
   "settings": [
-    { "type": "textarea", "id": "text", "label": "Text", "default": "Accessible [leaf] nutrition, transparently [origin] sourced and clearly [contents] explained.", "info": "Write [origin], [contents] or [leaf] to place a small icon." },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Superfoods, backed by science." },
+    { "type": "textarea", "id": "badges", "label": "Badges, one per line", "info": "Shown as facts about every pack. Publish them only once they are true." },
+    { "type": "textarea", "id": "text", "label": "Text", "info": "Write [origin], [contents] or [leaf] to place a small icon." },
     { "type": "checkbox", "id": "picture_note", "label": "Say that some pictures are concept images", "info": "Turn this off once every picture is a real photo.", "default": true },
     { "type": "header", "content": "Email sign-up" },
     { "type": "checkbox", "id": "signup", "label": "Show the email sign-up", "info": "Addresses are saved in Shopify under Customers, as subscribed to email.", "default": true },
     { "type": "text", "id": "signup_title", "label": "Heading", "default": "New guides and batch reports, by email." },
     { "type": "inline_richtext", "id": "signup_note", "label": "Consent line", "default": "By signing up you agree to get emails from us. You can unsubscribe at any time." },
     { "type": "header", "content": "Closing picture" },
-    { "type": "text", "id": "closing", "label": "Large closing line", "default": "Better Health. Made Simple." },
+    { "type": "text", "id": "closing", "label": "Large closing line", "default": "Know what you eat." },
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "Leave empty for the leaf picture." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" }
   ],

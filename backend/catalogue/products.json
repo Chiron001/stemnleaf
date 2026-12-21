@@ -1,6 +1,6 @@
 [
   {
-    "handle": "ashwagandha-powder", "title": "Ashwagandha Powder", "price": "619.00", "type": "Powder", "net_quantity": "100 g", "collections": ["all", "daily-powders"],
+    "handle": "ashwagandha-powder", "title": "Ashwagandha Powder", "price": "619.00", "type": "Powder", "net_quantity": "100 g", "collections": ["all", "daily-powders"], "tags": ["routine-morning"],
     "short_description": "Ashwagandha root in powder form, to stir into milk, water or food.",
     "description": "Ashwagandha is a plant whose root has long been used in traditional Indian preparations. This pack holds 100 g of the root, ground to a powder. People usually stir it into warm milk or water, or blend it into a smoothie. Add the powder slowly and keep stirring, so that it does not clump. The taste is earthy and slightly bitter, so many people pair it with milk, honey or jaggery.",
     "ingredient_identity": [{ "name": "Ashwagandha", "botanical_name": "Withania somnifera", "plant_part": "Root" }],
@@ -22,7 +22,7 @@
     "to_confirm": { "serving_size": "½ teaspoon (1.5 g)", "servings_per_pack": 66, "allergens": null }
   },
   {
-    "handle": "butterfly-pea-flower-tea", "title": "Butterfly Pea Flower Tea", "price": "609.00", "type": "Tea", "net_quantity": "30 g", "collections": ["all", "teas"],
+    "handle": "butterfly-pea-flower-tea", "title": "Butterfly Pea Flower Tea", "price": "609.00", "type": "Tea", "net_quantity": "30 g", "collections": ["all", "teas"], "tags": ["routine-afternoon", "routine-evening"],
     "short_description": "Dried butterfly pea flowers for a bright blue, caffeine-free tea. Drink it hot or cold.",
     "description": "Butterfly pea is a climbing plant with deep blue flowers. This pack holds 30 g of the dried flowers. People usually drink it as a plain herbal tea, hot or over ice. Pour hot water over the flowers, wait until the water turns blue, then strain. The taste is clean and earthy. Add a squeeze of lemon and the colour changes from blue to purple. It is naturally free from caffeine.",
     "ingredient_identity": [{ "name": "Butterfly pea", "botanical_name": "Clitoria ternatea", "plant_part": "Flower" }],
@@ -45,7 +45,7 @@
     "to_confirm": { "serving_size": "5 to 6 flowers (1 g)", "servings_per_pack": 30, "allergens": null }
   },
   {
-    "handle": "chamomile-tea", "title": "Chamomile Tea", "price": "600.00", "type": "Tea", "net_quantity": "30 g", "collections": ["all", "teas"],
+    "handle": "chamomile-tea", "title": "Chamomile Tea", "price": "600.00", "type": "Tea", "net_quantity": "30 g", "collections": ["all", "teas"], "tags": ["routine-evening"],
     "short_description": "Dried chamomile flowers for a light, aromatic herbal tea. Naturally caffeine-free.",
     "description": "Chamomile is a small flower from the daisy family, with white petals and a yellow centre. This pack holds 30 g of the flowers. People usually drink it as a plain herbal tea. Pour hot water over the flowers, cover the cup while it brews, then strain. The tea is pale gold, light and aromatic. Add honey or lemon if you like. It is naturally free from caffeine.",
     "ingredient_identity": [{ "name": "Chamomile", "botanical_name": "Matricaria chamomilla", "plant_part": "Flower" }],
@@ -68,7 +68,7 @@
     "to_confirm": { "serving_size": "1 teaspoon (1.5 g)", "servings_per_pack": 20, "allergens": null }
   },
   {
-    "handle": "milk-thistle", "title": "Milk Thistle", "price": "1525.00", "type": "Powder", "net_quantity": "100 g", "collections": ["all", "daily-powders"],
+    "handle": "milk-thistle", "title": "Milk Thistle", "price": "1525.00", "type": "Powder", "net_quantity": "100 g", "collections": ["all", "daily-powders"], "tags": ["routine-morning", "routine-kitchen"],
     "short_description": "Milk thistle seeds in powder form, to stir into water, curd or a smoothie.",
     "description": "Milk thistle (Silybum marianum) is a flowering plant from the daisy family. This powder is made from its seeds. The pack holds 100 g. People usually stir it into water or curd, or blend it into a smoothie. The powder does not dissolve fully, so stir again before you finish the glass. The taste is mild and nutty, with a slightly bitter edge that fruit or curd softens.",
     "ingredient_identity": [{ "name": "Milk thistle", "botanical_name": "Silybum marianum", "plant_part": "Seed" }],
@@ -85,7 +85,7 @@
     "to_confirm": { "serving_size": "1 teaspoon (3 g)", "servings_per_pack": 33, "allergens": null }
   },
   {
-    "handle": "moringa-powder", "title": "Moringa Powder", "price": "534.00", "type": "Powder", "net_quantity": "100 g", "collections": ["all", "daily-powders"],
+    "handle": "moringa-powder", "title": "Moringa Powder", "price": "534.00", "type": "Powder", "net_quantity": "100 g", "collections": ["all", "daily-powders"], "tags": ["routine-morning", "routine-kitchen"],
     "short_description": "Moringa leaves, dried and ground to a green powder for dal, curd and smoothies.",
     "description": "Moringa (Moringa oleifera) is the tree that gives us drumsticks, a familiar vegetable in Indian kitchens. This powder is made from its dried leaves. The pack holds 100 g. People usually stir it into dal, curd, soup or a smoothie, or knead it into roti dough. Add it near the end of cooking to keep the green colour. The taste is grassy and slightly bitter, a little like spinach.",
     "ingredient_identity": [{ "name": "Moringa", "botanical_name": "Moringa oleifera", "plant_part": "Leaf" }],
@@ -108,7 +108,7 @@
     "to_confirm": { "serving_size": "1 teaspoon (3 g)", "servings_per_pack": 33, "allergens": null }
   },
   {
-    "handle": "spirulina", "title": "Spirulina", "price": "1225.00", "type": "Powder", "net_quantity": "100 g", "collections": ["all", "daily-powders"],
+    "handle": "spirulina", "title": "Spirulina", "price": "1225.00", "type": "Powder", "net_quantity": "100 g", "collections": ["all", "daily-powders"], "tags": ["routine-morning"],
     "short_description": "Spirulina, a blue-green alga, as a fine powder to blend into smoothies or juice.",
     "description": "Spirulina is a blue-green alga that grows in water. Here it is dried to a fine, dark green powder. The pack holds 100 g. People usually blend it into a smoothie, juice or lassi, or mix a little into chutney. Even a small amount turns a drink deep green. The taste is strong and a bit like seaweed, so ripe banana or mango helps to balance it.",
     "ingredient_identity": [{ "name": "Spirulina", "botanical_name": "Arthrospira species", "plant_part": "Whole alga, not a plant part" }],

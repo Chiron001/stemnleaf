@@ -20,7 +20,7 @@
     </div>
     <ol class="sl-chain" role="list" style="--n: {{ section.blocks.size | at_least: 1 }}" data-sl-reveal="chain">
       {%- for block in section.blocks -%}
-        <li {{ block.shopify_attributes }}><h3>{{ block.settings.title }}</h3><p class="sl-small">{{ block.settings.text }}</p></li>
+        <li {{ block.shopify_attributes }}>{%- if section.settings.numbered -%}<p class="sl-eyebrow">Step {{ forloop.index }}</p>{%- endif -%}<h3>{{ block.settings.title }}</h3><p class="sl-small">{{ block.settings.text }}</p></li>
       {%- endfor -%}
     </ol>
   </div>
@@ -38,6 +38,7 @@
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "Use only real pictures of your own ingredients, suppliers or packing." },
     { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "stages", "label": "Leaf to powder" }, { "value": "spoon", "label": "Spoon of powder" } ] },
     { "type": "text", "id": "alt", "label": "Description of the concept image" },
+    { "type": "checkbox", "id": "numbered", "label": "Number the steps", "default": false },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" }
   ],
   "blocks": [

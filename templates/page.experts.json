@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "The people behind the science",
+        "text": "<p>Our panel is being confirmed. We add a name here only once the person has agreed and we have checked their registration.</p>",
+        "color_scheme": "scheme-2",
+        "concept": "none"
+      }
+    },
+    "panel": {
+      "type": "sl-experts",
+      "blocks": {
+        "person_1": {
+          "type": "person",
+          "settings": {
+            "name": "[Name]",
+            "role": "Registered Dietitian, [X] years"
+          }
+        },
+        "person_2": {
+          "type": "person",
+          "settings": {
+            "name": "[Name]",
+            "role": "MBBS / MD, [speciality]"
+          }
+        },
+        "person_3": {
+          "type": "person",
+          "settings": {
+            "name": "[Name]",
+            "role": "Food science / agriculture researcher"
+          }
+        }
+      },
+      "block_order": [
+        "person_1",
+        "person_2",
+        "person_3"
+      ],
+      "settings": {
+        "heading": "",
+        "line": "We also work with agriculture and nutrition students on sourcing visits and field research.",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "panel"
+  ]
+}

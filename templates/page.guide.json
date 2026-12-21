@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "S&L Guide",
+        "text": "<p>An AI guide to our ingredients, serving sizes and how to fit them into Indian meals. It is not open yet.</p><p><strong>General nutrition information, not medical advice.</strong> For personal advice, speak to a registered dietitian or doctor.</p>",
+        "color_scheme": "scheme-2",
+        "concept": "desk",
+        "alt": "An open notebook on a wooden table in the morning sun",
+        "button": "Take the free assessment",
+        "link": "/pages/assessment"
+      }
+    },
+    "waitlist": {
+      "type": "sl-waitlist",
+      "settings": {
+        "heading": "Hear when the guide opens.",
+        "text": "We will email you when you can start asking questions.",
+        "button": "Join the waitlist",
+        "tag": "waitlist-guide",
+        "note": "By joining you agree to get emails from us about this. You can unsubscribe at any time. <a href=\"/pages/policies#privacy\">Privacy</a>",
+        "done": "You are on the list. We will email you when the guide opens.",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "waitlist"
+  ]
+}

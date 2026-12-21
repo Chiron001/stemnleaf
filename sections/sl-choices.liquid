@@ -9,21 +9,23 @@
     {%- if section.settings.heading != blank or section.settings.text != blank -%}
       <div class="sl-head" data-sl-reveal>
         {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
-        {%- if section.settings.text != blank -%}<p class="sl-lede">{{ section.settings.text }}</p>{%- endif -%}
+        {%- if section.settings.text != blank -%}<p class="sl-lede">{% render 'sl-text', text: section.settings.text %}</p>{%- endif -%}
       </div>
     {%- endif -%}
     <ul class="sl-list sl-choices{% if section.settings.large %} sl-choices--big{% endif %}" role="list" data-sl-reveal="group">
       {%- for block in section.blocks -%}
         {%- assign group = block.settings.collection -%}
-        <li class="sl-choice" {{ block.shopify_attributes }}>
+        <li class="sl-choice"{% if block.settings.anchor != blank %} id="{{ block.settings.anchor | handle }}"{% endif %} {{ block.shopify_attributes }}>
           <div class="sl-choice__pic">
             {% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: block.settings.alt, sizes: pic_sizes %}
           </div>
           <div class="sl-choice__copy">
+            {%- if block.settings.label != blank -%}<p class="sl-eyebrow">{{ block.settings.label }}</p>{%- endif -%}
             <h3>{{ block.settings.title }}</h3>
-            <p>{{ block.settings.text }}</p>
+            <p>{% render 'sl-text', text: block.settings.text %}</p>
+            {%- if group != blank or block.settings.type != 'none' -%}
             <ul class="sl-list" role="list">
-              {%- for item in group.products limit: 8 -%}
+              {%- for item in group.products limit: section.settings.rows -%}
                 {%- liquid
                   capture cost
                     render 'sl-cost-per-serving', product: item
@@ -40,15 +42,17 @@
                   </span>
                   <span class="sl-choice__text sl-num">
                     <a href="{{ item.url }}"{% if item.id == product.id %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
-                    <span><span class="sl-together">{{ item.price | money }}</span>{% if item.metafields.stem_leaf.net_quantity.value != blank %}, <span class="sl-together">{{ item.metafields.stem_leaf.net_quantity.value | escape }}</span>{% endif %}{% if cost != blank %}, <span class="sl-together">{{ cost }}</span> {{ 'stem_leaf.product.per_serving' | t }}{% endif %}</span>
+                    <span><span class="sl-together">{{ item.price | money }}</span>{% if item.metafields.stem_leaf.net_quantity.value != blank %}, <span class="sl-together">{{ item.metafields.stem_leaf.net_quantity.value | escape }}</span>{% endif %}{% if cost != blank %}, <span class="sl-together">{{ cost }} {{ 'stem_leaf.product.per_serving' | t }}</span>{% endif %}</span>
                   </span>
                 </li>
               {%- else -%}
                 {% render 'sl-range', view: 'rows', type: block.settings.type %}
               {%- endfor -%}
             </ul>
-            {%- if block.settings.button != blank and group != blank -%}
-              <a class="sl-link" href="{{ group.url }}">{{ block.settings.button }} {% render 'sl-icon', name: 'arrow' %}</a>
+            {%- endif -%}
+            {%- assign card_link = block.settings.link | default: group.url -%}
+            {%- if block.settings.button != blank and card_link != blank -%}
+              <a class="sl-link sl-cta" href="{{ card_link }}">{{ block.settings.button }} {% render 'sl-icon', name: 'arrow' %}</a>
             {%- endif -%}
           </div>
         </li>
@@ -74,18 +78,22 @@
     { "type": "text", "id": "note", "label": "Text above the button" },
     { "type": "text", "id": "button", "label": "Button" },
     { "type": "url", "id": "link", "label": "Button link", "info": "Leave empty for the free assessment." },
+    { "type": "range", "id": "rows", "min": 2, "max": 8, "step": 1, "label": "Products to list on each card", "default": 8 },
     { "type": "checkbox", "id": "large", "label": "Large pictures above the text", "default": false },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "blocks": [
     { "type": "card", "name": "Type", "settings": [
+      { "type": "text", "id": "label", "label": "Small label above the title" },
       { "type": "text", "id": "title", "label": "Title" },
       { "type": "text", "id": "text", "label": "Text" },
       { "type": "collection", "id": "collection", "label": "Collection" },
       { "type": "text", "id": "button", "label": "Link text" },
-      { "type": "select", "id": "type", "label": "Type to list before the products are on sale", "default": "Tea", "options": [ { "value": "Tea", "label": "Tea" }, { "value": "Powder", "label": "Powder" } ] },
+      { "type": "url", "id": "link", "label": "Link", "info": "Leave empty to open the collection." },
+      { "type": "text", "id": "anchor", "label": "Anchor", "info": "A short word. Links that end with # and this word go straight to this card." },
+      { "type": "select", "id": "type", "label": "Type to list before the products are on sale", "default": "Tea", "options": [ { "value": "Tea", "label": "Tea" }, { "value": "Powder", "label": "Powder" }, { "value": "none", "label": "No product list" } ] },
       { "type": "image_picker", "id": "image", "label": "Photo" },
-      { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "ing-chamomile", "options": [ { "value": "ing-butterfly-pea", "label": "Butterfly pea flower tea" }, { "value": "ing-chamomile", "label": "Chamomile tea" }, { "value": "ing-ashwagandha", "label": "Ashwagandha powder" }, { "value": "ing-milk-thistle", "label": "Milk thistle powder" }, { "value": "ing-moringa", "label": "Moringa powder" }, { "value": "ing-spirulina", "label": "Spirulina powder" }, { "value": "shelf", "label": "Kitchen shelf" } ] },
+      { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "ing-chamomile", "options": [ { "value": "ing-butterfly-pea", "label": "Butterfly pea flower tea" }, { "value": "ing-chamomile", "label": "Chamomile tea" }, { "value": "ing-ashwagandha", "label": "Ashwagandha powder" }, { "value": "ing-milk-thistle", "label": "Milk thistle powder" }, { "value": "ing-moringa", "label": "Moringa powder" }, { "value": "ing-spirulina", "label": "Spirulina powder" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "range", "label": "Bowls and cups on a dark table" } ] },
       { "type": "text", "id": "alt", "label": "Description of the concept image" }
     ] }
   ],

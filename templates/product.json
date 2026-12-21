@@ -338,7 +338,7 @@
             "title": "Teas",
             "text": "Whole dried flowers, sold loose. Naturally free from caffeine.",
             "collection": "teas",
-            "button": "See both teas",
+            "button": "See all teas",
             "type": "Tea",
             "concept": "ing-butterfly-pea",
             "alt": "A glass cup of bright blue butterfly pea flower tea beside a small pile of dried flowers"
@@ -350,7 +350,7 @@
             "title": "Daily powders",
             "text": "Single-ingredient powders to stir into food or drinks.",
             "collection": "daily-powders",
-            "button": "See all four powders",
+            "button": "See all powders",
             "type": "Powder",
             "concept": "ing-moringa",
             "alt": "Soft green moringa leaf powder in a white bowl, with a sprig of fresh moringa beside it"

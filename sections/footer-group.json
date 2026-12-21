@@ -5,95 +5,109 @@
     "footer": {
       "type": "sl-footer",
       "blocks": {
-        "products": {
+        "shop": {
           "type": "column",
           "settings": {
-            "title": "Products",
+            "title": "Shop",
             "fill": "links"
           }
         },
-        "products_all": {
+        "shop_1": {
           "type": "link",
           "settings": {
-            "title": "Shop all",
+            "title": "All products",
             "link": "/collections/all"
           }
         },
-        "products_teas": {
-          "type": "link",
-          "settings": {
-            "title": "Teas",
-            "link": "/collections/teas"
-          }
-        },
-        "products_powders": {
+        "shop_2": {
           "type": "link",
           "settings": {
             "title": "Daily powders",
             "link": "/collections/daily-powders"
           }
         },
-        "products_types": {
+        "shop_3": {
           "type": "link",
           "settings": {
-            "title": "Shop by type",
-            "link": "/pages/shop-by-type"
+            "title": "Flower teas",
+            "link": "/collections/teas"
           }
         },
-        "about": {
+        "shop_4": {
+          "type": "link",
+          "settings": {
+            "title": "Coming soon",
+            "link": "/pages/coming-soon"
+          }
+        },
+        "science": {
           "type": "column",
           "settings": {
-            "title": "About",
+            "title": "Science",
             "fill": "links"
           }
         },
-        "about_us": {
+        "science_1": {
           "type": "link",
           "settings": {
-            "title": "About us",
-            "link": "/pages/about"
+            "title": "Batch reports",
+            "link": "/pages/batch"
           }
         },
-        "about_sourcing": {
+        "science_2": {
           "type": "link",
           "settings": {
-            "title": "Our sourcing",
-            "link": "/pages/our-sourcing"
-          }
-        },
-        "about_quality": {
-          "type": "link",
-          "settings": {
-            "title": "Quality and testing",
+            "title": "Our testing",
             "link": "/pages/quality-and-testing"
           }
         },
-        "learn": {
+        "science_3": {
+          "type": "link",
+          "settings": {
+            "title": "Sourcing",
+            "link": "/pages/our-sourcing"
+          }
+        },
+        "science_4": {
+          "type": "link",
+          "settings": {
+            "title": "Expert panel",
+            "link": "/pages/expert-panel"
+          }
+        },
+        "tools": {
           "type": "column",
           "settings": {
-            "title": "Learn",
+            "title": "Tools",
             "fill": "links"
           }
         },
-        "learn_guides": {
-          "type": "link",
-          "settings": {
-            "title": "Guides",
-            "link": "/blogs/learn"
-          }
-        },
-        "learn_assessment": {
+        "tools_1": {
           "type": "link",
           "settings": {
             "title": "Free assessment",
             "link": "/pages/assessment"
           }
         },
-        "learn_report": {
+        "tools_2": {
           "type": "link",
           "settings": {
-            "title": "Read a batch report",
-            "link": "/pages/batch#reading"
+            "title": "S&L Guide",
+            "link": "/pages/guide"
+          }
+        },
+        "tools_3": {
+          "type": "link",
+          "settings": {
+            "title": "Nutrition tracker",
+            "link": "/pages/nutrition-tracker"
+          }
+        },
+        "tools_4": {
+          "type": "link",
+          "settings": {
+            "title": "Book a consult",
+            "link": "/pages/book-a-consult"
           }
         },
         "help": {
@@ -103,73 +117,66 @@
             "fill": "links"
           }
         },
-        "help_batch": {
-          "type": "link",
-          "settings": {
-            "title": "View batch report",
-            "link": "/pages/batch"
-          }
-        },
-        "help_account": {
-          "type": "link",
-          "settings": {
-            "title": "My account",
-            "link": "/pages/my-account"
-          }
-        },
-        "help_contact": {
+        "help_1": {
           "type": "link",
           "settings": {
             "title": "Contact",
             "link": "/pages/contact"
           }
         },
-        "care": {
-          "type": "column",
+        "help_2": {
+          "type": "link",
           "settings": {
-            "title": "Customer care",
-            "fill": "care"
+            "title": "Shipping",
+            "link": "/pages/policies#delivery"
+          }
+        },
+        "help_3": {
+          "type": "link",
+          "settings": {
+            "title": "Returns",
+            "link": "/pages/policies#returns-and-refunds"
+          }
+        },
+        "help_4": {
+          "type": "link",
+          "settings": {
+            "title": "FAQ",
+            "link": "/#faq"
           }
         },
         "legal": {
           "type": "column",
           "settings": {
             "title": "Legal",
-            "fill": "policies"
+            "fill": "links"
           }
         },
-        "legal_privacy": {
+        "legal_1": {
           "type": "link",
           "settings": {
             "title": "Privacy",
             "link": "/pages/policies#privacy"
           }
         },
-        "legal_terms": {
+        "legal_2": {
           "type": "link",
           "settings": {
-            "title": "Terms of sale",
+            "title": "Terms",
             "link": "/pages/policies#terms-of-sale"
           }
         },
-        "legal_delivery": {
+        "legal_3": {
           "type": "link",
           "settings": {
-            "title": "Delivery",
-            "link": "/pages/policies#delivery"
+            "title": "Health data consent",
+            "link": "/pages/policies#health-data-consent"
           }
         },
-        "legal_returns": {
+        "legal_4": {
           "type": "link",
           "settings": {
-            "title": "Returns and refunds",
-            "link": "/pages/policies#returns-and-refunds"
-          }
-        },
-        "legal_complaints": {
-          "type": "link",
-          "settings": {
-            "title": "Complaints",
+            "title": "Grievance officer",
             "link": "/pages/policies#complaints"
           }
         },
@@ -182,40 +189,43 @@
         }
       },
       "block_order": [
-        "products",
-        "products_all",
-        "products_teas",
-        "products_powders",
-        "products_types",
-        "about",
-        "about_us",
-        "about_sourcing",
-        "about_quality",
-        "learn",
-        "learn_guides",
-        "learn_assessment",
-        "learn_report",
+        "shop",
+        "shop_1",
+        "shop_2",
+        "shop_3",
+        "shop_4",
+        "science",
+        "science_1",
+        "science_2",
+        "science_3",
+        "science_4",
+        "tools",
+        "tools_1",
+        "tools_2",
+        "tools_3",
+        "tools_4",
         "help",
-        "help_batch",
-        "help_account",
-        "help_contact",
-        "care",
+        "help_1",
+        "help_2",
+        "help_3",
+        "help_4",
         "legal",
-        "legal_privacy",
-        "legal_terms",
-        "legal_delivery",
-        "legal_returns",
-        "legal_complaints",
+        "legal_1",
+        "legal_2",
+        "legal_3",
+        "legal_4",
         "social"
       ],
       "settings": {
-        "text": "Accessible [leaf] nutrition, transparently [origin] sourced and clearly [contents] explained.",
+        "text": "",
         "picture_note": true,
         "signup": true,
-        "signup_title": "New guides and batch reports, by email.",
+        "signup_title": "New products, guides and batch reports, by email.",
         "signup_note": "By signing up you agree to get emails from us. You can unsubscribe at any time. <a href=\"/pages/policies#privacy\">Privacy</a>",
-        "closing": "Better Health. Made Simple.",
-        "color_scheme": "scheme-3"
+        "closing": "Know what you eat.",
+        "color_scheme": "scheme-3",
+        "tagline": "Superfoods, backed by science.",
+        "badges": "Clean label\nLab tested\nTraceable"
       }
     }
   },

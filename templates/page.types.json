@@ -4,7 +4,7 @@
       "type": "sl-page-intro",
       "settings": {
         "heading": "Shop by type",
-        "text": "<p>We group products by what they are, not by a health goal. Two are loose flower teas and four are single-ingredient powders.</p>",
+        "text": "<p>We group products by what they are, not by a health goal. Some are loose flower teas and some are single-ingredient powders.</p>",
         "color_scheme": "scheme-2",
         "concept": "ing-chamomile",
         "alt": "A glass cup of pale golden chamomile tea beside a small pile of dried chamomile flowers"
@@ -26,7 +26,7 @@
             "title": "Teas",
             "text": "Whole dried flowers, sold loose. Naturally free from caffeine.",
             "collection": "teas",
-            "button": "See both teas",
+            "button": "See all teas",
             "type": "Tea",
             "concept": "ing-butterfly-pea",
             "alt": "A glass cup of bright blue butterfly pea flower tea beside a small pile of dried flowers"
@@ -38,7 +38,7 @@
             "title": "Daily powders",
             "text": "Single-ingredient powders to stir into food or drinks.",
             "collection": "daily-powders",
-            "button": "See all four powders",
+            "button": "See all powders",
             "type": "Powder",
             "concept": "ing-moringa",
             "alt": "Soft green moringa leaf powder in a white bowl, with a sprig of fresh moringa beside it"

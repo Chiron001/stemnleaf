@@ -27,3 +27,9 @@ test('every block on a page exists in its section, and no section holds too many
     }
   }
 });
+test('every routine tag on a product has a tab on the home page, and every tab has a product', () => {
+  const data = json(fs.readFileSync(root + 'backend/catalogue/products.json', 'utf8'));
+  const used = new Set((Array.isArray(data) ? data : data.products).flatMap((p) => p.tags || []).filter((t) => t.startsWith('routine-')));
+  const tabs = Object.values(json(fs.readFileSync(root + 'templates/index.json', 'utf8')).sections).filter((s) => s.type === 'sl-routine').flatMap((s) => Object.values(s.blocks).map((b) => b.settings.tag));
+  assert.deepEqual([...used].sort(), [...tabs].sort());
+});

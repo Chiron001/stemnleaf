@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "Nutrition tracker",
+        "text": "<p>Log meals, servings and water, and see your week at a glance. The tracker is not open yet.</p><p>Your health data is yours. We will ask before we use it, and you will be able to download or delete it anytime.</p>",
+        "color_scheme": "scheme-2",
+        "concept": "breakfast",
+        "alt": "A bowl of curd with banana, pomegranate and a little green powder"
+      }
+    },
+    "waitlist": {
+      "type": "sl-waitlist",
+      "settings": {
+        "heading": "Hear when the tracker opens.",
+        "text": "We will email you when you can start logging.",
+        "button": "Join the waitlist",
+        "tag": "waitlist-tracker",
+        "note": "By joining you agree to get emails from us about this. You can unsubscribe at any time. <a href=\"/pages/policies#privacy\">Privacy</a>",
+        "done": "You are on the list. We will email you when the tracker opens.",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "waitlist"
+  ]
+}

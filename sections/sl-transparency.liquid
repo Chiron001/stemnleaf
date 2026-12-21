@@ -3,13 +3,24 @@
   <div class="page-width sl-section sl-proof">
     <div class="sl-feature">
       <div class="sl-feature__copy" data-sl-reveal>
-        {%- if section.settings.label != blank -%}<p class="sl-feature__label">{% render 'sl-icon', name: 'batch' %}{{ section.settings.label }}</p>{%- endif -%}
+        {%- if section.settings.label != blank -%}<p class="sl-eyebrow">{{ section.settings.label }}</p>{%- endif -%}
         <div class="sl-feature__main">
           <h2 class="sl-h2">{{ section.settings.heading }}</h2>
-          <div class="sl-prose">{{ section.settings.text }}</div>
-          <a class="button" href="{{ settings.sl_batch_page }}">{{ section.settings.button }}</a>
+          <div class="sl-prose">{% render 'sl-text', text: section.settings.text %}</div>
+          {%- if section.settings.lookup -%}
+            <form class="sl-find" action="{{ settings.sl_batch_page }}" method="get">
+              <label for="Find-{{ section.id }}">{{ section.settings.input_label }}</label>
+              <div class="sl-find__row">
+                <input class="sl-input sl-code" id="Find-{{ section.id }}" name="code" type="text" placeholder="SL-____" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" required>
+                <button class="button" type="submit">{{ section.settings.button }}</button>
+              </div>
+            </form>
+          {%- elsif section.settings.button != blank -%}
+            <a class="button" href="{{ settings.sl_batch_page }}">{{ section.settings.button }}</a>
+          {%- endif -%}
+          {%- if section.settings.small_print != blank -%}<p class="sl-small">{{ section.settings.small_print }}</p>{%- endif -%}
         </div>
-        {%- if section.settings.link_text != blank -%}<a class="sl-link" href="{{ section.settings.link }}">{{ section.settings.link_text }}</a>{%- endif -%}
+        {%- if section.settings.link_text != blank -%}<a class="sl-link sl-cta" href="{{ section.settings.link }}">{{ section.settings.link_text }}</a>{%- endif -%}
       </div>
       {%- if section.settings.image != blank or section.settings.concept -%}
         <div class="sl-feature__pic" data-sl-reveal="image">
@@ -17,38 +28,53 @@
         </div>
       {%- endif -%}
     </div>
-    <div class="sl-proof__report" data-sl-reveal="report">
-      {%- if report != blank -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="sl-shows" data-sl-reveal>
+        {%- if section.settings.list_title != blank -%}<h3>{{ section.settings.list_title }}</h3>{%- endif -%}
+        <ul class="sl-list" role="list">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}><strong>{{ block.settings.title }}</strong>{% if block.settings.text != blank %} <span>{{ block.settings.text }}</span>{% endif %}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+    {%- if report != blank -%}
+      <div class="sl-proof__report" data-sl-reveal="report">
         {% render 'sl-report', report: report, compact: true, heading_tag: 'h3' %}
         <script src="{{ 'sl-qr.js' | asset_url }}" defer="defer"></script>
-      {%- else -%}
-        <div class="sl-sheet sl-stack">
-          <h3 class="h2">{{ 'stem_leaf.batch.status_title' | t }}</h3>
-          <p>{{ 'stem_leaf.batch.none_yet' | t }}</p>
-          {% render 'sl-pending' %}
-        </div>
-      {%- endif -%}
-    </div>
+      </div>
+    {%- endif -%}
   </div>
 </div>
 
 {% schema %}
 {
-  "name": "SL transparency",
+  "name": "SL scan your pack",
   "tag": "section",
   "settings": [
     { "type": "text", "id": "label", "label": "Small label above the heading" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "How transparency works" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>We show what we know, explain what we test and are honest about what the evidence cannot tell us.</p>" },
-    { "type": "text", "id": "button", "label": "Button", "default": "View batch report" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Scan it. See it. Trust it." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Every pack carries a batch code and a QR.</p>" },
+    { "type": "checkbox", "id": "lookup", "label": "Show the batch code field", "default": true },
+    { "type": "text", "id": "input_label", "label": "Label of the field", "default": "Enter your batch code" },
+    { "type": "text", "id": "button", "label": "Button", "default": "View report" },
+    { "type": "text", "id": "small_print", "label": "Small print" },
     { "type": "text", "id": "link_text", "label": "Text link" },
     { "type": "url", "id": "link", "label": "Text link address" },
-    { "type": "text", "id": "report_handle", "label": "Batch report handle", "info": "The entry handle, which is the batch code in lower case. Leave empty to list every product and its report status." },
+    { "type": "text", "id": "list_title", "label": "Heading of the list", "default": "What every report shows" },
+    { "type": "text", "id": "report_handle", "label": "Batch report to show in full", "info": "The entry handle, which is the batch code in lower case. Leave empty until there is a real report." },
     { "type": "image_picker", "id": "image", "label": "Photo" },
     { "type": "checkbox", "id": "concept", "label": "Use the concept image until there is a photo", "default": false },
     { "type": "text", "id": "alt", "label": "Description of the concept image" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
   ],
-  "presets": [ { "name": "SL transparency" } ]
+  "blocks": [
+    { "type": "shows", "name": "Line in the list", "settings": [
+      { "type": "text", "id": "title", "label": "What it is", "default": "Heavy metals" },
+      { "type": "text", "id": "text", "label": "Details" }
+    ] }
+  ],
+  "max_blocks": 8,
+  "presets": [ { "name": "SL scan your pack" } ]
 }
 {% endschema %}

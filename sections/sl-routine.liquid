@@ -1,0 +1,121 @@
+{%- comment -%}
+  Products by the time of day you would use them. A product joins a tab when it has that tab's tag, set on the product in the Shopify admin.
+  A tab with no product stays hidden. The first tab is open before the script runs, and without JavaScript every tab is shown.
+{%- endcomment -%}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-rating.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign list = section.settings.collection.products | default: collections.all.products
+  assign open = ''
+  for block in section.blocks
+    for item in list
+      if item.tags contains block.settings.tag
+        if open == ''
+          assign open = block.id
+        endif
+        break
+      endif
+    endfor
+  endfor
+-%}
+{%- if open != '' -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient">
+    <div class="sl-wide sl-section">
+      <div class="sl-sub-head" data-sl-reveal>
+        <h2 class="sl-h2">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+      <sl-tabs class="sl-day">
+        <div class="sl-day__tabs" role="tablist" aria-label="{{ section.settings.heading | escape }}">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign has = false
+              for item in list
+                if item.tags contains block.settings.tag
+                  assign has = true
+                  break
+                endif
+              endfor
+            -%}
+            {%- if has -%}
+              <button type="button" role="tab" id="Tab-{{ block.id }}" aria-controls="Panel-{{ block.id }}" aria-selected="{% if block.id == open %}true{% else %}false{% endif %}"{% unless block.id == open %} tabindex="-1"{% endunless %}>{{ block.settings.title }}</button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign count = 0
+            for item in list
+              if item.tags contains block.settings.tag
+                assign count = count | plus: 1
+              endif
+            endfor
+            assign count = count | at_most: section.settings.limit
+            if count == 0
+              continue
+            endif
+            assign across = count | at_most: 4
+            assign key = section.id | append: '-' | append: block.id
+            assign shown = 0
+          -%}
+          <div class="sl-day__panel" role="tabpanel" id="Panel-{{ block.id }}" aria-labelledby="Tab-{{ block.id }}" style="--n: {{ across }}"{% unless block.id == open %} hidden{% endunless %} {{ block.shopify_attributes }}>
+            <div class="sl-day__tile color-scheme-3">
+              {% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: '', sizes: '(min-width: 990px) 60vw, 100vw' %}
+              <div class="sl-day__words">
+                <h3>{{ block.settings.title }}</h3>
+                <p>{{ block.settings.text }}</p>
+              </div>
+            </div>
+            <ul class="sl-list sl-day__list" role="list">
+              {%- for product in list -%}
+                {%- liquid
+                  if shown == count
+                    break
+                  endif
+                  unless product.tags contains block.settings.tag
+                    continue
+                  endunless
+                  assign shown = shown | plus: 1
+                -%}
+                <li class="grid__item">
+                  {% render 'card-product', card_product: product, media_aspect_ratio: 'square', show_rating: true, section_id: key, product_view_context: 'collection', skip_styles: true %}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endfor -%}
+      </sl-tabs>
+      <noscript><style>.sl-day__tabs { display: none !important; } .sl-day__panel[hidden] { display: flex !important; margin-top: 3.2rem; }</style></noscript>
+    </div>
+  </div>
+  <script src="{{ 'sl-tabs.js' | asset_url }}" defer="defer"></script>
+{%- elsif request.design_mode -%}
+  <div class="page-width sl-section"><p class="sl-note">Shop by routine is hidden. It appears once a product has one of the tags set in the tabs of this section.</p></div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SL shop by routine",
+  "tag": "section",
+  "settings": [
+    { "type": "paragraph", "content": "Group products by when you would use them. Do not group them by a health goal." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Fits into your day" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Leave empty to look through all products." },
+    { "type": "range", "id": "limit", "min": 2, "max": 12, "step": 1, "label": "Products to show in a tab", "default": 8 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ],
+  "blocks": [
+    { "type": "tab", "name": "Tab", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Morning" },
+      { "type": "text", "id": "text", "label": "Text" },
+      { "type": "text", "id": "tag", "label": "Product tag", "default": "routine-morning", "info": "Add this tag to a product to list it here." },
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "stir", "options": [ { "value": "stir", "label": "Glass of buttermilk" }, { "value": "breakfast", "label": "Breakfast bowl" }, { "value": "hands", "label": "Powder over curd" }, { "value": "pour", "label": "Tea being poured" }, { "value": "guide-butterfly-pea-flower", "label": "Blue and purple tea" }, { "value": "guide-chamomile", "label": "Pot of chamomile tea" }, { "value": "guide-moringa", "label": "Moringa leaves and powder" }, { "value": "shelf", "label": "Kitchen shelf" } ] }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "SL shop by routine" } ]
+}
+{% endschema %}
