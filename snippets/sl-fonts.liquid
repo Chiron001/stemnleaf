@@ -3,6 +3,7 @@
 
   Fraunces (500, 600): headlines only. Never nutrition facts, warnings or legal text.
   Inter (400, 500, 600): everything else.
+  IBM Plex Mono (400, 500): small labels above headings, batch codes, lab values and the tagline. Always `var(--sl-mono)`.
   Noto Sans Devanagari: used for Hindi. It downloads only when a page has Hindi on it.
 
   The files come from Google Fonts. The second request holds only the rupee sign, because the full file that contains it is 85 KB.
@@ -16,7 +17,7 @@
   {% render 'sl-fonts' %}
 {% enddoc %}
 {%- liquid
-  assign sl_fonts = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@72,500;72,600&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap'
+  assign sl_fonts = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@72,500;72,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap'
   assign sl_rupee = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&text=%E2%82%B9&display=swap'
   assign sl_inter_file = 'https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2'
   assign sl_fraunces_file = 'https://fonts.gstatic.com/s/fraunces/v40/6NUu8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7hzFUPJH58nhr1Ic7qv8.woff2'
@@ -53,6 +54,7 @@
     --font-body-weight: 400;
     --font-body-weight-bold: 600;
     --font-heading-family: Fraunces, "SL Heading Stand-in", "Noto Sans Devanagari", Georgia, "Times New Roman", serif;
+    --sl-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, "Roboto Mono", "Courier New", monospace;
     --font-heading-style: normal;
     --font-heading-weight: 600;
   }
