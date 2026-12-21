@@ -24,7 +24,7 @@
         "announcement_2": {
           "type": "announcement",
           "settings": {
-            "text": "Talk 1-on-1 with a registered dietitian. Book from ₹[___].",
+            "text": "Talk 1-on-1 with a registered dietitian. Join the waitlist.",
             "link": "/pages/book-a-consult"
           }
         },

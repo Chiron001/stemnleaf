@@ -4,7 +4,7 @@
       "type": "sl-page-intro",
       "settings": {
         "heading": "The people behind the science",
-        "text": "<p>Our panel is being confirmed. We add a name here only once the person has agreed and we have checked their registration.</p>",
+        "text": "<p>Dietitians, doctors and food scientists who review our guides, plans and product pages.</p>",
         "color_scheme": "scheme-2",
         "concept": "none"
       }
@@ -48,7 +48,8 @@
       "settings": {
         "heading": "",
         "line": "We also work with agriculture and nutrition students on sourcing visits and field research.",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "empty": "Our panel is being confirmed. We add a name here only once the person has agreed and we have checked their registration."
       }
     }
   },

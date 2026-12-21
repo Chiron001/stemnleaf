@@ -11,7 +11,7 @@
             <form class="sl-find" action="{{ settings.sl_batch_page }}" method="get">
               <label for="Find-{{ section.id }}">{{ section.settings.input_label }}</label>
               <div class="sl-find__row">
-                <input class="sl-input sl-code" id="Find-{{ section.id }}" name="code" type="text" placeholder="SL-____" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" required>
+                <input class="sl-input sl-code" id="Find-{{ section.id }}" name="code" type="text" placeholder="Code on your pack" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" required>
                 <button class="button" type="submit">{{ section.settings.button }}</button>
               </div>
             </form>

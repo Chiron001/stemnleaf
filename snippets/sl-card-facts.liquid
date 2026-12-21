@@ -21,8 +21,6 @@
   <p>
     {%- if sl_cost != blank -%}
       <strong>{{ sl_cost }}</strong> {{ 'stem_leaf.product.per_serving' | t }}
-    {%- else -%}
-      {{ 'stem_leaf.product.cost_per_serving' | t }}: {% render 'sl-fact', name: 'servings per pack', kind: 'MISSING' %}
     {%- endif -%}
   </p>
   {%- if sl.is_sample.value -%}

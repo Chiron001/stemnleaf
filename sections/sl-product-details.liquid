@@ -59,7 +59,7 @@
           <details>
             <summary><span>{{ 'stem_leaf.product.origin' | t }}</span></summary>
             <div>
-              <p>{% render 'sl-fact', value: sl.origin_note.value, name: 'verified origin' %}</p>
+              {%- if sl.origin_note.value != blank -%}<p>{{ sl.origin_note.value | escape }}</p>{%- endif -%}
               <p>{% render 'sl-fact', value: sl.processing_note.value, name: 'processing method', kind: 'MISSING' %}</p>
             </div>
           </details>
@@ -83,14 +83,23 @@
             <summary><span>{{ 'stem_leaf.product.delivery' | t }}</span></summary>
             <div class="sl-prose">{{ section.settings.delivery }}</div>
           </details>
+          {%- capture sl_packer -%}
+              {%- capture sl_line -%}{% render 'sl-fact', value: settings.sl_importer, legal: true, name: 'importer name and address' %}{%- endcapture -%}
+              {%- if sl_line != blank -%}<p>{{ sl_line }}</p>{%- endif -%}
+              {%- capture sl_line -%}{% render 'sl-fact', value: settings.sl_packer, legal: true, name: 'packer name and address' %}{%- endcapture -%}
+              {%- if sl_line != blank -%}<p>{{ sl_line }}</p>{%- endif -%}
+              {%- capture sl_line -%}{% render 'sl-fact', value: settings.sl_fssai, legal: true, name: 'FSSAI licence number' %}{%- endcapture -%}
+              {%- if sl_line != blank -%}<p>FSSAI: {{ sl_line }}</p>{%- endif -%}
+          {%- endcapture -%}
+          {%- assign sl_packer = sl_packer | strip -%}
+          {%- if sl_packer != blank -%}
           <details>
             <summary><span>{{ 'stem_leaf.product.packer' | t }}</span></summary>
             <div>
-              <p>{% render 'sl-fact', value: settings.sl_importer, legal: true, name: 'importer name and address' %}</p>
-              <p>{% render 'sl-fact', value: settings.sl_packer, legal: true, name: 'packer name and address' %}</p>
-              <p>FSSAI: {% render 'sl-fact', value: settings.sl_fssai, legal: true, name: 'FSSAI licence number' %}</p>
+              {{ sl_packer }}
             </div>
           </details>
+          {%- endif -%}
         </div>
         <ul class="sl-list sl-badges sl-num" role="list">
           {%- for tag in sl.diet_tags.value -%}

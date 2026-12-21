@@ -121,7 +121,8 @@
         "heading": "What we can show today",
         "text": "<p>Origin details will be published once supplier documents are verified. Batch reports are published as each batch is released.</p>",
         "origin": true,
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-2",
+        "wait": true
       }
     },
     "suppliers": {

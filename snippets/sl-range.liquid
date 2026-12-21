@@ -39,8 +39,6 @@
                       {%- if sl_servings > 0 -%}
                         {%- assign sl_cost = f[2] | times: 1.0 | divided_by: sl_servings | round -%}
                         <strong>{{ sl_cost | money }}</strong> {{ 'stem_leaf.product.per_serving' | t }}
-                      {%- else -%}
-                        {{ 'stem_leaf.product.cost_per_serving' | t }}: {% render 'sl-fact', name: 'servings per pack', kind: 'MISSING' %}
                       {%- endif -%}
                     </p>
                   </div>

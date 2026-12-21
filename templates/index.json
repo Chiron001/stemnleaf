@@ -105,7 +105,7 @@
           "type": "card",
           "settings": {
             "title": "Daily powders",
-            "text": "Single-ingredient powders to stir into water, smoothies, curd, dal or atta. [100 g] packs.",
+            "text": "Single-ingredient powders to stir into water, smoothies, curd, dal or atta. 100 g packs.",
             "collection": "daily-powders",
             "button": "Shop all powders",
             "type": "Powder",
@@ -261,7 +261,7 @@
         "note": "The example is our Moringa Powder.",
         "label": "On every pack",
         "pack_alt": "A green Stem & Leaf pouch with a plain cream label",
-        "link_text": "View a sample batch report",
+        "link_text": "See what a batch report shows",
         "link": "/pages/batch#sample"
       }
     },
@@ -441,38 +441,38 @@
       }
     },
     "how": {
-      "type": "sl-columns",
+      "type": "sl-steps",
       "blocks": {
-        "column_1": {
-          "type": "column",
+        "step_1": {
+          "type": "step",
           "settings": {
             "title": "Tell us about you",
             "text": "<p>A 3-minute assessment. No account needed.</p>"
           }
         },
-        "column_2": {
-          "type": "column",
+        "step_2": {
+          "type": "step",
           "settings": {
             "title": "Get your plan",
             "text": "<p>Which superfoods fit your diet, and how much. Sometimes the answer is none.</p>"
           }
         },
-        "column_3": {
-          "type": "column",
+        "step_3": {
+          "type": "step",
           "settings": {
             "title": "Verify",
             "text": "<p>Scan your pack and read the lab report for your batch.</p>"
           }
         },
-        "column_4": {
-          "type": "column",
+        "step_4": {
+          "type": "step",
           "settings": {
             "title": "Track",
             "text": "<p>Log your routine and see your week at a glance.</p>"
           }
         },
-        "column_5": {
-          "type": "column",
+        "step_5": {
+          "type": "step",
           "settings": {
             "title": "Talk to an expert",
             "text": "<p>Book a 1-on-1 whenever you want a human view.</p>"
@@ -480,20 +480,18 @@
         }
       },
       "block_order": [
-        "column_1",
-        "column_2",
-        "column_3",
-        "column_4",
-        "column_5"
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
       ],
       "settings": {
         "heading": "How Stem &amp; Leaf works",
-        "columns": "5",
-        "ordered": true,
-        "numbered": true,
         "button": "Start my free assessment",
         "link": "/pages/assessment",
-        "color_scheme": "scheme-2"
+        "concept": "dark-powder",
+        "color_scheme": "scheme-1"
       }
     },
     "experts": {
@@ -625,7 +623,7 @@
           "type": "question",
           "settings": {
             "question": "What does \"lab tested\" mean at Stem & Leaf?",
-            "answer": "<p>Every batch is tested by an independent [NABL-accredited] lab before it ships. The report for your batch is one scan away.</p>"
+            "answer": "<p>Every batch is tested by an independent lab before it ships. The report for your batch is one scan away.</p>"
           }
         },
         "question_2": {
@@ -653,7 +651,7 @@
           "type": "question",
           "settings": {
             "question": "How do 1-on-1 consults work?",
-            "answer": "<p>Pick a slot, pay [₹___] and join a private video call. You choose whether to share your plan and tracker history.</p>"
+            "answer": "<p>Pick a slot and join a private video call. You see the price before you pay, and you choose whether to share your plan and tracker history.</p>"
           }
         },
         "question_6": {
@@ -674,14 +672,14 @@
           "type": "question",
           "settings": {
             "question": "Do I have to subscribe?",
-            "answer": "<p>No. Buy once, or subscribe and save [__]% when it launches.</p>"
+            "answer": "<p>No. You buy once, and nothing renews on its own.</p>"
           }
         },
         "question_9": {
           "type": "question",
           "settings": {
             "question": "Do you deliver across India?",
-            "answer": "<p>Yes, to [__] PIN codes. Delivery charges are shown at checkout.</p>"
+            "answer": "<p>Yes. Delivery charges for your PIN code are shown at checkout.</p>"
           }
         }
       },
@@ -761,7 +759,7 @@
     "promises": {
       "type": "sl-mosaic",
       "settings": {
-        "heading": "What you can hold us to",
+        "heading": "",
         "color_scheme": "scheme-1"
       },
       "blocks": {
@@ -896,7 +894,7 @@
           "settings": {
             "label": "01 · Lab tested",
             "title": "Every batch tested.",
-            "text": "Tested by an independent [NABL-accredited] lab for heavy metals, microbes, pesticide residue and purity. Results shown against the legal limit."
+            "text": "Tested by an independent lab for heavy metals, microbes, pesticide residue and purity. Results shown against the legal limit."
           }
         },
         "card_2": {

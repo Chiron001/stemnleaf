@@ -26,77 +26,88 @@
           "type": "test",
           "settings": {
             "title": "Lead",
-            "unit": "mg/kg"
+            "unit": "mg/kg",
+            "text": "A heavy metal plants can take up from soil or water. Shown next to the legal limit."
           }
         },
         "test_2": {
           "type": "test",
           "settings": {
             "title": "Arsenic",
-            "unit": "mg/kg"
+            "unit": "mg/kg",
+            "text": "A heavy metal, found in some soils and groundwater. Shown next to the legal limit."
           }
         },
         "test_3": {
           "type": "test",
           "settings": {
             "title": "Cadmium",
-            "unit": "mg/kg"
+            "unit": "mg/kg",
+            "text": "A heavy metal that can build up in leaves and roots. Shown next to the legal limit."
           }
         },
         "test_4": {
           "type": "test",
           "settings": {
             "title": "Mercury",
-            "unit": "mg/kg"
+            "unit": "mg/kg",
+            "text": "A heavy metal. Shown next to the legal limit."
           }
         },
         "test_5": {
           "type": "test",
           "settings": {
             "title": "Total plate count",
-            "unit": "cfu/g"
+            "unit": "cfu/g",
+            "text": "How many bacteria are present overall. A measure of how cleanly the plant was handled."
           }
         },
         "test_6": {
           "type": "test",
           "settings": {
             "title": "E. coli",
-            "unit": "cfu/g"
+            "unit": "cfu/g",
+            "text": "A sign of poor hygiene if it is present."
           }
         },
         "test_7": {
           "type": "test",
           "settings": {
             "title": "Salmonella",
-            "unit": "in 25 g"
+            "unit": "Found or not found in 25 g",
+            "text": "Should not be found at all in the portion tested."
           }
         },
         "test_8": {
           "type": "test",
           "settings": {
             "title": "Yeast and mould",
-            "unit": "cfu/g"
+            "unit": "cfu/g",
+            "text": "Shows whether the plant was dried and stored well."
           }
         },
         "test_9": {
           "type": "test",
           "settings": {
             "title": "Pesticide residue",
-            "unit": "mg/kg"
+            "unit": "mg/kg",
+            "text": "Traces of farm chemicals. Shown next to the legal limit."
           }
         },
         "test_10": {
           "type": "test",
           "settings": {
             "title": "Moisture",
-            "unit": "%"
+            "unit": "% by weight",
+            "text": "How much water is left. A drier powder keeps better."
           }
         },
         "test_11": {
           "type": "test",
           "settings": {
             "title": "Identity check",
-            "unit": ""
+            "unit": "Match or no match",
+            "text": "Confirms the plant is the one named on the label."
           }
         }
       },
@@ -114,11 +125,9 @@
         "test_11"
       ],
       "settings": {
-        "heading": "What a report will look like",
-        "text": "Every value is blank here. A real report fills them in for one batch.",
-        "badge": "Sample layout. No batch was tested for this.",
-        "facts": "Product\nGrown in\nPacked on\nLab name\nAccreditation number\nReport date",
-        "limit_label": "Legal limit",
+        "heading": "What a batch report shows",
+        "text": "One report covers one batch. These are the lines you will see, and what each one means.",
+        "facts": "Product: Name and pack size\nGrown in: Region and harvest\nPacked on: The day your pack was filled\nLab name: Who ran the tests\nAccreditation number: So you can look the lab up\nReport date: When the results were signed off",
         "color_scheme": "scheme-1"
       }
     },

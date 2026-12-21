@@ -12,31 +12,43 @@
           </ul>
         </div>
       {%- endif -%}
-      <div class="sl-row">
-        <h3>Customer care</h3>
-        <div class="sl-row__body">
-          <p>Phone: {% render 'sl-fact', value: settings.sl_care_phone, legal: true, name: 'customer care phone' %}</p>
-          <p>Email: {% render 'sl-fact', value: settings.sl_care_email, legal: true, name: 'customer care email' %}</p>
-          <p>Hours: {% render 'sl-fact', value: settings.sl_care_hours, legal: true, name: 'customer care hours' %}</p>
+      {%- capture facts -%}
+          {%- capture fact -%}{% render 'sl-fact', value: settings.sl_care_phone, legal: true, name: 'customer care phone' %}{%- endcapture -%}{%- if fact != blank -%}<p>Phone: {{ fact }}</p>{%- endif -%}
+          {%- capture fact -%}{% render 'sl-fact', value: settings.sl_care_email, legal: true, name: 'customer care email' %}{%- endcapture -%}{%- if fact != blank -%}<p>Email: {{ fact }}</p>{%- endif -%}
+          {%- capture fact -%}{% render 'sl-fact', value: settings.sl_care_hours, legal: true, name: 'customer care hours' %}{%- endcapture -%}{%- if fact != blank -%}<p>Hours: {{ fact }}</p>{%- endif -%}
+      {%- endcapture -%}
+      {%- assign facts = facts | strip -%}
+      {%- if facts != blank -%}
+        <div class="sl-row">
+          <h3>Customer care</h3>
+          <div class="sl-row__body">{{ facts }}</div>
         </div>
-      </div>
-      <div class="sl-row">
-        <h3>Grievance officer</h3>
-        <div class="sl-row__body">
-          <p>Name: {% render 'sl-fact', value: settings.sl_grievance_name, legal: true, name: 'grievance officer name' %}</p>
-          <p>Contact: {% render 'sl-fact', value: settings.sl_grievance_contact, legal: true, name: 'grievance officer contact' %}</p>
+      {%- endif -%}
+      {%- capture facts -%}
+          {%- capture fact -%}{% render 'sl-fact', value: settings.sl_grievance_name, legal: true, name: 'grievance officer name' %}{%- endcapture -%}{%- if fact != blank -%}<p>Name: {{ fact }}</p>{%- endif -%}
+          {%- capture fact -%}{% render 'sl-fact', value: settings.sl_grievance_contact, legal: true, name: 'grievance officer contact' %}{%- endcapture -%}{%- if fact != blank -%}<p>Contact: {{ fact }}</p>{%- endif -%}
+      {%- endcapture -%}
+      {%- assign facts = facts | strip -%}
+      {%- if facts != blank -%}
+        <div class="sl-row">
+          <h3>Grievance officer</h3>
+          <div class="sl-row__body">{{ facts }}</div>
         </div>
-      </div>
-      <div class="sl-row">
-        <h3>Business and food licence details</h3>
-        <div class="sl-row__body">
-          <p>Business: {% render 'sl-fact', value: settings.sl_legal_entity, legal: true, name: 'registered business name' %}</p>
-          <p>FSSAI licence: {% render 'sl-fact', value: settings.sl_fssai, legal: true, name: 'FSSAI licence number' %}</p>
-          <p>Manufacturer: {% render 'sl-fact', value: settings.sl_manufacturer, legal: true, name: 'manufacturer name and address' %}</p>
-          <p>Importer: {% render 'sl-fact', value: settings.sl_importer, legal: true, name: 'importer name and address' %}</p>
-          <p>Packer: {% render 'sl-fact', value: settings.sl_packer, legal: true, name: 'packer name and address' %}</p>
+      {%- endif -%}
+      {%- capture facts -%}
+          {%- capture fact -%}{% render 'sl-fact', value: settings.sl_legal_entity, legal: true, name: 'registered business name' %}{%- endcapture -%}{%- if fact != blank -%}<p>Business: {{ fact }}</p>{%- endif -%}
+          {%- capture fact -%}{% render 'sl-fact', value: settings.sl_fssai, legal: true, name: 'FSSAI licence number' %}{%- endcapture -%}{%- if fact != blank -%}<p>FSSAI licence: {{ fact }}</p>{%- endif -%}
+          {%- capture fact -%}{% render 'sl-fact', value: settings.sl_manufacturer, legal: true, name: 'manufacturer name and address' %}{%- endcapture -%}{%- if fact != blank -%}<p>Manufacturer: {{ fact }}</p>{%- endif -%}
+          {%- capture fact -%}{% render 'sl-fact', value: settings.sl_importer, legal: true, name: 'importer name and address' %}{%- endcapture -%}{%- if fact != blank -%}<p>Importer: {{ fact }}</p>{%- endif -%}
+          {%- capture fact -%}{% render 'sl-fact', value: settings.sl_packer, legal: true, name: 'packer name and address' %}{%- endcapture -%}{%- if fact != blank -%}<p>Packer: {{ fact }}</p>{%- endif -%}
+      {%- endcapture -%}
+      {%- assign facts = facts | strip -%}
+      {%- if facts != blank -%}
+        <div class="sl-row">
+          <h3>Business and food licence details</h3>
+          <div class="sl-row__body">{{ facts }}</div>
         </div>
-      </div>
+      {%- endif -%}
     </div>
   </div>
 </div>

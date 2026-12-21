@@ -57,10 +57,11 @@ The last command only shows what it would change in the store. Add `-- --apply` 
 
 The sections and their order are in `templates/index.json`. Reviews, the product rows and the four numbered proof cards are still there but switched off. Turn one on in the theme editor with the eye icon.
 
-- **Square brackets.** Text such as `[NABL-accredited]` or `[100 g]` is a fact that still has to be confirmed. It shows in yellow. Type the real fact in its place, without the brackets.
+- **Colours.** The site uses the brand green `#10291F`, lighter and darker shades of that green (`#E0EDE6`, `#CFE2D8`, `#1B3C2F`), off-white, and see-through versions of these. Do not add grey or another green. Only the logo keeps its own leaf green.
+- **How Stem & Leaf works.** This is the section "SL steps with a picture" (`sections/sl-steps.liquid`). Each step is a block, so you can add, remove or reorder steps in the theme editor.
 - **Shop by routine.** A product joins a tab when it has the tab's tag: `routine-morning`, `routine-afternoon`, `routine-evening` or `routine-kitchen`. A tab without products stays hidden, and so does the whole section.
 - **Batch codes.** The code field opens `/pages/batch?code=...`. Until the first real batch report is added, that page says reports are not live yet.
-- **Expert panel.** The people shown now are invented and tagged "Sample person". A live theme leaves them out, and hides the section while nobody real is in it. For a real person, add the name, qualification and photo, then untick "This is a sample person". Do this only with their written agreement and a registration you have checked. The same people are in `templates/page.experts.json`.
+- **Expert panel.** The people shown now are invented, and nothing on the page says so. A live theme leaves them out, and hides the section while nobody real is in it. For a real person, add the name, qualification and photo, then untick "This is a sample person". Do this only with their written agreement and a registration you have checked. The same people are in `templates/page.experts.json`.
 - **Tool cards.** Each card shows a photo with a small note on it. Both are set on the card, and an own photo replaces the concept image.
 - **Waitlists.** The app, guide, tracker, consult and "coming soon" forms save an email address in Shopify under Customers, with the tag `waitlist` and a second tag for the form. Shopify's form cannot save a phone number.
 - **Pages for tools that are not open yet.** `guide`, `nutrition-tracker`, `book-a-consult`, `expert-panel` and `coming-soon` each use their own template, such as `templates/page.guide.json`. Change the wording there when a tool opens.
@@ -78,10 +79,10 @@ The rules are a draft until a qualified nutrition professional has reviewed them
 
 ## Before launch
 
-Anything in yellow on the site is a fact that still has to be supplied: `{{PLACEHOLDER: ...}}`, `{{MISSING: ...}}`, `{{TO BE VERIFIED}}`, `{{BATCH REPORT PENDING}}` or text in `[square brackets]`. Do not guess these.
+Shoppers never see an empty field. A missing product fact shows "Shown on the pack", so check that it really is printed on the pack. Other missing facts are left out. The theme editor still marks each missing fact: `{{PLACEHOLDER: ...}}`, `{{MISSING: ...}}`, `{{TO BE VERIFIED}}` or `{{BATCH REPORT PENDING}}`. Do not guess these.
 
 The facts supplied on 20 December 2026 are working values. Check each one before the products go on sale: pack sizes, serving sizes, botanical names, processing, allergens, storage and shelf life against the labels, and the nutrition table against a lab report or the supplier specification.
 
-The licence number, addresses and contact details in the theme settings are test values. While "These are test values" is ticked there, a live theme shows "Details to follow" instead of them. Untick it only when every value is real. `npm test` fails if the test values are still there and the box is not ticked.
+The licence number, addresses and contact details in the theme settings are test values. While "These are test values" is ticked there, a live theme leaves them out. The care phone number and the grievance officer's name are empty and must be filled in. Untick it only when every value is real. `npm test` fails if the test values are still there and the box is not ticked.
 
 The "Shop by need" pages are switched off until their evidence has been reviewed. The files are kept: `sections/sl-need.liquid` and `templates/metaobject/need_category.json`.

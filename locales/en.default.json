@@ -538,7 +538,7 @@
       "error": "Something went wrong on our side. Please try again.",
       "guides_soon": "Our first guides are drafted. We will publish each one only after a qualified nutrition professional has checked it.",
       "picture_note": "Some pictures on this site are concept images made for design. They do not show our real packs, ingredients, suppliers or laboratory.",
-      "to_follow": "Details to follow",
+      "on_pack": "Shown on the pack",
       "cart": "Cart",
       "assessment": "Take the free assessment"
     },
@@ -679,6 +679,8 @@
       "found": "Report found for batch {{ code }}",
       "waiting_title": "Batch reports are not live yet",
       "waiting_text": "We have no report to show for {{ code }} yet. Each report is published here when its batch is released. If anything about your pack looks wrong, do not use it, and write to customer care.",
+      "measured_in": "Measured in",
+      "line_meaning": "What it means",
       "see_sample": "See what a report looks like",
       "missing_title": "We could not find that batch",
       "missing_text": "We have no report for {{ code }}. Check each letter and number against your pack. If it still does not match, send customer care a photo of the code, and do not use the product until we reply.",

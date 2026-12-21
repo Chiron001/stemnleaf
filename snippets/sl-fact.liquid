@@ -1,10 +1,10 @@
 {% doc %}
-  Prints a legal, label or operational fact. When the fact is not set, prints a visible marker instead of guessing. Any marker inside the fact itself is highlighted too.
+  Prints a legal, label or operational fact. When the fact is not set, shoppers read "Shown on the pack", or nothing for a legal fact. The theme editor shows a marker with what is missing.
 
   @param {string} [value] - The verified fact.
   @param {string} name - What the fact is, shown in the marker.
   @param {string} [kind] - The first word of the marker: `PLACEHOLDER` or `MISSING`. Defaults to `PLACEHOLDER`.
-  @param {boolean} [legal] - The fact comes from the legal facts in the theme settings. While those are ticked as test values, a live theme shows a short note instead of them. Defaults to `false`.
+  @param {boolean} [legal] - The fact comes from the legal facts in the theme settings. While those are ticked as test values, a live theme leaves them out. Defaults to `false`.
 
   @example
   {% render 'sl-fact', value: settings.sl_fssai, name: 'FSSAI licence number' %}
@@ -17,12 +17,14 @@
   assign sl_value = value
   if legal and settings.sl_test_facts
     unless theme.role == 'unpublished' or theme.role == 'development'
-      assign sl_value = 'stem_leaf.general.to_follow' | t
+      assign sl_value = ''
     endunless
   endif
 -%}
 {%- if sl_value != blank -%}
   {{- sl_value | escape | newline_to_br | replace: sl_open, sl_mark_open | replace: sl_close, sl_mark_close -}}
-{%- else -%}
+{%- elsif request.design_mode -%}
   <mark class="sl-ph">{{ sl_open }}{{ kind | default: 'PLACEHOLDER' }}: {{ name | escape }}{{ sl_close }}</mark>
+{%- elsif legal != true -%}
+  {{- 'stem_leaf.general.on_pack' | t -}}
 {%- endif -%}

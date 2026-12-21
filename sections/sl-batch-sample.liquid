@@ -1,4 +1,4 @@
-{%- comment -%} The layout of a report with every value left blank. It holds no figures, so it cannot be mistaken for a real result. {%- endcomment -%}
+{%- comment -%} Explains each line of a report. It holds no figures, so it cannot be mistaken for a real result. {%- endcomment -%}
 <div class="color-{{ section.settings.color_scheme }} gradient" id="sample">
   <div class="page-width sl-section">
     <div class="sl-head">
@@ -6,22 +6,22 @@
       {%- if section.settings.text != blank -%}<p class="sl-lede">{{ section.settings.text }}</p>{%- endif -%}
     </div>
     <article class="sl-sheet sl-report">
-      <p><span class="sl-sample">{{ section.settings.badge }}</span></p>
-      <div class="sl-report__top"><div><h3 class="h2">{{ 'stem_leaf.batch.report_for' | t }} <span class="sl-code">SL-____</span></h3></div></div>
       <dl class="sl-facts">
         {%- assign facts = section.settings.facts | newline_to_br | strip_newlines | split: '<br />' -%}
-        {%- for fact in facts -%}<div><dt>{{ fact | strip }}</dt><dd>________</dd></div>{%- endfor -%}
+        {%- for fact in facts -%}
+          {%- assign part = fact | strip | split: ': ' -%}
+          <div><dt>{{ part[0] }}</dt><dd>{{ part[1] }}</dd></div>
+        {%- endfor -%}
       </dl>
       <table class="sl-table sl-table--stack">
         <caption>{{ 'stem_leaf.batch.what_tested' | t }}</caption>
-        <thead><tr><th scope="col">{{ 'stem_leaf.batch.parameter' | t }}</th><th scope="col">{{ 'stem_leaf.batch.result' | t }}</th><th scope="col">{{ section.settings.limit_label }}</th><th scope="col">{{ 'stem_leaf.batch.outcome' | t }}</th></tr></thead>
+        <thead><tr><th scope="col">{{ 'stem_leaf.batch.parameter' | t }}</th><th scope="col">{{ 'stem_leaf.batch.measured_in' | t }}</th><th scope="col">{{ 'stem_leaf.batch.line_meaning' | t }}</th></tr></thead>
         <tbody>
           {%- for block in section.blocks -%}
             <tr {{ block.shopify_attributes }}>
               <th scope="row">{{ block.settings.title }}</th>
-              <td data-label="{{ 'stem_leaf.batch.result' | t }}">____ {{ block.settings.unit }}</td>
-              <td data-label="{{ section.settings.limit_label | escape }}">____ {{ block.settings.unit }}</td>
-              <td data-label="{{ 'stem_leaf.batch.outcome' | t }}">____</td>
+              <td data-label="{{ 'stem_leaf.batch.measured_in' | t }}">{{ block.settings.unit }}</td>
+              <td data-label="{{ 'stem_leaf.batch.line_meaning' | t }}">{{ block.settings.text }}</td>
             </tr>
           {%- endfor -%}
         </tbody>
@@ -32,23 +32,22 @@
 
 {% schema %}
 {
-  "name": "SL sample report",
+  "name": "SL report guide",
   "tag": "section",
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "What a report will look like" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What a batch report shows" },
     { "type": "textarea", "id": "text", "label": "Text" },
-    { "type": "text", "id": "badge", "label": "Label on the sheet", "default": "Sample layout. No batch was tested for this." },
-    { "type": "textarea", "id": "facts", "label": "Facts at the top, one per line" },
-    { "type": "text", "id": "limit_label", "label": "Heading of the limit column", "default": "Legal limit" },
+    { "type": "textarea", "id": "facts", "label": "Facts at the top", "info": "One per line, as Name: meaning." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "blocks": [
     { "type": "test", "name": "Test", "settings": [
       { "type": "text", "id": "title", "label": "What is tested", "default": "Lead" },
-      { "type": "text", "id": "unit", "label": "Unit" }
+      { "type": "text", "id": "unit", "label": "Measured in" },
+      { "type": "text", "id": "text", "label": "What it means" }
     ] }
   ],
   "max_blocks": 20,
-  "presets": [ { "name": "SL sample report" } ]
+  "presets": [ { "name": "SL report guide" } ]
 }
 {% endschema %}

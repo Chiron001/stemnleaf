@@ -21,7 +21,6 @@
           <li class="sl-glass" {{ block.shopify_attributes }}>
             {% render 'sl-icon', name: block.settings.icon %}
             <h3>{%- if block.settings.cost and sl_cost != blank -%}{{ sl_cost }} {{ 'stem_leaf.product.per_serving' | t }}{%- else -%}{{ block.settings.title }}{%- endif -%}</h3>
-            {%- if block.settings.cost and sl_cost == blank -%}<p>{% render 'sl-fact', name: 'servings per pack', kind: 'MISSING' %}</p>{%- endif -%}
             <p>{{ block.settings.text }}</p>
           </li>
         {%- endfor -%}
