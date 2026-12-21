@@ -149,8 +149,8 @@
         "color_scheme": "scheme-1",
         "heading": "The range",
         "large": true,
-        "rows": 4,
-        "text": "[10+] single-ingredient superfoods across daily powders and flower teas, with more on the way. Price per serving shown on every pack.",
+        "rows": 2,
+        "text": "Single-ingredient superfoods across daily powders and flower teas, with more on the way. Price per serving shown on every pack.",
         "note": "Not sure where to start?",
         "button": "Take the 3-minute assessment",
         "link": "/pages/assessment"
@@ -394,7 +394,10 @@
             "button": "Chat with the guide",
             "link": "/pages/guide",
             "fine": "General nutrition information, not medical advice.",
-            "art": "chat"
+            "art": "chat",
+            "concept": "pair",
+            "note": "How do I add moringa to dal?",
+            "note_2": "Stir in 1 teaspoon (3 g) near the end."
           }
         },
         "tool_2": {
@@ -404,7 +407,9 @@
             "text": "Log meals, servings and water in seconds. See weekly trends and spot what your diet is missing.",
             "button": "Start tracking",
             "link": "/pages/nutrition-tracker",
-            "art": "track"
+            "art": "track",
+            "concept": "breakfast",
+            "note": "This week"
           }
         },
         "tool_3": {
@@ -415,7 +420,9 @@
             "button": "Book a consult",
             "link": "/pages/book-a-consult",
             "fine": "Consults are with registered practitioners only. AI never replaces them.",
-            "art": "consult"
+            "art": "consult",
+            "concept": "desk",
+            "note": "Private video call"
           }
         }
       },
@@ -495,22 +502,28 @@
         "person_1": {
           "type": "person",
           "settings": {
-            "name": "[Name]",
-            "role": "Registered Dietitian, [X] years"
+            "name": "Ira Menon",
+            "role": "Registered Dietitian, 8 years",
+            "sample": true,
+            "look": "a"
           }
         },
         "person_2": {
           "type": "person",
           "settings": {
-            "name": "[Name]",
-            "role": "MBBS / MD, [speciality]"
+            "name": "Kabir Anand",
+            "role": "MBBS / MD, Internal medicine",
+            "sample": true,
+            "look": "b"
           }
         },
         "person_3": {
           "type": "person",
           "settings": {
-            "name": "[Name]",
-            "role": "Food science / agriculture researcher"
+            "name": "Tara Joshi",
+            "role": "Food science / agriculture researcher",
+            "sample": true,
+            "look": "c"
           }
         }
       },

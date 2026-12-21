@@ -1,3 +1,17 @@
+{%- comment -%} Sample people show who could be here. They are tagged, and a live theme leaves them out. {%- endcomment -%}
+{%- liquid
+  assign show_samples = false
+  if theme.role == 'unpublished' or theme.role == 'development'
+    assign show_samples = true
+  endif
+  assign people = 0
+  for block in section.blocks
+    if show_samples or block.settings.sample == false
+      assign people = people | plus: 1
+    endif
+  endfor
+-%}
+{%- if people > 0 -%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width sl-section">
     {%- if section.settings.heading != blank -%}
@@ -8,13 +22,17 @@
     {%- endif -%}
     <ul class="sl-list sl-experts" role="list" data-sl-reveal="group">
       {%- for block in section.blocks -%}
+        {%- if block.settings.sample and show_samples == false -%}{%- continue -%}{%- endif -%}
         <li {{ block.shopify_attributes }}>
           <div class="sl-experts__pic">
             {%- if block.settings.image != blank -%}
               {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 33vw, 100vw', widths: '300, 450, 600, 900', class: 'sl-img' }}
+            {%- elsif block.settings.sample -%}
+              {% render 'sl-portrait', look: block.settings.look %}
             {%- else -%}
               <p class="sl-code">{% render 'sl-text', text: '[Photo]' %}</p>
             {%- endif -%}
+            {%- if block.settings.sample -%}<p class="sl-experts__tag"><mark class="sl-ph">[Sample person]</mark></p>{%- endif -%}
           </div>
           <h3>{% render 'sl-text', text: block.settings.name %}</h3>
           <p>{% render 'sl-text', text: block.settings.role %}</p>
@@ -29,6 +47,7 @@
     {%- endif -%}
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -47,7 +66,9 @@
     { "type": "person", "name": "Person", "settings": [
       { "type": "image_picker", "id": "image", "label": "Photo" },
       { "type": "text", "id": "name", "label": "Name", "default": "[Name]" },
-      { "type": "text", "id": "role", "label": "Qualification", "default": "Registered Dietitian, [X] years" }
+      { "type": "text", "id": "role", "label": "Qualification", "default": "Registered Dietitian, [X] years" },
+      { "type": "checkbox", "id": "sample", "label": "This is a sample person", "info": "Tagged as a sample, and left out of a live theme. Untick it once this is a real person who has agreed.", "default": false },
+      { "type": "select", "id": "look", "label": "Drawing for a sample person", "default": "a", "options": [ { "value": "a", "label": "Long hair" }, { "value": "b", "label": "White coat" }, { "value": "c", "label": "Glasses" } ] }
     ] }
   ],
   "max_blocks": 12,

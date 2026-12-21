@@ -15,22 +15,28 @@
         "person_1": {
           "type": "person",
           "settings": {
-            "name": "[Name]",
-            "role": "Registered Dietitian, [X] years"
+            "name": "Ira Menon",
+            "role": "Registered Dietitian, 8 years",
+            "sample": true,
+            "look": "a"
           }
         },
         "person_2": {
           "type": "person",
           "settings": {
-            "name": "[Name]",
-            "role": "MBBS / MD, [speciality]"
+            "name": "Kabir Anand",
+            "role": "MBBS / MD, Internal medicine",
+            "sample": true,
+            "look": "b"
           }
         },
         "person_3": {
           "type": "person",
           "settings": {
-            "name": "[Name]",
-            "role": "Food science / agriculture researcher"
+            "name": "Tara Joshi",
+            "role": "Food science / agriculture researcher",
+            "sample": true,
+            "look": "c"
           }
         }
       },

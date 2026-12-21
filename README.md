@@ -57,9 +57,11 @@ The last command only shows what it would change in the store. Add `-- --apply` 
 
 The sections and their order are in `templates/index.json`. Reviews, the product rows and the four numbered proof cards are still there but switched off. Turn one on in the theme editor with the eye icon.
 
-- **Square brackets.** Text such as `[NABL-accredited]` or `[10+]` is a fact that still has to be confirmed. It shows in yellow. Type the real fact in its place, without the brackets.
+- **Square brackets.** Text such as `[NABL-accredited]` or `[100 g]` is a fact that still has to be confirmed. It shows in yellow. Type the real fact in its place, without the brackets.
 - **Shop by routine.** A product joins a tab when it has the tab's tag: `routine-morning`, `routine-afternoon`, `routine-evening` or `routine-kitchen`. A tab without products stays hidden, and so does the whole section.
 - **Batch codes.** The code field opens `/pages/batch?code=...`. Until the first real batch report is added, that page says reports are not live yet.
+- **Expert panel.** The people shown now are invented and tagged "Sample person". A live theme leaves them out, and hides the section while nobody real is in it. For a real person, add the name, qualification and photo, then untick "This is a sample person". Do this only with their written agreement and a registration you have checked. The same people are in `templates/page.experts.json`.
+- **Tool cards.** Each card shows a photo with a small note on it. Both are set on the card, and an own photo replaces the concept image.
 - **Waitlists.** The app, guide, tracker, consult and "coming soon" forms save an email address in Shopify under Customers, with the tag `waitlist` and a second tag for the form. Shopify's form cannot save a phone number.
 - **Pages for tools that are not open yet.** `guide`, `nutrition-tracker`, `book-a-consult`, `expert-panel` and `coming-soon` each use their own template, such as `templates/page.guide.json`. Change the wording there when a tool opens.
 

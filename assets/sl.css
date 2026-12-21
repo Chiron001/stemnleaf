@@ -617,7 +617,7 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 .sl-foot__say { display: grid; gap: 3.2rem; align-content: start; }
 .sl-foot__say > *, .sl-foot__signup > *, .sl-foot__notes > * { margin: 0; }
 .sl-foot__say .sl-logo { --sl-logo-line: 3; width: 244px; justify-self: center; }
-.sl-foot__line { font-size: clamp(2.1rem, 2.1vw, 2.9rem); font-weight: 500; line-height: 1.4; max-width: 25em; color: rgb(var(--color-foreground)); }
+.sl-foot__line { font-size: clamp(1.7rem, 1.45vw, 2.1rem); font-weight: 500; line-height: 1.4; max-width: 25em; color: rgb(var(--color-foreground)); }
 .sl-foot__line .sl-icon { width: 1.3em; height: 1.3em; vertical-align: -0.32em; margin-inline: 0.06em; }
 .sl-foot h2 { font-family: var(--font-body-family); font-size: 1.3rem; font-weight: 600; letter-spacing: 0.05em; line-height: 1.5; text-transform: uppercase; color: #b9cbab; margin: 0 0 1rem; }
 .sl-foot__signup { display: grid; gap: 0.4rem; max-width: 38rem; }
@@ -1312,6 +1312,21 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-tool { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: var(--sl-r-lg); background: #fff; color: #10291f; }
 .sl-tool__pic { position: relative; overflow: hidden; aspect-ratio: 16 / 9.5; }
 .sl-tool__pic .sl-img, .sl-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* A small note on the photo says what the tool does. */
+.sl-tool__note { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 1.4rem; display: grid; gap: 0.6rem; justify-items: start; font-size: 1.24rem; font-weight: 500; line-height: 1.35; }
+.sl-tool__note > span { padding: 0.7rem 1.2rem; border-radius: 1.4rem; background: rgba(247, 247, 243, 0.95); color: #10291f; }
+.sl-tool__note--chat { top: 1.4rem; align-content: space-between; }
+.sl-tool__note--chat > :first-child { justify-self: end; border-bottom-right-radius: 0.3rem; }
+.sl-tool__note--chat > :nth-child(2) { border-bottom-left-radius: 0.3rem; background: #10291f; color: #f7f7f3; }
+.sl-tool__note--track { left: auto; gap: 0; border-radius: 1.4rem; background: rgba(247, 247, 243, 0.95); padding: 1.1rem 1.2rem 0.7rem; }
+.sl-tool__note--track > span { padding: 0; background: none; }
+.sl-tool__bars { display: flex; align-items: end; gap: 0.5rem; height: 4.4rem; }
+.sl-tool__note--track > .sl-tool__bars { margin-bottom: 0.5rem; }
+.sl-tool__bars i { width: 0.8rem; height: 55%; border-radius: 0.4rem; background: #10291f; }
+.sl-tool__bars i:nth-child(2) { height: 78%; } .sl-tool__bars i:nth-child(3) { height: 62%; } .sl-tool__bars i:nth-child(4) { height: 100%; } .sl-tool__bars i:nth-child(5) { height: 70%; }
+.sl-tool__bars i:nth-child(6) { height: 88%; background: #9dbb55; } .sl-tool__bars i:nth-child(7) { height: 80%; background: #9dbb55; }
+.sl-tool__note--consult > span { display: flex; align-items: center; gap: 0.8rem; }
+.sl-tool__note--consult > span::before { content: ""; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: #6b8a2a; }
 /* Each drawing sits on its own colour, so it can be shown whole in a taller space. */
 .sl-art--chat { background: #10291f; }
 .sl-art--track { background: #9dbb55; }
@@ -1328,6 +1343,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-experts__pic { position: relative; overflow: hidden; display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: var(--sl-r-lg); background: #e3e6df; }
 .sl-experts__pic .sl-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sl-experts__pic p { margin: 0; }
+.sl-experts__pic .sl-experts__tag { position: absolute; top: 1.2rem; left: 1.2rem; font-size: 1.2rem; line-height: 1.3; }
 .sl-experts h3 { margin-top: 1.6rem; font-size: 2.2rem; font-weight: 500; }
 .sl-experts > li > p { margin-top: 0.4rem; }
 .sl-experts__more { display: grid; gap: 1.6rem 4rem; justify-items: start; align-items: center; margin-top: clamp(2.8rem, 3vw, 4.4rem); }
@@ -1346,7 +1362,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-reel__more { margin: 2.4rem auto 0; text-align: center; }
 
 /* Footer: tagline and badges */
-.sl-foot__tag { margin-top: -1rem; font-family: var(--sl-mono); font-size: clamp(1.5rem, 1.3vw, 1.8rem); line-height: 1.45; color: rgb(var(--color-foreground)); }
+.sl-foot__tag { margin-top: -1.6rem; font-family: var(--sl-mono); font-size: 1.4rem; line-height: 1.45; color: rgb(var(--color-foreground)); }
 .sl-foot__badges { margin-top: -1.6rem; display: flex; flex-wrap: wrap; gap: 0.8rem; }
 .sl-foot__badges li { padding: 0.5rem 1.3rem; border: 0.1rem solid rgba(157, 187, 85, 0.7); border-radius: 2rem; font-family: var(--sl-mono); font-size: 1.24rem; line-height: 1.5; color: #9dbb55; }
 .sl-foot h2 { color: #9dbb55; }
