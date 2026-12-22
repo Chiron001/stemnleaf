@@ -1184,9 +1184,10 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 }
 @media (min-width: 990px) {
   .sl-home .sl-hero__media img { object-position: 78% 42%; }
-  /* The hero fills most of the window on any computer screen, as on seed.com (2026-12-22). It had a 72rem cap, so on tall or zoomed-out screens it
-     filled only about two thirds. 80vw only stops it growing very tall on narrow, upright windows. */
-  .sl-home .sl-hero__inner { min-height: min(86svh, 80vw); }
+  /* The hero and the "What you can check before you buy" cards share the first screen on computers, as on seed.com (2026-12-22): the hero takes the
+     window height less the room the cards need (25rem while their text wraps, 21rem from 1100 px). It had a 72rem cap, which left it at about two
+     thirds of tall or zoomed-out screens. 80vw only stops it growing very tall on narrow, upright windows. */
+  .sl-home .sl-hero__inner { min-height: min(calc(100svh - 25rem), 80vw); }
   .sl-big { min-height: 0; aspect-ratio: 13 / 15; }
   .sl-assure { grid-template-columns: max(22rem, calc((100vw - 104.8rem) / 2 - var(--sl-side) - 2rem)) minmax(0, 1fr); align-items: center; column-gap: 2rem; }
   .sl-home .sl-assure .sl-h2 { max-width: 10.5em; }
@@ -1199,6 +1200,13 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-feature__copy { padding-block: 2rem 1rem; }
   .sl-group { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem; }
   .sl-group__copy { max-width: 46rem; }
+}
+@media (min-width: 1100px) { .sl-home .sl-hero__inner { min-height: min(calc(100svh - 21rem), 80vw); } }
+/* Short laptop screens: a little less space around the hero's words, so the cards below still fit in the first screen. */
+@media (min-width: 990px) and (max-height: 820px) {
+  .sl-home .sl-hero__inner { padding-top: calc(var(--sl-hero-top, 0rem) + 1.6rem); }
+  .sl-home .sl-hero--photo .sl-hero__inner { padding-bottom: 3.2rem; }
+  .sl-home .sl-hero__copy { gap: 1.6rem; }
 }
 @media (min-width: 1240px) {
   /* The seven columns add up to 5.06 heights and six gaps, so the row always ends at the edge of the screen. */
