@@ -36,6 +36,8 @@ The same settings are in `sections/header-group.json`.
 
 The footer works the same way. Open Footer in the theme editor. Each "Column" block is one heading, and the "Link" blocks below it are its links. Social links appear once they are filled in under Theme settings, Social media. Email sign-ups are saved in Shopify under Customers. The settings are in `sections/footer-group.json`. Add `?posted` to a preview address to see the message after signing up.
 
+The footer runs the full width of the screen, as on seed.com. Logo and statement share a row on computers, and the statement stays on one line from 750 px up (on a phone it wraps). The closing picture with "Better Health. Made Simple." waits behind the footer at the bottom of the window: at the end of the page the footer slides up off it, and covers it again on the way back up. Once most of the picture shows, the words rise into view one after another; with reduced motion turned on they simply show. The closing line is sized to fill one line at about 27 characters; longer text wraps onto a second line.
+
 ## Change a product
 
 1. Edit `backend/catalogue/products.json`. Text that every product shares is in `shared.json`.

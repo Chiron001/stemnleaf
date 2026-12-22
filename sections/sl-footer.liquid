@@ -1,12 +1,19 @@
-<div class="color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width">
+{%- comment -%}
+  The panel runs the full width of the screen. The closing picture sits behind it and stays put at the bottom of the window,
+  so the panel slides up off it at the end of the page and covers it again on the way back up, as on seed.com.
+{%- endcomment -%}
+<div class="color-{{ section.settings.color_scheme }} sl-footwrap">
+  <div class="sl-foot-panel gradient">
+  <div class="sl-wide">
     {%- capture icon_origin -%}{% render 'sl-icon', name: 'origin' %}&nbsp;{%- endcapture -%}
     {%- capture icon_contents -%}{% render 'sl-icon', name: 'contents' %}&nbsp;{%- endcapture -%}
     {%- capture icon_leaf -%}{% render 'sl-icon', name: 'leaf' %}&nbsp;{%- endcapture -%}
     <div class="sl-foot">
-      <div class="sl-foot__say">
+      <div class="sl-foot__head">
         {% render 'sl-logo' %}
         {%- if section.settings.text != blank -%}<p class="sl-foot__line">{{ section.settings.text | escape | replace: '[origin] ', icon_origin | replace: '[contents] ', icon_contents | replace: '[leaf] ', icon_leaf }}</p>{%- endif -%}
+      </div>
+      <div class="sl-foot__say">
         {%- if section.settings.tagline != blank -%}<p class="sl-foot__tag">{{ section.settings.tagline | escape }}</p>{%- endif -%}
         {%- assign badges = section.settings.badges | newline_to_br | strip_newlines | split: '<br />' -%}
         {%- if badges.size > 0 -%}
@@ -126,12 +133,57 @@
       </div>
     </div>
   </div>
-  <div class="sl-close">
-    {% render 'sl-image', image: section.settings.image, concept: 'leaf', alt: '' %}
-    {%- if section.settings.closing != blank -%}<div class="page-width sl-close__wrap"><p class="sl-close__line">{{ section.settings.closing | escape }}</p></div>{%- endif -%}
-    <p class="sl-close__owner">&copy; {{ 'now' | date: '%Y' }} {{ settings.sl_legal_entity | default: shop.name | escape }}</p>
   </div>
+  <sl-close-band class="sl-close">
+    {% render 'sl-image', image: section.settings.image, concept: 'leaf', alt: '' %}
+    {%- if section.settings.closing != blank -%}
+      {%- comment -%} Each word sits in its own slot so it can rise into view when the panel uncovers the picture. {%- endcomment -%}
+      {%- assign sl_words = section.settings.closing | strip | split: ' ' -%}
+      <div class="sl-wide sl-close__wrap">
+        <p class="sl-close__line">
+          {%- for word in sl_words -%}
+            <span class="sl-close__word"><span style="--i: {{ forloop.index0 }}">{{ word | escape }}</span></span>
+            {%- unless forloop.last %} {% endunless -%}
+          {%- endfor -%}
+        </p>
+      </div>
+    {%- endif -%}
+    <p class="sl-close__owner">&copy; {{ 'now' | date: '%Y' }} {{ settings.sl_legal_entity | default: shop.name | escape }}</p>
+  </sl-close-band>
 </div>
+<script>
+  if (!customElements.get('sl-close-band')) {
+    // How much of the closing picture the panel has uncovered, from 0 to 1, drives the words (is-on) and a slight zoom (--sl-shown, see sl.css).
+    customElements.define('sl-close-band', class extends HTMLElement {
+      connectedCallback() {
+        this.panel = this.parentElement.querySelector('.sl-foot-panel');
+        if (!this.panel || !('IntersectionObserver' in window)) return;
+        this.draw = () => {
+          this.frame = 0;
+          const seen = Math.min(1, Math.max(0, (window.innerHeight - this.panel.getBoundingClientRect().bottom) / this.offsetHeight));
+          this.style.setProperty('--sl-shown', seen.toFixed(3));
+          if (seen > 0.4) this.classList.add('is-on');
+          else if (seen < 0.06) this.classList.remove('is-on');
+        };
+        this.ask = () => { if (!this.frame) this.frame = requestAnimationFrame(this.draw); };
+        this.watch = new IntersectionObserver(([entry]) => {
+          window[entry.isIntersecting ? 'addEventListener' : 'removeEventListener']('scroll', this.ask, { passive: true });
+          this.ask();
+        });
+        this.watch.observe(this);
+        window.addEventListener('resize', this.ask);
+        this.classList.add('is-live');
+        this.draw();
+      }
+      disconnectedCallback() {
+        this.watch?.disconnect();
+        window.removeEventListener('scroll', this.ask);
+        window.removeEventListener('resize', this.ask);
+        cancelAnimationFrame(this.frame);
+      }
+    });
+  }
+</script>
 
 {% schema %}
 {
@@ -148,7 +200,7 @@
     { "type": "text", "id": "signup_title", "label": "Heading", "default": "New guides and batch reports, by email." },
     { "type": "inline_richtext", "id": "signup_note", "label": "Consent line", "default": "By signing up you agree to get emails from us. You can unsubscribe at any time." },
     { "type": "header", "content": "Closing picture" },
-    { "type": "text", "id": "closing", "label": "Large closing line", "default": "Better Health. Made Simple." },
+    { "type": "text", "id": "closing", "label": "Large closing line", "info": "Sized to fill one line at about 27 characters. Longer text wraps onto a second line.", "default": "Better Health. Made Simple." },
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "Leave empty for the leaf picture." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" }
   ],
