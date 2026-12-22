@@ -1184,6 +1184,9 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 }
 @media (min-width: 990px) {
   .sl-home .sl-hero__media img { object-position: 78% 42%; }
+  /* The hero fills most of the window on any computer screen, as on seed.com (2026-12-22). It had a 72rem cap, so on tall or zoomed-out screens it
+     filled only about two thirds. 80vw only stops it growing very tall on narrow, upright windows. */
+  .sl-home .sl-hero__inner { min-height: min(86svh, 80vw); }
   .sl-big { min-height: 0; aspect-ratio: 13 / 15; }
   .sl-assure { grid-template-columns: max(22rem, calc((100vw - 104.8rem) / 2 - var(--sl-side) - 2rem)) minmax(0, 1fr); align-items: center; column-gap: 2rem; }
   .sl-home .sl-assure .sl-h2 { max-width: 10.5em; }
