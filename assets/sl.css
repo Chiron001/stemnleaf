@@ -1488,6 +1488,8 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 @media (prefers-reduced-transparency: reduce) { .sl-frost__panel { background: #10291f; } }
 /* The waitlist band on the home page shows more of its photo: the strip above and below the panel follows the room between sections (--sl-space). */
 .sl-frost.sl-wait-band { padding-block: var(--sl-space, clamp(6.4rem, 7.2vw, 13.2rem)); }
+/* The leaf photo also sits behind "Read our label" and the footer, so here it is mirrored to read as a different view. */
+.sl-wait-band .sl-frost__bg .sl-img { scale: -1 1; }
 .sl-steps__pic--cut { background: none; }
 .sl-steps__pic--cut::after { content: none; }
 .sl-steps__pic--cut .sl-img { inset: 1.6rem; width: calc(100% - 3.2rem); height: calc(100% - 3.2rem); object-fit: contain; filter: drop-shadow(0 2.4rem 3.2rem rgba(8, 21, 16, 0.45)); }
