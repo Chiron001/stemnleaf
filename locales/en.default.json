@@ -760,6 +760,14 @@
     "video": {
       "pause": "Pause video",
       "play": "Play video"
+    },
+    "notify": {
+      "button": "Notify me when it is back",
+      "lead": "Sold out for now. Leave your name and email, and we will email you when it is back in stock.",
+      "name": "Name",
+      "submit": "Notify me",
+      "note": "By signing up you agree to get emails from us. You can unsubscribe at any time.",
+      "done": "Thank you. We will email you when {{ title }} is back in stock."
     }
   }
 }

@@ -31,7 +31,7 @@ const block = (name, open, close, hook) => eng.registerTag(name, {
   parse(tok, rest) { this.args = tok.args; this.tpls = []; const s = this.liquid.parser.parseStream(rest); s.on(`tag:end${name}`, () => s.stop()).on('template', (t) => this.tpls.push(t)).on('end', () => { throw new Error(name + ' not closed'); }); s.start(); },
   *render(ctx, em) { em.write(yield open.call(this, ctx)); yield this.liquid.renderer.renderTemplates(this.tpls, ctx, em); em.write(close); } });
 block('style', () => '<style>', '</style>');
-block('form', function (ctx) { const type = this.args.match(/^\s*'([^']+)'/)?.[1]; const at = []; for (const m of this.args.matchAll(/([\w-]+):\s*('([^']*)'|[\w.\[\]]+)/g)) at.push(`${m[1] === 'class' || m[1] === 'id' ? m[1] : m[1]}="${m[3] ?? ctx.getSync(m[2].split('.')) ?? ''}"`); ctx.push({ form: { errors: null, 'posted_successfully?': posted } }); return `<form method="post" action="#${type}" ${at.join(' ')}>`; }, '</form>');
+block('form', function (ctx) { const type = this.args.match(/^\s*'([^']+)'/)?.[1]; const at = []; for (const m of this.args.matchAll(/([\w-]+):\s*('([^']*)'|[\w.\[\]]+)/g)) at.push(`${m[1] === 'class' || m[1] === 'id' ? m[1] : m[1]}="${m[3] ?? ctx.getSync(m[2].split('.')) ?? ''}"`); ctx.push({ form: { errors: postErr ? { translated_fields: { email: 'Email' }, messages: { email: 'is invalid' } } : null, 'posted_successfully?': posted && !postErr } }); return `<form method="post" action="#${type}" ${at.join(' ')}>`; }, '</form>');
 block('paginate', (ctx) => { ctx.push({ paginate: { pages: 1, current_page: 1, parts: [], items: 4 } }); return ''; }, '');
 eng.registerTag('layout', { parse() {}, render() {} });
 eng.registerTag('sections', { parse(t) { this.n = t.args.trim().replace(/'/g, ''); }, *render(ctx, em) { const g = js(`sections/${this.n}.json`); for (const id of g.order) if (!g.sections[id].disabled) em.write((yield section(g.sections[id].type, id, g.sections[id], ctx.globals)).replace('class="shopify-section', `class="shopify-section shopify-section-group-${this.n}`)); } });
@@ -45,6 +45,8 @@ const products = catalogue().map((p, i) => {
   return { id: i + 1, title: p.title, handle: p.handle, url: `/products/${p.handle}`, description: p.descriptionHtml, content: p.descriptionHtml, type: p.type, vendor: p.vendor, price, price_min: price, price_max: price, price_varies: false, compare_at_price: null, compare_at_price_max: null, available: true, media: [], images: [], featured_media: null, featured_image: null, tags: p.tags || [], variants: [v], variants_count: 1, selected_or_first_available_variant: v, selected_variant: null, first_available_variant: v, has_only_default_variant: true, options: ['Title'], options_with_values: [], options_by_name: {}, metafields: { stem_leaf: mf(p.fields), reviews: {} }, quantity_price_breaks_configured: false, selling_plan_groups: [], collections: [], _in: p.collections, _seo: [p.seo_title, p.seo_description] };
 });
 const byH = (h) => products.find((p) => p.handle === h);
+// ?soldout=<handle>: that product is sold out, to check the Notify me form.
+const setSold = (h) => products.forEach((p) => { p.available = p.handle !== h; p.variants[0].available = p.available; });
 // ?media: made-up photos and a test video in the fields a merchant fills in, to check the layouts that use them.
 let mid = 9000; const pic = (name, w) => { const o = { _src: `/assets/sl-img-${name}-${w}.webp`, media_type: 'image', alt: '', id: ++mid, src: name, width: w, height: w }; o.preview_image = o; return o; };
 const clip = (name, w) => ({ _src: '/__media/test.webm', media_type: 'video', alt: 'Test video', id: ++mid, preview_image: pic(name, w) });
@@ -73,7 +75,7 @@ const shown = { live: groups(products), drafts: groups([]) };
 const articles = [...rows('catalogue/explainers.json').map((e) => ({ ...e, body: e.sections.map(([h, x]) => `<h2>${h}</h2><p>${x}</p>`).join('') })), ...content.guides].map((e) => ({ id: e.handle, title: e.title, handle: e.handle, url: `/blogs/learn/${e.handle}`, excerpt: e.summary, excerpt_or_content: e.summary, content: e.body, image: null, author: 'STEM & LEAF', published_at: '2026-12-19', comments_count: 0, comments: [], tags: e.tags || [] }));
 const blogOf = (list) => ({ articles: list, articles_count: list.length, title: 'Learn', url: '/blogs/learn', handle: 'learn', comments_enabled: false, all_tags: [], tags: [] });
 const learn = { live: blogOf(articles), drafts: blogOf([]) };
-let state = 'live'; let posted = false; let media = false; let bag = { lines: [], codes: [] }; let queue = Promise.resolve();
+let state = 'live'; let posted = false; let postErr = false; let media = false; let bag = { lines: [], codes: [] }; let queue = Promise.resolve();
 const hex = (h) => { if (!/^#[0-9a-f]{6}$/i.test(h || '')) return h; const n = parseInt(h.slice(1), 16); const o = { red: n >> 16, green: (n >> 8) & 255, blue: n & 255, rgb: `${n >> 16} ${(n >> 8) & 255} ${n & 255}`, alpha: 1 }; o.toString = () => h; return o; };
 const sd = js('config/settings_data.json'); const cur = typeof sd.current === 'string' ? sd.presets[sd.current] : sd.current;
 const defs = {}; for (const g of js('config/settings_schema.json')) for (const s of g.settings || []) if (s.id && s.default !== undefined) defs[s.id] = s.default;
@@ -153,7 +155,7 @@ http.createServer(async (q, s) => { const u = new URL(q.url, 'http://x'); try {
   // One page at a time, so that two tabs in different states never mix.
   const turn = queue; let done; queue = new Promise((r) => { done = r; }); await turn;
   try {
-  state = u.searchParams.has('drafts') ? 'drafts' : 'live'; posted = u.searchParams.has('posted'); media = u.searchParams.has('media'); setMedia(media);
+  state = u.searchParams.has('drafts') ? 'drafts' : 'live'; posted = u.searchParams.has('posted'); media = u.searchParams.has('media'); setMedia(media); postErr = u.searchParams.get('posted') === 'error'; setSold(u.searchParams.get('soldout'));
   bag = readBag(q.headers.cookie); const head = { 'content-type': 'text/html; charset=utf-8' };
   if (u.searchParams.has('cart')) { bag = { lines: [[104, 1], [100, 1]], codes: [] }; head['set-cookie'] = bagCookie(); }
   const at = u.pathname.replace(/\.js(on)?$/, '');

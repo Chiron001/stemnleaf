@@ -1,0 +1,69 @@
+{% doc %}
+  "Notify me when it is back" for a sold-out product (2026-12-22). The button opens a short form, name and email, sent with Shopify's own sign-up
+  form: Shopify saves the shopper under Customers, subscribed to email, with the tags notify-me and notify-<product handle>. When stock is back,
+  send them a Shopify Email to that tag. Shopify's own forms keep an email address, not a phone number (texts and WhatsApp need an app).
+  The product page shows it only while its Add to cart button is switched off, see .sl-buy in sl.css.
+
+  @param {product} product - The product.
+  @param {string} key - Keeps the ids unique on the page, for example the section id.
+
+  @example
+  {% render 'sl-notify', product: product, key: section.id %}
+{% enddoc %}
+{%- liquid
+  assign form_id = 'Notify-' | append: key
+  assign tag = 'notify-' | append: product.handle
+-%}
+{%- form 'customer', id: form_id, class: 'sl-notify' -%}
+  <input type="hidden" name="contact[tags]" value="notify-me, {{ tag | escape }}">
+  <details class="sl-notify__box"{% if form.posted_successfully? or form.errors %} open{% endif %}>
+    <summary class="button button--full-width sl-notify__open">{{ 'stem_leaf.notify.button' | t }}</summary>
+    <div class="sl-notify__panel">
+      {%- if form.posted_successfully? -%}
+        <p class="sl-notify__done" role="status" data-sl-posted>{{ 'stem_leaf.notify.done' | t: title: product.title }}</p>
+      {%- endif -%}
+      <div class="sl-notify__fields"{% if form.posted_successfully? %} data-sl-posted hidden{% endif %}>
+        <p class="sl-notify__lead">{{ 'stem_leaf.notify.lead' | t }}</p>
+        <label class="sl-notify__label" for="{{ form_id }}-name">{{ 'stem_leaf.notify.name' | t }}</label>
+        <input class="sl-input" id="{{ form_id }}-name" type="text" name="contact[first_name]" autocomplete="given-name" required>
+        <label class="sl-notify__label" for="{{ form_id }}-email">{{ 'newsletter.label' | t }}</label>
+        <input
+          class="sl-input"
+          id="{{ form_id }}-email"
+          type="email"
+          name="contact[email]"
+          value="{{ form.email | escape }}"
+          autocomplete="email"
+          autocapitalize="off"
+          autocorrect="off"
+          required
+          aria-describedby="{{ form_id }}-note{% if form.errors %} {{ form_id }}-error{% endif %}"
+          {% if form.errors %}
+            aria-invalid="true"
+          {% endif %}
+        >
+        {%- if form.errors -%}
+          <p class="sl-error" id="{{ form_id }}-error" role="alert" data-sl-posted>{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+        <button class="button button--full-width" type="submit">{{ 'stem_leaf.notify.submit' | t }}</button>
+        <p class="sl-small" id="{{ form_id }}-note">{{ 'stem_leaf.notify.note' | t }}</p>
+      </div>
+    </div>
+  </details>
+{%- endform -%}
+<script>
+  (() => {
+    const form = document.getElementById('{{ form_id }}');
+    if (!form) return;
+    const box = form.querySelector('details');
+    // Shopify marks every sign-up form on the page as sent. The address ends with the form that was used, so only that one answers.
+    if (location.hash && location.hash !== '#{{ form_id }}') {
+      form.querySelectorAll('[data-sl-posted]').forEach((el) => (el.matches('.sl-notify__fields') ? (el.hidden = false) : el.remove()));
+      box.open = false;
+    } else if (location.hash === '#{{ form_id }}') {
+      box.open = true;
+    }
+    // The button gives way to the form: the name field takes the focus.
+    form.querySelector('summary').addEventListener('click', () => requestAnimationFrame(() => box.open && form.querySelector('input[name="contact[first_name]"]')?.focus()));
+  })();
+</script>

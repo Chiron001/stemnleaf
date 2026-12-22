@@ -1823,3 +1823,24 @@ video.sl-img { background: #10291f; }
 }
 /* Phones and tablets: the hero video's pause button sits just above the batch card, not on its arrow. */
 @media (max-width: 989px) { .sl-hero:has(.sl-hero__batch) > .sl-vid__btn--lifted { bottom: 9.6rem; right: 1.5rem; } }
+/* ---------- Sold out: "Notify me" (2026-12-22) ----------
+   While the product page's Add to cart button is switched off (sold out), its place goes to "Notify me when it is back", which opens a name and
+   email form (snippets/sl-notify.liquid). The price loses its "Sold out" badge and the quantity box goes, as neither is any use then. */
+.sl-buy:has(.product-form__submit[disabled]) .product-form__buttons { display: none; }
+.sl-buy:not(:has(.product-form__submit[disabled])) .sl-notify { display: none; }
+.product__info-container:has(.sl-buy .product-form__submit[disabled]) .product-form__quantity { display: none; }
+.product__info-container .price--sold-out .price__badge-sold-out { display: none; }
+.sl-notify { margin: 0; }
+.sl-notify__box > summary { list-style: none; }
+.sl-notify__box > summary::-webkit-details-marker { display: none; }
+.sl-notify__box[open] > summary { display: none; }
+.sl-notify__panel { padding: 1.8rem; border-radius: var(--sl-r); background: #e0ede6; color: #10291f; }
+.sl-notify__fields { display: grid; gap: 0.6rem; }
+.sl-notify__fields[hidden] { display: none; }
+.sl-notify__fields > * { margin: 0; }
+.sl-notify__lead { margin-bottom: 0.6rem; font-weight: 500; line-height: 1.45; }
+.sl-notify__label { margin-top: 0.4rem; font-size: 1.37rem; font-weight: 500; }
+.sl-notify .sl-input { box-sizing: border-box; min-height: 4.8rem; }
+.sl-notify .button { margin-top: 1rem; }
+.sl-notify .sl-small { margin-top: 0.4rem; }
+.sl-notify__done { margin: 0; font-weight: 500; line-height: 1.45; }

@@ -53,6 +53,13 @@
                 <p class="sl-foot__done" role="status">{{ 'newsletter.success' | t }}</p>
               {%- endif -%}
             {%- endform -%}
+            {%- comment -%} Shopify marks every sign-up form on the page as sent (the waitlist, "Notify me"). The address ends with the form that was used, so only that one answers. {%- endcomment -%}
+            <script>
+              if (location.hash && location.hash !== '#FootSignup') {
+                document.querySelectorAll('#FootSignup .sl-foot__done, #FootSignupError').forEach((el) => el.remove());
+                document.getElementById('FootEmail')?.removeAttribute('aria-invalid');
+              }
+            </script>
           </div>
         {%- endif -%}
       </div>
