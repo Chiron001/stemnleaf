@@ -1,34 +1,31 @@
 {% doc %}
   The typefaces for the whole site. Render once in the head of every layout, before any stylesheet.
 
-  Fraunces (500, 600): headlines only. Never nutrition facts, warnings or legal text.
-  Inter (400, 500, 600): everything else.
+  Geist (350 to 600): every heading and every line of text, like seed.com's single typeface. Headlines are light (350) with tight spacing; text is 400, with 500 and 600 for emphasis. Free to use under the SIL Open Font License. Seed's own face, Seed Sans, is theirs alone; Geist is the closest free match.
   IBM Plex Mono (400, 500): small labels above headings, batch codes, lab values and the tagline. Always `var(--sl-mono)`.
   Jost (500): the typeface of the logo's wordmark, used only for the large closing line in the footer. Always `var(--sl-logo-font)`.
   Noto Sans Devanagari: used for Hindi. It downloads only when a page has Hindi on it.
 
-  The files come from Google Fonts. The second request holds only the rupee sign, because the full file that contains it is 85 KB.
-  The stand-in fonts are sized to match, so the page does not move when the real ones arrive.
+  The files come from Google Fonts. Geist comes as one variable file for all its weights. The second request holds only the rupee sign, which is not in the main file.
+  The stand-in font is sized to match, so the page does not move when the real one arrives.
 
-  Google gives Windows different files from phones and Macs. So the two main files are named here, preloaded, and declared again after Google's own list. That way each one downloads once, and text does not wait for Google's stylesheet.
+  Google gives Windows different files from phones and Macs. So the main file is named here, preloaded, and declared again after Google's own list. That way it downloads once, and text does not wait for Google's stylesheet.
 
-  If you change a family or weight, open the first stylesheet address in a browser on Windows, copy the two "latin" file addresses below, and measure the stand-ins again.
+  If you change a family or weight, open the first stylesheet address in a browser on Windows, copy the "latin" file address below, and measure the stand-in again.
 
   @example
   {% render 'sl-fonts' %}
 {% enddoc %}
 {%- liquid
-  assign sl_fonts = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@72,500;72,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap'
-  assign sl_rupee = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&text=%E2%82%B9&display=swap'
-  assign sl_inter_file = 'https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2'
-  assign sl_fraunces_file = 'https://fonts.gstatic.com/s/fraunces/v40/6NUu8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7hzFUPJH58nhr1Ic7qv8.woff2'
+  assign sl_fonts = 'https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@500&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap'
+  assign sl_rupee = 'https://fonts.googleapis.com/css2?family=Geist:wght@300..600&text=%E2%82%B9&display=swap'
+  assign sl_geist_file = 'https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2'
 -%}
 {%- comment -%} Google Fonts is a deliberate choice here, so these two checks do not apply. {%- endcomment -%}
 {%- comment -%}theme-check-disable RemoteAsset, AssetPreload{%- endcomment -%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="font" href="{{ sl_inter_file }}" type="font/woff2" crossorigin>
-<link rel="preload" as="font" href="{{ sl_fraunces_file }}" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="{{ sl_geist_file }}" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ sl_fonts | escape }}" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ sl_rupee | escape }}" media="print" onload="this.media='all'">
 <noscript>
@@ -38,26 +35,20 @@
 {%- comment -%}theme-check-enable RemoteAsset, AssetPreload{%- endcomment -%}
 {% style %}
   {%- assign sl_latin = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' -%}
-  {%- for weight in (4..6) %}
-  @font-face { font-family: Inter; font-weight: {{ weight }}00; font-display: swap; src: url({{ sl_inter_file }}) format("woff2"); unicode-range: {{ sl_latin }}; }
-  {%- if weight > 4 %}
-  @font-face { font-family: Fraunces; font-weight: {{ weight }}00; font-display: swap; src: url({{ sl_fraunces_file }}) format("woff2"); unicode-range: {{ sl_latin }}; }
-  {%- endif -%}
-  {%- endfor %}
-  @font-face { font-family: "SL Body Stand-in"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Helvetica Neue"); size-adjust: 106.7%; ascent-override: 90.9%; descent-override: 22.5%; line-gap-override: 0%; }
-  @font-face { font-family: "SL Body Stand-in"; font-weight: 500; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Helvetica Neue"); size-adjust: 107.7%; ascent-override: 90%; descent-override: 22.3%; line-gap-override: 0%; }
-  @font-face { font-family: "SL Body Stand-in"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Helvetica Neue Bold"); size-adjust: 101.1%; ascent-override: 95.9%; descent-override: 23.7%; line-gap-override: 0%; }
-  @font-face { font-family: "SL Heading Stand-in"; font-weight: 500; src: local("Georgia"), local("Noto Serif"), local("NotoSerif-Regular"), local("Times New Roman"); size-adjust: 97.8%; ascent-override: 100.3%; descent-override: 26.6%; line-gap-override: 0%; }
-  @font-face { font-family: "SL Heading Stand-in"; font-weight: 600; src: local("Georgia Bold"), local("Georgia-Bold"), local("Noto Serif Bold"), local("NotoSerif-Bold"), local("Times New Roman Bold"); size-adjust: 85.6%; ascent-override: 114.5%; descent-override: 30.4%; line-gap-override: 0%; }
+  @font-face { font-family: Geist; font-weight: 300 600; font-display: swap; src: url({{ sl_geist_file }}) format("woff2"); unicode-range: {{ sl_latin }}; }
+  {%- comment -%} Arial sized to Geist (measured 2026-12-22). Headlines at 350 use the 400 face. {%- endcomment %}
+  @font-face { font-family: "SL Body Stand-in"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Helvetica Neue"); size-adjust: 102%; ascent-override: 99%; descent-override: 29.4%; line-gap-override: 0%; }
+  @font-face { font-family: "SL Body Stand-in"; font-weight: 500; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Helvetica Neue"); size-adjust: 104.3%; ascent-override: 96.8%; descent-override: 28.8%; line-gap-override: 0%; }
+  @font-face { font-family: "SL Body Stand-in"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Helvetica Neue Bold"); size-adjust: 99.8%; ascent-override: 101.2%; descent-override: 30.1%; line-gap-override: 0%; }
   :root {
-    --font-body-family: Inter, "SL Body Stand-in", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-body-family: Geist, "SL Body Stand-in", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-body-style: normal;
     --font-body-weight: 400;
     --font-body-weight-bold: 600;
-    --font-heading-family: Fraunces, "SL Heading Stand-in", "Noto Sans Devanagari", Georgia, "Times New Roman", serif;
+    --font-heading-family: var(--font-body-family);
     --sl-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, "Roboto Mono", "Courier New", monospace;
     --sl-logo-font: Jost, "Century Gothic", Futura, var(--font-body-family);
     --font-heading-style: normal;
-    --font-heading-weight: 600;
+    --font-heading-weight: 400;
   }
 {% endstyle %}

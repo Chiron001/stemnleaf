@@ -216,7 +216,7 @@
       },
       {
         "type": "paragraph",
-        "content": "Headlines use Fraunces. All other text uses Inter, with Noto Sans Devanagari for Hindi. These are set in the sl-fonts snippet."
+        "content": "All headings and text use Geist (light headlines, like seed.com), with Noto Sans Devanagari for Hindi. These are set in the sl-fonts snippet."
       },
       {
         "type": "range",

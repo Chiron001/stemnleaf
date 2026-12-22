@@ -20,14 +20,14 @@
 
 body { letter-spacing: 0; line-height: 1.55; }
 /* ---------- Type ----------
-   Fraunces is for headlines. Inter is for everything else, and always for warnings and legal text. IBM Plex Mono (--sl-mono) is for small labels, batch codes, lab values and the tagline. Jost (--sl-logo-font), the logo's typeface, is only for the large closing line in the footer. The files load in the sl-fonts snippet. */
+   Geist is for every heading and every line of text, like seed.com: headlines light (350) with tight spacing (-0.025em, line height 1.1, Seed's own settings), text at 400. IBM Plex Mono (--sl-mono) is for small labels, batch codes, lab values and the tagline. Jost (--sl-logo-font), the logo's typeface, is only for the large closing line in the footer. The files load in the sl-fonts snippet. */
 body { font-size: max(1.45rem, 16px); line-height: 1.6; letter-spacing: 0; }
-h1, h2, h3, h4, .h0, .h1, .h2, .h3, .h4, .h5 { letter-spacing: -0.01em; line-height: 1.15; text-wrap: balance; }
+h1, h2, h3, h4, .h0, .h1, .h2, .h3, .h4, .h5 { letter-spacing: -0.025em; line-height: 1.1; text-wrap: balance; }
 h4, h5, h6, .h5, .announcement-bar__message,
 .sl-sub, .sl-sheet h3:not(.h2), .sl-sheet h4, .sl-note h2, .sl-note h3, .sl-faq :is(h2, h3), .sl-foot :is(h2, h3),
 .shopify-policy__body :is(h1, h2, h3, h4), .sl-rows.sl-legal :is(h2, h3, h4), .cart-item__name, .sl-chain h3, .sl-label dd h3, .sl-band__strip h3, .sl-howto h3, .mobile-facets__heading, .cart__login-title { font-family: var(--font-body-family); font-weight: 600; letter-spacing: 0; line-height: 1.35; }
 /* Large headlines are a step lighter than small ones. */
-.sl-display, .sl-h2, .sl-head h2, .sl-h3, .collection-hero__title, .template-404 .title, .cart__empty-text { font-weight: 500; }
+.sl-display, .sl-h2, .sl-head h2, .sl-h3, .collection-hero__title, .template-404 .title, .cart__empty-text { font-weight: 350; }
 .card__heading.h5 { font-family: var(--font-heading-family); line-height: 1.2; }
 b, strong, th { font-weight: 600; }
 .announcement-bar__message, .product__tax, .tax-note, .form__message, .product-form__error-message, .cart-item__error-text { font-size: 1.37rem; letter-spacing: 0; }
@@ -263,7 +263,7 @@ a:hover > .sl-arrow, .sl-row--go:hover .sl-arrow { transform: translateX(0.6rem)
 .sl-hero__copy { display: grid; gap: 2rem; align-content: center; }
 .sl-hero__copy > * { margin: 0; }
 .sl-hero .sl-lede { color: rgba(247, 247, 243, 0.92); max-width: 24.9em; }
-.sl-display { font-size: clamp(3.33rem, 4.86vw, 6.3rem); line-height: 1.04; letter-spacing: -0.02em; max-width: 8.84em; }
+.sl-display { font-size: clamp(3.33rem, 4.86vw, 6.3rem); line-height: 1.04; letter-spacing: -0.025em; max-width: 8.84em; }
 .sl-display--line { max-width: 10.6em; }
 .sl-hero__batch { display: flex; align-items: center; gap: 1.4rem; padding: 1.2rem 1.8rem 1.2rem 1.4rem; text-decoration: none; line-height: 1.35; position: absolute; left: 1.5rem; right: 1.5rem; bottom: 1.6rem; z-index: 1; }
 .sl-hero__batch .sl-icon { width: 3.6rem; height: 3.6rem; }
@@ -559,7 +559,7 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 .sl-top__pic::after { content: ""; position: absolute; inset: 0; background: var(--sl-top-shade), linear-gradient(0deg, rgba(11, 28, 21, 0.86), rgba(11, 28, 21, 0.5) 45%, rgba(11, 28, 21, 0.12) 75%); }
 .sl-top__copy { width: 100%; box-sizing: border-box; display: grid; align-content: end; gap: 0.8rem; min-height: calc(var(--sl-hero-top, 0rem) + 18rem); padding-block: calc(var(--sl-hero-top, 0rem) + 2rem) 2.4rem; }
 .sl-top__copy > * { margin: 0; }
-.sl-top h1 { font-size: clamp(2.25rem, 2.97vw, 3.6rem); line-height: 1.12; letter-spacing: -0.015em; max-width: 13em; color: #f7f7f3; text-wrap: balance; }
+.sl-top h1 { font-size: clamp(2.25rem, 2.97vw, 3.6rem); line-height: 1.12; letter-spacing: -0.025em; max-width: 13em; color: #f7f7f3; text-wrap: balance; }
 .sl-top p { font-size: 1.41rem; line-height: 1.5; color: rgba(247, 247, 243, 0.92); }
 
 .sl-lead { padding-block: 1.2rem; }
@@ -751,7 +751,7 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
   .sl-bandwrap { padding-inline: 0; }
 
   .sl-hero__copy { gap: 1.4rem; }
-  .sl-display { font-size: clamp(2.43rem, 7.74vw, 3.24rem); max-width: 10.02em; line-height: 1.1; letter-spacing: -0.01em; }
+  .sl-display { font-size: clamp(2.43rem, 7.74vw, 3.24rem); max-width: 10.02em; line-height: 1.1; letter-spacing: -0.025em; }
   .sl-hero .sl-lede { font-size: 1.41rem; line-height: 1.55; }
   .sl-hero .sl-actions { gap: 0.4rem 1.1rem; margin-top: 0.4rem; }
   .sl-hero .sl-actions .button { min-width: 0; padding-inline: 1.3rem; font-size: 1.31rem; letter-spacing: -0.01em; white-space: nowrap; }
@@ -988,7 +988,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .shopify-section:has(> .color-scheme-5) + .shopify-section:has(> .color-scheme-5)
 ) .sl-section:not(.sl-section--join) { padding-top: calc(var(--sl-space) / 2); }
 .sl-home .sl-section--join { padding-top: 0; }
-.sl-home .sl-display { font-size: clamp(min(8.91vw, 3.15rem), 2.07vw + 1.08rem, 4.5rem); line-height: 1.08; letter-spacing: -0.015em; max-width: 10.2em; }
+.sl-home .sl-display { font-size: clamp(min(8.91vw, 3.15rem), 2.07vw + 1.08rem, 4.5rem); line-height: 1.08; letter-spacing: -0.025em; max-width: 10.2em; }
 .sl-home :is(.sl-h2, .sl-head h2) { font-size: clamp(2.52rem, 1.35vw + 1.08rem, 3.33rem); line-height: 1.12; }
 .sl-home .sl-lede { font-size: 1.5rem; }
 .sl-home .sl-head { margin-bottom: clamp(2.8rem, 3vw, 4.4rem); }
