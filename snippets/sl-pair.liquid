@@ -1,0 +1,70 @@
+{% doc %}
+  One more product from the range as a small card with an Add button, after seed.com's bundle card but with real prices only (no made-up saving). Shown on phones only; sl.css hides it from 750px.
+  Picks the product chosen in the editor; otherwise the first available product of another type (a tea on a powder page, a powder on a tea page); otherwise any other available product. Prints nothing when there is none.
+
+  @param {product} product - The product on the page.
+  @param {product} [pick] - A product chosen in the editor.
+  @param {string} [label] - The small line above the name.
+
+  @example
+  {% render 'sl-pair', product: product, pick: block.settings.product, label: block.settings.label %}
+{% enddoc %}
+{%- liquid
+  assign other = nil
+  if pick != blank and pick.available and pick.id != product.id
+    assign other = pick
+  endif
+  if other == nil
+    for p in collections.all.products
+      if p.available and p.id != product.id and p.type != product.type
+        assign other = p
+        break
+      endif
+    endfor
+  endif
+  if other == nil
+    for p in collections.all.products
+      if p.available and p.id != product.id
+        assign other = p
+        break
+      endif
+    endfor
+  endif
+-%}
+{%- if other != nil -%}
+  {%- liquid
+    assign sl = other.metafields.stem_leaf
+    capture cost
+      render 'sl-cost-per-serving', product: other
+    endcapture
+    assign cost = cost | strip
+    assign add_text = 'stem_leaf.cart.add' | t
+  -%}
+  <div class="sl-pair">
+    <a class="sl-pair__pic" href="{{ other.url }}" tabindex="-1" aria-hidden="true">
+      {%- if other.featured_media != blank -%}
+        {{ other.featured_media | image_url: width: 240 | image_tag: loading: 'lazy', sizes: '80px', widths: '80, 160, 240', alt: '', class: 'sl-img' }}
+      {%- else -%}
+        {% render 'sl-product-pic', handle: other.handle, role: 'cut', sizes: '80px' %}
+      {%- endif -%}
+    </a>
+    <div class="sl-pair__copy">
+      {%- if label != blank -%}<p class="sl-eyebrow">{{ label | escape }}</p>{%- endif -%}
+      <a class="sl-pair__name" href="{{ other.url }}">{{ other.title | escape }}</a>
+      {%- liquid
+        assign blurb_parts = sl.short_description.value | default: other.description | strip_html | strip | split: '. '
+        assign blurb = blurb_parts | first | truncatewords: 16
+        if blurb_parts.size > 1
+          unless blurb contains '...'
+            assign blurb = blurb | append: '.'
+          endunless
+        endif
+      -%}
+      {%- if blurb != blank -%}<p class="sl-pair__text">{{ blurb | escape }}</p>{%- endif -%}
+      <div class="sl-pair__row">
+        <p class="sl-pair__price sl-num"><span class="sl-together">{{ other.price | money }}</span>{% if sl.net_quantity.value != blank %}, <span class="sl-together">{{ sl.net_quantity.value | escape }}</span>{% endif %}{% if cost != blank %}, <span class="sl-together">{{ cost }} {{ 'stem_leaf.product.per_serving' | t }}</span>{% endif %}</p>
+        {% render 'sl-add', product: other, key: 'pair', class: 'sl-pair__add', text: add_text %}
+      </div>
+    </div>
+  </div>
+{%- endif -%}

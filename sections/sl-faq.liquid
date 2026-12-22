@@ -1,23 +1,62 @@
+{% comment %}
+  phone_count: on phones only the first few questions show, then a View all button opens the rest (after seed.com).
+  The heading breaks after a question mark on phones: "Questions?" above "We are here to help."
+{% endcomment %}
+{%- liquid
+  assign product_questions = product.metafields.stem_leaf.faq.value
+  assign total = section.blocks.size
+  if product_questions != blank
+    assign total = total | plus: product_questions.size
+  endif
+  assign keep = section.settings.phone_count | default: 0
+  assign clip = false
+  if keep > 0 and total > keep
+    assign clip = true
+  endif
+  assign shown = 0
+  assign heading = section.settings.heading | replace: '? ', '?<br class="sl-br-sm"> '
+-%}
 <div class="color-{{ section.settings.color_scheme }} gradient"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
   <div class="page-width sl-section sl-split">
     <div class="sl-stack">
-      <h2 class="sl-h2">{{ section.settings.heading }}</h2>
+      <h2 class="sl-h2">{{ heading }}</h2>
       {%- if section.settings.text != blank -%}<div class="sl-prose">{{ section.settings.text }}</div>{%- endif -%}
     </div>
-    <div class="sl-faq sl-rows" data-sl-reveal>
-      {%- assign product_questions = product.metafields.stem_leaf.faq.value -%}
-      {%- for item in product_questions -%}
-        <details{% if forloop.first and section.settings.open_first %} open{% endif %}>
-          <summary>{{ item.question | escape }}</summary>
-          <div><p>{% render 'sl-fact', value: item.answer, name: 'answer', kind: 'MISSING' %}</p></div>
-        </details>
-      {%- endfor -%}
-      {%- for block in section.blocks -%}
-        <details {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first and product_questions == blank %} open{% endif %}>
-          <summary>{{ block.settings.question }}</summary>
-          <div>{% render 'sl-text', text: block.settings.answer %}</div>
-        </details>
-      {%- endfor -%}
+    <div class="sl-faqbox">
+      <div class="sl-faq sl-rows" id="Sl-Faq-{{ section.id }}" data-sl-reveal>
+        {%- for item in product_questions -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <details{% if forloop.first and section.settings.open_first %} open{% endif %}{% if clip and shown > keep %} class="sl-faq__more"{% endif %}>
+            <summary>{{ item.question | escape }}</summary>
+            <div><p>{% render 'sl-fact', value: item.answer, name: 'answer', kind: 'MISSING' %}</p></div>
+          </details>
+        {%- endfor -%}
+        {%- for block in section.blocks -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <details {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first and product_questions == blank %} open{% endif %}{% if clip and shown > keep %} class="sl-faq__more"{% endif %}>
+            <summary>{{ block.settings.question }}</summary>
+            <div>{% render 'sl-text', text: block.settings.answer %}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+      {%- if clip -%}
+        <button type="button" class="sl-faq__all" aria-controls="Sl-Faq-{{ section.id }}" aria-expanded="false">
+          <span class="sl-faq__chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          <span>{{ section.settings.more_text | default: 'View all questions' | escape }}</span>
+        </button>
+        <script>
+          (() => {
+            const button = document.currentScript.previousElementSibling;
+            button.addEventListener('click', () => {
+              const list = document.getElementById(button.getAttribute('aria-controls'));
+              list.classList.add('is-all');
+              button.setAttribute('aria-expanded', 'true');
+              button.hidden = true;
+              list.querySelector('.sl-faq__more summary')?.focus();
+            });
+          })();
+        </script>
+      {%- endif -%}
     </div>
   </div>
 </div>
@@ -32,6 +71,8 @@
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "text", "id": "anchor", "label": "Anchor", "info": "A short word. Links that end with # and this word go straight to this section." },
     { "type": "checkbox", "id": "open_first", "label": "Show the first answer open", "default": false },
+    { "type": "range", "id": "phone_count", "label": "Questions shown on phones before a View all button", "info": "0 shows every question. Computers and tablets always show every question.", "min": 0, "max": 10, "step": 1, "default": 0 },
+    { "type": "text", "id": "more_text", "label": "View all button", "default": "View all questions" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "blocks": [

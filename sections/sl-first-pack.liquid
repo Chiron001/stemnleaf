@@ -1,7 +1,7 @@
 {%- assign sl = product.metafields.stem_leaf -%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width sl-section">
-    <div class="sl-head sl-head--mid" data-sl-reveal>
+    <div class="sl-head sl-head--mid sl-head--start-sm" data-sl-reveal>
       <h2>{{ section.settings.heading }}</h2>
       {%- if section.settings.text != blank -%}<p class="sl-lede">{{ section.settings.text }}</p>{%- endif -%}
       {%- if section.settings.link_text != blank -%}
@@ -31,7 +31,9 @@
           {%- if section.settings.image != blank -%}
             {% render 'sl-image', image: section.settings.image, sizes: '(min-width: 990px) 40vw, 100vw' %}
           {%- else -%}
-            {% render 'sl-product-pic', handle: product.handle, role: 'use', sizes: '(min-width: 990px) 40vw, 100vw' %}
+            {%- comment -%} Not the ingredient photo: the sections above and below already show it, and on phones this picture sits right under the heading. {%- endcomment -%}
+            {%- assign sl_desk = 'stem_leaf.pictures.desk' | t -%}
+            {% render 'sl-image', concept: 'desk', alt: sl_desk, sizes: '(min-width: 990px) 40vw, 100vw' %}
           {%- endif -%}
         </div>
         <div class="sl-collage__small">{% render 'sl-image', image: section.settings.image_2, concept: 'leaf', alt: '', sizes: '(min-width: 990px) 24vw, 60vw' %}</div>

@@ -1655,3 +1655,60 @@ body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__left 
   .sl-say-long { display: none; }
   .sl-say-short { display: inline; }
 }
+
+/* ---------- Product page on phones, after seed.com's phone product page (2026-12-22) ----------
+   Everything that changes the layout is below 750 px; tablets and computers keep their layout.
+   - Buy column: the short description in full ink, and a small "Also in the range" card (snippets/sl-pair.liquid) after the panels.
+   - First pack: heading on the left, the large picture straight under it (where Seed has its film), then the steps,
+     then the two small pictures. The steps get a faint track, and steps not yet reached are faded until they scroll up.
+   - What is in it: the botanical name sits under the ingredient in small mono capitals, like Seed's strain rows.
+   - Questions: the first few show, then a View all button (sections/sl-faq.liquid, "phone_count"). */
+.sl-pairwrap:empty, .sl-faq__all { display: none; }
+@media (min-width: 750px) {
+  .sl-pairwrap { display: none; }
+  .sl-br-sm { display: none; }
+}
+@media (max-width: 749px) {
+  .product__info-container .sl-summary p { font-size: 1.56rem; line-height: 1.5; font-weight: 500; color: rgb(var(--color-foreground)); }
+
+  .sl-pair { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: 1.4rem; align-items: center; margin-top: 0.8rem; padding: 1.4rem 1.4rem 1.4rem 1.2rem; border-radius: var(--sl-r); background: #e0ede6; }
+  .sl-pair__pic { position: relative; display: block; aspect-ratio: 1; overflow: hidden; isolation: isolate; border-radius: 1rem; background: #cfe2d8; }
+  .sl-pair__pic .sl-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sl-pair__copy { display: grid; gap: 0.2rem; min-width: 0; }
+  .sl-pair__copy > * { margin: 0; }
+  .sl-pair .sl-eyebrow { font-size: 1.1rem; }
+  .sl-pair__name { color: rgb(var(--color-foreground)); font-size: 1.5rem; font-weight: 600; line-height: 1.3; text-decoration: none; }
+  .sl-pair__name:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+  .sl-pair__text { font-size: 1.32rem; line-height: 1.45; }
+  .sl-pair__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1rem; margin-top: 0.6rem; }
+  .sl-pair .sl-together { white-space: nowrap; }
+  .sl-pair__price { margin: 0; font-size: 1.28rem; line-height: 1.4; color: rgba(var(--color-foreground), 0.84); }
+  .sl-pair__add { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; min-width: 6.4rem; min-height: 4rem; padding: 0 1.6rem; border: 0.1rem solid #10291f; border-radius: 4rem; background: transparent; color: #10291f; font: inherit; font-size: 1.37rem; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+  .sl-pair__add:hover { background: #10291f; color: #f7f7f3; }
+  .sl-pair__add.loading span { visibility: hidden; }
+  .sl-pair__add .loading__spinner { position: absolute; inset: calc(50% - 0.9rem) auto auto calc(50% - 0.9rem); }
+  .sl-pair .sl-add__out { font-size: 1.28rem; min-height: 0; }
+
+  .sl-head--start-sm { margin-inline: 0; text-align: left; justify-items: start; }
+  .sl-first { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 1.4rem; }
+  /* The picture group opens up so its large picture can sit above the steps. A box-less group is never faded in by
+     sl-motion.js (it measures nothing), so the pictures simply show. */
+  .sl-first > .sl-collage { display: contents; }
+  .sl-first .sl-collage__big { grid-column: 1 / -1; order: -1; }
+  .sl-first > .sl-first__copy { grid-column: 1 / -1; margin-block: 2.4rem 3.2rem; }
+  .sl-line.is-live li { background: linear-gradient(rgba(16, 41, 31, 0.16), rgba(16, 41, 31, 0.16)) no-repeat 0.6rem 0 / 0.1rem 100%; }
+  .sl-line.is-live li:first-child { background-position: 0.6rem 1.4rem; }
+  .sl-line.is-live li:last-child { background-size: 0.1rem 1.4rem; }
+  .sl-line.is-live li > * { transition: opacity 0.5s var(--sl-ease); }
+  .sl-line.is-live li:not(.is-on) > * { opacity: 0.4; }
+
+  .sl-specs summary { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0.5rem; }
+  .sl-specs .sl-spec { max-width: none; margin: 0; font-family: var(--sl-mono); font-size: 1.2rem; font-weight: 500; line-height: 1.45; letter-spacing: 0.04em; text-transform: uppercase; text-align: left; }
+  .sl-specs summary:has(.sl-spec)::after { top: 50%; translate: 0 -50%; }
+
+  .sl-faq:not(.is-all) > .sl-faq__more { display: none; }
+  .sl-faq__all { display: inline-flex; align-items: center; gap: 1rem; min-height: 4.4rem; margin-top: 1.2rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1.5rem; font-weight: 600; cursor: pointer; }
+  .sl-faq__all[hidden] { display: none; }
+  .sl-faq__all:hover span:last-child { text-decoration: underline; text-underline-offset: 0.3em; }
+  .sl-faq__chev { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 0.1rem solid currentColor; border-radius: 50%; }
+}

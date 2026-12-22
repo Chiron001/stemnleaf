@@ -69,6 +69,12 @@
         "panels": {
           "type": "sl_panels",
           "settings": {}
+        },
+        "pair": {
+          "type": "sl_pair",
+          "settings": {
+            "label": "Also in the range"
+          }
         }
       },
       "block_order": [
@@ -82,6 +88,7 @@
         "buy",
         "assure",
         "panels",
+        "pair",
         "save"
       ]
     },
@@ -115,7 +122,8 @@
       "settings": {
         "heading": "Questions? We are here to help.",
         "color_scheme": "scheme-1",
-        "open_first": true
+        "open_first": true,
+        "phone_count": 3
       },
       "blocks": {
         "question_1": {

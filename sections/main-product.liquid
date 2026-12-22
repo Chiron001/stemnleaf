@@ -166,6 +166,8 @@
                   </div>
                 {%- when 'sl_save' -%}
                   <div {{ block.shopify_attributes }}>{% render 'sl-save', product: product %}</div>
+                {%- when 'sl_pair' -%}
+                  <div class="sl-pairwrap" {{ block.shopify_attributes }}>{% render 'sl-pair', product: product, pick: block.settings.product, label: block.settings.label %}</div>
                 {%- when 'inventory' -%}
                   <p
                     class="product__inventory{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.inventory_management != 'shopify' %} visibility-hidden{% endif %}"
@@ -793,6 +795,11 @@
     ] },
     { "type": "sl_panels", "name": "SL open and close panels", "limit": 1 },
     { "type": "sl_save", "name": "SL save for later", "limit": 1 },
+    { "type": "sl_pair", "name": "SL also in the range (phones)", "limit": 1, "settings": [
+      { "type": "paragraph", "content": "A small card with one more product and an Add button. Shown on phones only. Real prices only." },
+      { "type": "text", "id": "label", "label": "Small line above the name", "default": "Also in the range" },
+      { "type": "product", "id": "product", "label": "Product", "info": "Leave empty to show a product of another type: a tea on a powder page, a powder on a tea page." }
+    ] },
     {
       "type": "text",
       "name": "t:sections.main-product.blocks.text.name",
