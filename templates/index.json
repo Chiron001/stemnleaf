@@ -3,7 +3,8 @@
     "hero": {
       "type": "sl-hero",
       "settings": {
-        "heading": "Superfoods, nothing hidden.",
+        "heading": "Superfoods,",
+        "heading_flip": "nothing hidden.\none ingredient each.\nlab tested.\nfully traceable.\nfairly priced.",
         "text": "Single-ingredient powders and flower teas. Every batch lab tested, every pack traceable, every label clean. Scan your pack to see exactly what is inside, and get a plan built around you.",
         "button_1": "Shop the range",
         "link_1": "/collections/all",

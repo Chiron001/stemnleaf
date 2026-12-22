@@ -39,7 +39,28 @@
   <div class="page-width sl-hero__inner">
     <div class="sl-hero__copy">
       {%- if section.settings.tag != blank -%}<p class="sl-eyebrow">{% render 'sl-text', text: section.settings.tag %}</p>{%- endif -%}
-      <h1 class="sl-display">{% render 'sl-text', text: section.settings.heading %}</h1>
+      {%- liquid
+        assign flip = ''
+        assign lines = section.settings.heading_flip | newline_to_br | split: '<br />'
+        for line in lines
+          assign word = line | strip | escape
+          if word != blank
+            assign flip = flip | append: word | append: '|~|'
+          endif
+        endfor
+        assign flip = flip | split: '|~|'
+      -%}
+      <h1 class="sl-display">
+        {%- render 'sl-text', text: section.settings.heading -%}
+        {%- if flip.size > 1 -%}
+          {%- comment -%} Screen readers get every phrase once; the words that take turns are only for the eye. {%- endcomment -%}
+          <span class="visually-hidden"> {{ flip | join: ' ' }}</span>
+          <sl-flip class="sl-flip" aria-hidden="true">
+            {%- for word in flip -%}<span class="sl-flip__word{% if forloop.first %} is-on{% endif %}">{{ word }}</span>{%- endfor -%}
+          </sl-flip>
+        {%- elsif flip.size == 1 %} {{ flip.first }}
+        {%- endif -%}
+      </h1>
       <p class="sl-lede">{% render 'sl-text', text: section.settings.text %}</p>
       <div class="sl-actions">
         {%- if section.settings.button_1 != blank -%}
@@ -60,6 +81,38 @@
   </div>
 </div>
 </div>
+<script>
+  if (!customElements.get('sl-flip')) {
+    // The hero heading's last words take turns every 3 seconds (sl-flip in sl.css). They wait while the heading is off screen or the tab is in the background,
+    // and stay on the first words for visitors who prefer less motion.
+    customElements.define('sl-flip', class extends HTMLElement {
+      connectedCallback() {
+        this.words = [...this.children];
+        if (this.words.length < 2 || this.timer || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        this.at = 0;
+        this.seen = true;
+        if ('IntersectionObserver' in window) {
+          this.watch = new IntersectionObserver(([entry]) => (this.seen = entry.isIntersecting));
+          this.watch.observe(this);
+        }
+        this.timer = setInterval(() => this.seen && !document.hidden && this.turn(), 3000);
+      }
+      turn() {
+        const old = this.at;
+        this.at = (this.at + 1) % this.words.length;
+        this.words.forEach((word, i) => {
+          word.classList.toggle('is-on', i === this.at);
+          word.classList.toggle('is-off', i === old);
+        });
+      }
+      disconnectedCallback() {
+        clearInterval(this.timer);
+        this.timer = 0;
+        this.watch?.disconnect();
+      }
+    });
+  }
+</script>
 
 {% schema %}
 {
@@ -69,6 +122,7 @@
   "settings": [
     { "type": "text", "id": "tag", "label": "Small label above the heading" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Make better nutrition choices, without the confusion." },
+    { "type": "textarea", "id": "heading_flip", "label": "Words that take turns after the heading", "info": "One per line, shown on their own line under the heading. They change every 3 seconds. A single line stays still; leave empty for none." },
     { "type": "textarea", "id": "text", "label": "Text", "default": "Explore thoughtfully sourced products, understand what's in them and access practical guidance at a fair price." },
     { "type": "text", "id": "button_1", "label": "First button", "default": "Shop products" },
     { "type": "url", "id": "link_1", "label": "First button link" },

@@ -265,6 +265,11 @@ a:hover > .sl-arrow, .sl-row--go:hover .sl-arrow { transform: translateX(0.6rem)
 .sl-hero .sl-lede { color: rgba(247, 247, 243, 0.92); max-width: 24.9em; }
 .sl-display { font-size: clamp(3.33rem, 4.86vw, 6.3rem); line-height: 1.04; letter-spacing: -0.025em; max-width: 8.84em; }
 .sl-display--line { max-width: 10.6em; }
+/* Hero heading: the words on the second line take turns (sl-flip in sl-hero.liquid, 2026-12-22). They share one grid cell, so the heading keeps
+   the size of the longest phrase and nothing below it moves. Without script, or for visitors who prefer less motion, the first phrase stays. */
+.sl-flip { display: grid; }
+.sl-flip__word { grid-area: 1 / 1; opacity: 0; visibility: hidden; }
+.sl-flip__word.is-on { opacity: 1; visibility: visible; }
 .sl-hero__batch { display: flex; align-items: center; gap: 1.4rem; padding: 1.2rem 1.8rem 1.2rem 1.4rem; text-decoration: none; line-height: 1.35; position: absolute; left: 1.5rem; right: 1.5rem; bottom: 1.6rem; z-index: 1; }
 .sl-hero__batch .sl-icon { width: 3.6rem; height: 3.6rem; }
 .sl-hero__batch strong { display: block; font-size: 1.56rem; }
@@ -1214,6 +1219,10 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-hero__copy > :nth-child(2) { animation-delay: 0.12s; }
   .sl-hero__copy > :nth-child(3) { animation-delay: 0.24s; }
   .sl-hero__batch { animation-delay: 0.5s; }
+  /* The old phrase rolls up and fades; the next one rises into its place a moment later. */
+  .sl-flip__word { transform: translateY(0.45em); transition: opacity 0.45s var(--sl-ease), transform 0.6s var(--sl-ease), visibility 0s 0.6s; }
+  .sl-flip__word.is-off { transform: translateY(-0.45em); }
+  .sl-flip__word.is-on { transform: none; transition-delay: 0.18s, 0.18s, 0s; }
 
   [data-sl-reveal], [data-sl-reveal="group"] > *, [data-sl-reveal="chain"] > li { transition: opacity 0.8s var(--sl-ease), transform 0.8s var(--sl-ease); }
   [data-sl-reveal] > :nth-child(2) { transition-delay: 0.09s; }
