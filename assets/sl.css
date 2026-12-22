@@ -248,7 +248,9 @@ a:hover > .sl-arrow, .sl-row--go:hover .sl-arrow { transform: translateX(0.6rem)
 
 /* ---------- Header over the hero photo ---------- */
 @supports selector(:has(*)) {
-  body:has(.sl-hero--photo) .section-header { z-index: 4; --sl-bar: var(--header-height, var(--sl-header)); margin-bottom: calc(-1 * var(--sl-bar)); }
+  /* Dawn rounds --header-height to whole pixels (65 for a 65.4px header), so the hero photo used to start a fraction of a pixel below
+     the top of the screen, and phones showed a thin light line there. One extra pixel puts that edge above the screen. */
+  body:has(.sl-hero--photo) .section-header { z-index: 4; --sl-bar: var(--header-height, var(--sl-header)); margin-bottom: calc(-1 * var(--sl-bar) - 1px); }
   body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) { position: relative; }
   body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky, .menu-open) .header-wrapper { --color-foreground: 247, 247, 243; background: transparent; border-bottom-color: rgba(247, 247, 243, 0.18); }
   body:has(.sl-hero--photo) .section-header .search-modal { --color-foreground: 16, 41, 31; --color-background: 247, 247, 243; --gradient-background: #f7f7f3; color: #10291f; }
