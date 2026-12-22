@@ -983,7 +983,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-anatomy { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(1.5rem, 3.2vw, 6rem); background: #10291f; }
 .sl-anatomy__bg { position: absolute; inset: 0; z-index: -1; }
 .sl-anatomy__bg .sl-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.sl-anatomy__panel { display: grid; grid-template-columns: minmax(0, 1fr) 10rem; gap: 2.4rem 1.6rem; align-items: center; padding: 2.8rem 1.8rem; border-radius: var(--sl-r-lg); border-color: rgba(247, 247, 243, 0.14); background: rgba(16, 41, 31, 0.8); -webkit-backdrop-filter: blur(2.4rem) saturate(0.6); backdrop-filter: blur(2.4rem) saturate(0.6); }
+.sl-anatomy__panel { display: grid; grid-template-columns: minmax(0, 1fr) 10rem; gap: 2.4rem 1.6rem; align-items: center; padding: 2.8rem 1.8rem; border-radius: var(--sl-r-lg); }
 .sl-anatomy__head { display: grid; gap: 1.2rem; }
 .sl-anatomy__head > *, .sl-anatomy__pack > * { margin: 0; }
 .sl-anatomy .sl-lede, .sl-anatomy .sl-small { color: rgba(247, 247, 243, 0.9); }
@@ -1223,7 +1223,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-faq details[open]::details-content { height: auto; }
 
   @supports (animation-timeline: view()) {
-    .sl-frame:not(.sl-frame--wide) .sl-img, .sl-anatomy__bg .sl-img { animation: sl-drift linear both; animation-timeline: view(); }
+    .sl-frame:not(.sl-frame--wide) .sl-img, .sl-anatomy__bg .sl-img, .sl-frost__bg .sl-img { animation: sl-drift linear both; animation-timeline: view(); }
     .sl-tile .sl-img { animation: sl-drift linear both; animation-timeline: view(block); }
     .sl-band__pic .sl-img, .sl-close .sl-img, .sl-collage__big .sl-img { animation: sl-drift linear both; animation-timeline: view(block); }
   }
@@ -1438,3 +1438,14 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-find__row .sl-input { flex: none; width: 100%; box-sizing: border-box; }
   .sl-experts > li { display: grid; }
 }
+
+/* Frosted glass over a photo, as on seed.com: the photo shows through a see-through brand green */
+.sl-frost { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(2.4rem, 4.4vw, 7.2rem); background: #10291f; }
+.sl-frost__bg { position: absolute; inset: 0; z-index: -1; }
+.sl-frost__bg .sl-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sl-frost__panel { --sl-frost: 0.56; border: 0.1rem solid rgba(247, 247, 243, 0.24); background: rgba(16, 41, 31, var(--sl-frost)); -webkit-backdrop-filter: blur(3.2rem) saturate(0.7); backdrop-filter: blur(3.2rem) saturate(0.7); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sl-frost__panel { background: rgba(16, 41, 31, 0.9); } }
+@media (prefers-reduced-transparency: reduce) { .sl-frost__panel { background: #10291f; } }
+.sl-steps__pic--cut { background: none; }
+.sl-steps__pic--cut::after { content: none; }
+.sl-steps__pic--cut .sl-img { inset: 1.6rem; width: calc(100% - 3.2rem); height: calc(100% - 3.2rem); object-fit: contain; filter: drop-shadow(0 2.4rem 3.2rem rgba(8, 21, 16, 0.45)); }

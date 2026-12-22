@@ -1,7 +1,14 @@
 {%- assign form_id = 'Waitlist-' | append: section.id -%}
-<div class="color-{{ section.settings.color_scheme }} gradient" id="waitlist">
-  <div class="page-width sl-section">
-    <div class="sl-wait-card color-scheme-3" data-sl-reveal>
+{%- liquid
+  assign frost = false
+  if section.settings.bg_image != blank or section.settings.bg_concept != 'none'
+    assign frost = true
+  endif
+-%}
+<div class="{% if frost %}sl-frost color-scheme-3{% else %}color-{{ section.settings.color_scheme }} gradient{% endif %}" id="waitlist">
+  {%- if frost -%}<div class="sl-frost__bg">{% render 'sl-image', image: section.settings.bg_image, concept: section.settings.bg_concept, alt: '' %}</div>{%- endif -%}
+  <div class="page-width{% unless frost %} sl-section{% endunless %}">
+    <div class="sl-wait-card color-scheme-3{% if frost %} sl-frost__panel{% endif %}" data-sl-reveal>
       <div class="sl-wait-card__copy">
         <div class="sl-wait-card__mark">{% render 'sl-logo', view: 'symbol', quiet: true %}</div>
         <h2 class="sl-h2">{{ section.settings.heading }}</h2>
@@ -42,7 +49,11 @@
     { "type": "text", "id": "tag", "label": "Customer tag", "default": "waitlist-app" },
     { "type": "inline_richtext", "id": "note", "label": "Consent line", "default": "By joining you agree to get emails from us about this. You can unsubscribe at any time." },
     { "type": "text", "id": "done", "label": "Text after joining", "default": "You are on the list. We will email you when it opens." },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+    { "type": "header", "content": "Photo behind the panel" },
+    { "type": "paragraph", "content": "With a photo here, the panel turns into see-through frosted glass over it." },
+    { "type": "image_picker", "id": "bg_image", "label": "Background photo" },
+    { "type": "select", "id": "bg_concept", "label": "Concept image until there is a photo", "default": "none", "options": [ { "value": "none", "label": "None, plain panel" }, { "value": "range", "label": "Bowls on dark stone" }, { "value": "spoon", "label": "Spoon of green powder" }, { "value": "leaf", "label": "Leaf with water drops" }, { "value": "pair", "label": "Tea and powder on mint" }, { "value": "stages", "label": "Leaf to powder in four bowls" }, { "value": "scan", "label": "Phone scanning a pack" } ] },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1", "info": "Used only without a background photo." }
   ],
   "presets": [ { "name": "SL waitlist" } ]
 }

@@ -1,11 +1,18 @@
-<div class="color-{{ section.settings.color_scheme }} gradient"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
-  <div class="page-width sl-section">
-    <div class="sl-steps color-scheme-3">
+{%- liquid
+  assign frost = false
+  if section.settings.bg_image != blank or section.settings.bg_concept != 'none'
+    assign frost = true
+  endif
+-%}
+<div class="{% if frost %}sl-frost color-scheme-3{% else %}color-{{ section.settings.color_scheme }} gradient{% endif %}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
+  {%- if frost -%}<div class="sl-frost__bg">{% render 'sl-image', image: section.settings.bg_image, concept: section.settings.bg_concept, alt: '' %}</div>{%- endif -%}
+  <div class="page-width{% unless frost %} sl-section{% endunless %}">
+    <div class="sl-steps color-scheme-3{% if frost %} sl-frost__panel{% endif %}">
       <div class="sl-steps__head" data-sl-reveal>
         <h2 class="sl-h2">{{ section.settings.heading }}</h2>
         {%- if section.settings.button != blank -%}<a class="button" href="{{ section.settings.link | default: settings.sl_assessment_page }}">{{ section.settings.button }}</a>{%- endif -%}
       </div>
-      <div class="sl-steps__pic" data-sl-reveal="image">
+      <div class="sl-steps__pic{% if section.settings.concept == 'pack' and section.settings.image == blank %} sl-steps__pic--cut{% endif %}" data-sl-reveal="image">
         {% render 'sl-image', image: section.settings.image, concept: section.settings.concept, alt: '', sizes: '(min-width: 990px) 460px, 100vw' %}
       </div>
       <ol class="sl-list sl-steps__list" role="list" data-sl-reveal="group">
@@ -29,9 +36,13 @@
     { "type": "text", "id": "button", "label": "Button" },
     { "type": "url", "id": "link", "label": "Button link", "info": "Leave empty for the free assessment." },
     { "type": "image_picker", "id": "image", "label": "Photo" },
-    { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "dark-powder", "options": [ { "value": "dark-powder", "label": "Pack on dark green" }, { "value": "breakfast", "label": "Breakfast bowl" }, { "value": "desk", "label": "Notebook and tea" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "stir", "label": "Green drink" } ] },
+    { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "dark-powder", "options": [ { "value": "pack", "label": "Pack on its own" }, { "value": "dark-powder", "label": "Pack on dark green" }, { "value": "breakfast", "label": "Breakfast bowl" }, { "value": "desk", "label": "Notebook and tea" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "stir", "label": "Green drink" } ] },
+    { "type": "header", "content": "Photo behind the panel" },
+    { "type": "paragraph", "content": "With a photo here, the panel turns into see-through frosted glass over it." },
+    { "type": "image_picker", "id": "bg_image", "label": "Background photo" },
+    { "type": "select", "id": "bg_concept", "label": "Concept image until there is a photo", "default": "none", "options": [ { "value": "none", "label": "None, plain panel" }, { "value": "range", "label": "Bowls on dark stone" }, { "value": "spoon", "label": "Spoon of green powder" }, { "value": "leaf", "label": "Leaf with water drops" }, { "value": "pair", "label": "Tea and powder on mint" }, { "value": "stages", "label": "Leaf to powder in four bowls" }, { "value": "scan", "label": "Phone scanning a pack" } ] },
     { "type": "text", "id": "anchor", "label": "Anchor", "info": "A short word. Links that end with # and this word go straight to this section." },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme around the panel", "default": "scheme-1" }
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme around the panel", "default": "scheme-1", "info": "Used only without a background photo." }
   ],
   "blocks": [
     { "type": "step", "name": "Step", "settings": [
