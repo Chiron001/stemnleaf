@@ -13,8 +13,9 @@ const rules = {
 };
 // Dawn's own files use "energy" and the like in no claim. Only these files may name the words, because they list or forbid them.
 const allowed = new Set(['backend/scripts/check-claims.mjs']);
-// The user's brief of 21 December 2026 chose this tagline and the word "superfood". "Backed by science" stays banned everywhere else.
-const approved = /superfoods(,| ·) backed by science/gi;
+// The user's brief of 21 December 2026 chose this tagline and the word "superfood". On 22 December the user put "backed by science." among the
+// home hero's turning words (heading_flip in templates/index.json). "Backed by science" stays banned everywhere else.
+const approved = /superfoods(,| ·) backed by science|(?<="heading_flip": "[^"]*)backed by science/gi;
 const hits = [];
 const look = (where, raw) => { const text = raw.replace(approved, 'the approved tagline'); for (const [name, re] of Object.entries(rules)) { const m = re.exec(text); if (m) hits.push(`${where}: ${name}: "${text.slice(Math.max(0, m.index - 30), m.index + 50).replace(/\s+/g, ' ')}"`); } };
 if (process.argv.includes('--store')) {
