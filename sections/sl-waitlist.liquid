@@ -5,7 +5,7 @@
     assign frost = true
   endif
 -%}
-<div class="{% if frost %}sl-frost color-scheme-3{% else %}color-{{ section.settings.color_scheme }} gradient{% endif %}" id="waitlist">
+<div class="{% if frost %}sl-frost sl-wait-band color-scheme-3{% else %}color-{{ section.settings.color_scheme }} gradient{% endif %}" id="waitlist">
   {%- if frost -%}<div class="sl-frost__bg">{% render 'sl-image', image: section.settings.bg_image, concept: section.settings.bg_concept, alt: '' %}</div>{%- endif -%}
   <div class="page-width{% unless frost %} sl-section{% endunless %}">
     <div class="sl-wait-card color-scheme-3{% if frost %} sl-frost__panel{% endif %}" data-sl-reveal>

@@ -1486,6 +1486,8 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-frost__panel { --sl-frost: 0.56; border: 0.1rem solid rgba(247, 247, 243, 0.24); background: rgba(16, 41, 31, var(--sl-frost)); -webkit-backdrop-filter: blur(3.2rem) saturate(0.7); backdrop-filter: blur(3.2rem) saturate(0.7); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sl-frost__panel { background: rgba(16, 41, 31, 0.9); } }
 @media (prefers-reduced-transparency: reduce) { .sl-frost__panel { background: #10291f; } }
+/* The waitlist band on the home page shows more of its photo: the strip above and below the panel follows the room between sections (--sl-space). */
+.sl-frost.sl-wait-band { padding-block: var(--sl-space, clamp(6.4rem, 7.2vw, 13.2rem)); }
 .sl-steps__pic--cut { background: none; }
 .sl-steps__pic--cut::after { content: none; }
 .sl-steps__pic--cut .sl-img { inset: 1.6rem; width: calc(100% - 3.2rem); height: calc(100% - 3.2rem); object-fit: contain; filter: drop-shadow(0 2.4rem 3.2rem rgba(8, 21, 16, 0.45)); }
