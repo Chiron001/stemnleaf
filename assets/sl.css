@@ -386,6 +386,9 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky, .m
 .sl-gal__bar { height: 0.3rem; margin-top: 1.4rem; border-radius: 0.3rem; background: rgba(var(--color-foreground), 0.14); overflow: hidden; }
 .sl-gal__bar span { display: block; width: 23%; height: 100%; border-radius: inherit; background: #10291f; }
 .sl-gal__item.sl-gal__label { display: grid; place-items: center; aspect-ratio: auto; padding-block: 1.2rem; color: #f7f7f3; }
+/* Photo tiles are pale (2026-12-22): the dark green showed as a thin dark line round the soft edge of a light photo. Cut-out concept pictures
+   blend into the dark tile, so it stays dark for them, as it does for the label tile and for videos (which carry their own dark background). */
+.sl-gal__item:has(img.sl-img:not(.sl-img--cut)) { background: #e0ede6; }
 .sl-mini { box-sizing: border-box; width: min(100% - 2.4rem, 30rem); padding: 1.2rem 1.4rem; border: 0.1rem solid rgba(247, 247, 243, 0.6); font-size: 1.37rem; line-height: 1.35; }
 .sl-mini p { margin: 0 0 0.6rem; }
 .sl-mini p:last-child { margin: 0.8rem 0 0; }
