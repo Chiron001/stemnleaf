@@ -795,7 +795,6 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
   .sl-gal__item--wide { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
   .sl-gal__bar { display: none; }
   .product--large:has(.sl-gal) .product__info-wrapper { padding-left: 3.6rem; }
-  .product__column-sticky { top: 9rem; }
 
   .sl-band { min-height: 46rem; gap: 10rem; }
   .sl-band h2 { max-width: none; padding: clamp(4rem, 6vw, 8rem) 3.2rem 0; }
@@ -863,9 +862,6 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 .sl-nav__left { display: contents; }
 .sl-nav__tabs { display: flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
 .sl-nav__tab { display: inline-flex; align-items: center; min-height: 3.2rem; padding: 0 1.3rem; border: 0; border-radius: 2rem; background: none; color: rgb(var(--color-foreground)); font: inherit; font-size: 1.37rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; position: relative; transition: background-color 0.15s; }
-/* The menu titles (Shop, Quality, Learn), Sign in and Cart in capitals, a little smaller and spaced out so they read easily. */
-.sl-nav__tabs .sl-nav__tab, .sl-nav__account, .sl-nav .sl-cart { font-size: 1.24rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.sl-nav .sl-cart .cart-count-bubble { letter-spacing: 0; }
 /* A taller area to press than the pill you see. */
 .sl-nav__tab::after { content: ""; position: absolute; inset: -0.6rem 0; }
 .sl-nav__tab:hover, .sl-nav__tab[aria-expanded="true"] { background: rgba(var(--color-foreground), 0.12); }
@@ -924,7 +920,6 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-nav.is-open :is(.sl-nav__tab, .sl-nav__toggle) { position: relative; }
   .sl-nav.is-open .sl-nav__main { flex: 1; justify-content: center; }
   .sl-nav.is-open .sl-nav__tab { padding-inline: clamp(0.5rem, 2vw, 1.3rem); font-size: 1.32rem; }
-  .sl-nav.is-open :is(.sl-nav__tabs .sl-nav__tab, .sl-nav__account) { font-size: 1.14rem; letter-spacing: 0.04em; }
   .sl-nav.is-open .sl-nav__tabs { gap: 0; flex: 1; justify-content: space-around; max-width: 40rem; }
   .sl-nav.is-open .sl-nav__side { margin-left: 0; }
   .sl-nav.is-open .sl-nav__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -1549,6 +1544,19 @@ body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__left 
   .sl-nav:not(.is-open) :is(.header__icon--search, .sl-nav__toggle) { width: 4rem; height: 4rem; }
   .section-header .header-wrapper .sl-nav:not(.is-open) .sl-nav__side .sl-cart { min-height: 4rem; padding-inline: 1.2rem; }
   .sl-nav:not(.is-open) .sl-nav__side { gap: 0.4rem; }
+}
+
+/* On a product page the details beside the pictures stick just below the header pills, not under them.
+   The theme's own product styles load later, so the longer selector is needed. */
+@media (min-width: 750px) {
+  #MainContent .product__column-sticky { top: calc(var(--header-height, 9rem) + 0.8rem); }
+}
+
+/* The open-and-close panels (At a glance, How to use it, ...) sit under the pictures from 750 px, and in the details on a phone (sections/main-product.liquid). */
+.sl-panels-spot--pictures { display: none; }
+@media (min-width: 750px) {
+  .sl-panels-spot--pictures { display: block; max-width: 72rem; margin-top: 3.2rem; }
+  .sl-panels-spot--details { display: none; }
 }
 
 /* Near the footer the header slides away (assets/sl-nav.js). Tabbing into it shows it again. */

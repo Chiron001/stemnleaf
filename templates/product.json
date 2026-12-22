@@ -329,6 +329,7 @@
       "settings": {
         "color_scheme": "scheme-1",
         "heading": "The rest of the range",
+        "rows": 2,
         "large": true
       },
       "blocks": {
