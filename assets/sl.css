@@ -1699,36 +1699,51 @@ body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__left 
 
 /* ---------- Product page on phones, after seed.com's phone product page (2026-12-22) ----------
    Everything that changes the layout is below 750 px; tablets and computers keep their layout.
-   - Buy column: the short description in full ink, and a small "Also in the range" card (snippets/sl-pair.liquid) after the panels.
+   - Buy column: the short description in full ink. The "Also in the range" card after the panels shows at every width (see below).
    - First pack: heading on the left, the large picture straight under it (where Seed has its film), then the steps,
      then the two small pictures. The steps get a faint track, and steps not yet reached are faded until they scroll up.
    - What is in it: the botanical name sits under the ingredient in small mono capitals, like Seed's strain rows.
    - Questions: the first few show, then a View all button (sections/sl-faq.liquid, "phone_count"). */
 .sl-pairwrap:empty, .sl-faq__all { display: none; }
 @media (min-width: 750px) {
-  .sl-pairwrap { display: none; }
   .sl-br-sm { display: none; }
 }
+/* "Also in the range" card after the buy column's panels (snippets/sl-pair.liquid), after seed.com's bundle card but with real prices only.
+   Phones since 2026-12-22, every width since the same day at the user's request (cross-sell). */
+.sl-pair { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: 1.4rem; align-items: center; margin-top: 0.8rem; padding: 1.4rem 1.4rem 1.4rem 1.2rem; border-radius: var(--sl-r); background: #e0ede6; }
+.sl-pair__pic { position: relative; display: block; aspect-ratio: 1; overflow: hidden; isolation: isolate; border-radius: 1rem; background: #cfe2d8; }
+.sl-pair__pic .sl-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sl-pair__copy { display: grid; gap: 0.2rem; min-width: 0; container-type: inline-size; }
+.sl-pair__copy > * { margin: 0; }
+.sl-pair .sl-eyebrow { font-size: 1.1rem; }
+.sl-pair__name { color: rgb(var(--color-foreground)); font-size: 1.5rem; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.sl-pair__name:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.sl-pair__text { font-size: 1.32rem; line-height: 1.45; }
+.sl-pair__row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem 1.2rem; margin-top: 0.6rem; }
+/* The price may wrap inside its own space; Add stays on the right of the same row, as on seed.com. When the words have too little room
+   (a narrow buy column, a small phone), Add moves under the price so nothing runs under it. Measured 2026-12-22: the longest price piece,
+   the gap and Add need 207px on phones and 216px from 750 px up, where the price is larger. */
+.sl-pair__price { flex: 1; min-width: 0; }
+@container (max-width: 19rem) { .sl-pair__row { flex-wrap: wrap; } .sl-pair__price { flex-basis: 100%; } }
+@media (min-width: 750px) { @container (max-width: 20rem) { .sl-pair__row { flex-wrap: wrap; } .sl-pair__price { flex-basis: 100%; } } }
+.sl-pair .sl-together { white-space: nowrap; }
+.sl-pair__price { margin: 0; font-size: 1.28rem; line-height: 1.4; color: rgba(var(--color-foreground), 0.84); }
+.sl-pair__add { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; min-width: 6.4rem; min-height: 4rem; padding: 0 1.6rem; border: 0.1rem solid #10291f; border-radius: 4rem; background: transparent; color: #10291f; font: inherit; font-size: 1.37rem; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.sl-pair__add:hover { background: #10291f; color: #f7f7f3; }
+.sl-pair__add.loading span { visibility: hidden; }
+.sl-pair__add .loading__spinner { position: absolute; inset: calc(50% - 0.9rem) auto auto calc(50% - 0.9rem); }
+.sl-pair .sl-add__out { font-size: 1.28rem; min-height: 0; }
+.sl-pair__price .sl-together:first-child { color: rgb(var(--color-foreground)); font-weight: 600; }
+@media (min-width: 750px) {
+  .sl-pair { grid-template-columns: 9.6rem minmax(0, 1fr); gap: 1.8rem; margin-top: 2.4rem; padding: 1.6rem 1.8rem 1.6rem 1.6rem; }
+  .sl-pair__name { font-size: 1.56rem; }
+  .sl-pair__text { font-size: 1.37rem; line-height: 1.5; }
+  .sl-pair__price { font-size: 1.37rem; }
+}
+/* 990 to 1199 px: the buy column is narrow, so the picture is smaller. */
+@media (min-width: 990px) and (max-width: 1199px) { .sl-pair { grid-template-columns: 7.2rem minmax(0, 1fr); gap: 1.4rem; } }
 @media (max-width: 749px) {
   .product__info-container .sl-summary p { font-size: 1.56rem; line-height: 1.5; font-weight: 500; color: rgb(var(--color-foreground)); }
-
-  .sl-pair { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: 1.4rem; align-items: center; margin-top: 0.8rem; padding: 1.4rem 1.4rem 1.4rem 1.2rem; border-radius: var(--sl-r); background: #e0ede6; }
-  .sl-pair__pic { position: relative; display: block; aspect-ratio: 1; overflow: hidden; isolation: isolate; border-radius: 1rem; background: #cfe2d8; }
-  .sl-pair__pic .sl-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .sl-pair__copy { display: grid; gap: 0.2rem; min-width: 0; }
-  .sl-pair__copy > * { margin: 0; }
-  .sl-pair .sl-eyebrow { font-size: 1.1rem; }
-  .sl-pair__name { color: rgb(var(--color-foreground)); font-size: 1.5rem; font-weight: 600; line-height: 1.3; text-decoration: none; }
-  .sl-pair__name:hover { text-decoration: underline; text-underline-offset: 0.3em; }
-  .sl-pair__text { font-size: 1.32rem; line-height: 1.45; }
-  .sl-pair__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1rem; margin-top: 0.6rem; }
-  .sl-pair .sl-together { white-space: nowrap; }
-  .sl-pair__price { margin: 0; font-size: 1.28rem; line-height: 1.4; color: rgba(var(--color-foreground), 0.84); }
-  .sl-pair__add { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; min-width: 6.4rem; min-height: 4rem; padding: 0 1.6rem; border: 0.1rem solid #10291f; border-radius: 4rem; background: transparent; color: #10291f; font: inherit; font-size: 1.37rem; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
-  .sl-pair__add:hover { background: #10291f; color: #f7f7f3; }
-  .sl-pair__add.loading span { visibility: hidden; }
-  .sl-pair__add .loading__spinner { position: absolute; inset: calc(50% - 0.9rem) auto auto calc(50% - 0.9rem); }
-  .sl-pair .sl-add__out { font-size: 1.28rem; min-height: 0; }
 
   .sl-head--start-sm { margin-inline: 0; text-align: left; justify-items: start; }
   .sl-first { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 1.4rem; }
