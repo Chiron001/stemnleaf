@@ -11,6 +11,8 @@
 {%- capture sl_data -%}{% render 'sl-range-data' %}{%- endcapture -%}
 {%- assign sl_range = sl_data | strip | split: '~' -%}
 <sl-nav class="sl-nav page-width">
+  {%- comment -%} On a computer the logo and the menu share one floating pill. On smaller screens this wrapper adds no box. {%- endcomment -%}
+  <div class="sl-nav__left">
   <a class="sl-nav__logo" href="{{ routes.root_url }}">
     <span class="sl-nav__word">
       {%- if settings.logo != blank -%}
@@ -141,6 +143,7 @@
       {%- endfor -%}
     </ul>
   </nav>
+  </div>
 
   <div class="sl-nav__side">
     {% render 'header-search', input_id: 'Search-In-Modal' %}

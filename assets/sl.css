@@ -860,6 +860,7 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 .sl-nav__logo { display: flex; align-items: center; min-height: 4.4rem; color: inherit; text-decoration: none; }
 .sl-nav__word img { display: block; max-width: 100%; height: auto; }
 .sl-nav__symbol { display: none; }
+.sl-nav__left { display: contents; }
 .sl-nav__tabs { display: flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
 .sl-nav__tab { display: inline-flex; align-items: center; min-height: 3.2rem; padding: 0 1.3rem; border: 0; border-radius: 2rem; background: none; color: rgb(var(--color-foreground)); font: inherit; font-size: 1.46rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; position: relative; transition: background-color 0.15s; }
 /* A taller area to press than the pill you see. */
@@ -915,6 +916,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-nav.is-open::before { content: ""; position: absolute; inset: 0.5rem 0.8rem; border: 0.1rem solid var(--sl-edge); border-radius: 2.4rem; background: var(--sl-glass); -webkit-backdrop-filter: blur(2.6rem) saturate(0.6); backdrop-filter: blur(2.6rem) saturate(0.6); }
   .sl-nav.is-open > * { position: relative; }
   .sl-nav.is-open > .sl-nav__main, .sl-nav.is-open > .sl-nav__side { position: static; }
+  .sl-nav.is-open .sl-nav__logo { position: relative; }
   .sl-nav.is-open :is(.sl-nav__main, .sl-nav__account) { display: flex; }
   .sl-nav.is-open :is(.sl-nav__tab, .sl-nav__toggle) { position: relative; }
   .sl-nav.is-open .sl-nav__main { flex: 1; justify-content: center; }
@@ -1449,3 +1451,30 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-steps__pic--cut { background: none; }
 .sl-steps__pic--cut::after { content: none; }
 .sl-steps__pic--cut .sl-img { inset: 1.6rem; width: calc(100% - 3.2rem); height: calc(100% - 3.2rem); object-fit: contain; filter: drop-shadow(0 2.4rem 3.2rem rgba(8, 21, 16, 0.45)); }
+
+/* ---------- Header on a computer, as on seed.com ----------
+   No bar: two floating see-through pills stay at the top while the page scrolls under them.
+   The glass of the left pill is a pseudo-element, so the menu panel inside it can still blur the page.
+   The right pill drops its blur while search is open, because a blur would keep the search box inside the pill. */
+@media (min-width: 990px) {
+  .section-header, .section-header.shopify-section-header-hidden, body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) { position: sticky; top: 0; }
+  .section-header .header-wrapper:has(sl-nav) { background: transparent !important; border-bottom-color: transparent !important; pointer-events: none; }
+  .section-header .header-wrapper:has(sl-nav) > :not(header), .sl-nav__left, .sl-nav__side { pointer-events: auto; }
+  .section-header .search-modal { --color-foreground: 16, 41, 31; --color-background: 247, 247, 243; --gradient-background: #f7f7f3; color: #10291f; }
+  .sl-nav { --sl-pill: rgba(16, 41, 31, 0.8); gap: 1.2rem; }
+  /* The first section runs up under the pills, so there is no empty strip above it. Its colour fills a clear top border as tall as the header. */
+  body:not(:has(.sl-hero--photo)):has(#MainContent > .shopify-section:first-child > .gradient) .section-header { margin-bottom: calc(-1 * var(--header-height)); }
+  body:not(:has(.sl-hero--photo)) #MainContent > .shopify-section:first-child > .gradient { border-top: var(--header-height) solid transparent; }
+  .sl-nav__left, .sl-nav__side { --color-foreground: 247, 247, 243; --sl-logo-ink: #f7f7f3; --sl-logo-leaf: #9dbb55; --sl-logo-and: #9dbb55; display: flex; align-items: center; min-height: 5.2rem; border-radius: 4rem; color: #f7f7f3; box-shadow: 0 0.8rem 2.4rem -1.4rem rgba(8, 21, 16, 0.4); }
+  .sl-nav__left { box-sizing: border-box; position: relative; gap: 0.6rem; padding: 0.4rem 0.6rem 0.4rem 2.2rem; }
+  .sl-nav__left::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 0.1rem solid rgba(247, 247, 243, 0.16); border-radius: inherit; background: var(--sl-pill); -webkit-backdrop-filter: blur(2rem) saturate(0.7); backdrop-filter: blur(2rem) saturate(0.7); }
+  .sl-nav__side { box-sizing: border-box; gap: 0.2rem; padding: 0.3rem; border: 0.1rem solid rgba(247, 247, 243, 0.16); background: var(--sl-pill); -webkit-backdrop-filter: blur(2rem) saturate(0.7); backdrop-filter: blur(2rem) saturate(0.7); }
+  .sl-nav__side:has(details[open]) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .sl-nav__main { margin-left: 0; }
+  .sl-nav__panel { left: 0; top: calc(100% + 0.8rem); }
+  .sl-nav__side .header__icon--cart { margin: 0; height: auto; padding: 0; }
+  .sl-nav__side .sl-cart { min-height: 4.2rem; background: #f7f7f3; color: #10291f; }
+  .sl-nav__side .header__icon--cart:hover .sl-cart { background: #e0ede6; }
+  .sl-nav__side .sl-cart .cart-count-bubble { background: #10291f; color: #f7f7f3; }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sl-nav { --sl-pill: #10291f; } }
+}
