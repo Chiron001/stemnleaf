@@ -99,4 +99,20 @@
     }
   }
   customElements.define('sl-nav', SlNav);
+
+  // The header steps out of the way once the footer fills the lower part of the screen.
+  // It stays on short pages that show the footer straight away, and keyboard focus brings it back (see sl.css).
+  const header = document.querySelector('.section-header');
+  const foot = document.querySelector('.shopify-section-group-footer-group');
+  if (header && foot && 'IntersectionObserver' in window) {
+    let near = false;
+    const update = () => {
+      const away = near && window.scrollY > header.offsetHeight * 2;
+      if (away === header.classList.contains('sl-nav-away')) return;
+      header.classList.toggle('sl-nav-away', away);
+      if (away) header.querySelector('sl-nav')?.close();
+    };
+    new IntersectionObserver(([entry]) => { near = entry.isIntersecting; update(); }, { rootMargin: '0px 0px -35% 0px' }).observe(foot);
+    window.addEventListener('scroll', update, { passive: true });
+  }
 })();

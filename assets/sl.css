@@ -1164,7 +1164,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 /* ---------- Motion. Everything here is switched off for visitors who prefer less of it. ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  .section-header .header-wrapper { transition: background-color 0.3s; }
+  .section-header .header-wrapper { transition: background-color 0.3s, transform 0.45s var(--sl-ease), opacity 0.3s; }
   .sl-nav__panel { animation: sl-drop 0.26s var(--sl-ease); transform-origin: 8rem 0; }
   .sl-nav[data-switch] .sl-nav__panel { animation: none; }
   .sl-nav__toggle span { transition: transform 0.25s var(--sl-ease); }
@@ -1461,14 +1461,15 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .section-header .header-wrapper:has(sl-nav) { background: transparent !important; border-bottom-color: transparent !important; pointer-events: none; }
   .section-header .header-wrapper:has(sl-nav) > :not(header), .sl-nav__left, .sl-nav__side { pointer-events: auto; }
   .section-header .search-modal { --color-foreground: 16, 41, 31; --color-background: 247, 247, 243; --gradient-background: #f7f7f3; color: #10291f; }
-  .sl-nav { --sl-pill: rgba(16, 41, 31, 0.8); gap: 1.2rem; }
+  /* Clear glass: the page behind is blurred, greyed and darkened a little, then lightly tinted with the brand green, so the white words stay easy to read over light and dark parts of the page. */
+  .sl-nav { --sl-pill: rgba(16, 41, 31, 0.36); --sl-pill-blur: blur(1.4rem) saturate(0.35) brightness(0.6); gap: 1.2rem; }
   /* The first section runs up under the pills, so there is no empty strip above it. Its colour fills a clear top border as tall as the header. */
   body:not(:has(.sl-hero--photo)):has(#MainContent > .shopify-section:first-child > .gradient) .section-header { margin-bottom: calc(-1 * var(--header-height)); }
   body:not(:has(.sl-hero--photo)) #MainContent > .shopify-section:first-child > .gradient { border-top: var(--header-height) solid transparent; }
   .sl-nav__left, .sl-nav__side { --color-foreground: 247, 247, 243; --sl-logo-ink: #f7f7f3; --sl-logo-leaf: #9dbb55; --sl-logo-and: #9dbb55; display: flex; align-items: center; min-height: 5.2rem; border-radius: 4rem; color: #f7f7f3; box-shadow: 0 0.8rem 2.4rem -1.4rem rgba(8, 21, 16, 0.4); }
   .sl-nav__left { box-sizing: border-box; position: relative; gap: 0.6rem; padding: 0.4rem 0.6rem 0.4rem 2.2rem; }
-  .sl-nav__left::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 0.1rem solid rgba(247, 247, 243, 0.16); border-radius: inherit; background: var(--sl-pill); -webkit-backdrop-filter: blur(2rem) saturate(0.7); backdrop-filter: blur(2rem) saturate(0.7); }
-  .sl-nav__side { box-sizing: border-box; gap: 0.2rem; padding: 0.3rem; border: 0.1rem solid rgba(247, 247, 243, 0.16); background: var(--sl-pill); -webkit-backdrop-filter: blur(2rem) saturate(0.7); backdrop-filter: blur(2rem) saturate(0.7); }
+  .sl-nav__left::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 0.1rem solid rgba(247, 247, 243, 0.22); border-radius: inherit; background: var(--sl-pill); -webkit-backdrop-filter: var(--sl-pill-blur); backdrop-filter: var(--sl-pill-blur); }
+  .sl-nav__side { box-sizing: border-box; gap: 0.2rem; padding: 0.3rem; border: 0.1rem solid rgba(247, 247, 243, 0.22); background: var(--sl-pill); -webkit-backdrop-filter: var(--sl-pill-blur); backdrop-filter: var(--sl-pill-blur); }
   .sl-nav__side:has(details[open]) { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .sl-nav__main { margin-left: 0; }
   .sl-nav__panel { left: 0; top: calc(100% + 0.8rem); }
@@ -1476,5 +1477,9 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-nav__side .sl-cart { min-height: 4.2rem; background: #f7f7f3; color: #10291f; }
   .sl-nav__side .header__icon--cart:hover .sl-cart { background: #e0ede6; }
   .sl-nav__side .sl-cart .cart-count-bubble { background: #10291f; color: #f7f7f3; }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sl-nav { --sl-pill: #10291f; } }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sl-nav { --sl-pill: rgba(16, 41, 31, 0.86); } }
 }
+
+/* Near the footer the header slides away (assets/sl-nav.js). Tabbing into it shows it again. */
+.section-header.sl-nav-away .header-wrapper:not(:focus-within) { transform: translateY(calc(-100% - 2rem)); opacity: 0; pointer-events: none; }
+.section-header.sl-nav-away .header-wrapper:not(:focus-within) * { pointer-events: none; }
