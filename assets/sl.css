@@ -1552,13 +1552,6 @@ body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__left 
   #MainContent .product__column-sticky { top: calc(var(--header-height, 9rem) + 0.8rem); }
 }
 
-/* The open-and-close panels (At a glance, How to use it, ...) sit under the pictures from 750 px, and in the details on a phone (sections/main-product.liquid). */
-.sl-panels-spot--pictures { display: none; }
-@media (min-width: 750px) {
-  .sl-panels-spot--pictures { display: block; max-width: 72rem; margin-top: 3.2rem; }
-  .sl-panels-spot--details { display: none; }
-}
-
 /* Near the footer the header slides away (assets/sl-nav.js). Tabbing into it shows it again. */
 .section-header.sl-nav-away .header-wrapper:not(:focus-within) { transform: translateY(calc(-100% - 2rem)); opacity: 0; pointer-events: none; }
 .section-header.sl-nav-away .header-wrapper:not(:focus-within) * { pointer-events: none; }
