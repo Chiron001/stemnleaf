@@ -20,7 +20,9 @@
         {%- if section.settings.text != blank -%}<p class="sl-lede">{% render 'sl-text', text: section.settings.text %}</p>{%- endif -%}
       </div>
     {%- endif -%}
-    <ul class="sl-list sl-experts" role="list" data-sl-reveal="group">
+    {%- comment -%} The cards scroll sideways on a phone, and on a computer when there are more than three (assets/sl-slider.js). {%- endcomment -%}
+    <sl-slider class="sl-slider">
+    <ul class="sl-list sl-experts sl-slider__track" role="list" data-sl-reveal="group">
       {%- for block in section.blocks -%}
         {%- if block.settings.sample and show_samples == false -%}{%- continue -%}{%- endif -%}
         <li {{ block.shopify_attributes }}>
@@ -38,6 +40,8 @@
         </li>
       {%- endfor -%}
     </ul>
+    {% render 'sl-slider-nav', label: section.settings.heading %}
+    </sl-slider>
     {%- if section.settings.line != blank or section.settings.button != blank -%}
       <div class="sl-experts__more" data-sl-reveal>
         {%- if section.settings.line != blank -%}<p>{% render 'sl-text', text: section.settings.line %}</p>{%- endif -%}
@@ -46,6 +50,7 @@
     {%- endif -%}
   </div>
 </div>
+<script src="{{ 'sl-slider.js' | asset_url }}" defer="defer"></script>
 {%- elsif section.settings.empty != blank -%}
 <div class="color-{{ section.settings.color_scheme }} gradient"><div class="page-width sl-section"><p class="sl-lede">{{ section.settings.empty }}</p></div></div>
 {%- endif -%}

@@ -1,0 +1,16 @@
+{% doc %}
+  The two arrow buttons under a row of cards that scrolls sideways. Put it inside <sl-slider>, after the list with the class sl-slider__track.
+  The buttons stay hidden until assets/sl-slider.js finds that the row is wider than its space.
+
+  @param {string} label - What the row holds, read out by screen readers, for example "Morning".
+
+  @example
+  <sl-slider class="sl-slider">
+    <ul class="sl-slider__track" role="list">…</ul>
+    {% render 'sl-slider-nav', label: section.settings.heading %}
+  </sl-slider>
+{% enddoc %}
+<div class="sl-slider__nav" role="group" aria-label="{{ label | strip_html | escape }}" hidden>
+  <button type="button" data-sl-step="-1" aria-label="{{ 'stem_leaf.slider.previous' | t }}">{% render 'sl-icon', name: 'arrow' %}</button>
+  <button type="button" data-sl-step="1" aria-label="{{ 'stem_leaf.slider.next' | t }}">{% render 'sl-icon', name: 'arrow' %}</button>
+</div>

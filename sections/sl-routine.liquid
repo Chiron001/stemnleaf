@@ -67,7 +67,9 @@
                 <p>{{ block.settings.text }}</p>
               </div>
             </div>
-            <ul class="sl-list sl-day__list" role="list">
+            {%- comment -%} The cards scroll sideways when there are more than fit (assets/sl-slider.js). {%- endcomment -%}
+            <sl-slider class="sl-slider sl-day__row">
+            <ul class="sl-list sl-day__list sl-slider__track" role="list">
               {%- for product in list -%}
                 {%- liquid
                   if shown == count
@@ -83,6 +85,8 @@
                 </li>
               {%- endfor -%}
             </ul>
+            {% render 'sl-slider-nav', label: block.settings.title %}
+            </sl-slider>
           </div>
         {%- endfor -%}
       </sl-tabs>
@@ -90,6 +94,7 @@
     </div>
   </div>
   <script src="{{ 'sl-tabs.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'sl-slider.js' | asset_url }}" defer="defer"></script>
 {%- elsif request.design_mode -%}
   <div class="page-width sl-section"><p class="sl-note">Shop by routine is hidden. It appears once a product has one of the tags set in the tabs of this section.</p></div>
 {%- endif -%}

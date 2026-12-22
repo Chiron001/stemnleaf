@@ -547,6 +547,10 @@
       "previous": "Previous guide",
       "next": "Next guide"
     },
+    "slider": {
+      "previous": "Show earlier cards",
+      "next": "Show more cards"
+    },
     "cart": {
       "total": "Total",
       "note_tax_in": "Taxes included. Shipping is calculated at checkout.",
