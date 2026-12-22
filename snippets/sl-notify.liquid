@@ -19,6 +19,9 @@
   <details class="sl-notify__box"{% if form.posted_successfully? or form.errors %} open{% endif %}>
     <summary class="button button--full-width sl-notify__open">{{ 'stem_leaf.notify.button' | t }}</summary>
     <div class="sl-notify__panel">
+      <button type="button" class="sl-notify__close" aria-label="{{ 'accessibility.close' | t }}" hidden>
+        {{- 'icon-close.svg' | inline_asset_content -}}
+      </button>
       {%- if form.posted_successfully? -%}
         <p class="sl-notify__done" role="status" data-sl-posted>{{ 'stem_leaf.notify.done' | t: title: product.title }}</p>
       {%- endif -%}
@@ -64,6 +67,13 @@
       box.open = true;
     }
     // The button gives way to the form: the name field takes the focus.
-    form.querySelector('summary').addEventListener('click', () => requestAnimationFrame(() => box.open && form.querySelector('input[name="contact[first_name]"]')?.focus()));
+    const summary = form.querySelector('summary');
+    summary.addEventListener('click', () => requestAnimationFrame(() => box.open && form.querySelector('input[name="contact[first_name]"]')?.focus()));
+    // Close (the cross, or Esc) folds the form away and brings the button back.
+    const close = () => { box.open = false; summary.focus(); };
+    const cross = form.querySelector('.sl-notify__close');
+    cross.hidden = false;
+    cross.addEventListener('click', close);
+    box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.open) { e.preventDefault(); close(); } });
   })();
 </script>

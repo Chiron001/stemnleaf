@@ -17,6 +17,7 @@ const named = (a) => Object.fromEntries(a.filter(Array.isArray));
 const pos = (a) => a.filter((x) => !Array.isArray(x));
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const F = (n, f) => eng.registerFilter(n, f);
+F('unit_price_with_measurement', (p, m) => money(p) + '/' + (m?.reference_value === 1 ? '' : m?.reference_value) + (m?.reference_unit || ''));
 F('t', (k, ...a) => { const n = named(a); let v = get(loc, k); if (v && typeof v === 'object') v = n.count == 1 ? v.one : v.other; if (v == null) { missing.add('text ' + k); return k; } return v.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, x) => n[x] ?? ''); });
 const money = (c) => (process.env.SL_MONEY || '₹') + (Number(c) / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 for (const m of ['money', 'money_with_currency', 'money_without_currency']) F(m, money);
@@ -26,7 +27,7 @@ F('inline_asset_content', (f) => { try { return rd('assets/' + f); } catch { mis
 F('image_url', (o) => o?._src || ''); F('image_tag', (u, ...a) => { if (!u) return ''; const n = named(a); return `<img src="${u}" class="${n.class || ''}" alt="${esc(n.alt ?? '')}" loading="${n.loading || 'lazy'}" sizes="${n.sizes || ''}"${n.fetchpriority ? ` fetchpriority="${n.fetchpriority}"` : ''}>`; });
 F('video_tag', (v, ...a) => { if (!v) return ''; const n = named(a); return `<video class="${n.class || ''}" playsinline${n.muted ? ' muted' : ''}${n.loop ? ' loop' : ''} preload="${n.preload || 'metadata'}" poster="${v.preview_image?._src || ''}"><source src="${v._src}" type="video/webm"></video>`; }); F('placeholder_svg_tag', (n, c) => `<svg class="${c || ''}" viewBox="0 0 10 10"></svg>`); F('font_modify', (f) => f); F('font_face', () => ''); F('font_url', () => ''); F('preload_tag', () => '');
 F('standard_event_data', () => '{}'); F('json', (v) => JSON.stringify(v === undefined ? null : v)); F('structured_data', () => '{}'); F('link_to', (t, u) => `<a href="${u}">${t}</a>`); F('handle', (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-')); F('handleize', (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-'));
-F('color_to_rgb', (c) => c); F('color_brightness', () => 200); F('payment_button', () => ''); F('payment_terms', () => ''); F('payment_type_svg_tag', () => ''); F('default_errors', () => ''); F('hmac_sha256', () => ''); F('md5', (s) => 'x'); F('within', (u) => u); F('time_tag', (d) => d); F('login_button', () => ''); F('customer_login_link', (x) => x); F('item_count_for_variant', () => 0); F('camelcase', (s) => s); F('avatar', () => ''); F('unit_price_with_measurement', money); F('metafield_tag', (x) => x); F('external_video_tag', () => ''); F('weight_with_unit', (x) => x); F('color_modify', (c) => c); F('global_asset_url', (f) => '/assets/' + f);
+F('color_to_rgb', (c) => c); F('color_brightness', () => 200); F('payment_button', () => ''); F('payment_terms', () => ''); F('payment_type_svg_tag', () => ''); F('default_errors', () => ''); F('hmac_sha256', () => ''); F('md5', (s) => 'x'); F('within', (u) => u); F('time_tag', (d) => d); F('login_button', () => ''); F('customer_login_link', (x) => x); F('item_count_for_variant', () => 0); F('camelcase', (s) => s); F('avatar', () => ''); F('metafield_tag', (x) => x); F('external_video_tag', () => ''); F('weight_with_unit', (x) => x); F('color_modify', (c) => c); F('global_asset_url', (f) => '/assets/' + f);
 const block = (name, open, close, hook) => eng.registerTag(name, {
   parse(tok, rest) { this.args = tok.args; this.tpls = []; const s = this.liquid.parser.parseStream(rest); s.on(`tag:end${name}`, () => s.stop()).on('template', (t) => this.tpls.push(t)).on('end', () => { throw new Error(name + ' not closed'); }); s.start(); },
   *render(ctx, em) { em.write(yield open.call(this, ctx)); yield this.liquid.renderer.renderTemplates(this.tpls, ctx, em); em.write(close); } });
@@ -47,6 +48,8 @@ const products = catalogue().map((p, i) => {
 const byH = (h) => products.find((p) => p.handle === h);
 // ?soldout=<handle>: that product is sold out, to check the Notify me form.
 const setSold = (h) => products.forEach((p) => { p.available = p.handle !== h; p.variants[0].available = p.available; });
+// ?unitprice: the price per 100 g line Shopify prints under the price once a product has a unit price (as on the live store).
+const setUnit = (on) => products.forEach((p) => { const v = p.variants[0]; const g = parseFloat(p.metafields.stem_leaf.net_quantity?.value); if (!on || !g) { v.unit_price_measurement = null; return; } v.unit_price = Math.round((v.price * 100) / g); v.unit_price_measurement = { reference_value: 100, reference_unit: 'g' }; });
 // ?media: made-up photos and a test video in the fields a merchant fills in, to check the layouts that use them.
 let mid = 9000; const pic = (name, w) => { const o = { _src: `/assets/sl-img-${name}-${w}.webp`, media_type: 'image', alt: '', id: ++mid, src: name, width: w, height: w }; o.preview_image = o; return o; };
 const clip = (name, w) => ({ _src: '/__media/test.webm', media_type: 'video', alt: 'Test video', id: ++mid, preview_image: pic(name, w) });
@@ -155,7 +158,7 @@ http.createServer(async (q, s) => { const u = new URL(q.url, 'http://x'); try {
   // One page at a time, so that two tabs in different states never mix.
   const turn = queue; let done; queue = new Promise((r) => { done = r; }); await turn;
   try {
-  state = u.searchParams.has('drafts') ? 'drafts' : 'live'; posted = u.searchParams.has('posted'); media = u.searchParams.has('media'); setMedia(media); postErr = u.searchParams.get('posted') === 'error'; setSold(u.searchParams.get('soldout'));
+  state = u.searchParams.has('drafts') ? 'drafts' : 'live'; posted = u.searchParams.has('posted'); media = u.searchParams.has('media'); setMedia(media); postErr = u.searchParams.get('posted') === 'error'; setSold(u.searchParams.get('soldout')); setUnit(u.searchParams.has('unitprice'));
   bag = readBag(q.headers.cookie); const head = { 'content-type': 'text/html; charset=utf-8' };
   if (u.searchParams.has('cart')) { bag = { lines: [[104, 1], [100, 1]], codes: [] }; head['set-cookie'] = bagCookie(); }
   const at = u.pathname.replace(/\.js(on)?$/, '');
