@@ -729,6 +729,15 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
   .sl-foot__groups { column-gap: 1.6rem; }
   .sl-foot__group li { font-size: 1.32rem; }
 }
+/* Phones and tablets, where the footer is one column: the logo has the same room above and below it (about 48px of visible space each),
+   and statement, tagline, badges and sign-up follow at an even step of about 24px. */
+@media (max-width: 989px) {
+  .sl-foot { padding-top: 4.4rem; }
+  .sl-foot__head { row-gap: 4rem; }
+  .sl-foot__head + .sl-foot__say { margin-top: -2.4rem; }
+  .sl-foot__say { gap: 1.75rem; }
+  .sl-foot__say .sl-foot__badges { margin-top: 0; }
+}
 
 /* ---------- Phones ---------- */
 @media (max-width: 749px) {
