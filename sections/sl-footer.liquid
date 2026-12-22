@@ -5,10 +5,9 @@
 <div class="color-{{ section.settings.color_scheme }} sl-footwrap">
   <div class="sl-foot-panel gradient">
   <div class="sl-wide">
-    {%- comment -%} Each icon is glued to the word after it, so a line that wraps starts with the icon, never with a stray space. {%- endcomment -%}
-    {%- capture icon_origin -%}<span class="sl-glue">{% render 'sl-icon', name: 'origin' %}&nbsp;</span>{%- endcapture -%}
-    {%- capture icon_contents -%}<span class="sl-glue">{% render 'sl-icon', name: 'contents' %}&nbsp;</span>{%- endcapture -%}
-    {%- capture icon_leaf -%}<span class="sl-glue">{% render 'sl-icon', name: 'leaf' %}&nbsp;</span>{%- endcapture -%}
+    {%- capture icon_origin -%}{% render 'sl-icon', name: 'origin' %}&nbsp;{%- endcapture -%}
+    {%- capture icon_contents -%}{% render 'sl-icon', name: 'contents' %}&nbsp;{%- endcapture -%}
+    {%- capture icon_leaf -%}{% render 'sl-icon', name: 'leaf' %}&nbsp;{%- endcapture -%}
     <div class="sl-foot">
       <div class="sl-foot__head">
         {% render 'sl-logo' %}
