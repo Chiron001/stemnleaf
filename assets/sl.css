@@ -20,7 +20,7 @@
 
 body { letter-spacing: 0; line-height: 1.55; }
 /* ---------- Type ----------
-   Fraunces is for headlines. Inter is for everything else, and always for warnings and legal text. IBM Plex Mono (--sl-mono) is for small labels, batch codes, lab values and the tagline. The files load in the sl-fonts snippet. */
+   Fraunces is for headlines. Inter is for everything else, and always for warnings and legal text. IBM Plex Mono (--sl-mono) is for small labels, batch codes, lab values and the tagline. Jost (--sl-logo-font), the logo's typeface, is only for the large closing line in the footer. The files load in the sl-fonts snippet. */
 body { font-size: max(1.45rem, 16px); line-height: 1.6; letter-spacing: 0; }
 h1, h2, h3, h4, .h0, .h1, .h2, .h3, .h4, .h5 { letter-spacing: -0.01em; line-height: 1.15; text-wrap: balance; }
 h4, h5, h6, .h5, .announcement-bar__message,
@@ -654,8 +654,8 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 .sl-close .sl-img { z-index: -2; }
 .sl-close::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(16, 41, 31, 0.5) 60%, rgba(16, 41, 31, 0.8)); }
 .sl-close p { margin: 0; }
-/* The closing line is sized to fill one line at every width: the wrap is a size container, and 1cqi is 1% of its inner width. A longer line set in the editor wraps rather than being cut off. */
-.sl-close__line { font-family: var(--font-heading-family); font-weight: 600; font-size: 8.5cqi; line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+/* The closing line is set in the logo's typeface (Jost, see sl-fonts) and sized to fill one line at every width: the wrap is a size container, and 1cqi is 1% of its inner width. A longer line set in the editor wraps rather than being cut off. */
+.sl-close__line { font-family: var(--sl-logo-font); font-weight: 500; font-size: 8.05cqi; line-height: 1; letter-spacing: -0.01em; text-wrap: balance; }
 .sl-close__wrap { width: 100%; container-type: inline-size; }
 .sl-close__word { display: inline-block; vertical-align: top; overflow: clip; padding: 0.08em 0.04em 0.18em; margin: -0.08em -0.04em -0.18em; }
 .sl-close__word > span { display: inline-block; }
