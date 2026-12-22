@@ -100,19 +100,25 @@
   }
   customElements.define('sl-nav', SlNav);
 
+  // At the very top of the page the header sits on the page with no glass. Once the page scrolls, the pills appear (sl-scrolled, see sl.css).
   // The header steps out of the way once the footer fills the lower part of the screen.
   // It stays on short pages that show the footer straight away, and keyboard focus brings it back (see sl.css).
   const header = document.querySelector('.section-header');
   const foot = document.querySelector('.shopify-section-group-footer-group');
-  if (header && foot && 'IntersectionObserver' in window) {
+  if (header) {
     let near = false;
     const update = () => {
-      const away = near && window.scrollY > header.offsetHeight * 2;
+      const y = window.scrollY;
+      header.classList.toggle('sl-scrolled', y > 4);
+      const away = near && y > header.offsetHeight * 2;
       if (away === header.classList.contains('sl-nav-away')) return;
       header.classList.toggle('sl-nav-away', away);
       if (away) header.querySelector('sl-nav')?.close();
     };
-    new IntersectionObserver(([entry]) => { near = entry.isIntersecting; update(); }, { rootMargin: '0px 0px -35% 0px' }).observe(foot);
+    if (foot && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => { near = entry.isIntersecting; update(); }, { rootMargin: '0px 0px -35% 0px' }).observe(foot);
+    }
     window.addEventListener('scroll', update, { passive: true });
+    update();
   }
 })();
