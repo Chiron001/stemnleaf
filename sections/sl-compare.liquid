@@ -1,6 +1,7 @@
 <div class="sl-compare color-scheme-3">
   <div class="sl-compare__bg" aria-hidden="true">
-    {% render 'sl-image', concept: 'dark-powder', alt: '' %}
+    {%- assign sl_own = product.metafields.stem_leaf.compare_media.value | default: section.settings.video | default: section.settings.image -%}
+    {% render 'sl-image', image: sl_own, concept: 'dark-powder', alt: '' %}
   </div>
   <div class="page-width sl-section sl-compare__inner">
     <div class="sl-stack" data-sl-reveal>
@@ -79,7 +80,11 @@
     { "type": "paragraph", "content": "The last column helps people read any label. Do not use it to make claims about other brands." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "What to check on any label" },
     { "type": "textarea", "id": "text", "label": "Text" },
-    { "type": "text", "id": "other", "label": "Heading of the last column", "default": "On any other label" }
+    { "type": "text", "id": "other", "label": "Heading of the last column", "default": "On any other label" },
+    { "type": "header", "content": "Background" },
+    { "type": "paragraph", "content": "Each product can have its own picture here: fill in \"Photo or video: What to check, background\" on the product in Shopify admin. It comes before the photo and video below." },
+    { "type": "image_picker", "id": "image", "label": "Background photo", "info": "Shown faint behind the table. Leave empty for the powder texture." },
+    { "type": "video", "id": "video", "label": "Background video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." }
   ],
   "blocks": [
     { "type": "row", "name": "Row", "settings": [

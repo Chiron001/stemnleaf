@@ -21,10 +21,11 @@
     </div>
     <div class="sl-inside">
       <div class="sl-inside__pic">
-        {%- if section.settings.image != blank -%}
-          {% render 'sl-image', image: section.settings.image, sizes: '(min-width: 990px) 45vw, 90vw' %}
+        {%- assign sl_own = sl.details_media.value | default: section.settings.video | default: section.settings.image -%}
+        {%- if sl_own != blank -%}
+          {% render 'sl-image', image: sl_own, sizes: '(min-width: 990px) 45vw, 90vw' %}
         {%- else -%}
-          {% render 'sl-product-pic', handle: product.handle, role: 'cut', sizes: '(min-width: 990px) 45vw, 90vw' %}
+          {% render 'sl-product-pic', product: product, role: 'cut', sizes: '(min-width: 990px) 45vw, 90vw' %}
         {%- endif -%}
       </div>
       <div class="sl-inside__copy">
@@ -133,7 +134,9 @@
   "enabled_on": { "templates": ["product"] },
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "What is in it, and what is not yet known." },
-    { "type": "image_picker", "id": "image", "label": "Photo of the ingredients" },
+    { "type": "paragraph", "content": "Each product can have its own picture here: fill in \"Photo or video: What is in it\" on the product in Shopify admin. It comes before the photo and video below." },
+    { "type": "image_picker", "id": "image", "label": "Photo of the ingredients", "info": "Leave empty to use the product's ingredient photo." },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
     { "type": "richtext", "id": "delivery", "label": "Delivery and returns", "default": "<p>Delivery charges are shown at checkout for your PIN code.</p>" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
   ],

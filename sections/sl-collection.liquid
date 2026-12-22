@@ -10,7 +10,30 @@
     assign named = false
   endif
 
-  assign photo = collection.image | default: section.settings.image
+  # A collection's own fields, filled in on the collection in Shopify admin, come first.
+  assign mf = collection.metafields.stem_leaf
+  if mf.banner_heading.value != blank
+    assign headline = mf.banner_heading.value | escape
+    assign more = words | strip
+    assign named = true
+  endif
+  if mf.banner_text.value != blank
+    assign more = mf.banner_text.value | escape | newline_to_br
+  endif
+
+  # Banner: the collection's own photo or video, then the collection image, then the section's photo or video.
+  assign media = mf.banner_media.value
+  assign phone = mf.banner_media_mobile.value
+  if media == blank and phone == blank
+    if collection.image != blank
+      assign media = collection.image
+    else
+      assign media = section.settings.video | default: section.settings.image
+      assign phone = section.settings.video_mobile | default: section.settings.image_mobile
+    endif
+  endif
+  assign pick = mf.featured_product.value | default: section.settings.featured
+  assign ask_media = mf.card_media.value | default: section.settings.ask_video | default: section.settings.ask_image
 
   # While every product is still a draft, the three main collections list the approved range instead of an empty page.
   assign planned = false
@@ -35,8 +58,8 @@
 >
   <div class="sl-hero sl-hero--photo sl-top">
     <div class="sl-top__pic">
-      {%- if photo != blank -%}
-        {{ photo | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1200, 1800, 2400', class: 'sl-img', alt: '' }}
+      {%- if media != blank or phone != blank -%}
+        {% render 'sl-banner', media: media, phone: phone, sizes: '100vw', eager: true, priority: true %}
       {%- elsif section.settings.concept -%}
         {% render 'sl-image', concept: 'range', alt: '', sizes: '(min-width: 750px) 100vw, 180vw', eager: true %}
       {%- endif -%}
@@ -52,7 +75,7 @@
       assign lead = null
       if paginate.current_page == 1
         for product in collection.products
-          if product.id == section.settings.featured.id
+          if product.id == pick.id
             assign lead = product
             break
           endif
@@ -69,7 +92,7 @@
           {% render 'sl-shop-card', product: lead, key: section.id, big: true, tag: section.settings.tag %}
           {%- if section.settings.ask != blank -%}
             <a class="sl-ask" href="{{ section.settings.ask_link | default: settings.sl_assessment_page }}">
-              <span class="sl-ask__pic">{% render 'sl-image', image: section.settings.ask_image, concept: section.settings.ask_concept, alt: '', sizes: '(min-width: 990px) 320px, 90px', eager: true %}</span>
+              <span class="sl-ask__pic">{% render 'sl-image', image: ask_media, concept: section.settings.ask_concept, alt: '', sizes: '(min-width: 990px) 320px, 90px', eager: true, link: true %}</span>
               <span class="sl-ask__text">{{ section.settings.ask | escape }} <span>{{ section.settings.ask_button | escape }}</span></span>
             </a>
           {%- endif -%}
@@ -91,7 +114,7 @@
         {%- if spare == 1 and section.settings.batch_title != blank -%}
           <li class="sl-goods__spare">
             <div class="sl-good">
-              <div class="sl-good__pic">{% render 'sl-image', image: section.settings.batch_image, concept: 'scan', alt: section.settings.batch_alt, sizes: '(min-width: 990px) 280px, 40vw' %}</div>
+              <div class="sl-good__pic">{% render 'sl-image', image: section.settings.batch_image, video: section.settings.batch_video, concept: 'scan', alt: section.settings.batch_alt, sizes: '(min-width: 990px) 280px, 40vw' %}</div>
               <div class="sl-good__copy">
                 <div class="sl-good__name"><h2>{{ section.settings.batch_title | escape }}</h2></div>
                 {%- if section.settings.batch_text != blank -%}<p class="sl-good__text">{{ section.settings.batch_text | escape }}</p>{%- endif -%}
@@ -128,7 +151,11 @@
   "class": "sl-collection-section",
   "settings": [
     { "type": "paragraph", "content": "The headline is the first sentence of the collection's description. The rest of the description sits under it. A collection with its own image uses that image as the banner." },
+    { "type": "paragraph", "content": "Each collection can also have its own banner photo or video, phone banner, heading, text, card photo and large-card product, filled in on the collection in Shopify admin (Products > Collections). Those come before the settings here." },
     { "type": "image_picker", "id": "image", "label": "Banner photo", "info": "Keep the left half dark and plain, so the words stay readable." },
+    { "type": "video", "id": "video", "label": "Banner video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Banner photo for phones", "info": "Leave empty to use the banner photo on phones too." },
+    { "type": "video", "id": "video_mobile", "label": "Banner video for phones" },
     { "type": "checkbox", "id": "concept", "label": "Use the concept image until there is a photo", "default": true },
     { "type": "header", "content": "Large card" },
     { "type": "product", "id": "featured", "label": "Product", "info": "Used in every collection that holds it. Other collections show their first product." },
@@ -138,6 +165,7 @@
     { "type": "text", "id": "ask_button", "label": "Link text", "default": "Take the free assessment" },
     { "type": "url", "id": "ask_link", "label": "Link", "info": "Leave empty to open the assessment page." },
     { "type": "image_picker", "id": "ask_image", "label": "Photo" },
+    { "type": "video", "id": "ask_video", "label": "Video", "info": "Plays muted on a loop in place of the photo." },
     { "type": "select", "id": "ask_concept", "label": "Concept image until there is a photo", "default": "stir", "options": [
       { "value": "stir", "label": "Glass being stirred" },
       { "value": "breakfast", "label": "Breakfast bowl" },
@@ -150,6 +178,7 @@
     { "type": "text", "id": "batch_button", "label": "Button", "default": "View batch report" },
     { "type": "url", "id": "batch_link", "label": "Link", "info": "Leave empty to open the batch page." },
     { "type": "image_picker", "id": "batch_image", "label": "Photo" },
+    { "type": "video", "id": "batch_video", "label": "Video", "info": "Plays muted on a loop in place of the photo." },
     { "type": "text", "id": "batch_alt", "label": "Description of the concept image", "default": "Hands holding a phone, its screen showing the pack on the kitchen counter" },
     { "type": "header", "content": "Page" },
     { "type": "range", "id": "products_per_page", "min": 8, "max": 36, "step": 4, "label": "Products on a page", "default": 24 },

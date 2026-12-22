@@ -57,7 +57,7 @@
     {%- if item.image -%}
       {{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', sizes: '84px', widths: '84, 168, 300', alt: '' }}
     {%- else -%}
-      {% render 'sl-product-pic', handle: item.product.handle, role: 'cut', sizes: '84px' %}
+      {% render 'sl-product-pic', product: item.product, role: 'cut', sizes: '84px' %}
     {%- endif -%}
   </a>
   <div class="sl-entry__text">

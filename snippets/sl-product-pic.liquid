@@ -1,18 +1,43 @@
 {% doc %}
-  A concept picture for a product. Shows the ingredient, or a plain pack. Used until the product has its own photos.
+  A picture of a product. The product's own photos come first, filled in on the product in Shopify admin:
+  `main` uses the first product photo, then the ingredient photo; `cut` the ingredient photo, then the first product photo;
+  `pack` the pack photo. Otherwise a concept picture: the ingredient, or a plain pack.
 
-  @param {string} [handle] - The product handle.
+  @param {product} [product] - The product, so its own photos can be used.
+  @param {string} [handle] - The product handle, when there is no product to pass.
   @param {string} [role] - `main` or `cut` for the ingredient, `pack` for a plain pack, `life` for a kitchen shelf, `use` for the product in use. Defaults to `cut`.
   @param {string} [sizes] - The sizes attribute.
   @param {boolean} [eager] - Loads the picture straight away. Defaults to `false`.
   @param {boolean} [decorative] - Leaves the description empty when the text beside it says the same. Defaults to `false`.
 
   @example
-  {% render 'sl-product-pic', handle: product.handle, role: 'main', eager: true %}
+  {% render 'sl-product-pic', product: product, role: 'main', eager: true %}
 {% enddoc %}
+{%- liquid
+  assign sl_own = ''
+  assign sl_handle = handle
+  if product != blank
+    assign sl_handle = product.handle
+    assign sl_mf = product.metafields.stem_leaf
+    assign sl_first = product.featured_media.preview_image
+    case role
+      when 'pack'
+        assign sl_own = sl_mf.pack_image.value
+      when 'main'
+        assign sl_own = sl_first | default: sl_mf.ingredient_image.value
+      when 'life', 'use'
+        assign sl_own = ''
+      else
+        assign sl_own = sl_mf.ingredient_image.value | default: sl_first
+    endcase
+  endif
+-%}
+{%- if sl_own != blank -%}
+  {% render 'sl-image', image: sl_own, sizes: sizes, eager: eager %}
+{%- else -%}
 {%- capture sl_data -%}{% render 'sl-range-data' %}{%- endcapture -%}
 {%- liquid
-  assign sl_key = '~' | append: handle | append: '|'
+  assign sl_key = '~' | append: sl_handle | append: '|'
   assign sl_hit = sl_data | split: sl_key
   assign sl_pic = 'cut-powder'
   assign sl_alt = 'stem_leaf.pictures.pack' | t
@@ -29,7 +54,7 @@
       assign sl_pic = 'shelf'
       assign sl_alt = 'stem_leaf.pictures.shelf' | t
     when 'use'
-      if handle == 'moringa-powder'
+      if sl_handle == 'moringa-powder'
         assign sl_pic = 'stir'
         assign sl_alt = 'stem_leaf.pictures.stir' | t
       endif
@@ -39,3 +64,4 @@
   endif
 -%}
 {% render 'sl-image', concept: sl_pic, alt: sl_alt, sizes: sizes, eager: eager %}
+{%- endif -%}

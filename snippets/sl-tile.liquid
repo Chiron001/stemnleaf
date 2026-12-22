@@ -18,6 +18,6 @@
   </div>
 {%- else -%}
   <div class="sl-tile sl-tile--{{ size }} sl-tile--{{ block.settings.shape }}" {{ block.shopify_attributes }}>
-    {% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: block.settings.alt, sizes: '(min-width: 1240px) 22vw, 320px' %}
+    {% render 'sl-image', image: block.settings.image, video: block.settings.video, concept: block.settings.concept, alt: block.settings.alt, sizes: '(min-width: 1240px) 22vw, 320px' %}
   </div>
 {%- endif -%}

@@ -62,7 +62,7 @@
       {%- else -%}
         {%- for block in section.blocks -%}
           <li class="sl-reel__item color-scheme-3" data-sl-name="{{ block.settings.title | split: ':' | first | escape }}" {{ block.shopify_attributes }}>
-            {% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: '', sizes: '(min-width: 750px) 65vw, 88vw' %}
+            {% render 'sl-image', image: block.settings.image, video: block.settings.video, concept: block.settings.concept, alt: '', sizes: '(min-width: 750px) 65vw, 88vw' %}
             <div class="sl-reel__copy">
               <h3>{{ block.settings.title }}</h3>
               <p>{{ block.settings.text }}</p>
@@ -106,6 +106,7 @@
       { "type": "text", "id": "title", "label": "Title", "default": "How to read a nutrition label" },
       { "type": "textarea", "id": "text", "label": "Text" },
       { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
       { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "leaf", "options": [ { "value": "leaf", "label": "Leaf close-up" }, { "value": "guide-ashwagandha", "label": "Ashwagandha" }, { "value": "guide-butterfly-pea-flower", "label": "Butterfly pea flower" }, { "value": "guide-chamomile", "label": "Chamomile" }, { "value": "guide-milk-thistle", "label": "Milk thistle" }, { "value": "guide-moringa", "label": "Moringa" }, { "value": "guide-spirulina", "label": "Spirulina" }, { "value": "vials", "label": "Sample vials" } ] }
     ] }
   ],

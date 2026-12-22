@@ -27,7 +27,7 @@
     {%- if product.featured_media -%}
       {{ product.featured_media | image_url: width: 1100 | image_tag: loading: load, sizes: sizes, widths: '240, 360, 550, 750, 1100', class: 'sl-img' }}
     {%- else -%}
-      {% render 'sl-product-pic', handle: product.handle, role: 'main', sizes: sizes, eager: big %}
+      {% render 'sl-product-pic', product: product, role: 'main', sizes: sizes, eager: big %}
     {%- endif -%}
     {%- if big and tag != blank -%}<p class="sl-tag sl-good__tag">{{ tag | escape }}</p>{%- endif -%}
   </div>

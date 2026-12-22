@@ -756,6 +756,10 @@
       "shelf": "A green pouch on a kitchen shelf beside jars of dal and rice",
       "stir": "Green powder being stirred into a glass of curd drink",
       "desk": "An open notebook and a pencil beside a steel cup of tea and sliced guava"
+    },
+    "video": {
+      "pause": "Pause video",
+      "play": "Play video"
     }
   }
 }

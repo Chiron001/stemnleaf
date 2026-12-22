@@ -22,9 +22,9 @@
         </div>
         {%- if section.settings.link_text != blank -%}<a class="sl-link sl-cta" href="{{ section.settings.link }}">{{ section.settings.link_text }}</a>{%- endif -%}
       </div>
-      {%- if section.settings.image != blank or section.settings.concept -%}
+      {%- if section.settings.image != blank or section.settings.video != blank or section.settings.concept -%}
         <div class="sl-feature__pic" data-sl-reveal="image">
-          {% render 'sl-image', image: section.settings.image, concept: 'scan', alt: section.settings.alt, sizes: '(min-width: 990px) 570px, 100vw' %}
+          {% render 'sl-image', image: section.settings.image, video: section.settings.video, concept: 'scan', alt: section.settings.alt, sizes: '(min-width: 990px) 570px, 100vw' %}
         </div>
       {%- endif -%}
     </div>
@@ -64,6 +64,7 @@
     { "type": "text", "id": "list_title", "label": "Heading of the list", "default": "What every report shows" },
     { "type": "text", "id": "report_handle", "label": "Batch report to show in full", "info": "The entry handle, which is the batch code in lower case. Leave empty until there is a real report." },
     { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
     { "type": "checkbox", "id": "concept", "label": "Use the concept image until there is a photo", "default": false },
     { "type": "text", "id": "alt", "label": "Description of the concept image" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }

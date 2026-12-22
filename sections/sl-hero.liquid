@@ -1,14 +1,28 @@
 {%- liquid
   assign has_photo = false
-  if section.settings.image != blank or section.settings.concept
+  if section.settings.image != blank or section.settings.video != blank or section.settings.concept
     assign has_photo = true
+  endif
+  assign has_video = false
+  if section.settings.video != blank or section.settings.video_tall != blank
+    assign has_video = true
   endif
 -%}
 <div class="color-{{ section.settings.next_scheme }} gradient">
 <div class="sl-hero color-{{ section.settings.color_scheme }} gradient{% if has_photo %} sl-hero--photo{% endif %}">
   {%- if has_photo -%}
     <div class="sl-hero__media">
-      {%- if section.settings.image != blank -%}
+      {%- if has_video -%}
+        {%- liquid
+          assign wide = section.settings.video | default: section.settings.image
+          assign tall = section.settings.video_tall | default: section.settings.image_tall
+          if wide == blank
+            assign wide = tall
+            assign tall = ''
+          endif
+        -%}
+        {% render 'sl-banner', media: wide, phone: tall, tablet: true, eager: true, priority: true, concept: 'hero', alt: section.settings.concept_alt %}
+      {%- elsif section.settings.image != blank -%}
         <picture>
           {%- if section.settings.image_tall != blank -%}
             <source media="(max-width: 989px)" srcset="{{ section.settings.image_tall | image_url: width: 1200 }}">
@@ -134,6 +148,8 @@
     { "type": "header", "content": "Picture" },
     { "type": "image_picker", "id": "image", "label": "Wide photo", "info": "Keep the left half dark and plain, so the words stay readable." },
     { "type": "image_picker", "id": "image_tall", "label": "Tall photo for phones" },
+    { "type": "video", "id": "video", "label": "Wide video", "info": "Plays muted on a loop in place of the wide photo. Upload an MP4 or MOV." },
+    { "type": "video", "id": "video_tall", "label": "Tall video for phones", "info": "Leave empty to use the wide video on phones too." },
     { "type": "checkbox", "id": "concept", "label": "Use the concept image until there is a photo", "default": true },
     { "type": "text", "id": "concept_alt", "label": "Description of the concept image", "default": "A green Stem & Leaf pouch on a dark stone table, beside a glass of water and a spoon of leaf powder" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" },

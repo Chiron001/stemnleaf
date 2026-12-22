@@ -9,8 +9,8 @@
       {%- for block in section.blocks -%}
         <li class="sl-tool" {{ block.shopify_attributes }}>
           <div class="sl-tool__pic">
-            {%- if block.settings.image != blank or block.settings.concept != 'none' -%}
-              {% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: '', sizes: '(min-width: 990px) 370px, (min-width: 750px) 40vw, 100vw' %}
+            {%- if block.settings.image != blank or block.settings.video != blank or block.settings.concept != 'none' -%}
+              {% render 'sl-image', image: block.settings.image, video: block.settings.video, concept: block.settings.concept, alt: '', sizes: '(min-width: 990px) 370px, (min-width: 750px) 40vw, 100vw' %}
               {%- if block.settings.note != blank -%}
                 <div class="sl-tool__note sl-tool__note--{{ block.settings.art }}" aria-hidden="true">
                   {%- if block.settings.art == 'track' -%}<span class="sl-tool__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>{%- endif -%}
@@ -56,6 +56,7 @@
       { "type": "text", "id": "fine", "label": "Fine print", "info": "An AI tool must say: General nutrition information, not medical advice." },
       { "type": "select", "id": "art", "label": "Drawing", "default": "chat", "options": [ { "value": "chat", "label": "Chat" }, { "value": "track", "label": "Weekly bars" }, { "value": "consult", "label": "Video call" } ] },
       { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
       { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "none", "options": [ { "value": "none", "label": "None, use the drawing" }, { "value": "pair", "label": "Blue tea and green powder" }, { "value": "breakfast", "label": "Breakfast bowl" }, { "value": "desk", "label": "Notebook and tea" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "stir", "label": "Green drink" } ] },
       { "type": "text", "id": "note", "label": "Small note on the picture" },
       { "type": "text", "id": "note_2", "label": "Second note", "info": "For a chat, this is the answer." }

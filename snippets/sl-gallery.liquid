@@ -1,34 +1,95 @@
 {% doc %}
   Product pictures: one large picture above a grid on wide screens, a swipe row with a progress bar on phones.
-  Uses concept pictures until the product has its own photos. The last tile prints the nutrition facts.
+  Shows the product's own photos and videos from Shopify admin, in their order, with the nutrition facts after the second.
+  Uses concept pictures until the product has its own photos.
 
   @param {product} product - The product.
+  @param {string} [section_id] - The product section's id, so a photo can open in the larger view.
+  @param {string} [zoom] - `lightbox` opens a photo in the larger view when it is pressed.
 
   @example
-  {% render 'sl-gallery', product: product %}
+  {% render 'sl-gallery', product: product, section_id: section.id, zoom: section.settings.image_zoom %}
 {% enddoc %}
 {%- liquid
   assign sl = product.metafields.stem_leaf
+  assign count = product.media.size
+  assign can_zoom = false
+  if zoom == 'lightbox' and section_id != blank
+    assign can_zoom = true
+  endif
+  # The nutrition tile follows the second picture, or the first when there is only one.
+  assign label_after = 2
+  if count == 1
+    assign label_after = 1
+  endif
+  # After the nutrition tile, pictures go two to a row; when an odd number are left, the first of them spans the row.
+  assign left = count | minus: 2
+  assign odd_left = left | modulo: 2
 -%}
+{%- capture sl_label -%}
+  <li class="sl-gal__item sl-gal__label{% if count == 1 %} sl-gal__item--wide{% endif %}">
+    <div class="sl-mini sl-num">
+      <p class="sl-mini__title">{{ 'stem_leaf.product.nutrition' | t }}</p>
+      <p>{{ 'stem_leaf.product.serving_size' | t }}: {% render 'sl-fact', value: sl.serving_size.value, name: 'serving size', kind: 'MISSING' %}</p>
+      {% render 'sl-nutrition', product: product, mini: true %}
+      <p><a href="#label">{{ 'stem_leaf.product.see_label' | t }}</a></p>
+    </div>
+  </li>
+{%- endcapture -%}
 <div class="sl-gal" data-sl-gallery>
   <ul class="sl-list sl-gal__list" role="list" aria-label="{{ 'stem_leaf.product.pictures_of' | t: title: product.title | escape }}">
-    <li class="sl-gal__item sl-gal__item--main">
-      {% render 'sl-product-pic', handle: product.handle, role: 'main', eager: true, sizes: '(min-width: 1300px) 780px, (min-width: 990px) 62vw, 88vw' %}
-    </li>
-    <li class="sl-gal__item">
-      {% render 'sl-product-pic', handle: product.handle, role: 'pack', sizes: '(min-width: 990px) 31vw, 88vw' %}
-    </li>
-    <li class="sl-gal__item sl-gal__label">
-      <div class="sl-mini sl-num">
-        <p class="sl-mini__title">{{ 'stem_leaf.product.nutrition' | t }}</p>
-        <p>{{ 'stem_leaf.product.serving_size' | t }}: {% render 'sl-fact', value: sl.serving_size.value, name: 'serving size', kind: 'MISSING' %}</p>
-        {% render 'sl-nutrition', product: product, mini: true %}
-        <p><a href="#label">{{ 'stem_leaf.product.see_label' | t }}</a></p>
-      </div>
-    </li>
-    <li class="sl-gal__item sl-gal__item--wide">
-      {% render 'sl-product-pic', handle: product.handle, role: 'life', sizes: '(min-width: 990px) 62vw, 88vw' %}
-    </li>
+    {%- if count > 0 -%}
+      {%- for media in product.media -%}
+        {%- liquid
+          assign kind = 'sl-gal__item'
+          assign sizes = '(min-width: 990px) 31vw, 88vw'
+          if forloop.first
+            assign kind = 'sl-gal__item sl-gal__item--main'
+            assign sizes = '(min-width: 1300px) 780px, (min-width: 990px) 62vw, 88vw'
+          elsif forloop.index == 3 and odd_left == 1
+            assign kind = 'sl-gal__item sl-gal__item--wide'
+            assign sizes = '(min-width: 990px) 62vw, 88vw'
+          endif
+          assign alt = media.alt | default: product.title
+        -%}
+        <li class="{{ kind }}">
+          {%- case media.media_type -%}
+            {%- when 'video' -%}
+              {% render 'sl-image', video: media %}
+            {%- when 'external_video' -%}
+              {%- if can_zoom -%}
+                {{ media.preview_image | image_url: width: 1500 | image_tag: loading: 'lazy', sizes: sizes, widths: '375, 550, 750, 1100, 1500', class: 'sl-img sl-img--own', alt: alt }}
+                <span class="sl-gal__play" aria-hidden="true">{{ 'icon-play.svg' | inline_asset_content }}</span>
+              {%- else -%}
+                {{ media | external_video_tag: class: 'sl-img sl-img--own', loading: 'lazy' }}
+              {%- endif -%}
+            {%- else -%}
+              {%- if forloop.first -%}
+                {{ media.preview_image | image_url: width: 1800 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: sizes, widths: '375, 550, 750, 1100, 1500, 1800', class: 'sl-img sl-img--own', alt: alt }}
+              {%- else -%}
+                {{ media.preview_image | image_url: width: 1500 | image_tag: loading: 'lazy', sizes: sizes, widths: '375, 550, 750, 1100, 1500', class: 'sl-img sl-img--own', alt: alt }}
+              {%- endif -%}
+          {%- endcase -%}
+          {%- if can_zoom -%}
+            <modal-opener class="sl-gal__open" data-modal="#ProductModal-{{ section_id }}">
+              <button type="button" class="sl-gal__zoom" data-media-id="{{ media.id }}" aria-haspopup="dialog" aria-label="{{ 'products.product.media.open_media' | t: index: forloop.index }}"></button>
+            </modal-opener>
+          {%- endif -%}
+        </li>
+        {%- if forloop.index == label_after -%}{{ sl_label }}{%- endif -%}
+      {%- endfor -%}
+    {%- else -%}
+      <li class="sl-gal__item sl-gal__item--main">
+        {% render 'sl-product-pic', product: product, role: 'main', eager: true, sizes: '(min-width: 1300px) 780px, (min-width: 990px) 62vw, 88vw' %}
+      </li>
+      <li class="sl-gal__item">
+        {% render 'sl-product-pic', product: product, role: 'pack', sizes: '(min-width: 990px) 31vw, 88vw' %}
+      </li>
+      {{ sl_label }}
+      <li class="sl-gal__item sl-gal__item--wide">
+        {% render 'sl-product-pic', product: product, role: 'life', sizes: '(min-width: 990px) 62vw, 88vw' %}
+      </li>
+    {%- endif -%}
   </ul>
   <div class="sl-gal__bar" aria-hidden="true"><span></span></div>
 </div>

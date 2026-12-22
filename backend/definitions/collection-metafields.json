@@ -1,0 +1,8 @@
+[
+  { "key": "banner_media", "name": "Banner photo or video", "type": "file_reference", "description": "The banner at the top of this collection. Keep the left half dark and plain so the words stay readable.", "files": ["Image", "Video"], "pin": true },
+  { "key": "banner_media_mobile", "name": "Banner photo or video for phones", "type": "file_reference", "description": "Leave empty to use the banner on phones too.", "files": ["Image", "Video"], "pin": true },
+  { "key": "banner_heading", "name": "Banner heading", "type": "single_line_text_field", "description": "Leave empty to use the first sentence of the description.", "pin": true },
+  { "key": "banner_text", "name": "Banner text", "type": "multi_line_text_field", "description": "Leave empty to use the rest of the description.", "pin": true },
+  { "key": "card_media", "name": "Photo or video beside the large card", "type": "file_reference", "description": "The picture in the \"Not sure where to start?\" card.", "files": ["Image", "Video"], "pin": true },
+  { "key": "featured_product", "name": "Product in the large card", "type": "product_reference", "description": "Leave empty to use the product chosen in the theme, or the first product.", "pin": true }
+]

@@ -4,7 +4,7 @@
 -%}
 <div class="sl-anatomy color-scheme-3">
   <div class="sl-anatomy__bg">
-    {% render 'sl-image', image: section.settings.image, concept: 'leaf', alt: '' %}
+    {% render 'sl-image', image: section.settings.image, video: section.settings.video, concept: 'leaf', alt: '' %}
   </div>
   <div class="page-width">
     <div class="sl-frost__panel sl-anatomy__panel" data-sl-reveal="label">
@@ -62,6 +62,7 @@
     { "type": "text", "id": "link_text", "label": "Link below the label" },
     { "type": "url", "id": "link", "label": "Link address" },
     { "type": "image_picker", "id": "image", "label": "Background photo" },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
     { "type": "image_picker", "id": "pack", "label": "Photo of the pack", "info": "Cut out, with a see-through background." },
     { "type": "text", "id": "pack_alt", "label": "Description of the pack picture" }
   ],

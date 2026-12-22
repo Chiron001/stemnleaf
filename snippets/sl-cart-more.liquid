@@ -35,7 +35,7 @@
         {%- if p.featured_media -%}
           {{ p.featured_media | image_url: width: 240 | image_tag: loading: 'lazy', sizes: '72px', widths: '72, 144, 240', alt: '' }}
         {%- else -%}
-          {% render 'sl-product-pic', handle: p.handle, role: 'cut', sizes: '72px' %}
+          {% render 'sl-product-pic', product: p, role: 'cut', sizes: '72px' %}
         {%- endif -%}
       </a>
       <a class="sl-more__name" href="{{ p.url }}">{{ p.title | escape }}</a>

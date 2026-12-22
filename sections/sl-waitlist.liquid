@@ -1,12 +1,12 @@
 {%- assign form_id = 'Waitlist-' | append: section.id -%}
 {%- liquid
   assign frost = false
-  if section.settings.bg_image != blank or section.settings.bg_concept != 'none'
+  if section.settings.bg_image != blank or section.settings.bg_video != blank or section.settings.bg_concept != 'none'
     assign frost = true
   endif
 -%}
 <div class="{% if frost %}sl-frost sl-wait-band color-scheme-3{% else %}color-{{ section.settings.color_scheme }} gradient{% endif %}" id="waitlist">
-  {%- if frost -%}<div class="sl-frost__bg">{% render 'sl-image', image: section.settings.bg_image, concept: section.settings.bg_concept, alt: '' %}</div>{%- endif -%}
+  {%- if frost -%}<div class="sl-frost__bg">{% render 'sl-image', image: section.settings.bg_image, video: section.settings.bg_video, concept: section.settings.bg_concept, alt: '' %}</div>{%- endif -%}
   <div class="page-width{% unless frost %} sl-section{% endunless %}">
     <div class="sl-wait-card color-scheme-3{% if frost %} sl-frost__panel{% endif %}" data-sl-reveal>
       <div class="sl-wait-card__copy">
@@ -52,6 +52,7 @@
     { "type": "header", "content": "Photo behind the panel" },
     { "type": "paragraph", "content": "With a photo here, the panel turns into see-through frosted glass over it." },
     { "type": "image_picker", "id": "bg_image", "label": "Background photo" },
+    { "type": "video", "id": "bg_video", "label": "Background video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
     { "type": "select", "id": "bg_concept", "label": "Concept image until there is a photo", "default": "none", "options": [ { "value": "none", "label": "None, plain panel" }, { "value": "range", "label": "Bowls on dark stone" }, { "value": "spoon", "label": "Spoon of green powder" }, { "value": "leaf", "label": "Leaf with water drops" }, { "value": "pair", "label": "Tea and powder on mint" }, { "value": "stages", "label": "Leaf to powder in four bowls" }, { "value": "scan", "label": "Phone scanning a pack" } ] },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1", "info": "Used only without a background photo." }
   ],

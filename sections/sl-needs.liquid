@@ -1,7 +1,7 @@
 {%- liquid
   assign needs = metaobjects.need_category.values
   assign has_image = false
-  if section.settings.image != blank or section.settings.concept != 'none'
+  if section.settings.image != blank or section.settings.video != blank or section.settings.concept != 'none'
     assign has_image = true
   endif
 -%}
@@ -43,7 +43,7 @@
     </div>
     {%- if has_image -%}
       <div class="sl-frame sl-needs__pic" data-sl-reveal="image">
-        {% render 'sl-image', image: section.settings.image, concept: section.settings.concept, alt: section.settings.alt, sizes: '(min-width: 990px) 42vw, 100vw' %}
+        {% render 'sl-image', image: section.settings.image, video: section.settings.video, concept: section.settings.concept, alt: section.settings.alt, sizes: '(min-width: 990px) 42vw, 100vw' %}
       </div>
     {%- endif -%}
   </div>
@@ -60,6 +60,7 @@
     { "type": "range", "id": "limit", "min": 2, "max": 12, "step": 1, "label": "Most to show", "default": 4 },
     { "type": "checkbox", "id": "short", "label": "Show only the first sentence of each need", "default": true },
     { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
     { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "breakfast", "label": "Breakfast bowl" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "desk", "label": "Notebook" } ] },
     { "type": "text", "id": "alt", "label": "Description of the concept image" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }

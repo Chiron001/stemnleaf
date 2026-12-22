@@ -61,7 +61,7 @@
           -%}
           <div class="sl-day__panel" role="tabpanel" id="Panel-{{ block.id }}" aria-labelledby="Tab-{{ block.id }}" style="--n: {{ across }}"{% unless block.id == open %} hidden{% endunless %} {{ block.shopify_attributes }}>
             <div class="sl-day__tile color-scheme-3">
-              {% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: '', sizes: '(min-width: 990px) 60vw, 100vw' %}
+              {% render 'sl-image', image: block.settings.image, video: block.settings.video, concept: block.settings.concept, alt: '', sizes: '(min-width: 990px) 60vw, 100vw' %}
               <div class="sl-day__words">
                 <h3>{{ block.settings.title }}</h3>
                 <p>{{ block.settings.text }}</p>
@@ -117,6 +117,7 @@
       { "type": "text", "id": "text", "label": "Text" },
       { "type": "text", "id": "tag", "label": "Product tag", "default": "routine-morning", "info": "Add this tag to a product to list it here." },
       { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
       { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "stir", "options": [ { "value": "stir", "label": "Glass of buttermilk" }, { "value": "breakfast", "label": "Breakfast bowl" }, { "value": "hands", "label": "Powder over curd" }, { "value": "pour", "label": "Tea being poured" }, { "value": "guide-butterfly-pea-flower", "label": "Blue and purple tea" }, { "value": "guide-chamomile", "label": "Pot of chamomile tea" }, { "value": "guide-moringa", "label": "Moringa leaves and powder" }, { "value": "shelf", "label": "Kitchen shelf" } ] }
     ] }
   ],

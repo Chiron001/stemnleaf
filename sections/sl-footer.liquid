@@ -135,7 +135,7 @@
   </div>
   </div>
   <sl-close-band class="sl-close">
-    {% render 'sl-image', image: section.settings.image, concept: 'leaf', alt: '' %}
+    {% render 'sl-image', image: section.settings.image, video: section.settings.video, concept: 'leaf', alt: '' %}
     {%- if section.settings.closing != blank -%}
       {%- comment -%} Each word sits in its own slot so it can rise into view when the panel uncovers the picture. The space between words is printed as a value: Shopify leaves out a block that holds nothing but a space. {%- endcomment -%}
       {%- assign sl_words = section.settings.closing | strip | split: ' ' -%}
@@ -202,6 +202,7 @@
     { "type": "header", "content": "Closing picture" },
     { "type": "text", "id": "closing", "label": "Large closing line", "info": "Sized to fill one line at about 27 characters. Longer text wraps onto a second line.", "default": "Better Health. Made Simple." },
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "Leave empty for the leaf picture." },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-3" }
   ],
   "blocks": [

@@ -1771,3 +1771,32 @@ body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__left 
   .sl-faq__all:hover span:last-child { text-decoration: underline; text-underline-offset: 0.3em; }
   .sl-faq__chev { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 0.1rem solid currentColor; border-radius: 50%; }
 }
+
+/* Your own photos and videos (2026-12-22). A video takes the place of a photo and fills the same box. */
+video.sl-img { background: #10291f; }
+.sl-img--own.sl-img--cut { mix-blend-mode: normal; }
+.sl-compare__bg .sl-img--own { transform: none; }
+.sl-vid__btn { position: absolute; right: 1.2rem; bottom: 1.2rem; z-index: 3; display: grid; place-items: center; width: 4.4rem; height: 4.4rem; padding: 0; border: 0; border-radius: 50%; background: rgba(16, 41, 31, 0.55); color: #f7f7f3; cursor: pointer; -webkit-backdrop-filter: blur(0.8rem); backdrop-filter: blur(0.8rem); }
+.sl-vid__btn[hidden] { display: none; }
+.sl-vid__btn:hover { background: rgba(16, 41, 31, 0.75); }
+.sl-vid__btn:focus-visible { outline: 0.2rem solid #f7f7f3; outline-offset: 0.2rem; }
+.sl-vid__btn svg { width: 1.6rem; height: 1.6rem; }
+.sl-vid__btn .sl-vid__play, .sl-vid__btn.is-paused .sl-vid__pause { display: none; }
+.sl-vid__btn.is-paused .sl-vid__play { display: block; }
+.sl-vid__btn--lifted { bottom: 2rem; right: 2rem; }
+.sl-frame--leaf .sl-vid__btn { right: auto; left: 1.2rem; }
+/* A second picture just for phones (or phones and tablets). */
+@media (max-width: 749px) { .sl-only-wide:not(.sl-only--lg) { display: none !important; } }
+@media (min-width: 750px) { .sl-only-phone:not(.sl-only--lg) { display: none !important; } }
+@media (max-width: 989px) { .sl-only-wide.sl-only--lg { display: none !important; } }
+@media (min-width: 990px) { .sl-only-phone.sl-only--lg { display: none !important; } }
+/* The hero's own video fills the space its photo would. */
+.sl-hero__media video { width: 100%; height: 100%; object-fit: cover; object-position: 80% 100%; display: block; }
+@media (min-width: 990px) { .sl-hero__media video { object-position: 78% 60%; } }
+/* Product photos open in the larger view when pressed. */
+.sl-gal__open { position: absolute; inset: 0; z-index: 1; display: block; }
+.sl-gal__zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.sl-gal__zoom:focus-visible { outline: 0.2rem solid #10291f; outline-offset: -0.4rem; border-radius: inherit; }
+.sl-gal__play { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.sl-gal__play svg { width: 6.4rem; height: 6.4rem; color: #f7f7f3; filter: drop-shadow(0 0.4rem 1.2rem rgba(16, 41, 31, 0.45)); }
+.sl-gal__item iframe.sl-img { border: 0; }

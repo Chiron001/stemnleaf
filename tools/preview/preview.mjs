@@ -1,5 +1,6 @@
 // Local preview of the theme with the catalogue in backend/catalogue. An approximation of Shopify's renderer, for layout checks only.
 // By default it shows the shop as it will look once the products and guides are approved. Add ?drafts to any address to see it as it is today.
+// Add ?media to see made-up product photos, a test video and filled-in collection and page fields.
 // The cart works: it lives in a cookie of this preview only. Add ?cart to any address to start with two products in it. Made-up codes: TEST10 (10% off) and TESTDEL (delivery).
 import { Liquid } from 'liquidjs'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
 import { products as catalogue } from '../../backend/scripts/catalogue.mjs';
@@ -22,7 +23,8 @@ for (const m of ['money', 'money_with_currency', 'money_without_currency']) F(m,
 F('money_without_trailing_zeros', (c) => money(c).replace(/\.00$/, ''));
 F('asset_url', (f) => `/assets/${f}`); F('shopify_asset_url', (f) => `/vendor/${path.basename(f)}`); F('stylesheet_tag', (u) => `<link rel="stylesheet" href="${u}">`); F('script_tag', (u) => `<script src="${u}"></script>`);
 F('inline_asset_content', (f) => { try { return rd('assets/' + f); } catch { missing.add('asset ' + f); return ''; } });
-F('image_url', () => ''); F('image_tag', () => ''); F('placeholder_svg_tag', (n, c) => `<svg class="${c || ''}" viewBox="0 0 10 10"></svg>`); F('font_modify', (f) => f); F('font_face', () => ''); F('font_url', () => ''); F('preload_tag', () => '');
+F('image_url', (o) => o?._src || ''); F('image_tag', (u, ...a) => { if (!u) return ''; const n = named(a); return `<img src="${u}" class="${n.class || ''}" alt="${esc(n.alt ?? '')}" loading="${n.loading || 'lazy'}" sizes="${n.sizes || ''}"${n.fetchpriority ? ` fetchpriority="${n.fetchpriority}"` : ''}>`; });
+F('video_tag', (v, ...a) => { if (!v) return ''; const n = named(a); return `<video class="${n.class || ''}" playsinline${n.muted ? ' muted' : ''}${n.loop ? ' loop' : ''} preload="${n.preload || 'metadata'}" poster="${v.preview_image?._src || ''}"><source src="${v._src}" type="video/webm"></video>`; }); F('placeholder_svg_tag', (n, c) => `<svg class="${c || ''}" viewBox="0 0 10 10"></svg>`); F('font_modify', (f) => f); F('font_face', () => ''); F('font_url', () => ''); F('preload_tag', () => '');
 F('standard_event_data', () => '{}'); F('json', (v) => JSON.stringify(v === undefined ? null : v)); F('structured_data', () => '{}'); F('link_to', (t, u) => `<a href="${u}">${t}</a>`); F('handle', (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-')); F('handleize', (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-'));
 F('color_to_rgb', (c) => c); F('color_brightness', () => 200); F('payment_button', () => ''); F('payment_terms', () => ''); F('payment_type_svg_tag', () => ''); F('default_errors', () => ''); F('hmac_sha256', () => ''); F('md5', (s) => 'x'); F('within', (u) => u); F('time_tag', (d) => d); F('login_button', () => ''); F('customer_login_link', (x) => x); F('item_count_for_variant', () => 0); F('camelcase', (s) => s); F('avatar', () => ''); F('unit_price_with_measurement', money); F('metafield_tag', (x) => x); F('external_video_tag', () => ''); F('weight_with_unit', (x) => x); F('color_modify', (c) => c); F('global_asset_url', (f) => '/assets/' + f);
 const block = (name, open, close, hook) => eng.registerTag(name, {
@@ -43,6 +45,22 @@ const products = catalogue().map((p, i) => {
   return { id: i + 1, title: p.title, handle: p.handle, url: `/products/${p.handle}`, description: p.descriptionHtml, content: p.descriptionHtml, type: p.type, vendor: p.vendor, price, price_min: price, price_max: price, price_varies: false, compare_at_price: null, compare_at_price_max: null, available: true, media: [], images: [], featured_media: null, featured_image: null, tags: p.tags || [], variants: [v], variants_count: 1, selected_or_first_available_variant: v, selected_variant: null, first_available_variant: v, has_only_default_variant: true, options: ['Title'], options_with_values: [], options_by_name: {}, metafields: { stem_leaf: mf(p.fields), reviews: {} }, quantity_price_breaks_configured: false, selling_plan_groups: [], collections: [], _in: p.collections, _seo: [p.seo_title, p.seo_description] };
 });
 const byH = (h) => products.find((p) => p.handle === h);
+// ?media: made-up photos and a test video in the fields a merchant fills in, to check the layouts that use them.
+let mid = 9000; const pic = (name, w) => { const o = { _src: `/assets/sl-img-${name}-${w}.webp`, media_type: 'image', alt: '', id: ++mid, src: name, width: w, height: w }; o.preview_image = o; return o; };
+const clip = (name, w) => ({ _src: '/__media/test.webm', media_type: 'video', alt: 'Test video', id: ++mid, preview_image: pic(name, w) });
+const own = { 'moringa-powder': [pic('ing-moringa', 1400), pic('pack', 600), pic('shelf', 1400), clip('leaf', 1600)], 'chamomile-tea': [pic('ing-chamomile', 1400)] };
+const extra = { 'moringa-powder': { band_media: clip('stir', 1400), pack_image: pic('pack', 600), details_media: pic('stages', 1400), first_pack_media_2: clip('leaf', 1600) } };
+const plain = new Map();
+function setMedia(on) {
+  for (const p of products) {
+    if (!plain.has(p)) plain.set(p, { media: p.media, featured_media: p.featured_media, stem_leaf: p.metafields.stem_leaf });
+    const was = plain.get(p); const m = on ? own[p.handle] || [] : was.media;
+    Object.assign(p, { media: m, images: m.filter((x) => x.media_type === 'image'), featured_media: m[0] || null, featured_image: m[0] || null });
+    p.metafields.stem_leaf = on && extra[p.handle] ? { ...was.stem_leaf, ...mf(extra[p.handle]) } : was.stem_leaf;
+  }
+  for (const st of Object.values(shown)) { const t = st.teas; if (t) t.metafields = on ? { stem_leaf: mf({ banner_media: pic('ing-chamomile', 1400), banner_media_mobile: clip('pour', 900), banner_heading: 'Teas, banner heading from the collection field', banner_text: 'Text from the collection field.\nSecond line.', card_media: pic('breakfast', 1400) }) } : {}; }
+}
+const pageFields = () => ({ stem_leaf: mf({ banner_media: pic('vials', 1400), banner_media_mobile: clip('spoon', 1400), banner_heading: 'Heading from the page field', banner_text: 'Text from the page field.' }) });
 const fixture = rows('test/fixtures/batch.json');
 const batches = { [fixture.handle]: { system: { handle: fixture.handle, url: `/pages/batch-report/${fixture.handle}` }, ...mf({ ...fixture, is_sample: true, product: null, tests: fixture.tests.map(mf) }) } };
 const needs = { 'test-need': { system: { handle: 'test-need', url: '/pages/need/test-need' }, ...mf({ title: 'Test need', explainer: 'Made-up text for the preview.', evidence_note: 'Made-up text for the preview.', related_products: null }) } };
@@ -55,7 +73,7 @@ const shown = { live: groups(products), drafts: groups([]) };
 const articles = [...rows('catalogue/explainers.json').map((e) => ({ ...e, body: e.sections.map(([h, x]) => `<h2>${h}</h2><p>${x}</p>`).join('') })), ...content.guides].map((e) => ({ id: e.handle, title: e.title, handle: e.handle, url: `/blogs/learn/${e.handle}`, excerpt: e.summary, excerpt_or_content: e.summary, content: e.body, image: null, author: 'STEM & LEAF', published_at: '2026-12-19', comments_count: 0, comments: [], tags: e.tags || [] }));
 const blogOf = (list) => ({ articles: list, articles_count: list.length, title: 'Learn', url: '/blogs/learn', handle: 'learn', comments_enabled: false, all_tags: [], tags: [] });
 const learn = { live: blogOf(articles), drafts: blogOf([]) };
-let state = 'live'; let posted = false; let bag = { lines: [], codes: [] }; let queue = Promise.resolve();
+let state = 'live'; let posted = false; let media = false; let bag = { lines: [], codes: [] }; let queue = Promise.resolve();
 const hex = (h) => { if (!/^#[0-9a-f]{6}$/i.test(h || '')) return h; const n = parseInt(h.slice(1), 16); const o = { red: n >> 16, green: (n >> 8) & 255, blue: n & 255, rgb: `${n >> 16} ${(n >> 8) & 255} ${n & 255}`, alpha: 1 }; o.toString = () => h; return o; };
 const sd = js('config/settings_data.json'); const cur = typeof sd.current === 'string' ? sd.presets[sd.current] : sd.current;
 const defs = {}; for (const g of js('config/settings_schema.json')) for (const s of g.settings || []) if (s.id && s.default !== undefined) defs[s.id] = s.default;
@@ -99,6 +117,7 @@ async function section(type, id, conf, globals) {
   const blocks = order.filter((b) => conf.blocks[b] && !conf.blocks[b].disabled).map((b) => ({ id: b, type: conf.blocks[b].type, settings: resolve(bdefs[conf.blocks[b].type], conf.blocks[b].settings), shopify_attributes: '' }));
   const tpl = eng.parse(strip(src));
   const g = { ...globals, section: { id, settings: resolve(sc.settings, conf.settings), blocks, index: 1, location: 'template' } };
+  if (media && type === 'sl-hero') g.section.settings.video = clip('hero', 2400);
   const html = await eng.render(tpl, g, { globals: g });
   return `<${sc.tag || 'div'} id="shopify-section-${id}" class="shopify-section ${sc.class || ''}">${html}</${sc.tag || 'div'}>`;
 }
@@ -118,7 +137,7 @@ const route = (u) => { const p = u.pathname; let m; const cust = u.searchParams.
   if ((m = p.match(/^\/products\/(.+)/)) && byH(m[1])) return ['product', { product: byH(m[1]), page_title: byH(m[1])._seo[0], page_description: byH(m[1])._seo[1], template: { name: 'product' }, request: { ...base().request, page_type: 'product' } }];
   if ((m = p.match(/^\/pages\/batch-report\/(.+)/))) return batches[m[1]] ? ['metaobject/batch_report', { metaobject: batches[m[1]], template: { name: 'metaobject' } }] : null;
   if ((m = p.match(/^\/pages\/need\/(.+)/)) && needs[m[1]]) return ['metaobject/need_category', { metaobject: needs[m[1]], template: { name: 'metaobject' } }];
-  if ((m = p.match(/^\/pages\/(.+)/))) { const c = content.pages.find((x) => x.handle === m[1]); if (c) return [`page.${c.template}`, { page: { title: c.title, content: '', handle: c.handle }, template: { name: 'page', suffix: c.template }, ...cust }]; }
+  if ((m = p.match(/^\/pages\/(.+)/))) { const c = content.pages.find((x) => x.handle === m[1]); if (c) return [`page.${c.template}`, { page: { title: c.title, content: '', handle: c.handle, metafields: media ? pageFields() : {} }, template: { name: 'page', suffix: c.template }, ...cust }]; }
   if (p === '/pages/contact') return ['page.contact', { page: { title: 'Contact', content: '', handle: 'contact' }, template: { name: 'page', suffix: 'contact' } }]; // Shopify makes this page itself
   if (p === '/password') return ['password', { template: { name: 'password' } }];
   if (p === '/cart') return ['cart', { template: { name: 'cart' } }]; return null; };
@@ -130,10 +149,11 @@ http.createServer(async (q, s) => { const u = new URL(q.url, 'http://x'); try {
   if (u.pathname.startsWith('/vendor/')) { const f = path.join(import.meta.dirname, 'vendor', path.basename(u.pathname)); s.writeHead(fs.existsSync(f) ? 200 : 404, { 'content-type': 'text/javascript' }); return s.end(fs.existsSync(f) ? fs.readFileSync(f) : ''); }
   if (u.pathname === '/__section.js') { s.writeHead(200, { 'content-type': 'text/javascript' }); return s.end(['sections', 'snippets'].flatMap((d) => fs.readdirSync(path.join(R, d)).filter((f) => f.endsWith('.liquid')).map((f) => rd(`${d}/${f}`).match(/\{%-?\s*javascript\s*-?%\}([\s\S]*?)\{%-?\s*endjavascript/)?.[1]).filter(Boolean)).map((x) => `(() => {${x}})();`).join('\n')); }
   if (u.pathname === '/__missing') return s.end([...missing].join('\n'));
+  if (u.pathname.startsWith('/__media/')) { const f = path.join(process.env.SL_MEDIA_DIR || path.join(import.meta.dirname, 'media'), path.basename(u.pathname)); if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': 'video/webm' }); return s.end(fs.readFileSync(f)); }
   // One page at a time, so that two tabs in different states never mix.
   const turn = queue; let done; queue = new Promise((r) => { done = r; }); await turn;
   try {
-  state = u.searchParams.has('drafts') ? 'drafts' : 'live'; posted = u.searchParams.has('posted');
+  state = u.searchParams.has('drafts') ? 'drafts' : 'live'; posted = u.searchParams.has('posted'); media = u.searchParams.has('media'); setMedia(media);
   bag = readBag(q.headers.cookie); const head = { 'content-type': 'text/html; charset=utf-8' };
   if (u.searchParams.has('cart')) { bag = { lines: [[104, 1], [100, 1]], codes: [] }; head['set-cookie'] = bagCookie(); }
   const at = u.pathname.replace(/\.js(on)?$/, '');

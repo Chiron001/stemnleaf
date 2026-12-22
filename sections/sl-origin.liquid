@@ -1,6 +1,6 @@
 {%- liquid
   assign has_image = false
-  if section.settings.image != blank or section.settings.concept != 'none'
+  if section.settings.image != blank or section.settings.video != blank or section.settings.concept != 'none'
     assign has_image = true
   endif
 -%}
@@ -14,7 +14,7 @@
       </div>
       {%- if has_image -%}
         <div class="sl-frame sl-frame--wide" data-sl-reveal="image">
-          {% render 'sl-image', image: section.settings.image, concept: section.settings.concept, alt: section.settings.alt, sizes: '(min-width: 990px) 55vw, 100vw' %}
+          {% render 'sl-image', image: section.settings.image, video: section.settings.video, concept: section.settings.concept, alt: section.settings.alt, sizes: '(min-width: 990px) 55vw, 100vw' %}
         </div>
       {%- endif -%}
     </div>
@@ -36,6 +36,7 @@
     { "type": "text", "id": "button", "label": "Button", "default": "Explore our sourcing standards" },
     { "type": "url", "id": "link", "label": "Link" },
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "Use only real pictures of your own ingredients, suppliers or packing." },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
     { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "stages", "label": "Leaf to powder" }, { "value": "spoon", "label": "Spoon of powder" } ] },
     { "type": "text", "id": "alt", "label": "Description of the concept image" },
     { "type": "checkbox", "id": "numbered", "label": "Number the steps", "default": false },

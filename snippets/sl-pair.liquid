@@ -45,7 +45,7 @@
       {%- if other.featured_media != blank -%}
         {{ other.featured_media | image_url: width: 240 | image_tag: loading: 'lazy', sizes: '80px', widths: '80, 160, 240', alt: '', class: 'sl-img' }}
       {%- else -%}
-        {% render 'sl-product-pic', handle: other.handle, role: 'cut', sizes: '80px' %}
+        {% render 'sl-product-pic', product: other, role: 'cut', sizes: '80px' %}
       {%- endif -%}
     </a>
     <div class="sl-pair__copy">

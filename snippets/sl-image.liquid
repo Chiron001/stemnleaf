@@ -1,14 +1,20 @@
 {% doc %}
-  A picture: the merchant's own photo when one is chosen, otherwise a concept image that ships with the theme.
+  A picture: the merchant's own video or photo when one is chosen, otherwise a concept image that ships with the theme.
+  A video plays muted on a loop while it is on screen, never when the visitor asks for less motion, and has a pause button.
 
-  @param {image} [image] - The merchant's photo.
+  @param {object} [video] - The merchant's video, from a video setting or a file metafield. Shown in place of the photo.
+  @param {object} [image] - The merchant's photo. A video from a file metafield is shown as a video.
   @param {string} [concept] - Concept image name: `hero`, `leaf`, `breakfast`, `stages`, `vials`, `desk`, `shelf`, `spoon`, `scan`, `range`, `hero-tall`, `stir`, `dark-powder`, `cut-powder`, `pack`, `pair`, `hands`, `pour`, or `ing-` or `guide-` followed by an ingredient.
   @param {string} [alt] - Alternative text for the concept image. Leave empty when the picture is decorative.
   @param {string} [sizes] - The sizes attribute. Defaults to `100vw`.
   @param {boolean} [eager] - Loads the picture straight away. Defaults to `false`.
+  @param {boolean} [priority] - Asks the browser to fetch the photo first. Use once, for the top picture of a page.
+  @param {string} [extra] - More classes for the picture and its pause button.
+  @param {boolean} [link] - The picture sits inside a link, so the video gets no pause button.
+  @param {number} [max] - Widest photo to offer, in pixels: 1800 (default) or 2400 for pictures across the whole screen.
 
   @example
-  {% render 'sl-image', image: section.settings.image, concept: 'shelf', alt: 'A pack on a kitchen shelf' %}
+  {% render 'sl-image', image: section.settings.image, video: section.settings.video, concept: 'shelf', alt: 'A pack on a kitchen shelf' %}
 {% enddoc %}
 {%- liquid
   assign sl_sizes = sizes | default: '100vw'
@@ -16,6 +22,15 @@
   if eager
     assign sl_loading = 'eager'
   endif
+  assign sl_fetch = 'auto'
+  if priority
+    assign sl_fetch = 'high'
+  endif
+  assign sl_video = video
+  if sl_video == blank and image.media_type == 'video'
+    assign sl_video = image
+  endif
+  assign sl_more = extra | default: ''
   assign sl_small = 700
   assign sl_large = 1400
   assign sl_height = 1054
@@ -72,9 +87,24 @@
   if concept contains 'cut-'
     assign sl_class = 'sl-img sl-img--cut'
   endif
+  assign sl_class = sl_class | append: ' ' | append: sl_more | strip
 -%}
-{%- if image != blank -%}
-  {{ image | image_url: width: 1800 | image_tag: loading: sl_loading, sizes: sl_sizes, widths: '375, 550, 750, 1100, 1500, 1800', class: 'sl-img' }}
+{%- if sl_video != blank -%}
+  {%- assign sl_vclass = 'sl-img sl-img--own sl-vid ' | append: sl_more | strip -%}
+  {{ sl_video | video_tag: muted: true, loop: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1800x', class: sl_vclass }}
+  {%- unless link -%}
+    <button type="button" class="sl-vid__btn {{ sl_more }}" data-sl-vid-btn data-pause="{{ 'stem_leaf.video.pause' | t }}" data-play="{{ 'stem_leaf.video.play' | t }}" aria-label="{{ 'stem_leaf.video.play' | t }}" hidden>
+      <svg class="sl-vid__pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 3h2.5v10H4.5zM9 3h2.5v10H9z" fill="currentColor"/></svg>
+      <svg class="sl-vid__play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6L12.8 8z" fill="currentColor"/></svg>
+    </button>
+  {%- endunless -%}
+{%- elsif image != blank -%}
+  {%- assign sl_iclass = 'sl-img sl-img--own ' | append: sl_more | strip -%}
+  {%- if max > 1800 -%}
+    {{ image | image_url: width: 2400 | image_tag: loading: sl_loading, fetchpriority: sl_fetch, sizes: sl_sizes, widths: '375, 550, 750, 1100, 1500, 1800, 2400', class: sl_iclass }}
+  {%- else -%}
+    {{ image | image_url: width: 1800 | image_tag: loading: sl_loading, fetchpriority: sl_fetch, sizes: sl_sizes, widths: '375, 550, 750, 1100, 1500, 1800', class: sl_iclass }}
+  {%- endif -%}
 {%- elsif concept != blank and concept != 'none' -%}
   {%- assign sl_src_small = 'sl-img-' | append: concept | append: '-' | append: sl_small | append: '.webp' -%}
   {%- assign sl_src_large = 'sl-img-' | append: concept | append: '-' | append: sl_large | append: '.webp' -%}
@@ -87,6 +117,7 @@
     height="{{ sl_height }}"
     alt="{{ alt | escape }}"
     loading="{{ sl_loading }}"
+    {%- if priority %} fetchpriority="high"{% endif %}
     decoding="async"
   >
 {%- endif -%}

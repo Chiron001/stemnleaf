@@ -1,0 +1,6 @@
+[
+  { "key": "banner_media", "name": "Top photo or video", "type": "file_reference", "description": "The picture beside the heading at the top of this page.", "files": ["Image", "Video"], "pin": true },
+  { "key": "banner_media_mobile", "name": "Top photo or video for phones", "type": "file_reference", "description": "Leave empty to use the top picture on phones too.", "files": ["Image", "Video"], "pin": true },
+  { "key": "banner_heading", "name": "Top heading", "type": "single_line_text_field", "description": "Leave empty to use the heading set in the theme, or the page title.", "pin": true },
+  { "key": "banner_text", "name": "Top text", "type": "multi_line_text_field", "description": "Leave empty to use the text set in the theme.", "pin": true }
+]

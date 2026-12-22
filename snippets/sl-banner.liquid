@@ -1,0 +1,48 @@
+{% doc %}
+  A banner picture, with an optional second picture for phones. Each can be a photo or a video.
+  Shows the concept image when neither is set.
+
+  @param {object} [media] - Photo or video for computers, and for phones when `phone` is empty.
+  @param {object} [phone] - Photo or video for phones.
+  @param {string} [concept] - Concept image name for when both are empty. See sl-image.
+  @param {string} [alt] - Alternative text for the concept image.
+  @param {string} [sizes] - The sizes attribute. Defaults to `100vw`.
+  @param {boolean} [eager] - Loads the picture straight away. Defaults to `false`.
+  @param {boolean} [priority] - Asks the browser to fetch the photo first.
+  @param {boolean} [tablet] - Shows the phone picture on tablets too (below 990px rather than below 750px).
+
+  @example
+  {% render 'sl-banner', media: collection.metafields.stem_leaf.banner_media.value, phone: collection.metafields.stem_leaf.banner_media_mobile.value, concept: 'range', eager: true %}
+{% enddoc %}
+{%- liquid
+  assign sl_wide = media
+  assign sl_phone = phone
+  if sl_wide == blank
+    assign sl_wide = phone
+    assign sl_phone = ''
+  endif
+  assign sl_bp = 749
+  assign sl_lg = ''
+  if tablet
+    assign sl_bp = 989
+    assign sl_lg = ' sl-only--lg'
+  endif
+  assign sl_sizes = sizes | default: '100vw'
+-%}
+{%- if sl_phone == blank -%}
+  {% render 'sl-image', image: sl_wide, concept: concept, alt: alt, sizes: sl_sizes, eager: eager, priority: priority, max: 2400 %}
+{%- elsif sl_wide.media_type == 'image' and sl_phone.media_type == 'image' -%}
+  <picture>
+    <source
+      media="(max-width: {{ sl_bp }}px)"
+      srcset="{{ sl_phone | image_url: width: 750 }} 750w, {{ sl_phone | image_url: width: 1100 }} 1100w, {{ sl_phone | image_url: width: 1600 }} 1600w"
+      sizes="{{ sl_sizes }}"
+    >
+    {% render 'sl-image', image: sl_wide, sizes: sl_sizes, eager: eager, priority: priority, max: 2400 %}
+  </picture>
+{%- else -%}
+  {%- assign sl_c_wide = 'sl-only-wide' | append: sl_lg -%}
+  {%- assign sl_c_phone = 'sl-only-phone' | append: sl_lg -%}
+  {% render 'sl-image', image: sl_wide, sizes: sl_sizes, eager: eager, priority: priority, max: 2400, extra: sl_c_wide %}
+  {% render 'sl-image', image: sl_phone, sizes: sl_sizes, eager: eager, extra: sl_c_phone %}
+{%- endif -%}

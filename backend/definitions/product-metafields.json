@@ -22,5 +22,13 @@
   { "key": "latest_batch", "name": "Latest batch report", "type": "metaobject_reference", "references": "batch_report" },
   { "key": "diet_tags", "name": "Dietary preference", "type": "list.single_line_text_field", "choices": ["vegan", "vegetarian", "contains_egg", "non_vegetarian"], "filter": true },
   { "key": "servings_per_day", "name": "Servings per day on the label", "type": "number_decimal" },
-  { "key": "is_sample", "name": "Sample product, not for sale", "type": "boolean" }
+  { "key": "is_sample", "name": "Sample product, not for sale", "type": "boolean" },
+  { "key": "pack_image", "name": "Pack photo", "type": "file_reference", "description": "The pack on a plain background. Shown in the batch code card and the circle in \"Your first pack\".", "files": ["Image"], "pin": true },
+  { "key": "ingredient_image", "name": "Ingredient photo", "type": "file_reference", "description": "The ingredient on a plain background. Shown in \"What is in it\", the how-to tile and small pictures, until the product has its own photos.", "files": ["Image"], "pin": true },
+  { "key": "band_media", "name": "Photo or video: Know what you are buying", "type": "file_reference", "description": "The wide picture behind \"Know what you are buying.\" on this product page.", "files": ["Image", "Video"], "pin": true },
+  { "key": "callout_media", "name": "Photo or video: narrow card by the batch code", "type": "file_reference", "description": "The narrow picture beside \"One code links your pack to its report.\"", "files": ["Image", "Video"], "pin": true },
+  { "key": "first_pack_media", "name": "Photo or video: Your first pack, large", "type": "file_reference", "description": "The large picture in \"Your first pack, step by step\".", "files": ["Image", "Video"], "pin": true },
+  { "key": "first_pack_media_2", "name": "Photo or video: Your first pack, small", "type": "file_reference", "description": "The small picture in \"Your first pack, step by step\".", "files": ["Image", "Video"], "pin": true },
+  { "key": "details_media", "name": "Photo or video: What is in it", "type": "file_reference", "description": "The picture beside \"What is in it, line by line.\"", "files": ["Image", "Video"], "pin": true },
+  { "key": "compare_media", "name": "Photo or video: What to check, background", "type": "file_reference", "description": "Shown faint behind the \"What to check on any label\" table.", "files": ["Image", "Video"], "pin": true }
 ]

@@ -1,20 +1,32 @@
 {%- liquid
+  # A page's own fields, filled in on the page in Shopify admin, come before the section's settings.
+  assign mf = page.metafields.stem_leaf
+  assign media = mf.banner_media.value
+  assign phone = mf.banner_media_mobile.value
+  if media == blank and phone == blank
+    assign media = section.settings.video | default: section.settings.image
+  endif
+  assign heading = mf.banner_heading.value | escape | default: section.settings.heading | default: page.title
   assign has_image = false
-  if section.settings.image != blank or section.settings.concept != 'none'
+  if media != blank or phone != blank or section.settings.concept != 'none'
     assign has_image = true
   endif
 -%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width sl-section{% if has_image %} sl-intro{% endif %}">
     <div class="sl-stack">
-      <h1 class="sl-display{% unless has_image %} sl-display--line{% endunless %}">{{ section.settings.heading | default: page.title }}</h1>
-      {%- if section.settings.text != blank -%}<div class="sl-lede sl-prose">{{ section.settings.text }}</div>{%- endif -%}
+      <h1 class="sl-display{% unless has_image %} sl-display--line{% endunless %}">{{ heading }}</h1>
+      {%- if mf.banner_text.value != blank -%}
+        <div class="sl-lede sl-prose"><p>{{ mf.banner_text.value | escape | newline_to_br }}</p></div>
+      {%- elsif section.settings.text != blank -%}
+        <div class="sl-lede sl-prose">{{ section.settings.text }}</div>
+      {%- endif -%}
       {%- if section.settings.button != blank -%}<a class="button" href="{{ section.settings.link }}">{{ section.settings.button }}</a>{%- endif -%}
       {%- if page.content != blank -%}<div class="sl-prose rte">{{ page.content }}</div>{%- endif -%}
     </div>
     {%- if has_image -%}
       <div class="sl-frame sl-frame--leaf">
-        {% render 'sl-image', image: section.settings.image, concept: section.settings.concept, alt: section.settings.alt, sizes: '(min-width: 990px) 50vw, 100vw', eager: true %}
+        {% render 'sl-banner', media: media, phone: phone, concept: section.settings.concept, alt: section.settings.alt, sizes: '(min-width: 990px) 50vw, 100vw', eager: true, priority: true %}
       </div>
     {%- endif -%}
   </div>
@@ -25,11 +37,13 @@
   "name": "SL page intro",
   "tag": "section",
   "settings": [
+    { "type": "paragraph", "content": "Each page can also have its own heading, text, photo or video, filled in on the page in Shopify admin (Content > Pages). Those come before the settings here." },
     { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the page title." },
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "text", "id": "button", "label": "Button" },
     { "type": "url", "id": "link", "label": "Button link" },
     { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
     { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "vials", "label": "Sample vials" }, { "value": "stages", "label": "Leaf to powder" }, { "value": "breakfast", "label": "Breakfast bowl" }, { "value": "desk", "label": "Notebook" }, { "value": "spoon", "label": "Spoon of powder" }, { "value": "ing-chamomile", "label": "Chamomile tea" }, { "value": "ing-moringa", "label": "Moringa powder" } ] },
     { "type": "text", "id": "alt", "label": "Description of the concept image" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }

@@ -2,8 +2,8 @@
   <div class="page-width sl-section sl-group">
     <ul class="sl-list sl-group__pics" role="list" data-sl-reveal>
       <li class="sl-group__big">
-        {% render 'sl-image', image: section.settings.image, concept: 'pair', alt: section.settings.alt, sizes: '(min-width: 990px) 570px, 100vw' %}
-        {%- if section.settings.image == blank -%}
+        {% render 'sl-image', image: section.settings.image, video: section.settings.video, concept: 'pair', alt: section.settings.alt, sizes: '(min-width: 990px) 570px, 100vw' %}
+        {%- if section.settings.image == blank and section.settings.video == blank -%}
           {%- for side in (1..2) -%}
             {%- assign mark = 'mark_' | append: side -%}
             {%- if section.settings[mark] != blank -%}<span class="sl-group__mark sl-group__mark--{{ side }}" aria-hidden="true"><span class="sl-fpill">{{ section.settings[mark] }}</span></span>{%- endif -%}
@@ -11,7 +11,7 @@
         {%- endif -%}
       </li>
       {%- for block in section.blocks -%}
-        <li {{ block.shopify_attributes }}>{% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: block.settings.alt, sizes: '(min-width: 990px) 190px, 33vw' %}</li>
+        <li {{ block.shopify_attributes }}>{% render 'sl-image', image: block.settings.image, video: block.settings.video, concept: block.settings.concept, alt: block.settings.alt, sizes: '(min-width: 990px) 190px, 33vw' %}</li>
       {%- endfor -%}
     </ul>
     <div class="sl-group__copy" data-sl-reveal>
@@ -41,6 +41,7 @@
     { "type": "url", "id": "link_2", "label": "Text link address" },
     { "type": "header", "content": "Wide picture" },
     { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
     { "type": "text", "id": "alt", "label": "Description of the concept image" },
     { "type": "text", "id": "mark_1", "label": "Pill over the left item", "info": "Shown on the concept image only." },
     { "type": "text", "id": "mark_2", "label": "Pill over the right item" },
@@ -49,6 +50,7 @@
   "blocks": [
     { "type": "picture", "name": "Small picture", "settings": [
       { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
       { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "breakfast", "options": [ { "value": "breakfast", "label": "Breakfast bowl" }, { "value": "stages", "label": "Leaf to powder" }, { "value": "stir", "label": "Glass of buttermilk" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "spoon", "label": "Spoon of powder" }, { "value": "pour", "label": "Tea being poured" }, { "value": "hands", "label": "Powder over curd" }, { "value": "ing-chamomile", "label": "Cup of chamomile" } ] },
       { "type": "text", "id": "alt", "label": "Description of the concept image" }
     ] }

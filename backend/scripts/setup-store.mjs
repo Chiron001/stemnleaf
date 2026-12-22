@@ -4,8 +4,9 @@ const NS = 'stem_leaf';
 const refs = (f, ids) => [
   ...(f.choices ? [{ name: 'choices', value: JSON.stringify(f.choices) }] : []),
   ...(f.references ? [{ name: 'metaobject_definition_id', value: ids[f.references] }] : []),
+  ...(f.files ? [{ name: 'file_type_options', value: JSON.stringify(f.files) }] : []),
 ];
-const now = gql(`query($ns:String!){metaobjectDefinitions(first:100){nodes{id type}} metafieldDefinitions(first:100,ownerType:PRODUCT,namespace:$ns){nodes{key}}}`, { ns: NS });
+const now = gql(`query($ns:String!){metaobjectDefinitions(first:100){nodes{id type}} PRODUCT:metafieldDefinitions(first:100,ownerType:PRODUCT,namespace:$ns){nodes{key}} COLLECTION:metafieldDefinitions(first:100,ownerType:COLLECTION,namespace:$ns){nodes{key}} PAGE:metafieldDefinitions(first:100,ownerType:PAGE,namespace:$ns){nodes{key}}}`, { ns: NS });
 const ids = Object.fromEntries(now.metaobjectDefinitions.nodes.map((d) => [d.type, d.id]));
 for (const d of read('definitions/metaobjects.json')) {
   if (ids[d.type]) { console.log(`exists  ${d.type}`); continue; }
@@ -17,13 +18,16 @@ for (const d of read('definitions/metaobjects.json')) {
   ids[d.type] = mutate(`mutation($definition:MetaobjectDefinitionCreateInput!){metaobjectDefinitionCreate(definition:$definition){metaobjectDefinition{id} userErrors{field message code}}}`, { definition }).metaobjectDefinition.id;
   console.log(`created ${d.type}`);
 }
-const have = new Set(now.metafieldDefinitions.nodes.map((m) => m.key));
-const todo = read('definitions/product-metafields.json').filter((f) => !have.has(f.key));
-if (todo.length) {
-  // One request for all fields: each gets its own alias.
-  const vars = Object.fromEntries(todo.map((f, i) => [`d${i}`, { namespace: NS, key: f.key, name: f.name, description: f.description, type: f.type, ownerType: 'PRODUCT', access: { storefront: 'PUBLIC_READ' }, validations: refs(f, ids), ...(f.filter && { capabilities: { adminFilterable: { enabled: true } } }) }]));
-  const out = gql(`mutation(${todo.map((_, i) => `$d${i}:MetafieldDefinitionInput!`).join(',')}){${todo.map((_, i) => `m${i}:metafieldDefinitionCreate(definition:$d${i}){createdDefinition{key} userErrors{field message code}}`).join('\n')}}`, vars);
-  const bad = Object.entries(out).filter(([, r]) => r.userErrors.length);
-  console.log(`created ${todo.length - bad.length} product fields`);
-  if (bad.length) { console.error(bad.map(([k, r]) => `${todo[k.slice(1)].key}: ${r.userErrors.map((e) => e.message).join('; ')}`).join('\n')); process.exit(1); }
-} else console.log('exists  product fields');
+// Fields on products, collections and pages. Pinned fields show first on that item's page in Shopify admin.
+for (const [owner, file, word] of [['PRODUCT', 'product-metafields', 'product'], ['COLLECTION', 'collection-metafields', 'collection'], ['PAGE', 'page-metafields', 'page']]) {
+  const have = new Set(now[owner].nodes.map((m) => m.key));
+  const todo = read(`definitions/${file}.json`).filter((f) => !have.has(f.key));
+  if (todo.length) {
+    // One request for all fields: each gets its own alias.
+    const vars = Object.fromEntries(todo.map((f, i) => [`d${i}`, { namespace: NS, key: f.key, name: f.name, description: f.description, type: f.type, ownerType: owner, access: { storefront: 'PUBLIC_READ' }, validations: refs(f, ids), ...(f.pin && { pin: true }), ...(f.filter && { capabilities: { adminFilterable: { enabled: true } } }) }]));
+    const out = gql(`mutation(${todo.map((_, i) => `$d${i}:MetafieldDefinitionInput!`).join(',')}){${todo.map((_, i) => `m${i}:metafieldDefinitionCreate(definition:$d${i}){createdDefinition{key} userErrors{field message code}}`).join('\n')}}`, vars);
+    const bad = Object.entries(out).filter(([, r]) => r.userErrors.length);
+    console.log(`created ${todo.length - bad.length} ${word} fields`);
+    if (bad.length) { console.error(bad.map(([k, r]) => `${todo[k.slice(1)].key}: ${r.userErrors.map((e) => e.message).join('; ')}`).join('\n')); process.exit(1); }
+  } else console.log(`exists  ${word} fields`);
+}

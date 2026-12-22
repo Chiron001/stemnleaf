@@ -17,7 +17,7 @@
         {%- assign group = block.settings.collection -%}
         <li class="sl-choice"{% if block.settings.anchor != blank %} id="{{ block.settings.anchor | handle }}"{% endif %} {{ block.shopify_attributes }}>
           <div class="sl-choice__pic">
-            {% render 'sl-image', image: block.settings.image, concept: block.settings.concept, alt: block.settings.alt, sizes: pic_sizes %}
+            {% render 'sl-image', image: block.settings.image, video: block.settings.video, concept: block.settings.concept, alt: block.settings.alt, sizes: pic_sizes %}
           </div>
           <div class="sl-choice__copy">
             {%- if block.settings.label != blank -%}<p class="sl-eyebrow">{{ block.settings.label }}</p>{%- endif -%}
@@ -37,7 +37,7 @@
                     {%- if item.featured_media != blank -%}
                       {{ item.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', sizes: '48px', widths: '60, 120', alt: '', class: 'sl-img' }}
                     {%- else -%}
-                      {% render 'sl-product-pic', handle: item.handle, role: 'cut', sizes: '48px' %}
+                      {% render 'sl-product-pic', product: item, role: 'cut', sizes: '48px' %}
                     {%- endif -%}
                   </span>
                   <span class="sl-choice__text sl-num">
@@ -93,6 +93,7 @@
       { "type": "text", "id": "anchor", "label": "Anchor", "info": "A short word. Links that end with # and this word go straight to this card." },
       { "type": "select", "id": "type", "label": "Type to list before the products are on sale", "default": "Tea", "options": [ { "value": "Tea", "label": "Tea" }, { "value": "Powder", "label": "Powder" }, { "value": "none", "label": "No product list" } ] },
       { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
       { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "ing-chamomile", "options": [ { "value": "ing-butterfly-pea", "label": "Butterfly pea flower tea" }, { "value": "ing-chamomile", "label": "Chamomile tea" }, { "value": "ing-ashwagandha", "label": "Ashwagandha powder" }, { "value": "ing-milk-thistle", "label": "Milk thistle powder" }, { "value": "ing-moringa", "label": "Moringa powder" }, { "value": "ing-spirulina", "label": "Spirulina powder" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "range", "label": "Bowls and cups on a dark table" } ] },
       { "type": "text", "id": "alt", "label": "Description of the concept image" }
     ] }

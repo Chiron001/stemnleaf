@@ -1,5 +1,6 @@
 {%- liquid
   assign sl_batch = product.metafields.stem_leaf.latest_batch.value
+  assign sl_own = product.metafields.stem_leaf.callout_media.value | default: section.settings.video | default: section.settings.image
   assign sl_href = section.settings.link | default: settings.sl_batch_page
   if sl_batch != blank and section.settings.use_batch
     assign sl_href = settings.sl_batch_page | append: '?code=' | append: sl_batch.batch_code.value
@@ -9,10 +10,10 @@
   <div class="page-width sl-callwrap">
     <div class="sl-call__side" style="--sl-tex: url('{{ 'sl-img-leaf-800.webp' | asset_url }}')" data-sl-reveal>
       <div class="sl-call__tall">
-        {%- if section.settings.image != blank -%}
-          {% render 'sl-image', image: section.settings.image, sizes: '(min-width: 990px) 25vw, 100vw' %}
+        {%- if sl_own != blank -%}
+          {% render 'sl-image', image: sl_own, sizes: '(min-width: 990px) 25vw, 100vw' %}
         {%- else -%}
-          {% render 'sl-product-pic', handle: product.handle, role: 'main', sizes: '(min-width: 990px) 25vw, 100vw' %}
+          {% render 'sl-product-pic', product: product, role: 'main', sizes: '(min-width: 990px) 25vw, 100vw' %}
         {%- endif -%}
       </div>
     </div>
@@ -25,7 +26,7 @@
         {%- endif -%}
       </div>
       <div class="sl-call__pack">
-        {% render 'sl-product-pic', handle: product.handle, role: 'pack', sizes: '(min-width: 990px) 40vw, 90vw', decorative: true %}
+        {% render 'sl-product-pic', product: product, role: 'pack', sizes: '(min-width: 990px) 40vw, 90vw', decorative: true %}
       </div>
       <ul class="sl-list sl-call__list" role="list">
         {%- for block in section.blocks -%}
@@ -50,7 +51,9 @@
     { "type": "text", "id": "link_text", "label": "Link text" },
     { "type": "url", "id": "link", "label": "Link" },
     { "type": "checkbox", "id": "use_batch", "label": "Link to this product's latest batch when there is one", "default": true },
+    { "type": "paragraph", "content": "Each product can have its own picture here: fill in \"Photo or video: narrow card by the batch code\" on the product in Shopify admin. It comes before the photo and video below." },
     { "type": "image_picker", "id": "image", "label": "Photo for the narrow card" },
+    { "type": "video", "id": "video", "label": "Video for the narrow card", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
   ],
   "blocks": [
