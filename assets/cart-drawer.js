@@ -3,25 +3,42 @@ class CartDrawer extends HTMLElement {
     super();
 
     this.addEventListener('keyup', (evt) => evt.code === 'Escape' && this.close());
-    this.querySelector('#CartDrawer-Overlay').addEventListener('click', this.close.bind(this));
+    // The backdrop closes the drawer only when the press starts on it, and not while the panel is still sliding in.
+    // A drag that ends outside the panel, or a quick second click on Cart, used to shut the drawer as it opened.
+    this.addEventListener('pointerdown', (event) => (this.pressedOverlay = event.target.id === 'CartDrawer-Overlay'));
+    this.addEventListener('click', (event) => {
+      const pressed = this.pressedOverlay;
+      this.pressedOverlay = undefined;
+      if (event.target.id !== 'CartDrawer-Overlay') return;
+      if (pressed === false || performance.now() - (this.openedAt || 0) < 400) return;
+      this.close();
+    });
     this.setHeaderCartIconAccessibility();
   }
 
+  // One listener on the page instead of one on the link. The header can be drawn again
+  // (the theme editor redraws a section after each change), and a new link has none of the old link's listeners.
   setHeaderCartIconAccessibility() {
-    const cartLink = document.querySelector('#cart-icon-bubble');
-    if (!cartLink) return;
-
-    cartLink.setAttribute('role', 'button');
-    cartLink.setAttribute('aria-haspopup', 'dialog');
-    cartLink.addEventListener('click', (event) => {
+    const cartLinkOf = (event) => event.target.closest?.('#cart-icon-bubble');
+    const mark = () => {
+      const cartLink = document.querySelector('#cart-icon-bubble');
+      cartLink?.setAttribute('role', 'button');
+      cartLink?.setAttribute('aria-haspopup', 'dialog');
+    };
+    mark();
+    document.addEventListener('shopify:section:load', mark);
+    document.addEventListener('click', (event) => {
+      const cartLink = cartLinkOf(event);
+      // Ctrl, Cmd, Shift or a middle click still opens the cart page, in a new tab or window.
+      if (!cartLink || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       this.open(cartLink);
     });
-    cartLink.addEventListener('keydown', (event) => {
-      if (event.code.toUpperCase() === 'SPACE') {
-        event.preventDefault();
-        this.open(cartLink);
-      }
+    document.addEventListener('keydown', (event) => {
+      const cartLink = cartLinkOf(event);
+      if (!cartLink || event.code !== 'Space') return;
+      event.preventDefault();
+      this.open(cartLink);
     });
   }
 
@@ -30,6 +47,7 @@ class CartDrawer extends HTMLElement {
     if (triggeredBy) this.setActiveElement(triggeredBy);
     const cartDrawerNote = this.querySelector('[id^="Details-"] summary');
     if (cartDrawerNote && !cartDrawerNote.hasAttribute('role')) this.setSummaryAccessibility(cartDrawerNote);
+    this.openedAt = performance.now();
     // here the animation doesn't seem to always get triggered. A timeout seem to help
     setTimeout(() => {
       this.classList.add('animate', 'active');
@@ -52,7 +70,12 @@ class CartDrawer extends HTMLElement {
     // cart-drawer-items is a CartItems subclass that extends createViewEventElement.
     // Its `view-event-trigger="manual"` skips auto-dispatch on connect; we fire
     // it here when the drawer opens, with `context: 'dialog'` from the payload attribute.
-    this.querySelector('cart-drawer-items')?.dispatchViewEvent();
+    // Shopify's analytics event must never stop the cart from opening.
+    try {
+      this.querySelector('cart-drawer-items')?.dispatchViewEvent?.();
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   close() {
@@ -90,7 +113,6 @@ class CartDrawer extends HTMLElement {
     });
 
     setTimeout(() => {
-      this.querySelector('#CartDrawer-Overlay').addEventListener('click', this.close.bind(this));
       if (this.classList.contains('active')) return this.stayOpen(parsedState.product_title || parsedState.title);
       this.open();
     });

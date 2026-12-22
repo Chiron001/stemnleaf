@@ -12,7 +12,17 @@ class CartRemoveButton extends HTMLElement {
 
 customElements.define('cart-remove-button', CartRemoveButton);
 
-class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement) {
+// Shopify's standard-events script (layout/theme.liquid) can fail to load, for example behind a content blocker.
+// Without this stand-in the whole file stopped there and the cart's quantity and remove buttons did nothing.
+const CartItemsBase =
+  window.StandardEvents?.createViewEventElement?.(HTMLElement) ??
+  class extends HTMLElement {
+    connectedCallback() {}
+    disconnectedCallback() {}
+    dispatchViewEvent() {}
+  };
+
+class CartItems extends CartItemsBase {
   constructor() {
     super();
     this.lineItemStatusElement =
