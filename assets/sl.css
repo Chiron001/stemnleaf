@@ -418,6 +418,23 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky, .m
 .sl-panels details > div > p:has(.sl-link) { margin: 0.4rem 0 0; }
 .sl-howto__pic { position: relative; aspect-ratio: 1; isolation: isolate; background: inherit; }
 .product__info-container .sl-save { border: 0; min-height: 4.4rem; text-decoration: underline; text-underline-offset: 0.35em; text-decoration-color: var(--sl-leaf); text-decoration-thickness: 0.2rem; }
+/* Buy column type, after seed.com's product page (2026-12-22): solid ink instead of Dawn's 75% grey, the price in 500 without letter spacing,
+   and on tablets and computers one text size (1.45rem = 16px) at 1.5 line height, a 24px name and quieter fine print. Phones keep their sizes.
+   Seed Sans is heavier than Geist at the same weight, so the name and short description use 500 and the other text 450 (compared side by side). */
+.product__info-container { color: rgb(var(--color-foreground)); }
+.product__info-container .price .price-item { font-weight: 500; letter-spacing: 0; }
+.product__info-container :is(.product__tax, .sl-fine, .sl-panels summary, .sl-panels details > div) { color: rgb(var(--color-foreground)); }
+.product__title.sl-name h1, .product__info-container .sl-summary p { font-weight: 500; }
+.product__info-container :is(.sl-panels details > div, .product__tax, .sl-fine, .product-form__quantity .form__label) { font-weight: 450; }
+@media (min-width: 750px) {
+  .product__title.sl-name h1 { font-size: 2.2rem; line-height: 1.2; letter-spacing: -0.015em; }
+  .product__info-container .sl-summary p { font-size: 1.45rem; line-height: 1.5; }
+  .product__info-container .price--large { font-size: 2.2rem; }
+  .product__info-container :is(.product__tax, .sl-fine) { font-size: 1.27rem; }
+  .product__info-container .sl-assureline { font-size: 1.27rem; color: rgba(var(--color-foreground), 0.7); }
+  .sl-panels summary { font-size: 1.45rem; }
+  .sl-panels details > div { font-size: 1.45rem; line-height: 1.5; }
+}
 
 /* ---------- Buy bar ---------- */
 .sl-buybar { position: fixed; z-index: 3; left: 1.2rem; right: 1.2rem; bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 1.2rem; padding: 0.8rem; border-radius: 4rem; background: rgba(16, 41, 31, 0.66); border: 0.1rem solid rgba(247, 247, 243, 0.2); -webkit-backdrop-filter: blur(2.4rem) saturate(0.7); backdrop-filter: blur(2.4rem) saturate(0.7); color: #f7f7f3; box-shadow: 0 1rem 3rem -1rem rgba(0, 0, 0, 0.35); visibility: hidden; opacity: 0; transform: translateY(120%); }
