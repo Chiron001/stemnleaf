@@ -861,13 +861,14 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
   .sl-testing__cards li { flex-direction: column; justify-content: center; text-align: center; padding: 2.8rem 1.8rem; }
 }
 /* Shop by type, large version: a wide picture on top, the words and products below it.
+   The picture runs to the card edge at the top and sides; the card corners round it off (2026-12-22, as the hero pictures on seed.com).
    Up to 1299px the shorter card's picture grows, so both cards end level; from 1300px long lists use two columns instead. */
 @media (min-width: 750px) {
   .sl-choices--big { gap: clamp(1.6rem, 1.5vw, 2rem); }
-  .sl-choices--big .sl-choice { grid-template: 1fr auto / minmax(0, 1fr); align-items: stretch; gap: 0; padding: 1.4rem; }
-  .sl-choices--big .sl-choice__pic { height: auto; min-height: 0; aspect-ratio: auto; }
+  .sl-choices--big .sl-choice { grid-template: 1fr auto / minmax(0, 1fr); align-items: stretch; gap: 0; padding: 0; }
+  .sl-choices--big .sl-choice__pic { height: auto; min-height: 0; aspect-ratio: auto; border-radius: 0; }
   .sl-choices--big .sl-choice__pic::before { content: ""; display: block; padding-top: 68%; }
-  .sl-choices--big .sl-choice__copy { display: flex; flex-direction: column; align-items: flex-start; padding: 2.4rem 1rem 1.2rem; }
+  .sl-choices--big .sl-choice__copy { display: flex; flex-direction: column; align-items: flex-start; padding: 2.4rem 2.4rem 2.6rem; }
   .sl-choices--big .sl-choice__copy > ul { width: 100%; margin-bottom: 1.4rem; }
   .sl-choices--big .sl-choice__copy > .sl-link { margin-top: auto; }
   .sl-choices--big .sl-choice h3 { font-size: 2.34rem; }
@@ -1433,7 +1434,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-choices--big > :last-child:nth-child(odd) { grid-column: 1 / -1; grid-template: auto / minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
   .sl-choices--big > :last-child:nth-child(odd) .sl-choice__pic { align-self: stretch; }
   .sl-choices--big > :last-child:nth-child(odd) .sl-choice__pic::before { padding-top: 56%; }
-  .sl-choices--big > :last-child:nth-child(odd) .sl-choice__copy { padding: 2.4rem clamp(2.4rem, 4vw, 5.6rem); }
+  .sl-choices--big > :last-child:nth-child(odd) .sl-choice__copy { padding: 3.8rem clamp(2.4rem, 4vw, 5.6rem); }
   .sl-day__tabs { display: flex; justify-content: center; }
   .sl-day__row { --sl-slide: 30%; --sl-slide-gap: 1.4rem; }
   .sl-day__list { justify-content: safe center; }
