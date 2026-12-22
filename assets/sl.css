@@ -1454,7 +1454,10 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-steps__pic--cut .sl-img { inset: 1.6rem; width: calc(100% - 3.2rem); height: calc(100% - 3.2rem); object-fit: contain; filter: drop-shadow(0 2.4rem 3.2rem rgba(8, 21, 16, 0.45)); }
 
 /* ---------- Header on a computer, as on seed.com ----------
-   No bar: two floating see-through pills stay at the top while the page scrolls under them.
+   No bar. At the very top of a page the logo and links sit on the page. Once it scrolls, they sit in two clear glass
+   pills that stay at the top while the page scrolls under them. No border and no shadow, so they do not draw the eye.
+   Each pill takes the tone of what is behind it (data-tone, set by assets/sl-nav.js): light glass with dark green words
+   over light parts of the page, dark glass with white words over dark parts. That keeps the glass clear and the words readable.
    The glass of the left pill is a pseudo-element, so the menu panel inside it can still blur the page.
    The right pill drops its blur while search is open, because a blur would keep the search box inside the pill. */
 @media (min-width: 990px) {
@@ -1462,38 +1465,44 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .section-header .header-wrapper:has(sl-nav) { background: transparent !important; border-bottom-color: transparent !important; pointer-events: none; }
   .section-header .header-wrapper:has(sl-nav) > :not(header), .sl-nav__left, .sl-nav__side { pointer-events: auto; }
   .section-header .search-modal { --color-foreground: 16, 41, 31; --color-background: 247, 247, 243; --gradient-background: #f7f7f3; color: #10291f; }
-  /* Clear glass: the page behind is blurred, greyed and darkened a little, then lightly tinted with the brand green, so the white words stay easy to read over light and dark parts of the page. */
-  .sl-nav { --sl-pill: rgba(16, 41, 31, 0.36); --sl-pill-blur: blur(1.4rem) saturate(0.35) brightness(0.6); gap: 1.2rem; }
+  .sl-nav { gap: 1.2rem; }
   /* The first section runs up under the pills, so there is no empty strip above it. Its colour fills a clear top border as tall as the header. */
   body:not(:has(.sl-hero--photo)):has(#MainContent > .shopify-section:first-child > .gradient) .section-header { margin-bottom: calc(-1 * var(--header-height)); }
   body:not(:has(.sl-hero--photo)) #MainContent > .shopify-section:first-child > .gradient { border-top: var(--header-height) solid transparent; }
-  .sl-nav__left, .sl-nav__side { --color-foreground: 247, 247, 243; --sl-logo-ink: #f7f7f3; --sl-logo-leaf: #9dbb55; --sl-logo-and: #9dbb55; display: flex; align-items: center; min-height: 5.2rem; border-radius: 4rem; color: #f7f7f3; box-shadow: 0 0.8rem 2.4rem -1.4rem rgba(8, 21, 16, 0.4); }
+
+  /* Light tone, the default */
+  .sl-nav__left, .sl-nav__side { --sl-pill: rgba(247, 247, 243, 0.42); --sl-pill-blur: blur(1.4rem) saturate(0.6) brightness(1.4); --color-foreground: 16, 41, 31; color: #10291f; display: flex; align-items: center; min-height: 5.2rem; border-radius: 4rem; }
+  .sl-nav__left .sl-nav__logo { --sl-logo-ink: #10291f; --sl-logo-leaf: #10291f; --sl-logo-and: #6b8a2a; }
+  .sl-nav__side .header__icon--cart { margin: 0; height: auto; padding: 0; }
+  .sl-nav__side .sl-cart { min-height: 4.2rem; background: #10291f; color: #f7f7f3; }
+  .sl-nav__side .header__icon--cart:hover .sl-cart { background: #1b3c2f; }
+  .sl-nav__side .sl-cart .cart-count-bubble { background: #f7f7f3; color: #10291f; }
+
+  /* Dark tone. Before the script has run, the top of a page with a dark hero photo starts dark. */
+  :is(.sl-nav__left, .sl-nav__side)[data-tone="dark"], body:has(.sl-hero--photo) .section-header:not(.sl-scrolled) :is(.sl-nav__left, .sl-nav__side):not([data-tone]) { --sl-pill: rgba(16, 41, 31, 0.24); --sl-pill-blur: blur(1.4rem) saturate(0.4) brightness(0.5); --color-foreground: 247, 247, 243; color: #f7f7f3; }
+  .sl-nav__left[data-tone="dark"] .sl-nav__logo, body:has(.sl-hero--photo) .section-header:not(.sl-scrolled) .sl-nav__left:not([data-tone]) .sl-nav__logo { --sl-logo-ink: #f7f7f3; --sl-logo-leaf: #9dbb55; --sl-logo-and: #9dbb55; }
+  .sl-nav__side[data-tone="dark"] .sl-cart, body:has(.sl-hero--photo) .section-header:not(.sl-scrolled) .sl-nav__side:not([data-tone]) .sl-cart { background: #f7f7f3; color: #10291f; }
+  .sl-nav__side[data-tone="dark"] .header__icon--cart:hover .sl-cart { background: #e0ede6; }
+  .sl-nav__side[data-tone="dark"] .sl-cart .cart-count-bubble, body:has(.sl-hero--photo) .section-header:not(.sl-scrolled) .sl-nav__side:not([data-tone]) .sl-cart .cart-count-bubble { background: #10291f; color: #f7f7f3; }
+
+  /* The glass */
   .sl-nav__left { box-sizing: border-box; position: relative; gap: 0.6rem; padding: 0.4rem 0.6rem 0.4rem 2.2rem; margin-left: -2.2rem; }
-  .sl-nav__left::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 0.1rem solid rgba(247, 247, 243, 0.22); border-radius: inherit; background: var(--sl-pill); -webkit-backdrop-filter: var(--sl-pill-blur); backdrop-filter: var(--sl-pill-blur); }
-  .sl-nav__side { box-sizing: border-box; gap: 0.2rem; padding: 0.3rem; border: 0.1rem solid rgba(247, 247, 243, 0.22); background: var(--sl-pill); -webkit-backdrop-filter: var(--sl-pill-blur); backdrop-filter: var(--sl-pill-blur); }
-  .sl-nav__side { margin-right: -0.3rem; }
+  .sl-nav__left::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--sl-pill); -webkit-backdrop-filter: var(--sl-pill-blur); backdrop-filter: var(--sl-pill-blur); }
+  .sl-nav__side { box-sizing: border-box; gap: 0.2rem; padding: 0.3rem; margin-right: -0.3rem; background: var(--sl-pill); -webkit-backdrop-filter: var(--sl-pill-blur); backdrop-filter: var(--sl-pill-blur); }
   .sl-nav__side:has(details[open]) { -webkit-backdrop-filter: none; backdrop-filter: none; }
   .sl-nav__main { margin-left: 0; }
   .sl-nav__panel { left: 0; top: calc(100% + 0.8rem); }
-  .sl-nav__side .header__icon--cart { margin: 0; height: auto; padding: 0; }
-  .sl-nav__side .sl-cart { min-height: 4.2rem; background: #f7f7f3; color: #10291f; }
-  .sl-nav__side .header__icon--cart:hover .sl-cart { background: #e0ede6; }
-  .sl-nav__side .sl-cart .cart-count-bubble { background: #10291f; color: #f7f7f3; }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sl-nav { --sl-pill: rgba(16, 41, 31, 0.86); } }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .sl-nav__left, .sl-nav__side { --sl-pill: rgba(247, 247, 243, 0.92) !important; }
+    :is(.sl-nav__left, .sl-nav__side)[data-tone="dark"] { --sl-pill: rgba(16, 41, 31, 0.88) !important; }
+  }
+
+  /* At the very top of a page there is no glass. The pill boxes stay where they are, so nothing moves when the glass fades in. */
+  .section-header:not(.sl-scrolled) .sl-nav__left::before { opacity: 0; }
+  .section-header:not(.sl-scrolled) .sl-nav__side { background-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 /* Near the footer the header slides away (assets/sl-nav.js). Tabbing into it shows it again. */
 .section-header.sl-nav-away .header-wrapper:not(:focus-within) { transform: translateY(calc(-100% - 2rem)); opacity: 0; pointer-events: none; }
 .section-header.sl-nav-away .header-wrapper:not(:focus-within) * { pointer-events: none; }
 
-/* At the very top of a page the header has no glass: the logo and links sit on the page, as on seed.com.
-   The pill boxes stay where they are, so nothing moves when the glass fades in on the first scroll. */
-@media (min-width: 990px) {
-  .section-header:not(.sl-scrolled) .sl-nav__left::before { opacity: 0; }
-  .section-header:not(.sl-scrolled) .sl-nav__left { box-shadow: none; }
-  .section-header:not(.sl-scrolled) .sl-nav__side { border-color: transparent; background-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) :is(.sl-nav__left, .sl-nav__side) { --color-foreground: 16, 41, 31; --sl-logo-ink: #10291f; --sl-logo-leaf: #10291f; --sl-logo-and: #6b8a2a; color: #10291f; }
-  body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__side .sl-cart { background: #10291f; color: #f7f7f3; }
-  body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__side .header__icon--cart:hover .sl-cart { background: #1b3c2f; }
-  body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__side .sl-cart .cart-count-bubble { background: #f7f7f3; color: #10291f; }
-}

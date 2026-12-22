@@ -107,7 +107,44 @@
   const foot = document.querySelector('.shopify-section-group-footer-group');
   if (header) {
     let near = false;
+    // On a computer each header pill takes the tone of what is behind it, checked at three points along it.
+    // Light glass only where all three are a plain light background. Over a dark background or any picture it turns dark,
+    // because the dark glass keeps white words readable even over a white photo.
+    const wideHeader = matchMedia('(min-width: 990px)');
+    const pills = [...header.querySelectorAll('.sl-nav__left, .sl-nav__side')];
+    const kindAt = (x, y) => {
+      const under = document.elementsFromPoint(x, y).find((el) => !header.contains(el));
+      for (let el = under; el && el !== document.documentElement; el = el.parentElement) {
+        // A picture counts; a small icon does not.
+        if (el.matches('img, picture, video, svg')) {
+          const box = el.getBoundingClientRect();
+          if (box.width >= 64 && box.height >= 64) return 'dark';
+          continue;
+        }
+        const style = getComputedStyle(el);
+        if (style.backgroundImage.includes('url(')) return 'dark';
+        const c = style.backgroundColor.match(/[\d.]+/g);
+        if (c && (c[3] === undefined || +c[3] > 0.5)) return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255 < 0.5 ? 'dark' : 'light';
+      }
+      return 'light';
+    };
+    const toneAt = (pill) => {
+      const r = pill.getBoundingClientRect();
+      if (!r.width) return null;
+      const y = r.top + r.height / 2;
+      return [0.12, 0.5, 0.88].every((f) => kindAt(r.left + r.width * f, y) === 'light') ? 'light' : 'dark';
+    };
+    let frame = 0;
+    const tone = () => {
+      frame = 0;
+      if (!wideHeader.matches) return;
+      for (const pill of pills) {
+        const t = toneAt(pill);
+        if (t && pill.dataset.tone !== t) pill.dataset.tone = t;
+      }
+    };
     const update = () => {
+      if (!frame) frame = requestAnimationFrame(tone);
       const y = window.scrollY;
       header.classList.toggle('sl-scrolled', y > 4);
       const away = near && y > header.offsetHeight * 2;
@@ -119,6 +156,8 @@
       new IntersectionObserver(([entry]) => { near = entry.isIntersecting; update(); }, { rootMargin: '0px 0px -35% 0px' }).observe(foot);
     }
     window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
     update();
   }
 })();
