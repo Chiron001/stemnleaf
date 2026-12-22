@@ -972,7 +972,18 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
    Headings are modest, text lines are short. */
 .sl-home { --page-width: 114.8rem; }
 .sl-wide { --sl-side: clamp(1.5rem, 3.3vw, 6rem); box-sizing: border-box; max-width: 200rem; margin-inline: auto; padding-inline: var(--sl-side); }
-.sl-home .sl-section { padding-block: clamp(5.6rem, 4.8vw, 8.4rem); }
+/* Room between sections. Every section has the same room above and below its content (--sl-space: 70px on a phone, about 104px at 1440 wide, at most 145px).
+   When two sections in a row share a background, the second starts with half that room, so the gap between them is one and a half times the room, not double.
+   A section that continues the one before it (.sl-section--join) starts with none. */
+.sl-home { --sl-space: clamp(6.4rem, 7.2vw, 13.2rem); }
+.sl-home .sl-section { padding-block: var(--sl-space); }
+.sl-home :is(
+  .shopify-section:has(> .color-scheme-1) + .shopify-section:has(> .color-scheme-1),
+  .shopify-section:has(> .color-scheme-2) + .shopify-section:has(> .color-scheme-2),
+  .shopify-section:has(> .color-scheme-3) + .shopify-section:has(> .color-scheme-3),
+  .shopify-section:has(> .color-scheme-4) + .shopify-section:has(> .color-scheme-4),
+  .shopify-section:has(> .color-scheme-5) + .shopify-section:has(> .color-scheme-5)
+) .sl-section:not(.sl-section--join) { padding-top: calc(var(--sl-space) / 2); }
 .sl-home .sl-section--join { padding-top: 0; }
 .sl-home .sl-display { font-size: clamp(min(8.91vw, 3.15rem), 2.07vw + 1.08rem, 4.5rem); line-height: 1.08; letter-spacing: -0.015em; max-width: 10.2em; }
 .sl-home :is(.sl-h2, .sl-head h2) { font-size: clamp(2.52rem, 1.35vw + 1.08rem, 3.33rem); line-height: 1.12; }
@@ -1053,7 +1064,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-feature__pic .sl-img, .sl-group__pics .sl-img, .sl-reel__item > .sl-img, .sl-tile .sl-img, .sl-big .sl-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .sl-feature__pic .sl-img { object-position: 50% 42%; }
 
-.sl-proof { display: grid; gap: clamp(2.4rem, 2.6vw, 3.6rem); }
+.sl-proof { display: grid; gap: clamp(4rem, 4.4vw, 6.4rem); }
 .sl-proof > * { min-width: 0; }
 .sl-proof .sl-sheet { gap: 1.2rem; border-radius: var(--sl-r-lg); }
 .sl-proof .sl-sheet .h2 { font-size: clamp(1.89rem, 0.54vw + 1.35rem, 2.25rem); }

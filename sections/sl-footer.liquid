@@ -137,13 +137,13 @@
   <sl-close-band class="sl-close">
     {% render 'sl-image', image: section.settings.image, concept: 'leaf', alt: '' %}
     {%- if section.settings.closing != blank -%}
-      {%- comment -%} Each word sits in its own slot so it can rise into view when the panel uncovers the picture. {%- endcomment -%}
+      {%- comment -%} Each word sits in its own slot so it can rise into view when the panel uncovers the picture. The space between words is printed as a value: Shopify leaves out a block that holds nothing but a space. {%- endcomment -%}
       {%- assign sl_words = section.settings.closing | strip | split: ' ' -%}
       <div class="sl-wide sl-close__wrap">
         <p class="sl-close__line">
           {%- for word in sl_words -%}
             <span class="sl-close__word"><span style="--i: {{ forloop.index0 }}">{{ word | escape }}</span></span>
-            {%- unless forloop.last %} {% endunless -%}
+            {%- unless forloop.last %}{{ ' ' }}{% endunless -%}
           {%- endfor -%}
         </p>
       </div>
