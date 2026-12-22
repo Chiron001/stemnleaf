@@ -20,14 +20,17 @@
 
 body { letter-spacing: 0; line-height: 1.55; }
 /* ---------- Type ----------
-   Geist is for every heading and every line of text, like seed.com: headlines light (350) with tight spacing (-0.025em, line height 1.1, Seed's own settings), text at 400. IBM Plex Mono (--sl-mono) is for small labels, batch codes, lab values and the tagline. Jost (--sl-logo-font), the logo's typeface, is only for the large closing line in the footer. The files load in the sl-fonts snippet. */
+   Geist is for every heading and every line of text, like seed.com: large headlines 400 with tight spacing (-0.025em, line height 1.1, Seed's own settings), smaller headings and text 450, intro lines 500, emphasis 600 (weights in snippets/sl-fonts.liquid, matched side by side with seed.com on 2026-12-22). IBM Plex Mono (--sl-mono) is for small labels, batch codes, lab values and the tagline. Jost (--sl-logo-font), the logo's typeface, is only for the large closing line in the footer. The files load in the sl-fonts snippet. */
 body { font-size: max(1.45rem, 16px); line-height: 1.6; letter-spacing: 0; }
 h1, h2, h3, h4, .h0, .h1, .h2, .h3, .h4, .h5 { letter-spacing: -0.025em; line-height: 1.1; text-wrap: balance; }
 h4, h5, h6, .h5, .announcement-bar__message,
 .sl-sub, .sl-sheet h3:not(.h2), .sl-sheet h4, .sl-note h2, .sl-note h3, .sl-faq :is(h2, h3), .sl-foot :is(h2, h3),
 .shopify-policy__body :is(h1, h2, h3, h4), .sl-rows.sl-legal :is(h2, h3, h4), .cart-item__name, .sl-chain h3, .sl-label dd h3, .sl-band__strip h3, .sl-howto h3, .mobile-facets__heading, .cart__login-title { font-family: var(--font-body-family); font-weight: 600; letter-spacing: 0; line-height: 1.35; }
-/* Large headlines are a step lighter than small ones. */
-.sl-display, .sl-h2, .sl-head h2, .sl-h3, .collection-hero__title, .template-404 .title, .cart__empty-text { font-weight: 350; }
+/* Large headlines are a step lighter (400) than smaller headings (450). */
+.sl-display, .sl-h2, .sl-head h2, .sl-h3, .collection-hero__title, .template-404 .title, .cart__empty-text { font-weight: 400; }
+/* No letter spacing on Dawn's prices, labels and fields (Dawn adds 0.04 to 0.13rem); prices in 500, like seed.com. */
+.price, .price-item, .field__label, .field__input, .select__select, .form__label, .quantity__input, .badge, .customer .field :is(input, label), .field__input:is(:focus, :not(:placeholder-shown)) ~ .field__label { letter-spacing: 0; }
+.price .price-item { font-weight: 500; }
 .card__heading.h5 { font-family: var(--font-heading-family); line-height: 1.2; }
 b, strong, th { font-weight: 600; }
 .announcement-bar__message, .product__tax, .tax-note, .form__message, .product-form__error-message, .cart-item__error-text { font-size: 1.37rem; letter-spacing: 0; }
@@ -53,7 +56,7 @@ p, li, dd { text-wrap: pretty; }
 .sl-head > * { margin: 0; }
 .sl-head h2, .sl-h2 { font-size: clamp(2.7rem, 3.6vw, 4.68rem); }
 /* Widths in em, not ch: ch changes with the font, so lines would break differently until the web font arrives. */
-.sl-lede { font-size: clamp(1.56rem, 1.47vw, 1.84rem); max-width: 35.1em; color: rgba(var(--color-foreground), 0.88); }
+.sl-lede { font-size: clamp(1.56rem, 1.47vw, 1.84rem); max-width: 35.1em; color: rgb(var(--color-foreground)); font-weight: 500; }
 .sl-prose { max-width: 65ch; }
 .sl-prose > * { margin: 0 0 1.4rem; }
 .sl-prose > :last-child { margin-bottom: 0; }
@@ -64,7 +67,7 @@ p, li, dd { text-wrap: pretty; }
 .sl-link:hover { text-decoration-color: currentColor; }
 .sl-small { font-size: 1.37rem; color: rgba(var(--color-foreground), 0.82); }
 .sl-num { font-variant-numeric: tabular-nums lining-nums; }
-.sl-code { font-family: var(--sl-mono); letter-spacing: 0; overflow-wrap: anywhere; }
+.sl-code { font-family: var(--sl-mono); font-weight: 400; letter-spacing: 0; overflow-wrap: anywhere; }
 /* Small label above a heading. On light pages it is Deep Leaf, because Matcha Deep is too light for small text. */
 .sl-eyebrow { margin: 0; font-family: var(--sl-mono); font-weight: 500; font-size: 1.24rem; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(var(--color-foreground)); }
 .color-scheme-3 .sl-eyebrow, .color-scheme-3.sl-eyebrow { color: rgba(247, 247, 243, 0.78); }
@@ -148,7 +151,7 @@ p, li, dd { text-wrap: pretty; }
   .sl-table--stack, .sl-table--stack caption, .sl-table--stack tbody, .sl-table--stack tr, .sl-table--stack th, .sl-table--stack td { display: block; }
   .sl-table--stack tr { border-bottom: 0.1rem solid var(--sl-rule); padding-block: 1.2rem; }
   .sl-table--stack th, .sl-table--stack td { border: 0; padding: 0.3rem 0; }
-  .sl-table--stack td[data-label]::before { content: attr(data-label) ": "; color: rgba(var(--color-foreground), 0.82); font-weight: 400; }
+  .sl-table--stack td[data-label]::before { content: attr(data-label) ": "; color: rgba(var(--color-foreground), 0.82); font-weight: 450; }
   .sl-table--stack tbody th { font-size: 1.56rem; }
 }
 
@@ -262,7 +265,7 @@ a:hover > .sl-arrow, .sl-row--go:hover .sl-arrow { transform: translateX(0.6rem)
 .sl-hero--photo .sl-hero__inner { padding-bottom: max(35.5rem, 74vw); }
 .sl-hero__copy { display: grid; gap: 2rem; align-content: center; }
 .sl-hero__copy > * { margin: 0; }
-.sl-hero .sl-lede { color: rgba(247, 247, 243, 0.92); max-width: 24.9em; }
+.sl-hero .sl-lede { color: #f7f7f3; max-width: 24.9em; }
 .sl-display { font-size: clamp(3.33rem, 4.86vw, 6.3rem); line-height: 1.04; letter-spacing: -0.025em; max-width: 8.84em; }
 .sl-display--line { max-width: 10.6em; }
 /* Hero heading: the words on the second line take turns (sl-flip in sl-hero.liquid, 2026-12-22). They share one grid cell, so the heading keeps
@@ -418,14 +421,10 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky, .m
 .sl-panels details > div > p:has(.sl-link) { margin: 0.4rem 0 0; }
 .sl-howto__pic { position: relative; aspect-ratio: 1; isolation: isolate; background: inherit; }
 .product__info-container .sl-save { border: 0; min-height: 4.4rem; text-decoration: underline; text-underline-offset: 0.35em; text-decoration-color: var(--sl-leaf); text-decoration-thickness: 0.2rem; }
-/* Buy column type, after seed.com's product page (2026-12-22): solid ink instead of Dawn's 75% grey, the price in 500 without letter spacing,
-   and on tablets and computers one text size (1.45rem = 16px) at 1.5 line height, a 24px name and quieter fine print. Phones keep their sizes.
-   Seed Sans is heavier than Geist at the same weight, so the name and short description use 500 and the other text 450 (compared side by side). */
-.product__info-container { color: rgb(var(--color-foreground)); }
-.product__info-container .price .price-item { font-weight: 500; letter-spacing: 0; }
-.product__info-container :is(.product__tax, .sl-fine, .sl-panels summary, .sl-panels details > div) { color: rgb(var(--color-foreground)); }
+/* Buy column type, after seed.com's product page (2026-12-22). Solid ink, weights and price spacing are site-wide (see Type at the top).
+   Here: the name and short description in 500, and on tablets and computers one text size (1.45rem = 16px) at 1.5 line height, a 24px name
+   and quieter fine print. Phones keep their sizes. */
 .product__title.sl-name h1, .product__info-container .sl-summary p { font-weight: 500; }
-.product__info-container :is(.sl-panels details > div, .product__tax, .sl-fine, .product-form__quantity .form__label) { font-weight: 450; }
 @media (min-width: 750px) {
   .product__title.sl-name h1 { font-size: 2.2rem; line-height: 1.2; letter-spacing: -0.015em; }
   .product__info-container .sl-summary p { font-size: 1.45rem; line-height: 1.5; }
@@ -505,7 +504,7 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 .sl-specs { border-top: 0.1rem solid var(--sl-rule); }
 .sl-specs summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 2rem; padding-block: 1.5rem; font-size: 1.56rem; }
 .sl-specs summary::after { top: 1.2rem; }
-.sl-spec { font-size: 1.37rem; font-weight: 400; color: rgba(var(--color-foreground), 0.84); }
+.sl-spec { font-size: 1.37rem; font-weight: 450; color: rgba(var(--color-foreground), 0.84); }
 .sl-spec::first-letter { text-transform: uppercase; }
 .sl-badges { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.4rem; }
 .sl-badges li { display: flex; align-items: center; gap: 1.1rem; font-size: 1.37rem; line-height: 1.4; }
@@ -582,7 +581,7 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 .sl-top__copy { width: 100%; box-sizing: border-box; display: grid; align-content: end; gap: 0.8rem; min-height: calc(var(--sl-hero-top, 0rem) + 18rem); padding-block: calc(var(--sl-hero-top, 0rem) + 2rem) 2.4rem; }
 .sl-top__copy > * { margin: 0; }
 .sl-top h1 { font-size: clamp(2.25rem, 2.97vw, 3.6rem); line-height: 1.12; letter-spacing: -0.025em; max-width: 13em; color: #f7f7f3; text-wrap: balance; }
-.sl-top p { font-size: 1.41rem; line-height: 1.5; color: rgba(247, 247, 243, 0.92); }
+.sl-top p { font-size: 1.41rem; line-height: 1.5; color: #f7f7f3; }
 
 .sl-lead { padding-block: 1.2rem; }
 .sl-lead__box { background: var(--sl-lift); border-radius: var(--sl-r-lg); overflow: hidden; }
@@ -1020,7 +1019,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-home .sl-cols { column-gap: clamp(1.6rem, 2.2vw, 3.2rem); }
 .sl-home .sl-faq summary { font-size: 1.5rem; padding-block: 1.6rem; }
 .sl-home .sl-faq summary::after { top: 1.3rem; }
-.sl-home main .gradient:not(.sl-hero) { color: rgba(var(--color-foreground), 0.86); }
+.sl-home main .gradient:not(.sl-hero) { color: rgb(var(--color-foreground)); }
 .sl-sub-head { display: grid; gap: 1.2rem; justify-items: center; text-align: center; margin-bottom: clamp(2.8rem, 3vw, 4.4rem); }
 .sl-sub-head > * { margin: 0; }
 .sl-sub-head > p { color: rgb(var(--color-foreground)); font-weight: 600; max-width: 64rem; line-height: 1.5; text-wrap: balance; }
@@ -1035,11 +1034,11 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 /* What you can check: heading at the left, four cards at the right */
 .sl-assure { display: grid; gap: 2rem; padding-block: 4rem; }
 .sl-assure > * { margin: 0; }
-.sl-home .sl-assure .sl-h2 { font-size: clamp(2.07rem, 0.54vw + 1.44rem, 2.43rem); line-height: 1.2; }
+.sl-home .sl-assure .sl-h2 { font-size: clamp(2.2rem, 0.8vw + 1.4rem, 2.8rem); line-height: 1.15; }
 .sl-trust { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
 .sl-trust li { display: grid; gap: 0.3rem; align-content: start; padding: 1.6rem 1.6rem 1.8rem; border-radius: var(--sl-r); background: #f7f7f3; color: #10291f; }
 .sl-trust .sl-icon { width: 2.8rem; height: 2.8rem; margin-bottom: 1rem; color: #10291f; }
-.sl-trust h3 { margin: 0; font-family: var(--font-body-family); font-weight: 400; font-size: 1.32rem; letter-spacing: 0; }
+.sl-trust h3 { margin: 0; font-family: var(--font-body-family); font-weight: 450; font-size: 1.32rem; letter-spacing: 0; }
 .sl-trust p { margin: 0; font-weight: 600; font-size: 1.41rem; line-height: 1.35; }
 
 /* The label on glass, over a photo that fills the screen: the pack, its label, and what each line means */
@@ -1049,7 +1048,8 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-anatomy__panel { display: grid; grid-template-columns: minmax(0, 1fr) 10rem; gap: 2.4rem 1.6rem; align-items: center; padding: 2.8rem 1.8rem; border-radius: var(--sl-r-lg); }
 .sl-anatomy__head { display: grid; gap: 1.2rem; }
 .sl-anatomy__head > *, .sl-anatomy__pack > * { margin: 0; }
-.sl-anatomy .sl-lede, .sl-anatomy .sl-small { color: rgba(247, 247, 243, 0.9); }
+.sl-anatomy .sl-lede { color: #f7f7f3; }
+.sl-anatomy .sl-small { color: rgba(247, 247, 243, 0.9); }
 .sl-anatomy__pack { display: grid; gap: 1.2rem; justify-items: center; text-align: center; }
 .sl-anatomy__pack .sl-img { display: block; width: 100%; height: auto; filter: drop-shadow(0 2rem 2.4rem rgba(0, 0, 0, 0.42)); }
 .sl-anatomy__pack .sl-small { font-size: 1.26rem; line-height: 1.4; text-wrap: balance; }
@@ -1127,7 +1127,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-reel__bar { display: flex; align-items: center; justify-content: center; gap: 0.4rem; width: max-content; margin: 1.2rem auto 0; padding: 0.4rem; border-radius: 4rem; background: #e0ede6; }
 .sl-reel__bar[hidden] { display: none; }
 .sl-reel__bar p { margin: 0; min-width: 17rem; text-align: center; font-size: 1.32rem; font-weight: 600; line-height: 1.3; }
-.sl-reel__count { margin-left: 0.6rem; font-weight: 400; }
+.sl-reel__count { margin-left: 0.6rem; font-weight: 450; }
 .sl-reel__bar button { display: grid; place-items: center; width: 4rem; height: 4rem; padding: 0; border: 0; border-radius: 50%; background: #10291f; color: #f7f7f3; cursor: pointer; transition: background-color 0.2s; }
 .sl-reel__bar button:hover { background: #1b3c2f; }
 .sl-reel__bar button:first-child .sl-arrow { rotate: 180deg; }
@@ -1328,7 +1328,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-assure--cards .sl-trust { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
 .sl-assure--cards .sl-trust li { gap: 1rem; padding: 2.4rem 2.2rem 2.6rem; }
 .sl-assure--cards .sl-trust h3 { font-family: var(--font-heading-family); font-weight: 500; font-size: 2.02rem; line-height: 1.2; }
-.sl-assure--cards .sl-trust p:not(.sl-eyebrow) { font-weight: 400; font-size: 1.41rem; line-height: 1.55; }
+.sl-assure--cards .sl-trust p:not(.sl-eyebrow) { font-weight: 450; font-size: 1.41rem; line-height: 1.55; }
 .sl-assure--cards .sl-trust .sl-eyebrow { padding-bottom: 1.4rem; margin-bottom: 0.4rem; border-bottom: 0.1rem solid rgba(16, 41, 31, 0.16); font-weight: 500; font-size: 1.2rem; }
 
 /* The range: a last card without a partner runs across both columns */
@@ -1372,12 +1372,12 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-find__done { font-weight: 600; }
 .sl-shows { display: grid; gap: 1.6rem; padding: clamp(2.4rem, 3vw, 3.6rem); border-radius: var(--sl-r-lg); background: #e0ede6; color: #10291f; }
 .sl-shows h3 { margin: 0; font-size: 2.02rem; font-weight: 500; }
-.sl-shows ul { font-family: var(--sl-mono); font-size: 1.32rem; line-height: 1.55; border-top: 0.2rem solid #10291f; }
+.sl-shows ul { font-family: var(--sl-mono); font-weight: 400; font-size: 1.32rem; line-height: 1.55; border-top: 0.2rem solid #10291f; }
 .sl-shows li { display: grid; gap: 0 2.4rem; padding-block: 1.1rem; border-bottom: 0.1rem solid rgba(16, 41, 31, 0.2); }
 .sl-shows li:last-child { border-bottom: 0; padding-bottom: 0; }
 .sl-shows strong { font-weight: 500; }
 .sl-shows span { color: rgba(16, 41, 31, 0.82); }
-.sl-report :is(.sl-facts, .sl-table td, .sl-table thead) { font-family: var(--sl-mono); font-size: 1.32rem; }
+.sl-report :is(.sl-facts, .sl-table td, .sl-table thead) { font-family: var(--sl-mono); font-weight: 400; font-size: 1.32rem; }
 .sl-report .sl-facts :is(dt, dd) { font-size: inherit; }
 .sl-report .sl-facts dd { font-weight: 500; }
 
@@ -1459,9 +1459,9 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .sl-reel__more { margin: 2.4rem auto 0; text-align: center; }
 
 /* Footer: tagline and badges */
-.sl-foot__tag { font-family: var(--sl-mono); font-size: 1.32rem; line-height: 1.45; color: rgb(var(--color-foreground)); }
+.sl-foot__tag { font-family: var(--sl-mono); font-weight: 400; font-size: 1.32rem; line-height: 1.45; color: rgb(var(--color-foreground)); }
 .sl-foot__badges { margin-top: -1.6rem; display: flex; flex-wrap: wrap; gap: 0.8rem; }
-.sl-foot__badges li { padding: 0.5rem 1.3rem; border: 0.1rem solid rgba(247, 247, 243, 0.4); border-radius: 2rem; font-family: var(--sl-mono); font-size: 1.24rem; line-height: 1.5; color: #f7f7f3; }
+.sl-foot__badges li { padding: 0.5rem 1.3rem; border: 0.1rem solid rgba(247, 247, 243, 0.4); border-radius: 2rem; font-family: var(--sl-mono); font-weight: 400; font-size: 1.24rem; line-height: 1.5; color: #f7f7f3; }
 .sl-foot h2 { color: rgba(247, 247, 243, 0.7); }
 
 @media (min-width: 600px) {
@@ -1655,7 +1655,7 @@ body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__left 
 .sl-flow.is-live .sl-flow__num { color: rgba(16, 41, 31, 0.22); }
 .sl-flow.is-live .is-on .sl-flow__num { color: #10291f; }
 .sl-flow__step h3 { margin: 0 0 0.6rem; font-size: 2.02rem; font-weight: 500; line-height: 1.2; }
-.sl-flow__step .sl-prose { font-size: 1.5rem; line-height: 1.55; color: rgba(16, 41, 31, 0.8); }
+.sl-flow__step .sl-prose { font-size: 1.5rem; line-height: 1.55; color: #10291f; }
 .sl-flow__step .sl-prose p { margin: 0; }
 @media (min-width: 990px) {
   .sl-flow { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(4rem, 6vw, 9.6rem); align-items: start; }

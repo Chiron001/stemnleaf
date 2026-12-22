@@ -1,7 +1,7 @@
 {% doc %}
   The typefaces for the whole site. Render once in the head of every layout, before any stylesheet.
 
-  Geist (350 to 600): every heading and every line of text, like seed.com's single typeface. Headlines are light (350) with tight spacing; text is 400, with 500 and 600 for emphasis. Free to use under the SIL Open Font License. Seed's own face, Seed Sans, is theirs alone; Geist is the closest free match.
+  Geist (300 to 600): every heading and every line of text, like seed.com's single typeface. Seed Sans looks heavier than Geist at the same number, so the weights were matched side by side with seed.com (2026-12-22): large headlines 400 with tight spacing, smaller headings 450, text 450, intro lines 500, emphasis 600. Free to use under the SIL Open Font License. Seed's own face, Seed Sans, is theirs alone; Geist is the closest free match.
   IBM Plex Mono (400, 500): small labels above headings, batch codes, lab values and the tagline. Always `var(--sl-mono)`.
   Jost (500): the typeface of the logo's wordmark, used only for the large closing line in the footer. Always `var(--sl-logo-font)`.
   Noto Sans Devanagari: used for Hindi. It downloads only when a page has Hindi on it.
@@ -36,19 +36,19 @@
 {% style %}
   {%- assign sl_latin = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' -%}
   @font-face { font-family: Geist; font-weight: 300 600; font-display: swap; src: url({{ sl_geist_file }}) format("woff2"); unicode-range: {{ sl_latin }}; }
-  {%- comment -%} Arial sized to Geist (measured 2026-12-22). Headlines at 350 use the 400 face. {%- endcomment %}
+  {%- comment -%} Arial sized to Geist (measured 2026-12-22). Text at 450 uses the 500 face, headlines at 400 the 400 face. {%- endcomment %}
   @font-face { font-family: "SL Body Stand-in"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Helvetica Neue"); size-adjust: 102%; ascent-override: 99%; descent-override: 29.4%; line-gap-override: 0%; }
   @font-face { font-family: "SL Body Stand-in"; font-weight: 500; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Helvetica Neue"); size-adjust: 104.3%; ascent-override: 96.8%; descent-override: 28.8%; line-gap-override: 0%; }
   @font-face { font-family: "SL Body Stand-in"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Helvetica Neue Bold"); size-adjust: 99.8%; ascent-override: 101.2%; descent-override: 30.1%; line-gap-override: 0%; }
   :root {
     --font-body-family: Geist, "SL Body Stand-in", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-body-style: normal;
-    --font-body-weight: 400;
+    --font-body-weight: 450;
     --font-body-weight-bold: 600;
     --font-heading-family: var(--font-body-family);
     --sl-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, "Roboto Mono", "Courier New", monospace;
     --sl-logo-font: Jost, "Century Gothic", Futura, var(--font-body-family);
     --font-heading-style: normal;
-    --font-heading-weight: 400;
+    --font-heading-weight: 450;
   }
 {% endstyle %}

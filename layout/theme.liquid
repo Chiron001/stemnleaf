@@ -104,7 +104,8 @@
       {% endfor %}
 
       {{ scheme_classes | prepend: 'body' }} {
-        color: rgba(var(--color-foreground), 0.75);
+        /* Solid ink, like seed.com (2026-12-22); Dawn drew all text at 75%. */
+        color: rgb(var(--color-foreground));
         background-color: rgb(var(--color-background));
       }
 
