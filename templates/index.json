@@ -3,7 +3,7 @@
     "hero": {
       "type": "sl-hero",
       "settings": {
-        "heading": "Superfoods, backed by science.",
+        "heading": "Superfoods, nothing hidden.",
         "text": "Single-ingredient powders and flower teas. Every batch lab tested, every pack traceable, every label clean. Scan your pack to see exactly what is inside, and get a plan built around you.",
         "button_1": "Shop the range",
         "link_1": "/collections/all",
@@ -14,7 +14,7 @@
         "link_3": "/pages/batch",
         "concept": true,
         "color_scheme": "scheme-3",
-        "tag": "Superfoods · Backed by science · Clean label"
+        "tag": "Single ingredient · Clean label"
       }
     },
     "trust": {
