@@ -18,6 +18,7 @@
           "type": "announcement",
           "settings": {
             "text": "Every batch lab tested. Scan the QR on your pack to see its report.",
+            "text_short": "Every batch lab tested. Scan your pack.",
             "link": "/pages/batch"
           }
         },
@@ -25,6 +26,7 @@
           "type": "announcement",
           "settings": {
             "text": "Talk 1-on-1 with a registered dietitian. Join the waitlist.",
+            "text_short": "Join the registered dietitian waitlist",
             "link": "/pages/book-a-consult"
           }
         },
@@ -32,6 +34,7 @@
           "type": "announcement",
           "settings": {
             "text": "Delivery charges shown at checkout for your PIN code.",
+            "text_short": "Delivery charges shown at checkout.",
             "link": ""
           }
         }

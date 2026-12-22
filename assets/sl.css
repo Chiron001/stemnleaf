@@ -863,8 +863,9 @@ body:has(.sl-buybar) .sl-close { padding-bottom: 9rem; }
 .sl-nav__left { display: contents; }
 .sl-nav__tabs { display: flex; align-items: center; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
 .sl-nav__tab { display: inline-flex; align-items: center; min-height: 3.2rem; padding: 0 1.3rem; border: 0; border-radius: 2rem; background: none; color: rgb(var(--color-foreground)); font: inherit; font-size: 1.37rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; position: relative; transition: background-color 0.15s; }
-/* The menu titles (Shop, Quality, Learn) in capitals, a little smaller and spaced out so they read easily. Sign in stays as it is. */
-.sl-nav__tabs .sl-nav__tab { font-size: 1.24rem; letter-spacing: 0.08em; text-transform: uppercase; }
+/* The menu titles (Shop, Quality, Learn), Sign in and Cart in capitals, a little smaller and spaced out so they read easily. */
+.sl-nav__tabs .sl-nav__tab, .sl-nav__account, .sl-nav .sl-cart { font-size: 1.24rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.sl-nav .sl-cart .cart-count-bubble { letter-spacing: 0; }
 /* A taller area to press than the pill you see. */
 .sl-nav__tab::after { content: ""; position: absolute; inset: -0.6rem 0; }
 .sl-nav__tab:hover, .sl-nav__tab[aria-expanded="true"] { background: rgba(var(--color-foreground), 0.12); }
@@ -923,7 +924,7 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-nav.is-open :is(.sl-nav__tab, .sl-nav__toggle) { position: relative; }
   .sl-nav.is-open .sl-nav__main { flex: 1; justify-content: center; }
   .sl-nav.is-open .sl-nav__tab { padding-inline: clamp(0.5rem, 2vw, 1.3rem); font-size: 1.32rem; }
-  .sl-nav.is-open .sl-nav__tabs .sl-nav__tab { font-size: 1.18rem; letter-spacing: 0.05em; }
+  .sl-nav.is-open :is(.sl-nav__tabs .sl-nav__tab, .sl-nav__account) { font-size: 1.14rem; letter-spacing: 0.04em; }
   .sl-nav.is-open .sl-nav__tabs { gap: 0; flex: 1; justify-content: space-around; max-width: 40rem; }
   .sl-nav.is-open .sl-nav__side { margin-left: 0; }
   .sl-nav.is-open .sl-nav__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -1545,6 +1546,8 @@ body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__left 
   .sl-nav:not(.is-open) { gap: 0.4rem; padding-inline: 0.6rem; }
   .sl-nav:not(.is-open) .sl-nav__left { padding-inline: 1.1rem 1.2rem; }
   .sl-nav:not(.is-open) .sl-logo--wide { --sl-logo-line: 5.6; width: 108px; }
+  .sl-nav:not(.is-open) :is(.header__icon--search, .sl-nav__toggle) { width: 4rem; height: 4rem; }
+  .section-header .header-wrapper .sl-nav:not(.is-open) .sl-nav__side .sl-cart { min-height: 4rem; padding-inline: 1.2rem; }
   .sl-nav:not(.is-open) .sl-nav__side { gap: 0.4rem; }
 }
 
@@ -1596,3 +1599,18 @@ body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__left 
 .sl-slider__nav button[aria-disabled="true"] { border-color: rgba(16, 41, 31, 0.24); background: transparent; color: rgba(16, 41, 31, 0.45); cursor: default; }
 .sl-slider__nav button:first-child .sl-arrow { rotate: 180deg; }
 .sl-slider__nav .sl-arrow { width: 1.9rem; height: 1.9rem; }
+
+/* ---------- Announcement bar: one line on every screen, in smaller text ----------
+   Below 750 px an announcement shows its "Shorter text for phones" when it has one. If a text is still too long, it ends in "…" rather than wrapping. */
+/* Each box around the message may shrink to the screen, so a long line cannot make the page wider than the screen. */
+.utility-bar__grid:not(.utility-bar__grid--3-col, .utility-bar__grid--2-col) { grid-template-columns: minmax(0, 1fr); }
+.announcement-bar, .announcement-bar-slider, .announcement-bar-slider .slider, .announcement-bar .slider__slide, .announcement-bar__link, .announcement-bar__announcement { min-width: 0; }
+.announcement-bar__message { min-width: 0; max-width: 100%; min-height: 0; padding-block: 0.9rem; font-size: 1.2rem; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.announcement-bar__link .icon-arrow { margin-left: 0.6rem; }
+.sl-say-short { display: none; }
+@media (max-width: 749px) {
+  .utility-bar__grid.page-width { padding-inline: 1.5rem; }
+  .announcement-bar__message { font-size: 1.08rem; letter-spacing: 0; }
+  .sl-say-long { display: none; }
+  .sl-say-short { display: inline; }
+}

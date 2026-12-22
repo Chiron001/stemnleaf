@@ -41,7 +41,9 @@
           {%- endif -%}
           <p class="announcement-bar__message h5">
             {%- assign sl_say = section.blocks.first.settings.text | escape -%}
-            <span>{% render 'sl-text', text: sl_say %}</span>
+            {%- assign sl_short = section.blocks.first.settings.text_short | escape -%}
+            <span{% if sl_short != blank %} class="sl-say-long"{% endif %}>{% render 'sl-text', text: sl_say %}</span>
+            {%- if sl_short != blank -%}<span class="sl-say-short">{% render 'sl-text', text: sl_short %}</span>{%- endif -%}
             {%- if section.blocks.first.settings.link != blank -%}
               {{- 'icon-arrow.svg' | inline_asset_content -}}
             {%- endif -%}
@@ -102,7 +104,10 @@
                     {%- endif -%}
                     <p class="announcement-bar__message h5">
                       {%- assign sl_say = block.settings.text | escape -%}
-                      <span>{% render 'sl-text', text: sl_say %}</span>
+                      {%- assign sl_short = block.settings.text_short | escape -%}
+                      {%- comment -%} Phones show the shorter text, so the bar stays on one line {%- endcomment -%}
+                      <span{% if sl_short != blank %} class="sl-say-long"{% endif %}>{% render 'sl-text', text: sl_say %}</span>
+                      {%- if sl_short != blank -%}<span class="sl-say-short">{% render 'sl-text', text: sl_short %}</span>{%- endif -%}
                       {%- if block.settings.link != blank -%}
                         {{- 'icon-arrow.svg' | inline_asset_content -}}
                       {%- endif -%}
@@ -241,6 +246,12 @@
           "id": "text",
           "default": "t:sections.announcement-bar.blocks.announcement.settings.text.default",
           "label": "t:sections.announcement-bar.blocks.announcement.settings.text.label"
+        },
+        {
+          "type": "text",
+          "id": "text_short",
+          "label": "Shorter text for phones",
+          "info": "Shown below 750 px wide, where the bar has room for about 40 characters on one line. Leave empty to use the text above."
         },
         {
           "type": "url",
