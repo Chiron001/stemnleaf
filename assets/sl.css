@@ -1505,12 +1505,13 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 @media (min-width: 1200px) {
   .sl-assure--cards .sl-trust { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-/* Phones: every call to action is as wide as its column. */
+/* Phones: every call to action is as wide as its column. In the home hero the second one is an underlined link across the column, under the
+   button, as on seed.com's phone page (2026-12-22; it was a second outlined button, which pushed the photo off the first screen). */
 @media (max-width: 749px) {
   .sl-home main .button:not(.sl-cardbtn), .sl-cta, .sl-find__row .button, sl-batch-lookup .sl-inline .button { box-sizing: border-box; width: 100%; }
-  .sl-home .sl-hero .sl-actions { flex-wrap: wrap; gap: 1rem; }
-  .sl-home .sl-hero .sl-actions .button { min-height: 5rem; font-size: 1.41rem; letter-spacing: 0; }
-  .sl-home .sl-hero .sl-actions .sl-hero__second { box-sizing: border-box; justify-content: center; width: 100%; min-height: 5rem; padding-inline: 1.6rem; border: 0.1rem solid rgba(247, 247, 243, 0.7); border-radius: 4rem; font-size: 1.41rem; letter-spacing: 0; text-decoration: none; }
+  .sl-home .sl-hero .sl-actions { flex-wrap: wrap; gap: 0.2rem; }
+  .sl-home .sl-hero .sl-actions .button { min-height: 4.8rem; font-size: 1.45rem; letter-spacing: 0; }
+  .sl-home .sl-hero .sl-actions .sl-hero__second { box-sizing: border-box; justify-content: center; width: 100%; min-height: 4.4rem; font-size: 1.45rem; font-weight: 500; letter-spacing: 0; }
   .sl-home .sl-hero .sl-hero__second .sl-arrow { display: block; }
   .sl-cta { justify-content: center; min-height: 4.8rem; padding-inline: 1.6rem; border: 0.1rem solid rgba(var(--color-foreground), 0.6); border-radius: 4rem; text-align: center; text-decoration: none; }
   .sl-choice__copy > .sl-cta { margin-bottom: 0.8rem; }
@@ -1800,3 +1801,22 @@ video.sl-img { background: #10291f; }
 .sl-gal__play { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .sl-gal__play svg { width: 6.4rem; height: 6.4rem; color: #f7f7f3; filter: drop-shadow(0 0.4rem 1.2rem rgba(16, 41, 31, 0.45)); }
 .sl-gal__item iframe.sl-img { border: 0; }
+/* ---------- Phones, after seed.com on a phone (2026-12-22) ----------
+   Text a step smaller and lighter: intro lines 450 instead of 500, buttons 500 instead of 600, a little less space between lines, smaller labels.
+   The home hero fills the first screen: the words at the top, the photo at its foot at the photo's own shape (3:4), and the batch card over it.
+   76vw keeps the words clear of the pack (the part of the photo below the top of the pack). Tablets and computers are unchanged. */
+@media (max-width: 749px) {
+  body { line-height: 1.5; }
+  .sl-lede, .sl-home .sl-lede { font-size: 1.45rem; line-height: 1.45; font-weight: 450; }
+  .sl-eyebrow { font-size: 1.1rem; letter-spacing: 0.04em; }
+  .button, .sl-cta, .sl-go, .sl-save, .sl-day__tabs button, .sl-pair__add { font-weight: 500; }
+  .sl-flow__num { font-size: 2.7rem; }
+  .sl-home .sl-hero__inner { box-sizing: border-box; min-height: 100vh; min-height: 100svh; align-content: start; padding-top: calc(var(--sl-hero-top, 0rem) + 2.4rem); }
+  .sl-home .sl-hero--photo .sl-hero__inner { padding-bottom: 76vw; }
+  .sl-home .sl-hero__media { height: 133.4vw; }
+  .sl-home .sl-hero__copy { gap: 1.2rem; align-content: start; }
+  .sl-home .sl-hero .sl-lede { font-size: 1.45rem; line-height: 1.4; }
+  .sl-home .sl-hero .sl-actions { margin-top: 0.8rem; }
+}
+/* Phones and tablets: the hero video's pause button sits just above the batch card, not on its arrow. */
+@media (max-width: 989px) { .sl-hero:has(.sl-hero__batch) > .sl-vid__btn--lifted { bottom: 9.6rem; right: 1.5rem; } }
