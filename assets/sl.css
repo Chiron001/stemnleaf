@@ -1456,8 +1456,6 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 /* ---------- Header on a computer, as on seed.com ----------
    No bar. At the very top of a page the logo and links sit on the page. Once it scrolls, they sit in two clear glass
    pills that stay at the top while the page scrolls under them. No border and no shadow, so they do not draw the eye.
-   Each pill takes the tone of what is behind it (data-tone, set by assets/sl-nav.js): light glass with dark green words
-   over light parts of the page, dark glass with white words over dark parts. That keeps the glass clear and the words readable.
    The glass of the left pill is a pseudo-element, so the menu panel inside it can still blur the page.
    The right pill drops its blur while search is open, because a blur would keep the search box inside the pill. */
 @media (min-width: 990px) {
@@ -1470,20 +1468,15 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   body:not(:has(.sl-hero--photo)):has(#MainContent > .shopify-section:first-child > .gradient) .section-header { margin-bottom: calc(-1 * var(--header-height)); }
   body:not(:has(.sl-hero--photo)) #MainContent > .shopify-section:first-child > .gradient { border-top: var(--header-height) solid transparent; }
 
-  /* Light tone, the default */
-  .sl-nav__left, .sl-nav__side { --sl-pill: rgba(247, 247, 243, 0.42); --sl-pill-blur: blur(1.4rem) saturate(0.6) brightness(1.4); --color-foreground: 16, 41, 31; color: #10291f; display: flex; align-items: center; min-height: 5.2rem; border-radius: 4rem; }
-  .sl-nav__left .sl-nav__logo { --sl-logo-ink: #10291f; --sl-logo-leaf: #10291f; --sl-logo-and: #6b8a2a; }
+  /* One glass everywhere, as on seed.com: a see-through grey veil with white words, the same over light and dark parts of the page.
+     The page behind is blurred and darkened a little, and a faint shadow sits under the words, so they stay readable over light sections. */
+  .sl-nav__left, .sl-nav__side { --sl-pill: rgba(16, 41, 31, 0.16); --sl-pill-blur: blur(1.6rem) saturate(0.3) brightness(0.62); --color-foreground: 247, 247, 243; color: #f7f7f3; text-shadow: 0 0.1rem 0.6rem rgba(8, 21, 16, 0.3); display: flex; align-items: center; min-height: 5.2rem; border-radius: 4rem; }
+  .sl-nav__left .sl-nav__logo { --sl-logo-ink: #f7f7f3; --sl-logo-leaf: #9dbb55; --sl-logo-and: #9dbb55; }
+  .sl-nav__panel, .section-header .search-modal { text-shadow: none; }
   .sl-nav__side .header__icon--cart { margin: 0; height: auto; padding: 0; }
-  .sl-nav__side .sl-cart { min-height: 4.2rem; background: #10291f; color: #f7f7f3; }
-  .sl-nav__side .header__icon--cart:hover .sl-cart { background: #1b3c2f; }
-  .sl-nav__side .sl-cart .cart-count-bubble { background: #f7f7f3; color: #10291f; }
-
-  /* Dark tone. Before the script has run, the top of a page with a dark hero photo starts dark. */
-  :is(.sl-nav__left, .sl-nav__side)[data-tone="dark"], body:has(.sl-hero--photo) .section-header:not(.sl-scrolled) :is(.sl-nav__left, .sl-nav__side):not([data-tone]) { --sl-pill: rgba(16, 41, 31, 0.24); --sl-pill-blur: blur(1.4rem) saturate(0.4) brightness(0.5); --color-foreground: 247, 247, 243; color: #f7f7f3; }
-  .sl-nav__left[data-tone="dark"] .sl-nav__logo, body:has(.sl-hero--photo) .section-header:not(.sl-scrolled) .sl-nav__left:not([data-tone]) .sl-nav__logo { --sl-logo-ink: #f7f7f3; --sl-logo-leaf: #9dbb55; --sl-logo-and: #9dbb55; }
-  .sl-nav__side[data-tone="dark"] .sl-cart, body:has(.sl-hero--photo) .section-header:not(.sl-scrolled) .sl-nav__side:not([data-tone]) .sl-cart { background: #f7f7f3; color: #10291f; }
-  .sl-nav__side[data-tone="dark"] .header__icon--cart:hover .sl-cart { background: #e0ede6; }
-  .sl-nav__side[data-tone="dark"] .sl-cart .cart-count-bubble, body:has(.sl-hero--photo) .section-header:not(.sl-scrolled) .sl-nav__side:not([data-tone]) .sl-cart .cart-count-bubble { background: #10291f; color: #f7f7f3; }
+  .sl-nav__side .sl-cart { min-height: 4.2rem; background: #f7f7f3; color: #10291f; text-shadow: none; }
+  .sl-nav__side .header__icon--cart:hover .sl-cart { background: #e0ede6; }
+  .sl-nav__side .sl-cart .cart-count-bubble { background: #10291f; color: #f7f7f3; }
 
   /* The glass */
   .sl-nav__left { box-sizing: border-box; position: relative; gap: 0.6rem; padding: 0.4rem 0.6rem 0.4rem 2.2rem; margin-left: -2.2rem; }
@@ -1493,16 +1486,50 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
   .sl-nav__main { margin-left: 0; }
   .sl-nav__panel { left: 0; top: calc(100% + 0.8rem); }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .sl-nav__left, .sl-nav__side { --sl-pill: rgba(247, 247, 243, 0.92) !important; }
-    :is(.sl-nav__left, .sl-nav__side)[data-tone="dark"] { --sl-pill: rgba(16, 41, 31, 0.88) !important; }
+    .sl-nav__left, .sl-nav__side { --sl-pill: rgba(16, 41, 31, 0.84) !important; }
   }
 
   /* At the very top of a page there is no glass. The pill boxes stay where they are, so nothing moves when the glass fades in. */
   .section-header:not(.sl-scrolled) .sl-nav__left::before { opacity: 0; }
   .section-header:not(.sl-scrolled) .sl-nav__side { background-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* With no glass, the words take the colour of the page: white over a dark hero photo, dark green on light pages. */
+  body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) :is(.sl-nav__left, .sl-nav__side) { --color-foreground: 16, 41, 31; color: #10291f; text-shadow: none; }
+  body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__left .sl-nav__logo { --sl-logo-ink: #10291f; --sl-logo-leaf: #10291f; --sl-logo-and: #6b8a2a; }
+  body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__side .sl-cart { background: #10291f; color: #f7f7f3; }
+  body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__side .header__icon--cart:hover .sl-cart { background: #1b3c2f; }
+  body:not(:has(.sl-hero--photo)) .section-header:not(.sl-scrolled) .sl-nav__side .sl-cart .cart-count-bubble { background: #f7f7f3; color: #10291f; }
 }
 
 /* Near the footer the header slides away (assets/sl-nav.js). Tabbing into it shows it again. */
 .section-header.sl-nav-away .header-wrapper:not(:focus-within) { transform: translateY(calc(-100% - 2rem)); opacity: 0; pointer-events: none; }
 .section-header.sl-nav-away .header-wrapper:not(:focus-within) * { pointer-events: none; }
 
+
+/* ---------- How it works, numbered list beside a picture (sections/sl-steps.liquid, style "list") ----------
+   On a computer the heading, button and picture stay in view while the steps scroll past.
+   The step at the middle of the screen gets a dark number and a dark line on top. The numbers are decoration only. */
+.sl-flow { display: grid; gap: 3.2rem; }
+.sl-flow__side { display: grid; gap: 1.6rem; align-content: start; justify-items: start; }
+.sl-flow__side > * { margin: 0; }
+.sl-flow__pic { position: relative; justify-self: stretch; height: 30rem; margin-top: 0.8rem; overflow: hidden; border-radius: var(--sl-r-lg); background: radial-gradient(62% 58% at 50% 44%, #f7f7f3, #cfe2d8); }
+.sl-flow__pic .sl-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sl-flow__pic--cut .sl-img { inset: 2.4rem; width: calc(100% - 4.8rem); height: calc(100% - 4.8rem); object-fit: contain; filter: drop-shadow(0 2.4rem 2.8rem rgba(16, 41, 31, 0.28)); }
+.sl-flow__list { margin: 0; padding: 0; list-style: none; border-bottom: 0.1rem solid rgba(16, 41, 31, 0.16); }
+.sl-flow__step { position: relative; display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 1.6rem; padding-block: 2.4rem; border-top: 0.1rem solid rgba(16, 41, 31, 0.16); }
+.sl-flow__step::before { content: ""; position: absolute; left: 0; right: 0; top: -0.1rem; height: 0.2rem; background: #10291f; transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--sl-ease); }
+.sl-flow__step.is-on::before { transform: scaleX(1); }
+.sl-flow__num { font-family: var(--font-heading-family); font-size: 3.6rem; line-height: 1; color: #10291f; font-variant-numeric: lining-nums; transition: color 0.4s; }
+.sl-flow.is-live .sl-flow__num { color: rgba(16, 41, 31, 0.22); }
+.sl-flow.is-live .is-on .sl-flow__num { color: #10291f; }
+.sl-flow__step h3 { margin: 0 0 0.6rem; font-size: 2.2rem; font-weight: 500; line-height: 1.2; }
+.sl-flow__step .sl-prose { font-size: 1.6rem; line-height: 1.55; color: rgba(16, 41, 31, 0.8); }
+.sl-flow__step .sl-prose p { margin: 0; }
+@media (min-width: 990px) {
+  .sl-flow { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(4rem, 6vw, 9.6rem); align-items: start; }
+  .sl-flow__side { position: sticky; top: calc(var(--header-height, 9rem) + 2.4rem); }
+  .sl-flow__pic { height: 40rem; }
+  .sl-flow__step { grid-template-columns: 9rem minmax(0, 1fr); padding-block: 3.6rem; }
+  .sl-flow__num { font-size: 5.6rem; }
+  .sl-flow__step h3 { font-size: 2.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .sl-flow__step::before, .sl-flow__num { transition: none; } }

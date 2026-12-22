@@ -491,8 +491,9 @@
         "button": "Start my free assessment",
         "link": "/pages/assessment",
         "concept": "pack",
-        "color_scheme": "scheme-1",
-        "bg_concept": "range"
+        "color_scheme": "scheme-2",
+        "bg_concept": "range",
+        "style": "list"
       }
     },
     "experts": {

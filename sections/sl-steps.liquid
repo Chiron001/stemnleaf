@@ -1,9 +1,62 @@
 {%- liquid
+  assign list = false
+  if section.settings.style == 'list'
+    assign list = true
+  endif
   assign frost = false
-  if section.settings.bg_image != blank or section.settings.bg_concept != 'none'
-    assign frost = true
+  if list == false
+    if section.settings.bg_image != blank or section.settings.bg_concept != 'none'
+      assign frost = true
+    endif
   endif
 -%}
+{%- if list -%}
+  {%- comment -%} Numbered list: the heading, button and picture stay in view on a computer while the steps scroll past. Each step lights up as it reaches the middle of the screen. {%- endcomment -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
+    <div class="page-width sl-section">
+      <sl-flow class="sl-flow">
+        <div class="sl-flow__side" data-sl-reveal>
+          <h2 class="sl-h2">{{ section.settings.heading }}</h2>
+          {%- if section.settings.button != blank -%}<a class="button" href="{{ section.settings.link | default: settings.sl_assessment_page }}">{{ section.settings.button }}</a>{%- endif -%}
+          <div class="sl-flow__pic{% if section.settings.concept == 'pack' and section.settings.image == blank %} sl-flow__pic--cut{% endif %}">
+            {% render 'sl-image', image: section.settings.image, concept: section.settings.concept, alt: '', sizes: '(min-width: 990px) 520px, 100vw' %}
+          </div>
+        </div>
+        <ol class="sl-flow__list" role="list">
+          {%- for block in section.blocks -%}
+            <li class="sl-flow__step" data-step {{ block.shopify_attributes }}>
+              <span class="sl-flow__num" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+              <div class="sl-flow__text">
+                <h3>{{ block.settings.title }}</h3>
+                <div class="sl-prose">{{ block.settings.text }}</div>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </sl-flow>
+    </div>
+  </div>
+  <script>
+    if (!customElements.get('sl-flow')) {
+      customElements.define('sl-flow', class extends HTMLElement {
+        connectedCallback() {
+          const steps = [...this.querySelectorAll('[data-step]')];
+          if (!steps.length || !('IntersectionObserver' in window)) return;
+          this.watch = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) steps.forEach((step) => step.classList.toggle('is-on', step === entry.target));
+            }
+          }, { rootMargin: '-45% 0px -45% 0px' });
+          steps.forEach((step) => this.watch.observe(step));
+          this.classList.add('is-live');
+        }
+        disconnectedCallback() {
+          this.watch?.disconnect();
+        }
+      });
+    }
+  </script>
+{%- else -%}
 <div class="{% if frost %}sl-frost color-scheme-3{% else %}color-{{ section.settings.color_scheme }} gradient{% endif %}"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
   {%- if frost -%}<div class="sl-frost__bg">{% render 'sl-image', image: section.settings.bg_image, concept: section.settings.bg_concept, alt: '' %}</div>{%- endif -%}
   <div class="page-width{% unless frost %} sl-section{% endunless %}">
@@ -26,23 +79,25 @@
     </div>
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "SL steps with a picture",
   "tag": "section",
   "settings": [
+    { "type": "select", "id": "style", "label": "Style", "default": "list", "options": [ { "value": "list", "label": "Numbered list beside a picture" }, { "value": "panel", "label": "Dark panel" } ] },
     { "type": "text", "id": "heading", "label": "Heading", "default": "How it works" },
     { "type": "text", "id": "button", "label": "Button" },
     { "type": "url", "id": "link", "label": "Button link", "info": "Leave empty for the free assessment." },
     { "type": "image_picker", "id": "image", "label": "Photo" },
-    { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "dark-powder", "options": [ { "value": "pack", "label": "Pack on its own" }, { "value": "dark-powder", "label": "Pack on dark green" }, { "value": "breakfast", "label": "Breakfast bowl" }, { "value": "desk", "label": "Notebook and tea" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "stir", "label": "Green drink" } ] },
+    { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "pack", "options": [ { "value": "pack", "label": "Pack on its own" }, { "value": "dark-powder", "label": "Pack on dark green" }, { "value": "breakfast", "label": "Breakfast bowl" }, { "value": "desk", "label": "Notebook and tea" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "stir", "label": "Green drink" } ] },
     { "type": "header", "content": "Photo behind the panel" },
-    { "type": "paragraph", "content": "With a photo here, the panel turns into see-through frosted glass over it." },
+    { "type": "paragraph", "content": "Dark panel style only. With a photo here, the panel turns into see-through frosted glass over it." },
     { "type": "image_picker", "id": "bg_image", "label": "Background photo" },
     { "type": "select", "id": "bg_concept", "label": "Concept image until there is a photo", "default": "none", "options": [ { "value": "none", "label": "None, plain panel" }, { "value": "range", "label": "Bowls on dark stone" }, { "value": "spoon", "label": "Spoon of green powder" }, { "value": "leaf", "label": "Leaf with water drops" }, { "value": "pair", "label": "Tea and powder on mint" }, { "value": "stages", "label": "Leaf to powder in four bowls" }, { "value": "scan", "label": "Phone scanning a pack" } ] },
     { "type": "text", "id": "anchor", "label": "Anchor", "info": "A short word. Links that end with # and this word go straight to this section." },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme around the panel", "default": "scheme-1", "info": "Used only without a background photo." }
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1", "info": "Dark panel style: used only without a background photo." }
   ],
   "blocks": [
     { "type": "step", "name": "Step", "settings": [
