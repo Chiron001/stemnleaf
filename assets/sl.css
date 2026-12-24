@@ -2071,3 +2071,41 @@ sl-assessment { display: block; scroll-margin-top: calc(var(--header-height, 6.5
 .sl-faqs > .sl-head { margin-bottom: clamp(3.2rem, 4vw, 5.6rem); }
 .sl-faqs__group + .sl-faqs__group { margin-top: clamp(4.8rem, 6vw, 8rem); }
 .sl-faqs__group .sl-h2 { margin: 0; }
+
+/* My nutrition page (sections/sl-my-nutrition.liquid): the totals in three cards, then every nutrient and each product in tables.
+   Numbers are IBM Plex Mono, words Geist. The cards are the light leaf shade #E0EDE6 (a see-through tint looked grey on Lab White). */
+.sl-mynutri__intro .sl-head { margin-bottom: 0; }
+.sl-mynutri__gate { max-width: 60rem; }
+.sl-mynutri__gate p { font-size: clamp(1.56rem, 1.47vw, 1.84rem); font-weight: 450; }
+.sl-mynutri__app, .sl-mynutri__result, .sl-mynutri__totals { display: grid; gap: clamp(2.4rem, 3vw, 4rem); }
+.sl-mynutri__app [hidden] { display: none !important; }
+.sl-mynutri__app p { margin: 0; }
+.sl-mynutri__status { font-size: clamp(1.56rem, 1.47vw, 1.84rem); font-weight: 500; max-width: 46em; }
+.sl-mynutri__aside, .sl-mynutri__note { font-size: 1.37rem; max-width: 60em; }
+.sl-mynutri__cards { display: grid; gap: 1.2rem; margin: 0; }
+.sl-mynutri__card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 1.2rem; padding: 1.8rem 2rem; border-radius: var(--sl-r); background: #e0ede6; color: #10291f; }
+.sl-mynutri__card dt { font-family: var(--sl-mono); font-weight: 500; font-size: 1.24rem; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; }
+.sl-mynutri__big { margin: 0; font-family: var(--sl-mono); font-weight: 400; font-size: clamp(3rem, 4.4vw, 5.6rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-align: right; overflow-wrap: anywhere; }
+.sl-mynutri__big .sl-mynutri__unit { font-size: 0.42em; letter-spacing: 0; }
+.sl-mynutri__mark { margin-left: 0.1em; }
+.sl-mynutri .sl-mynutri__nk { font-family: var(--font-body-family); font-size: 1.41rem; font-weight: 450; letter-spacing: 0; }
+.sl-mynutri__tables { display: grid; gap: 0; align-items: start; }
+.sl-mynutri .sl-panel { align-content: start; }
+.sl-mynutri__table td { font-family: var(--sl-mono); font-weight: 400; font-size: 1.32rem; text-align: right; white-space: nowrap; }
+.sl-mynutri__table thead th + th { text-align: right; }
+.sl-mynutri__table :is(th, td):last-child { padding-right: 0; }
+.sl-mynutri__table tbody th { overflow-wrap: anywhere; }
+.sl-mynutri__sub th { padding-left: 1.6rem; font-weight: 450; }
+.sl-mynutri__missing { display: grid; gap: 1rem; }
+.sl-mynutri__missing strong { font-weight: 600; }
+@media (max-width: 749px) {
+  .sl-mynutri__app .button, .sl-mynutri__gate .button { box-sizing: border-box; width: 100%; }
+}
+@media (min-width: 750px) {
+  .sl-mynutri__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
+  .sl-mynutri__card { grid-template-columns: none; align-content: space-between; min-height: 18rem; padding: 2.4rem; gap: 3.2rem; }
+  .sl-mynutri__big { text-align: left; }
+}
+@media (min-width: 990px) {
+  .sl-mynutri__tables { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--sl-gap); }
+}

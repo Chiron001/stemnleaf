@@ -1,0 +1,187 @@
+{%- comment -%}
+  My nutrition: the nutrition in the packs the signed-in customer has bought from us, added up over all their paid orders.
+  Only the signed-in customer's own orders are read; Liquid gives no one else's. This section prints one page of them as JSON
+  (Shopify gives at most 20 orders a page), and assets/sl-my-nutrition.js loads the other pages of this section and adds up.
+  Each product's values are its stem_leaf number fields, per 100 g, and its pack weight is the stem_leaf.net_quantity text.
+{%- endcomment -%}
+{%- liquid
+  assign keys = 'energy_kcal,protein_g,carbohydrate_g,total_sugars_g,added_sugars_g,dietary_fibre_g,total_fat_g,saturated_fat_g,trans_fat_g,sodium_mg' | split: ','
+  assign main = 'protein_g,dietary_fibre_g,energy_kcal' | split: ','
+  assign sub = 'total_sugars_g,added_sugars_g,saturated_fat_g,trans_fat_g' | split: ','
+  # New customer accounts: sign in, then come back to this page (a relative address only).
+  assign back = request.path | url_encode
+  assign login = '/customer_authentication/login?return_to=' | append: back
+  assign shop_link = section.settings.shop_link | default: routes.all_products_collection_url
+-%}
+<div class="color-{{ section.settings.intro_scheme }} gradient">
+  <div class="page-width sl-section sl-mynutri__intro">
+    <div class="sl-head">
+      <h1 class="sl-display sl-display--line">{{ section.settings.heading | escape }}</h1>
+      {%- if section.settings.text != blank -%}<p class="sl-lede">{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+</div>
+{%- comment -%} Not .gradient: the first band of the first section moves down under the see-through header, and this second band must not. {%- endcomment -%}
+<div class="color-{{ section.settings.color_scheme }}">
+  <div class="page-width sl-section sl-mynutri">
+    {%- if customer == null -%}
+      <div class="sl-stack sl-mynutri__gate">
+        <p>{{ section.settings.signed_out_text | escape }}</p>
+        {%- if shop.customer_accounts_enabled -%}
+          <a class="button" href="{{ login }}" rel="nofollow">{{ section.settings.sign_in | escape }}</a>
+        {%- endif -%}
+      </div>
+    {%- elsif customer.orders_count == 0 -%}
+      <div class="sl-stack sl-mynutri__gate">
+        <p>{{ section.settings.empty_text | escape }}</p>
+        <a class="button" href="{{ shop_link }}">{{ section.settings.shop | escape }}</a>
+      </div>
+    {%- else -%}
+      <sl-my-nutrition class="sl-mynutri__app" data-section="{{ section.id }}">
+        <script type="application/json" data-sl-text>
+          {
+            "loading": {{ 'stem_leaf.my_nutrition.loading' | t | json }},
+            "error": {{ 'stem_leaf.my_nutrition.error' | t | json }},
+            "summary": {{ 'stem_leaf.my_nutrition.summary' | t: orders: '{orders}', packs: '{packs}' | json }},
+            "nothing": {{ 'stem_leaf.my_nutrition.nothing' | t | json }},
+            "none": {{ 'stem_leaf.my_nutrition.none' | t | json }},
+            "orders_one": {{ 'stem_leaf.my_nutrition.orders_one' | t | json }},
+            "orders_other": {{ 'stem_leaf.my_nutrition.orders_other' | t: count: '{count}' | json }},
+            "packs_one": {{ 'stem_leaf.my_nutrition.packs_one' | t | json }},
+            "packs_other": {{ 'stem_leaf.my_nutrition.packs_other' | t: count: '{count}' | json }},
+            "skipped_one": {{ 'stem_leaf.my_nutrition.skipped_one' | t | json }},
+            "skipped_other": {{ 'stem_leaf.my_nutrition.skipped_other' | t: count: '{count}' | json }},
+            "not_known": {{ 'stem_leaf.my_nutrition.not_known' | t | json }},
+            "reason_values": {{ 'stem_leaf.my_nutrition.reason_values' | t | json }},
+            "reason_some": {{ 'stem_leaf.my_nutrition.reason_some' | t: list: '{list}' | json }},
+            "reason_pack": {{ 'stem_leaf.my_nutrition.reason_pack' | t | json }},
+            "reason_gone": {{ 'stem_leaf.my_nutrition.reason_gone' | t | json }},
+            "labels": {
+              {%- for key in keys -%}
+                {%- assign name_key = 'stem_leaf.product.nutrients.' | append: key -%}
+                {{ key | json }}: {{ name_key | t | json }}{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            }
+          }
+        </script>
+        <p class="sl-mynutri__status" role="status" data-status>{{ 'stem_leaf.my_nutrition.loading' | t }}</p>
+        <p class="sl-mynutri__aside" data-skipped hidden></p>
+        <div data-none hidden>
+          <a class="button button--secondary" href="{{ shop_link }}">{{ section.settings.shop | escape }}</a>
+        </div>
+        <div data-error hidden>
+          <button type="button" class="button button--secondary" data-retry>{{ 'stem_leaf.my_nutrition.retry' | t }}</button>
+        </div>
+        <div class="sl-mynutri__result" data-result hidden>
+          <div class="sl-mynutri__totals" data-totals>
+            <dl class="sl-mynutri__cards">
+              {%- for key in main -%}
+                {%- assign name_key = 'stem_leaf.product.nutrients.' | append: key -%}
+                <div class="sl-mynutri__card">
+                  <dt>{{ name_key | t }}</dt>
+                  <dd class="sl-mynutri__big" data-total="{{ key }}"></dd>
+                </div>
+              {%- endfor -%}
+            </dl>
+            <p class="sl-note" data-refund hidden>{{ 'stem_leaf.my_nutrition.refund' | t }}</p>
+            <div class="sl-mynutri__tables">
+              <section class="sl-panel" aria-labelledby="{{ section.id }}-all">
+                <h2 id="{{ section.id }}-all">{{ 'stem_leaf.my_nutrition.all' | t }}</h2>
+                <table class="sl-table sl-num sl-mynutri__table">
+                  <thead>
+                    <tr>
+                      <th scope="col">{{ 'stem_leaf.my_nutrition.nutrient' | t }}</th>
+                      <th scope="col">{{ 'stem_leaf.my_nutrition.total' | t }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {%- for key in keys -%}
+                      {%- assign name_key = 'stem_leaf.product.nutrients.' | append: key -%}
+                      <tr{% if sub contains key %} class="sl-mynutri__sub"{% endif %}>
+                        <th scope="row">{{ name_key | t }}</th>
+                        <td data-total="{{ key }}"></td>
+                      </tr>
+                    {%- endfor -%}
+                  </tbody>
+                </table>
+                <p class="sl-mynutri__aside" data-gap-note hidden>* {{ 'stem_leaf.my_nutrition.gap' | t }}</p>
+              </section>
+              <section class="sl-panel" aria-labelledby="{{ section.id }}-products">
+                <h2 id="{{ section.id }}-products">{{ 'stem_leaf.my_nutrition.by_product' | t }}</h2>
+                <table class="sl-table sl-num sl-mynutri__table">
+                  <thead>
+                    <tr>
+                      <th scope="col">{{ 'stem_leaf.my_nutrition.product' | t }}</th>
+                      <th scope="col">{{ 'stem_leaf.my_nutrition.packs' | t }}</th>
+                      <th scope="col">{{ 'stem_leaf.my_nutrition.protein' | t }}</th>
+                    </tr>
+                  </thead>
+                  <tbody data-products></tbody>
+                </table>
+              </section>
+            </div>
+          </div>
+          <section class="sl-panel" aria-labelledby="{{ section.id }}-missing" data-missing hidden>
+            <h2 id="{{ section.id }}-missing">{{ 'stem_leaf.my_nutrition.missing' | t }}</h2>
+            <p>{{ 'stem_leaf.my_nutrition.missing_text' | t }}</p>
+            <ul class="sl-list sl-mynutri__missing" role="list" data-missing-list></ul>
+          </section>
+          {%- if section.settings.note != blank -%}
+            <p class="sl-mynutri__note">{{ section.settings.note | escape }}</p>
+          {%- endif -%}
+        </div>
+        {%- paginate customer.orders by 20 -%}
+          <script type="application/json" data-sl-orders>
+            {"page": {{ paginate.current_page | json }}, "pages": {{ paginate.pages | json }}, "count": {{ customer.orders_count | json }}, "orders": [
+              {%- for order in customer.orders -%}
+                {"id": {{ order.id | json }}, "status": {{ order.financial_status | json }}, "cancelled": {{ order.cancelled | json }}, "lines": [
+                  {%- for item in order.line_items -%}
+                    {%- assign p = item.product -%}
+                    {%- if p -%}
+                      {%- assign f = p.metafields.stem_leaf -%}
+                      {"product": {{ p.id | json }}, "title": {{ p.title | strip_html | json }}, "qty": {{ item.quantity | json }}, "pack": {{ f.net_quantity.value | json }}, "values": {
+                        {%- for key in keys -%}
+                          {{ key | json }}: {% if f[key].value == blank %}null{% else %}{{ f[key].value | json }}{% endif %}{% unless forloop.last %},{% endunless %}
+                        {%- endfor -%}
+                      }}
+                    {%- else -%}
+                      {"product": null, "title": {{ item.title | strip_html | json }}, "qty": {{ item.quantity | json }}, "pack": null, "values": {}}
+                    {%- endif -%}
+                    {%- unless forloop.last -%},{%- endunless -%}
+                  {%- endfor -%}
+                ]}
+                {%- unless forloop.last -%},{%- endunless -%}
+              {%- endfor -%}
+            ]}
+          </script>
+        {%- endpaginate -%}
+      </sl-my-nutrition>
+      <noscript><p class="sl-mynutri__status">{{ 'stem_leaf.my_nutrition.noscript' | t }}</p></noscript>
+      <script src="{{ 'sl-my-nutrition.js' | asset_url }}" defer="defer"></script>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SL my nutrition",
+  "tag": "section",
+  "settings": [
+    { "type": "paragraph", "content": "Shows a signed-in customer the nutrition in the packs they have bought from us, added up over all their paid orders. Each product's values come from its number fields (Energy, Protein and so on, per 100 g) and its pack weight. A product with empty fields is listed under Not counted yet, never counted as zero." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Nutrition supplied by Stem & Leaf" },
+    { "type": "text", "id": "text", "label": "Line under the heading", "default": "Based on the packs you have bought, not on what you have eaten." },
+    { "type": "text", "id": "note", "label": "Note under the totals", "default": "Based on typical published values, not lab results for your packs." },
+    { "type": "header", "content": "Signed out" },
+    { "type": "textarea", "id": "signed_out_text", "label": "Text", "default": "Sign in to see the nutrition in the packs you have bought from us, added up over all your orders. Only you can see it." },
+    { "type": "text", "id": "sign_in", "label": "Sign-in button", "default": "Sign in" },
+    { "type": "header", "content": "No orders yet" },
+    { "type": "textarea", "id": "empty_text", "label": "Text", "default": "You have not ordered from us yet. Once you do, the nutrition in your packs adds up here with each order." },
+    { "type": "text", "id": "shop", "label": "Shop button", "default": "Shop the range" },
+    { "type": "url", "id": "shop_link", "label": "Shop button link", "default": "/collections/all" },
+    { "type": "header", "content": "Colours" },
+    { "type": "color_scheme", "id": "intro_scheme", "label": "Heading", "default": "scheme-2" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Totals", "default": "scheme-1" }
+  ],
+  "presets": [ { "name": "SL my nutrition" } ]
+}
+{% endschema %}

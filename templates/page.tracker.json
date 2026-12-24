@@ -1,7 +1,23 @@
 {
   "sections": {
+    "my_nutrition": {
+      "type": "sl-my-nutrition",
+      "settings": {
+        "heading": "Nutrition supplied by Stem & Leaf",
+        "text": "Based on the packs you have bought, not on what you have eaten.",
+        "note": "Based on typical published values, not lab results for your packs.",
+        "signed_out_text": "Sign in to see the nutrition in the packs you have bought from us, added up over all your orders. Only you can see it.",
+        "sign_in": "Sign in",
+        "empty_text": "You have not ordered from us yet. Once you do, the nutrition in your packs adds up here with each order.",
+        "shop": "Shop the range",
+        "shop_link": "/collections/all",
+        "intro_scheme": "scheme-2",
+        "color_scheme": "scheme-1"
+      }
+    },
     "intro": {
       "type": "sl-page-intro",
+      "disabled": true,
       "settings": {
         "heading": "Nutrition tracker",
         "text": "<p>Log meals, servings and water, and see your week at a glance. The tracker is not open yet.</p><p>Your health data is yours. We will ask before we use it, and you will be able to download or delete it anytime.</p>",
@@ -12,6 +28,7 @@
     },
     "waitlist": {
       "type": "sl-waitlist",
+      "disabled": true,
       "settings": {
         "heading": "Hear when the tracker opens.",
         "text": "We will email you when you can start logging.",
@@ -24,6 +41,7 @@
     }
   },
   "order": [
+    "my_nutrition",
     "intro",
     "waitlist"
   ]

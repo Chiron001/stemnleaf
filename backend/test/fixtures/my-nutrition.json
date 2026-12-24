@@ -1,0 +1,34 @@
+{
+  "note": "Test data for the My nutrition page, used by the local preview (?customer=<name>) and backend/test/my-nutrition.test.mjs. The product values are copied from the products' stem_leaf fields in Shopify on 2026-12-24 (per 100 g; Butterfly Pea and Chamomile have none yet). The customers and orders are made up. Each order line is [product handle or null for a deleted product, quantity, title].",
+  "products": {
+    "ashwagandha-powder": { "net_quantity": "100 g", "energy_kcal": "245.0", "protein_g": "4.0", "carbohydrate_g": "50.0", "total_sugars_g": "4.0", "added_sugars_g": "0.0", "dietary_fibre_g": "32.0", "total_fat_g": "0.3", "saturated_fat_g": "0.1", "trans_fat_g": "0.0", "sodium_mg": "18.0" },
+    "butterfly-pea-flower-tea": { "net_quantity": "30 g" },
+    "chamomile-tea": { "net_quantity": "30 g" },
+    "milk-thistle": { "net_quantity": "100 g", "energy_kcal": "485.0", "protein_g": "23.0", "carbohydrate_g": "37.0", "total_sugars_g": "3.0", "added_sugars_g": "0.0", "dietary_fibre_g": "26.0", "total_fat_g": "26.0", "saturated_fat_g": "3.0", "trans_fat_g": "0.0", "sodium_mg": "10.0" },
+    "moringa-powder": { "net_quantity": "100 g", "energy_kcal": "320.0", "protein_g": "27.1", "carbohydrate_g": "38.2", "total_sugars_g": "2.0", "added_sugars_g": "0.0", "dietary_fibre_g": "19.2", "total_fat_g": "2.3", "saturated_fat_g": "0.5", "trans_fat_g": "0.0", "sodium_mg": "20.0" },
+    "spirulina": { "net_quantity": "100 g", "energy_kcal": "290.0", "protein_g": "57.47", "carbohydrate_g": "23.9", "total_sugars_g": "3.1", "added_sugars_g": "0.0", "dietary_fibre_g": "3.6", "total_fat_g": "7.72", "saturated_fat_g": "2.65", "trans_fat_g": "0.0", "sodium_mg": "1048.0" }
+  },
+  "customers": {
+    "new": { "orders": [] },
+    "pair": { "orders": [
+      { "id": 1001, "financial_status": "paid", "cancelled": false, "lines": [["moringa-powder", 2], ["spirulina", 1]] }
+    ] },
+    "mixed": { "orders": [
+      { "id": 2007, "financial_status": "paid", "cancelled": false, "lines": [["butterfly-pea-flower-tea", 1], ["chamomile-tea", 2]] },
+      { "id": 2006, "financial_status": "paid", "cancelled": false, "lines": [[null, 1, "Tulsi Leaf Powder"]] },
+      { "id": 2005, "financial_status": "partially_refunded", "cancelled": false, "lines": [["ashwagandha-powder", 1]] },
+      { "id": 2004, "financial_status": "pending", "cancelled": false, "lines": [["moringa-powder", 4]] },
+      { "id": 2003, "financial_status": "refunded", "cancelled": false, "lines": [["spirulina", 3]] },
+      { "id": 2002, "financial_status": "paid", "cancelled": true, "lines": [["moringa-powder", 5]] },
+      { "id": 2001, "financial_status": "paid", "cancelled": false, "lines": [["moringa-powder", 2], ["spirulina", 1]] }
+    ] },
+    "skipped": { "orders": [
+      { "id": 3002, "financial_status": "refunded", "cancelled": false, "lines": [["spirulina", 1]] },
+      { "id": 3001, "financial_status": "voided", "cancelled": true, "lines": [["moringa-powder", 1]] }
+    ] },
+    "teas": { "orders": [
+      { "id": 4001, "financial_status": "paid", "cancelled": false, "lines": [["butterfly-pea-flower-tea", 1], ["chamomile-tea", 1]] }
+    ] }
+  },
+  "many": { "count": 45, "every_order": ["moringa-powder", 1], "every_fifth_order_also": ["spirulina", 1] }
+}

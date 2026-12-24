@@ -33,7 +33,14 @@ const block = (name, open, close, hook) => eng.registerTag(name, {
   *render(ctx, em) { em.write(yield open.call(this, ctx)); yield this.liquid.renderer.renderTemplates(this.tpls, ctx, em); em.write(close); } });
 block('style', () => '<style>', '</style>');
 block('form', function (ctx) { const type = this.args.match(/^\s*'([^']+)'/)?.[1]; const at = []; for (const m of this.args.matchAll(/([\w-]+):\s*('([^']*)'|[\w.\[\]]+)/g)) at.push(`${m[1] === 'class' || m[1] === 'id' ? m[1] : m[1]}="${m[3] ?? ctx.getSync(m[2].split('.')) ?? ''}"`); ctx.push({ form: { errors: postErr ? { translated_fields: { email: 'Email' }, messages: { email: 'is invalid' } } : null, 'posted_successfully?': posted && !postErr } }); return `<form method="post" action="#${type}" ${at.join(' ')}>`; }, '</form>');
-block('paginate', (ctx) => { ctx.push({ paginate: { pages: 1, current_page: 1, parts: [], items: 4 } }); return ''; }, '');
+// Paging: customer.orders is cut into pages of the given size, the page from ?page=, as Shopify does. Other lists are drawn whole, on one page.
+let pageNo = 1;
+block('paginate', function (ctx) {
+  const m = this.args.match(/^\s*customer\.orders\s+by\s+(\d+)/); const owner = m && ctx.getSync(['customer']);
+  if (!owner) { ctx.push({ paginate: { pages: 1, current_page: 1, parts: [], items: 4 } }); return ''; }
+  const all = owner.orders || [], size = Number(m[1]), pages = Math.max(1, Math.ceil(all.length / size)), cur = Math.min(Math.max(1, pageNo), pages);
+  ctx.push({ customer: { ...owner, orders: all.slice((cur - 1) * size, cur * size) }, paginate: { pages, current_page: cur, parts: [], items: all.length, page_size: size } }); return '';
+}, '');
 eng.registerTag('layout', { parse() {}, render() {} });
 eng.registerTag('sections', { parse(t) { this.n = t.args.trim().replace(/'/g, ''); }, *render(ctx, em) { const g = js(`sections/${this.n}.json`); for (const id of g.order) if (!g.sections[id].disabled) em.write((yield section(g.sections[id].type, id, g.sections[id], ctx.globals)).replace('class="shopify-section', `class="shopify-section shopify-section-group-${this.n}`)); } });
 eng.registerTag('section', { parse(t) { this.n = t.args.trim().replace(/'/g, ''); }, *render(ctx, em) { em.write(yield section(this.n, this.n, {}, ctx.globals)); } });
@@ -46,6 +53,14 @@ const products = catalogue().map((p, i) => {
   return { id: i + 1, title: p.title, handle: p.handle, url: `/products/${p.handle}`, description: p.descriptionHtml, content: p.descriptionHtml, type: p.type, vendor: p.vendor, price, price_min: price, price_max: price, price_varies: false, compare_at_price: null, compare_at_price_max: null, available: true, media: [], images: [], featured_media: null, featured_image: null, tags: p.tags || [], variants: [v], variants_count: 1, selected_or_first_available_variant: v, selected_variant: null, first_available_variant: v, has_only_default_variant: true, options: ['Title'], options_with_values: [], options_by_name: {}, metafields: { stem_leaf: mf(p.fields), reviews: {} }, quantity_price_breaks_configured: false, selling_plan_groups: [], collections: [], _in: p.collections, _seo: [p.seo_title, p.seo_description] };
 });
 const byH = (h) => products.find((p) => p.handle === h);
+// The My nutrition test data: the products' nutrition fields as they are in Shopify, and made-up customers with orders. ?customer=<name> signs one in:
+// new (no orders), pair (2 Moringa + 1 Spirulina), mixed (cancelled, refunded, unpaid, part-refunded, the teas, a deleted product), skipped, teas, many (45 orders, 3 pages).
+// Plain ?customer is a signed-in customer with no orders.
+const nutri = rows('test/fixtures/my-nutrition.json');
+for (const p of products) if (nutri.products[p.handle]) p.metafields.stem_leaf = { ...p.metafields.stem_leaf, ...mf(nutri.products[p.handle]) };
+const orderOf = (o) => ({ id: o.id, financial_status: o.financial_status, cancelled: o.cancelled, line_items: o.lines.map(([h, quantity, title]) => { const product = (h && byH(h)) || null; return { product, quantity, title: product ? product.title : title }; }) });
+const manyOrders = () => Array.from({ length: nutri.many.count }, (_, i) => ({ id: 5000 + nutri.many.count - i, financial_status: 'paid', cancelled: false, lines: [nutri.many.every_order, ...((i + 1) % 5 === 0 ? [nutri.many.every_fifth_order_also] : [])] }));
+const customerOf = (name) => { const list = name === 'many' ? manyOrders() : nutri.customers[name]?.orders; const orders = (list || []).map(orderOf); return { id: list ? 2 : 1, first_name: list ? 'Test' : 'Asha', orders, orders_count: orders.length }; };
 // ?soldout=<handle>: that product is sold out, to check the Notify me form.
 const setSold = (h) => products.forEach((p) => { p.available = p.handle !== h; p.variants[0].available = p.available; });
 // ?unitprice: the price per 100 g line Shopify prints under the price once a product has a unit price (as on the live store).
@@ -151,7 +166,7 @@ async function page(template, over) {
   const gl = { ...g, content_for_layout: out };
   return (await eng.render(lay, gl, { globals: gl })).replace('</head>', '<script src="/__section.js" defer></script></head>');
 }
-const route = (u) => { const p = u.pathname; let m; const cust = u.searchParams.has('customer') ? { customer: { id: 1, first_name: 'Asha' } } : {};
+const route = (u) => { const p = u.pathname; let m; const cust = u.searchParams.has('customer') ? { customer: customerOf(u.searchParams.get('customer')) } : {};
   if (p === '/') return ['index', { ...cust }]; if ((m = p.match(/^\/collections\/(.+)/)) && shown[state][m[1]]) return ['collection', { collection: shown[state][m[1]], template: { name: 'collection' } }];
   if (p === '/collections') return ['list-collections', { collections: Object.values(shown[state]), template: { name: 'list-collections' } }];
   if (p === '/blogs/learn') return ['blog', { blog: learn[state], current_tags: [], template: { name: 'blog' } }];
@@ -177,7 +192,7 @@ http.createServer(async (q, s) => { const u = new URL(q.url, 'http://x'); try {
   // One page at a time, so that two tabs in different states never mix.
   const turn = queue; let done; queue = new Promise((r) => { done = r; }); await turn;
   try {
-  state = u.searchParams.has('drafts') ? 'drafts' : 'live'; posted = u.searchParams.has('posted'); media = u.searchParams.has('media'); setMedia(media); setArticleMedia(media); postErr = u.searchParams.get('posted') === 'error'; setSold(u.searchParams.get('soldout')); setUnit(u.searchParams.has('unitprice'));
+  state = u.searchParams.has('drafts') ? 'drafts' : 'live'; posted = u.searchParams.has('posted'); media = u.searchParams.has('media'); setMedia(media); setArticleMedia(media); postErr = u.searchParams.get('posted') === 'error'; setSold(u.searchParams.get('soldout')); setUnit(u.searchParams.has('unitprice')); pageNo = Number(u.searchParams.get('page')) || 1;
   bag = readBag(q.headers.cookie); const head = { 'content-type': 'text/html; charset=utf-8' };
   if (u.searchParams.has('cart')) { bag = { lines: [[104, 1], [100, 1]], codes: [] }; head['set-cookie'] = bagCookie(); }
   const at = u.pathname.replace(/\.js(on)?$/, '');
@@ -185,6 +200,9 @@ http.createServer(async (q, s) => { const u = new URL(q.url, 'http://x'); try {
   if (at === '/cart' && at !== u.pathname) { s.writeHead(200, { 'content-type': 'application/json' }); return s.end(JSON.stringify(cartJson())); }
   if (u.pathname === '/cart' && q.method === 'POST') { s.writeHead(200, head); return s.end('<!doctype html><title>Preview</title><body style="font:18px sans-serif;max-width:32em;margin:4em auto"><h1>Checkout opens here</h1><p>Shopify runs the checkout, so it is not part of this local preview.</p><p><a href="/">Back to the shop</a></p>'); }
   const one = u.searchParams.get('section_id'); if (one?.startsWith('cart-')) { const h = await oneSection(one); s.writeHead(200, head); return s.end(h); }
+  // ?section_id= on a page: that one section, as Shopify's Section Rendering API gives it. ?fail=<page> makes that page of it fail, to test errors.
+  if (one) { const r = route(u); const conf = r && js(`templates/${r[0]}.json`).sections[one]; if (!conf || Number(u.searchParams.get('fail')) === pageNo) { s.writeHead(conf ? 500 : 404, head); return s.end(''); }
+    const h = await section(conf.type, one, conf, base(r[1])); s.writeHead(200, head); return s.end(h); }
   if (u.pathname === '/gift-card') { const h = await giftCard(); s.writeHead(200, head); return s.end(h); }
   const r = route(u); if (!r) { s.writeHead(404, { 'content-type': 'text/html' }); return s.end(await page('404', { template: { name: '404' } })); }
   const h = await page(...r); s.writeHead(200, head); s.end(h);

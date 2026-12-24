@@ -1,6 +1,9 @@
 {% doc %}
   The nutrition table of a product, with a note that says where the values come from. Shows only the columns that have values.
 
+  The values come from the product's number fields (Energy, Protein and so on, per 100 g). A field left empty has no row; a field set to 0 shows 0.
+  When all the number fields are empty, the table shows the product's older "Nutrition table" field instead.
+
   @param {product} product - The product.
   @param {boolean} [mini] - The short version for the picture gallery: three rows, one column and a shorter note. Defaults to `false`.
 
@@ -8,36 +11,74 @@
   {% render 'sl-nutrition', product: product %}
 {% enddoc %}
 {%- liquid
-  assign rows = product.metafields.stem_leaf.nutrition.value
-  assign note = product.metafields.stem_leaf.nutrition_note.value
-  assign first = rows | first
+  assign sl = product.metafields.stem_leaf
+  assign note = sl.nutrition_note.value
   assign limit = 30
   assign class = 'sl-table sl-num'
   if mini
     assign limit = 3
     assign class = 'sl-plain'
   endif
+
+  # The number fields, in label order. The unit is the last part of each field key.
+  assign keys = 'energy_kcal,protein_g,carbohydrate_g,total_sugars_g,added_sugars_g,dietary_fibre_g,total_fat_g,saturated_fat_g,trans_fat_g,sodium_mg' | split: ','
+  assign filled = 0
+-%}
+{%- capture number_rows -%}
+  {%- for key in keys -%}
+    {%- liquid
+      assign amount = sl[key].value
+      if amount == blank or filled >= limit
+        continue
+      endif
+      assign filled = filled | plus: 1
+      # Shopify stores 27 as 27.0, so drop the decimal when it is zero.
+      assign amount = amount | times: 1.0
+      assign whole = amount | round
+      if amount == whole
+        assign amount = whole
+      endif
+      assign unit = key | split: '_' | last
+      assign name_key = 'stem_leaf.product.nutrients.' | append: key
+    -%}
+    <tr>
+      <th scope="row">{{ name_key | t }}</th>
+      <td>{{ amount }} {{ unit }}</td>
+    </tr>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- liquid
+  assign has_rows = false
   assign serving = false
-  if first.per_serving != blank
-    assign serving = true
-  endif
-  assign base = 'per_100g'
-  if first.per_100ml != blank
-    assign base = 'per_100ml'
-  endif
   assign hundred = true
-  if first[base] == blank
-    assign hundred = false
-  endif
-  if mini and serving
-    assign hundred = false
+  assign base = 'per_100g'
+  if filled > 0
+    assign has_rows = true
+  else
+    assign rows = sl.nutrition.value
+    if rows != blank
+      assign has_rows = true
+    endif
+    assign first = rows | first
+    if first.per_serving != blank
+      assign serving = true
+    endif
+    if first.per_100ml != blank
+      assign base = 'per_100ml'
+    endif
+    if first[base] == blank
+      assign hundred = false
+    endif
+    if mini and serving
+      assign hundred = false
+    endif
   endif
   assign base_key = 'stem_leaf.product.' | append: base
-  if mini and note != blank and rows != blank
+  if mini and note != blank and has_rows
     assign note = 'stem_leaf.product.nutrition_short' | t
   endif
 -%}
-{%- if rows != blank -%}
+{%- if has_rows -%}
   <table class="{{ class }}">
     <thead>
       <tr>
@@ -47,18 +88,22 @@
       </tr>
     </thead>
     <tbody>
-      {%- for row in rows limit: limit -%}
-        <tr>
-          <th scope="row">{{ row.name | escape }}</th>
-          {%- if serving -%}<td>{{ row.per_serving | escape }}</td>{%- endif -%}
-          {%- if hundred -%}<td>{{ row[base] | escape }}</td>{%- endif -%}
-        </tr>
-      {%- endfor -%}
+      {%- if filled > 0 -%}
+        {{ number_rows }}
+      {%- else -%}
+        {%- for row in rows limit: limit -%}
+          <tr>
+            <th scope="row">{{ row.name | escape }}</th>
+            {%- if serving -%}<td>{{ row.per_serving | escape }}</td>{%- endif -%}
+            {%- if hundred -%}<td>{{ row[base] | escape }}</td>{%- endif -%}
+          </tr>
+        {%- endfor -%}
+      {%- endif -%}
     </tbody>
   </table>
 {%- endif -%}
 {%- if note != blank -%}
   <p class="sl-nutri__note">{{ note | escape }}</p>
-{%- elsif rows == blank -%}
+{%- elsif has_rows == false -%}
   <p>{% render 'sl-fact', name: 'nutrition information', kind: 'MISSING' %}</p>
 {%- endif -%}
