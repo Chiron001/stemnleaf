@@ -40,7 +40,7 @@
         </div>
         <ul class="sl-list sl-blog__grid" role="list">
           {%- for article in blog.articles -%}
-            <li>{% render 'sl-article-card', article: article %}</li>
+            <li>{% render 'sl-article-card', article: article, heading: 'h2' %}</li>
           {%- endfor -%}
         </ul>
         {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate %}{%- endif -%}
@@ -53,13 +53,13 @@
             {%- if features.size > 0 -%}
               {%- for block in features -%}
                 {%- if block.settings.article != blank -%}
-                  <li {{ block.shopify_attributes }}>{% render 'sl-article-card', article: block.settings.article, size: 'lg', loading: 'eager' %}</li>
+                  <li {{ block.shopify_attributes }}>{% render 'sl-article-card', article: block.settings.article, size: 'lg', loading: 'eager', heading: 'h2' %}</li>
                 {%- endif -%}
               {%- endfor -%}
             {%- else -%}
               {%- for article in blog.articles limit: section.settings.lead_count -%}
                 {%- assign load = 'lazy' -%}{%- if forloop.first -%}{%- assign load = 'eager' -%}{%- endif -%}
-                <li>{% render 'sl-article-card', article: article, size: 'lg', loading: load %}</li>
+                <li>{% render 'sl-article-card', article: article, size: 'lg', loading: load, heading: 'h2' %}</li>
               {%- endfor -%}
             {%- endif -%}
           </ul>

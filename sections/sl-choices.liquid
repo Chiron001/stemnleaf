@@ -3,7 +3,12 @@
   if section.settings.large
     assign pic_sizes = '(min-width: 1300px) 620px, (min-width: 750px) 50vw, 100vw'
   endif
+  assign item_h = 'h2'
+  if section.settings.heading != blank
+    assign item_h = 'h3'
+  endif
 -%}
+{%- comment -%} Card titles are h3 under the section heading, or h2 when the section has none, so no heading level is skipped. {%- endcomment -%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width sl-section">
     {%- if section.settings.heading != blank or section.settings.text != blank -%}
@@ -21,7 +26,7 @@
           </div>
           <div class="sl-choice__copy">
             {%- if block.settings.label != blank -%}<p class="sl-eyebrow">{{ block.settings.label }}</p>{%- endif -%}
-            <h3>{{ block.settings.title }}</h3>
+            <{{ item_h }}>{{ block.settings.title }}</{{ item_h }}>
             <p>{% render 'sl-text', text: block.settings.text %}</p>
             {%- if group != blank or block.settings.type != 'none' -%}
             <ul class="sl-list" role="list">

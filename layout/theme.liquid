@@ -11,18 +11,76 @@
 
     {% render 'sl-fonts' %}
 
+    {%- liquid
+      comment
+        Search title: the shop name is added once, at the end, unless the title already names it (in any letter case)
+        or the whole title would pass 60 characters, where Google cuts it off.
+      endcomment
+      assign sl_plain_title = page_title | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"'
+      assign sl_plain_shop = shop.name | replace: '&amp;', '&'
+      assign sl_title_low = sl_plain_title | downcase
+      assign sl_shop_low = sl_plain_shop | downcase
+      assign sl_title_room = sl_plain_title.size | plus: sl_plain_shop.size | plus: 3
+      assign sl_add_shop = true
+      if sl_title_low contains sl_shop_low or sl_title_room > 60
+        assign sl_add_shop = false
+      endif
+
+      comment
+        Search description, plain text, escaped once. An article without its own search description would get the start of
+        its text (headings run together, cut mid-word), so it uses the article's summary instead. Anything over 160
+        characters is cut at a word, near 155.
+      endcomment
+      assign sl_desc = page_description | strip_html | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"' | strip_newlines | strip
+      if request.page_type == 'article' and article.excerpt != blank
+        assign sl_desc_start = sl_desc | slice: 0, 40
+        assign sl_body_start = article.content | strip_html | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"' | strip_newlines | strip | slice: 0, 40
+        if sl_desc == blank or sl_desc_start == sl_body_start
+          assign sl_desc = article.excerpt | strip_html | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"' | strip_newlines | strip
+        endif
+      endif
+      if sl_desc.size > 160
+        assign sl_words = sl_desc | split: ' '
+        assign sl_desc = ''
+        for sl_word in sl_words
+          assign sl_next = sl_desc | append: ' ' | append: sl_word | strip
+          if sl_next.size > 155
+            break
+          endif
+          assign sl_desc = sl_next
+        endfor
+        assign sl_desc = sl_desc | append: '…'
+      endif
+
+      comment
+        Kept out of search: an empty blog, the hidden "Home page" collection Shopify makes, and the sign-in page.
+      endcomment
+      assign sl_noindex = false
+      if request.page_type == 'blog' and blog.articles_count == 0
+        assign sl_noindex = true
+      endif
+      if request.page_type == 'collection' and collection.handle == 'frontpage'
+        assign sl_noindex = true
+      endif
+      if request.page_type == 'page' and template.suffix == 'account'
+        assign sl_noindex = true
+      endif
+    -%}
     <title>
       {{ page_title }}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- if sl_add_shop %} &ndash; {{ shop.name }}{% endif -%}
     </title>
 
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
+    {% if sl_desc != blank %}
+      <meta name="description" content="{{ sl_desc | escape }}">
     {% endif %}
+    {%- if sl_noindex -%}
+      <meta name="robots" content="noindex, follow">
+    {%- endif %}
 
-    {% render 'meta-tags' %}
+    {% render 'meta-tags', description: sl_desc %}
 
     <script type="module">
       import * as StandardEvents from 'https://cdn.shopify.com/storefront/standard-events.js';

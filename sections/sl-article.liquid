@@ -179,6 +179,11 @@
   {%- endif -%}
 </div>
 
+{%- comment -%} Article structured data for search engines (headline, picture, dates, author), as Dawn's article section gives it. {%- endcomment -%}
+<script type="application/ld+json">
+  {{ article | structured_data }}
+</script>
+
 <script>
   document.querySelectorAll('[data-sl-share]').forEach((b) => b.addEventListener('click', async () => {
     const data = { title: document.title, url: location.href.split('#')[0] };

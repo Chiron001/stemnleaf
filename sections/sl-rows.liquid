@@ -1,3 +1,10 @@
+{%- liquid
+  assign item_h = 'h2'
+  if section.settings.heading != blank
+    assign item_h = 'h3'
+  endif
+-%}
+{%- comment -%} Row titles are h3 under the section heading, or h2 when the section has none, so no heading level is skipped. {%- endcomment -%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width sl-section">
     {%- if section.settings.heading != blank or section.settings.text != blank -%}
@@ -9,7 +16,7 @@
     <div class="sl-rows{% if section.settings.legal %} sl-legal{% endif %}">
       {%- for block in section.blocks -%}
         <div class="sl-row" id="{{ block.settings.title | handle }}" {{ block.shopify_attributes }}>
-          <h3>{{ block.settings.title }}</h3>
+          <{{ item_h }}>{{ block.settings.title }}</{{ item_h }}>
           <div class="sl-row__body sl-prose">{{ block.settings.text }}</div>
         </div>
       {%- endfor -%}

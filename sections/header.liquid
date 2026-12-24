@@ -471,28 +471,39 @@
   customElements.define('sticky-header', StickyHeader);
 {% endjavascript %}
 
+{%- liquid
+  comment
+    shop.name comes HTML-escaped ("Stem &amp; Leaf"); search engines read JSON as it is, so the & is put back.
+    Only the social links that are filled in go into sameAs: empty ones are not valid links.
+  endcomment
+  assign sl_org_name = shop.name | replace: '&amp;', '&'
+  assign sl_same_as = ''
+  assign sl_socials = settings.social_twitter_link | append: '|' | append: settings.social_facebook_link | append: '|' | append: settings.social_pinterest_link | append: '|' | append: settings.social_instagram_link | append: '|' | append: settings.social_tiktok_link | append: '|' | append: settings.social_tumblr_link | append: '|' | append: settings.social_snapchat_link | append: '|' | append: settings.social_youtube_link | append: '|' | append: settings.social_vimeo_link | split: '|'
+  for sl_social in sl_socials
+    if sl_social != blank
+      assign sl_one = sl_social | strip | json
+      if sl_same_as == ''
+        assign sl_same_as = sl_one
+      else
+        assign sl_same_as = sl_same_as | append: ', ' | append: sl_one
+      endif
+    endif
+  endfor
+-%}
 <script type="application/ld+json">
   {
     "@context": "http://schema.org",
     "@type": "Organization",
-    "name": {{ shop.name | json }},
+    "name": {{ sl_org_name | json }},
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
     {% else %}
       "logo": {{ 'sl-app-icon.png' | asset_url | prepend: "https:" | json }},
     {% endif %}
-    "sameAs": [
-      {{ settings.social_twitter_link | json }},
-      {{ settings.social_facebook_link | json }},
-      {{ settings.social_pinterest_link | json }},
-      {{ settings.social_instagram_link | json }},
-      {{ settings.social_tiktok_link | json }},
-      {{ settings.social_tumblr_link | json }},
-      {{ settings.social_snapchat_link | json }},
-      {{ settings.social_youtube_link | json }},
-      {{ settings.social_vimeo_link | json }}
-    ],
-    "url": {{ request.origin | append: page.url | json }}
+    {%- if sl_same_as != '' %}
+    "sameAs": [{{ sl_same_as }}],
+    {%- endif %}
+    "url": {{ request.origin | json }}
   }
 </script>
 
@@ -502,7 +513,7 @@
     {
       "@context": "http://schema.org",
       "@type": "WebSite",
-      "name": {{ shop.name | json }},
+      "name": {{ sl_org_name | json }},
       "potentialAction": {
         "@type": "SearchAction",
         "target": {{ potential_action_target | json }},

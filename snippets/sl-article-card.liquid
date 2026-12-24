@@ -5,6 +5,7 @@
   @param {object} article - The article.
   @param {string} [size] - `lg` for the large card at the top of the Learn page, `md` (default) or `sm`.
   @param {string} [loading] - `eager` for the first card on the page. Defaults to `lazy`.
+  @param {string} [heading] - `h2` when no h2 stands above the card on the page. Defaults to `h3`.
 
   @example
   {% render 'sl-article-card', article: article, size: 'lg' %}
@@ -28,6 +29,10 @@
   endif
   assign tag = article.tags.first
   assign load = loading | default: 'lazy'
+  assign title_h = 'h3'
+  if heading == 'h2'
+    assign title_h = 'h2'
+  endif
 -%}
 <article class="sl-acard sl-acard--{{ size }}{% if pic == blank %} sl-acard--text{% endif %}">
   {%- if pic != blank -%}
@@ -37,7 +42,7 @@
   {%- endif -%}
   <div class="sl-acard__body">
     {%- if tag != blank -%}<p class="sl-acard__tag">{{ tag | escape }}</p>{%- endif -%}
-    <h3 class="sl-acard__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+    <{{ title_h }} class="sl-acard__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></{{ title_h }}>
     <p class="sl-acard__by">{{ article.author | escape }}{% if article.published_at %} · <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%-d %B %Y' }}</time>{% endif %}</p>
     {%- assign words = 24 -%}
     {%- if size == 'lg' -%}{%- assign words = 36 -%}{%- endif -%}

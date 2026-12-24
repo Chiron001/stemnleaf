@@ -10,7 +10,12 @@
       assign people = people | plus: 1
     endif
   endfor
+  assign item_h = 'h2'
+  if section.settings.heading != blank
+    assign item_h = 'h3'
+  endif
 -%}
+{%- comment -%} Names are h3 under the section heading, or h2 when the section has none, so no heading level is skipped. {%- endcomment -%}
 {%- if people > 0 -%}
 <div class="color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width sl-section">
@@ -35,7 +40,7 @@
               <p class="sl-code">{% render 'sl-text', text: '[Photo]' %}</p>
             {%- endif -%}
           </div>
-          <h3>{% render 'sl-text', text: block.settings.name %}</h3>
+          <{{ item_h }}>{% render 'sl-text', text: block.settings.name %}</{{ item_h }}>
           <p>{% render 'sl-text', text: block.settings.role %}</p>
         </li>
       {%- endfor -%}
