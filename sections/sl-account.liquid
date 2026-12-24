@@ -21,6 +21,15 @@
           <p>{{ 'stem_leaf.account.orders_text' | t }}</p>
           <p><a class="button button--secondary" href="{{ routes.account_url }}">{{ 'stem_leaf.account.orders_link' | t }}</a></p>
         </section>
+        {%- comment -%} The My nutrition page adds up the nutrition in this customer's paid orders. Shown when the page exists. {%- endcomment -%}
+        {%- assign tracker = pages['nutrition-tracker'] -%}
+        {%- if tracker.url != blank -%}
+          <section class="sl-panel">
+            <h2>{{ 'stem_leaf.account.nutrition' | t }}</h2>
+            <p>{{ 'stem_leaf.account.nutrition_text' | t }}</p>
+            <p><a class="button button--secondary" href="{{ tracker.url }}">{{ 'stem_leaf.account.nutrition_link' | t }}</a></p>
+          </section>
+        {%- endif -%}
         <section class="sl-panel">
           <h2>{{ 'stem_leaf.account.saved_products' | t }}</h2>
           <ul class="sl-list sl-log" role="list" data-saved></ul>
