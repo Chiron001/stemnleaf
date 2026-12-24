@@ -1,0 +1,10 @@
+[
+  { "key": "hero_media", "name": "Top photo or video", "type": "file_reference", "description": "Shown at the top of the article, in place of the featured image. Leave empty to use the featured image.", "files": ["Image", "Video"], "pin": true },
+  { "key": "reviewer_name", "name": "Reviewed by", "type": "single_line_text_field", "description": "Only a registered dietitian or registered medical practitioner who has really reviewed this article. Leave empty and no reviewer is shown.", "pin": true },
+  { "key": "reviewer_credential", "name": "Reviewer's qualification", "type": "single_line_text_field", "description": "For example: Registered dietitian. Shown under the reviewer's name.", "pin": true },
+  { "key": "reviewer_bio", "name": "Reviewer's short bio", "type": "multi_line_text_field", "description": "Two or three sentences, shown at the end of the article.", "pin": true },
+  { "key": "reviewer_photo", "name": "Reviewer's photo", "type": "file_reference", "description": "A square photo works best.", "files": ["Image"], "pin": true },
+  { "key": "reviewed_on", "name": "Reviewed on", "type": "date", "description": "The day the reviewer checked the article. Shown at the top as Last reviewed.", "pin": true },
+  { "key": "citations", "name": "Sources", "type": "multi_line_text_field", "description": "The studies and sources the article relies on, one per line. A web address at the end of a line becomes a link. Shown under View sources, and counted at the top.", "pin": true },
+  { "key": "read_minutes", "name": "Reading time in minutes", "type": "number_integer", "description": "Leave empty to work it out from the length of the article.", "min": 1, "max": 60, "pin": true }
+]

@@ -82,5 +82,19 @@
     if (consent.sensitive) keep.push('diet', 'allergies');
     return Object.fromEntries(keep.filter((k) => answers[k] != null && answers[k] !== '').map((k) => [k, answers[k]]));
   }
-  return { evaluate, savable, matches };
+
+  // The customer tags the details form sends to Shopify: name and email go in their own fields, these carry the rest.
+  // Only age, gender, diet and goal. Never the safety, allergy or habit answers. Nothing for anyone under 18.
+  function detailTags(rules, answers, form) {
+    const d = rules.details;
+    const age = Number(form.age);
+    if (answers.age === 'under18' || !form.consent) return null;
+    if (!Number.isInteger(age) || age < 18 || age > 120) return null;
+    if (!d.genders.includes(form.gender) || !d.diet_saved[form.diet]) return null;
+    const goal = rules.modules.flatMap((m) => m.questions).find((q) => q.id === 'goal').options.find((o) => o.value === answers.goal);
+    // A comma would split a tag in two.
+    const tag = (k, v) => `sl-${k}:${String(v).replace(/,/g, ' ').replace(/\s+/g, ' ').trim()}`;
+    return ['assessment', tag('gender', form.gender), tag('age', age), tag('diet', d.diet_saved[form.diet]), ...(goal ? [tag('goal', goal.label)] : [])].join(', ');
+  }
+  return { evaluate, savable, matches, detailTags };
 });

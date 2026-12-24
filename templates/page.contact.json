@@ -5,7 +5,8 @@
       "settings": {
         "padding_top": 36,
         "padding_bottom": 36
-      }
+      },
+      "disabled": true
     },
     "form": {
       "type": "contact-form",
@@ -15,10 +16,54 @@
         "color_scheme": "scheme-1",
         "padding_top": 36,
         "padding_bottom": 36
+      },
+      "disabled": true
+    },
+    "contact": {
+      "type": "sl-contact",
+      "blocks": {
+        "link_batch": {
+          "type": "link",
+          "settings": {
+            "title": "Check a batch",
+            "text": "Enter the code on your pack to see its report.",
+            "link": "/pages/batch"
+          }
+        },
+        "link_policies": {
+          "type": "link",
+          "settings": {
+            "title": "Shipping and returns",
+            "text": "How delivery, returns and refunds work.",
+            "link": "/pages/policies"
+          }
+        },
+        "link_assessment": {
+          "type": "link",
+          "settings": {
+            "title": "Free assessment",
+            "text": "General food and habit ideas, in about three minutes.",
+            "link": "/pages/assessment"
+          }
+        }
+      },
+      "block_order": [
+        "link_batch",
+        "link_policies",
+        "link_assessment"
+      ],
+      "settings": {
+        "eyebrow": "Contact",
+        "heading": "How can we help?",
+        "text": "<p>Ask about an order, a batch code, one of our products or anything else. We reply by email.</p>",
+        "topics": "Order or delivery\nBatch report\nA product\nWholesale or partnership\nSomething else",
+        "show_care": true,
+        "color_scheme": "scheme-1"
       }
     }
   },
   "order": [
+    "contact",
     "main",
     "form"
   ]

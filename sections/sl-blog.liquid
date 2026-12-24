@@ -1,0 +1,180 @@
+{%- comment -%}
+  The Learn page, after seed.com/cultured: a row of topics under the header, large featured articles that scroll sideways,
+  then one row per topic (article tag) with a link to all of that topic, and one article in the spotlight.
+  A topic page (/blogs/learn/tagged/…) lists every article of that topic. With no published article yet, the guides in review show instead.
+  Pictures come from each article's featured image, or its stem_leaf.hero_media field.
+{%- endcomment -%}
+{%- liquid
+  assign current = current_tags.first | handleize
+  assign here = false
+  if current == blank
+    assign here = true
+  endif
+  assign features = section.blocks | where: 'type', 'feature'
+-%}
+{%- paginate blog.articles by 50 -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient sl-blog">
+    {% render 'sl-blog-nav', blog: blog, current: current, here: here %}
+    <div class="page-width sl-section sl-blog__inner">
+      {%- if blog.articles.size == 0 and current == blank -%}
+        <div class="sl-head">
+          <h1 class="sl-display">{{ blog.title | escape }}</h1>
+          <p class="sl-lede">{{ 'stem_leaf.general.guides_soon' | t }}</p>
+        </div>
+        {%- assign topics = section.blocks | where: 'type', 'topic' -%}
+        {%- if topics.size > 0 -%}
+          <ul class="sl-list sl-rows sl-guides" role="list">
+            {%- for block in topics -%}
+              <li class="sl-row sl-row--one" {{ block.shopify_attributes }}>
+                <h2 class="sl-row__title">{{ block.settings.title }}</h2>
+                <p>{{ block.settings.text }}</p>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+      {%- elsif current != blank -%}
+        <div class="sl-blog__head">
+          <p class="sl-eyebrow"><a href="{{ blog.url }}">{{ blog.title | escape }}</a></p>
+          <h1 class="sl-display">{{ current_tags.first | escape }}</h1>
+        </div>
+        <ul class="sl-list sl-blog__grid" role="list">
+          {%- for article in blog.articles -%}
+            <li>{% render 'sl-article-card', article: article %}</li>
+          {%- endfor -%}
+        </ul>
+        {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate %}{%- endif -%}
+
+      {%- else -%}
+        <h1 class="visually-hidden">{{ blog.title | escape }}</h1>
+        {%- comment -%} Featured: the articles picked in the theme editor, otherwise the newest ones. {%- endcomment -%}
+        <sl-slider class="sl-slider sl-blog__lead">
+          <ul class="sl-list sl-slider__track" role="list">
+            {%- if features.size > 0 -%}
+              {%- for block in features -%}
+                {%- if block.settings.article != blank -%}
+                  <li {{ block.shopify_attributes }}>{% render 'sl-article-card', article: block.settings.article, size: 'lg', loading: 'eager' %}</li>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- else -%}
+              {%- for article in blog.articles limit: section.settings.lead_count -%}
+                {%- assign load = 'lazy' -%}{%- if forloop.first -%}{%- assign load = 'eager' -%}{%- endif -%}
+                <li>{% render 'sl-article-card', article: article, size: 'lg', loading: load %}</li>
+              {%- endfor -%}
+            {%- endif -%}
+          </ul>
+          {% render 'sl-slider-nav', label: blog.title %}
+        </sl-slider>
+
+        {%- liquid
+          assign spot = section.settings.spotlight
+          if spot == blank and section.settings.spotlight_tag != blank
+            for article in blog.articles
+              if article.tags contains section.settings.spotlight_tag
+                assign spot = article
+                break
+              endif
+            endfor
+          endif
+          assign row = 0
+          comment
+            A topic gets its own row once it has two articles. Until then its article joins "More to read".
+          endcomment
+          assign multi = ''
+          for tag in blog.all_tags
+            assign n = 0
+            for article in blog.articles
+              if article.tags contains tag
+                assign n = n | plus: 1
+              endif
+            endfor
+            if n > 1
+              assign multi = multi | append: tag | append: '|'
+            endif
+          endfor
+          assign multi = multi | split: '|'
+        -%}
+        {%- for tag in blog.all_tags -%}
+          {%- liquid
+            assign h = tag | handleize
+            assign count = 0
+            for article in blog.articles
+              if article.tags contains tag
+                assign count = count | plus: 1
+              endif
+            endfor
+            if count < 2
+              continue
+            endif
+            assign row = row | plus: 1
+          -%}
+          <section class="sl-series" aria-labelledby="Series-{{ h }}">
+            <div class="sl-series__head">
+              <h2 class="sl-series__title" id="Series-{{ h }}">{{ tag | escape }}</h2>
+              <a class="sl-series__all" href="{{ blog.url }}/tagged/{{ h }}"><span class="sl-acard__go" aria-hidden="true">{% render 'sl-icon', name: 'arrow' %}</span>{{ 'stem_leaf.learn.explore' | t }}<span class="visually-hidden">: {{ tag | escape }}</span></a>
+            </div>
+            <sl-slider class="sl-slider">
+              <ul class="sl-list sl-slider__track sl-series__row" role="list" style="--sl-cols: {{ section.settings.per_row }}">
+                {%- assign shown = 0 -%}
+                {%- for article in blog.articles -%}
+                  {%- if article.tags contains tag and shown < section.settings.per_row -%}
+                    {%- assign shown = shown | plus: 1 -%}
+                    <li>{% render 'sl-article-card', article: article, size: 'sm' %}</li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+              {% render 'sl-slider-nav', label: tag %}
+            </sl-slider>
+          </section>
+          {%- if row == 2 and spot != blank -%}
+            {% render 'sl-article-spot', article: spot %}
+            {%- assign spot = '' -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if spot != blank -%}{% render 'sl-article-spot', article: spot %}{%- endif -%}
+
+        {%- comment -%} Articles without a topic of their own row. {%- endcomment -%}
+        {%- capture loose_cards -%}
+          {%- for article in blog.articles -%}
+            {%- assign alone = true -%}
+            {%- for t in article.tags -%}{%- if multi contains t -%}{%- assign alone = false -%}{%- endif -%}{%- endfor -%}
+            {%- if alone -%}<li>{% render 'sl-article-card', article: article, size: 'sm' %}</li>{%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if loose_cards != blank -%}
+          <section class="sl-series" aria-labelledby="Series-more">
+            <div class="sl-series__head"><h2 class="sl-series__title" id="Series-more">{{ section.settings.more_title | default: blog.title | escape }}</h2></div>
+            <ul class="sl-list sl-blog__grid" role="list">{{ loose_cards }}</ul>
+          </section>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "SL learn page",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "range", "id": "lead_count", "label": "Newest articles at the top", "min": 2, "max": 6, "step": 1, "default": 4, "info": "Used when no featured article is picked." },
+    { "type": "range", "id": "per_row", "label": "Articles in each topic row", "min": 3, "max": 4, "step": 1, "default": 4 },
+    { "type": "article", "id": "spotlight", "label": "Article in the spotlight" },
+    { "type": "text", "id": "spotlight_tag", "label": "Or the newest article with this topic", "info": "Used when no article is picked above. The exact tag, for example Quality and testing." },
+    { "type": "text", "id": "more_title", "label": "Heading for articles without a topic", "default": "More to read" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    { "type": "feature", "name": "Featured article", "settings": [
+      { "type": "article", "id": "article", "label": "Article" }
+    ] },
+    { "type": "topic", "name": "Guide in review", "settings": [
+      { "type": "paragraph", "content": "Shown only until the blog has a published article." },
+      { "type": "text", "id": "title", "label": "Title" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ]
+}
+{% endschema %}

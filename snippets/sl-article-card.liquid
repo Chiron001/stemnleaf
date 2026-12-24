@@ -1,0 +1,48 @@
+{% doc %}
+  An article card for the Learn pages: picture (or the article's own photo or video field), topic, title, date, summary and reading time.
+  With no picture the card is text only.
+
+  @param {object} article - The article.
+  @param {string} [size] - `lg` for the large card at the top of the Learn page, `md` (default) or `sm`.
+  @param {string} [loading] - `eager` for the first card on the page. Defaults to `lazy`.
+
+  @example
+  {% render 'sl-article-card', article: article, size: 'lg' %}
+{% enddoc %}
+{%- liquid
+  assign size = size | default: 'md'
+  assign media = article.metafields.stem_leaf.hero_media.value
+  if media.media_type == 'video' and media.preview_image != blank
+    assign pic = media.preview_image
+  elsif media.media_type == 'image'
+    assign pic = media
+  else
+    assign pic = article.image
+  endif
+  assign widths = '400, 600, 800, 1100, 1400'
+  assign sizes = '(min-width: 990px) 33vw, 80vw'
+  if size == 'lg'
+    assign sizes = '(min-width: 990px) 62vw, 88vw'
+  elsif size == 'sm'
+    assign sizes = '(min-width: 990px) 25vw, 70vw'
+  endif
+  assign tag = article.tags.first
+  assign load = loading | default: 'lazy'
+-%}
+<article class="sl-acard sl-acard--{{ size }}{% if pic == blank %} sl-acard--text{% endif %}">
+  {%- if pic != blank -%}
+    <div class="sl-acard__media">
+      {{- pic | image_url: width: 1400 | image_tag: widths: widths, sizes: sizes, loading: load, alt: '', class: 'sl-acard__img' -}}
+    </div>
+  {%- endif -%}
+  <div class="sl-acard__body">
+    {%- if tag != blank -%}<p class="sl-acard__tag">{{ tag | escape }}</p>{%- endif -%}
+    <h3 class="sl-acard__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+    <p class="sl-acard__by">{{ article.author | escape }}{% if article.published_at %} · <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%-d %B %Y' }}</time>{% endif %}</p>
+    {%- assign words = 24 -%}
+    {%- if size == 'lg' -%}{%- assign words = 36 -%}{%- endif -%}
+    <p class="sl-acard__text">{{ article.excerpt_or_content | strip_html | truncatewords: words }}</p>
+    {%- capture minutes -%}{% render 'sl-read-time', article: article %}{%- endcapture -%}
+    <p class="sl-acard__time"><span class="sl-acard__go" aria-hidden="true">{% render 'sl-icon', name: 'arrow' %}</span>{{ 'stem_leaf.learn.minutes' | t: count: minutes }}</p>
+  </div>
+</article>

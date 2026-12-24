@@ -1,7 +1,7 @@
 {% doc %}
   A small line icon. Always decorative: the text beside it carries the meaning.
 
-  @param {string} name - `contents`, `price`, `batch`, `advice`, `origin`, `test`, `care`, `leaf`, `nut`, `pack`, `spoon`, `calendar`, `book`, `globe`, `tag` or `arrow`.
+  @param {string} name - `contents`, `price`, `batch`, `advice`, `origin`, `test`, `care`, `leaf`, `nut`, `pack`, `spoon`, `calendar`, `book`, `globe`, `tag`, `arrow` or `check`.
 
   @example
   {% render 'sl-icon', name: 'price' %}
@@ -9,6 +9,8 @@
 {%- case name -%}
   {%- when 'arrow' -%}
     <svg class="sl-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+  {%- when 'check' -%}
+    <svg class="sl-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
   {%- else -%}
     <svg class="sl-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
       {%- case name -%}

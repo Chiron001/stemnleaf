@@ -1,0 +1,7 @@
+[
+  { "key": "gender", "name": "Gender", "type": "single_line_text_field", "description": "From the free assessment, given with the customer's consent.", "choices": ["Female", "Male", "Non-binary", "Prefer not to say"], "pin": true, "private": true },
+  { "key": "age", "name": "Age", "type": "number_integer", "description": "From the free assessment, given with the customer's consent. Only adults can leave their details.", "min": 18, "max": 120, "pin": true, "private": true },
+  { "key": "diet", "name": "Diet", "type": "single_line_text_field", "description": "From the free assessment, given with the customer's consent.", "choices": ["Vegetarian", "Vegan", "Vegetarian with eggs", "Eats everything"], "pin": true, "private": true },
+  { "key": "main_goal", "name": "Main goal", "type": "single_line_text_field", "description": "The goal chosen in the free assessment.", "choices": ["Eat a bit better overall", "More variety in what I eat", "Easier meals on busy days", "Eat well around exercise"], "pin": true, "private": true },
+  { "key": "assessment_date", "name": "Assessment date", "type": "date", "description": "The day the customer left their details at the end of the free assessment, and agreed to us keeping them.", "pin": true, "private": true }
+]

@@ -768,6 +768,47 @@
       "submit": "Notify me",
       "note": "By signing up you agree to get emails from us. You can unsubscribe at any time.",
       "done": "Thank you. We will email you when {{ title }} is back in stock."
+    },
+    "contact": {
+      "topic": "What is it about?",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "order": "Order number (optional)",
+      "batch": "Batch code from your pack (optional)",
+      "message": "Message",
+      "privacy_note": "We use these details only to reply to you.",
+      "privacy": "Privacy policy",
+      "send": "Send message",
+      "done_title": "Thank you. Your message has been sent.",
+      "done_text": "We reply by email, to the address you gave.",
+      "again": "Send another message",
+      "error_heading": "Please check the form.",
+      "care_title": "Customer care",
+      "medical": "We cannot give medical advice by email. For advice about you, speak to a registered dietitian or your doctor."
+    },
+    "learn": {
+      "written_by": "Written by",
+      "reviewed_by": "Reviewed by",
+      "minutes": "{{ count }} min read",
+      "sources": {
+        "one": "1 source",
+        "other": "{{ count }} sources"
+      },
+      "view_sources": "View sources",
+      "updated": "Last updated {{ date }}",
+      "reviewed_on": "Last reviewed {{ date }}",
+      "share": "Share",
+      "filed_under": "Filed under",
+      "next": "Next article",
+      "related": "Related articles",
+      "all": "All articles",
+      "explore": "Explore this series",
+      "series": "Series",
+      "previous_slide": "Previous article",
+      "next_slide": "Next article",
+      "copy": "Copy link",
+      "copied": "Link copied"
     }
   }
 }

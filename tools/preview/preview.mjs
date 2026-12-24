@@ -76,8 +76,26 @@ const group = (c, list) => ({ ...c, url: `/collections/${c.handle}`, products: l
 const groups = (list) => Object.fromEntries(rows('catalogue/collections.json').map((c) => [c.handle, group(c, list.filter((p) => p._in.includes(c.handle)))]));
 const shown = { live: groups(products), drafts: groups([]) };
 const articles = [...rows('catalogue/explainers.json').map((e) => ({ ...e, body: e.sections.map(([h, x]) => `<h2>${h}</h2><p>${x}</p>`).join('') })), ...content.guides].map((e) => ({ id: e.handle, title: e.title, handle: e.handle, url: `/blogs/learn/${e.handle}`, excerpt: e.summary, excerpt_or_content: e.summary, content: e.body, image: null, author: 'STEM & LEAF', published_at: '2026-12-19', comments_count: 0, comments: [], tags: e.tags || [] }));
-const blogOf = (list) => ({ articles: list, articles_count: list.length, title: 'Learn', url: '/blogs/learn', handle: 'learn', comments_enabled: false, all_tags: [], tags: [] });
+// SL_ARTICLES: a JSON file of the store's Learn articles (handle, title, tags, body, summary, author, createdAt, updatedAt), read from
+// Shopify and kept outside the project, so the Learn pages can be checked with real text. Without it, the articles above.
+if (process.env.SL_ARTICLES && fs.existsSync(process.env.SL_ARTICLES)) {
+  articles.length = 0;
+  for (const e of JSON.parse(fs.readFileSync(process.env.SL_ARTICLES, 'utf8'))) articles.push({ id: e.handle, title: e.title, handle: e.handle, url: `/blogs/learn/${e.handle}`, excerpt: e.summary, excerpt_or_content: e.summary || e.body, content: e.body, image: null, author: e.author?.name || 'STEM & LEAF', published_at: e.createdAt, updated_at: e.updatedAt, comments_count: 0, comments: [], tags: e.tags || [], metafields: {} });
+  articles.reverse();
+}
+// ?media: concept pictures as the articles' featured images, to see the Learn pages with photos.
+// The picture is chosen from the handle (an ingredient name gives its picture), so no article handle is written here.
+const herbs = ['ashwagandha', 'butterfly-pea', 'chamomile', 'milk-thistle', 'moringa', 'spirulina'];
+const plainPics = ['range', 'breakfast', 'vials', 'spoon', 'shelf', 'scan', 'stir'];
+const herbOf = (a) => herbs.find((k) => a.handle.startsWith(k));
+const articlePic = (a, i) => { const h = herbOf(a); if (!h) return plainPics[i % plainPics.length];
+  return a.handle.split('-').length <= h.split('-').length + 1 ? 'guide-' + (h === 'butterfly-pea' ? 'butterfly-pea-flower' : h) : 'ing-' + h; };
+const picWidth = (n) => (n.startsWith('guide-') ? 1800 : n === 'range' ? 2400 : 1400);
+const setArticleMedia = (on) => { let plain = 0; articles.forEach((a) => { const n = articlePic(a, herbOf(a) ? 0 : plain++); a.image = on ? pic(n, picWidth(n)) : null; }); };
+const allTags = [...new Set(articles.flatMap((a) => a.tags))];
+const blogOf = (list, tag) => ({ articles: tag ? list.filter((a) => a.tags.some((t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-') === tag)) : list, articles_count: list.length, title: 'Learn', url: '/blogs/learn', handle: 'learn', comments_enabled: false, all_tags: list.length ? allTags : [], tags: [] });
 const learn = { live: blogOf(articles), drafts: blogOf([]) };
+const near = (a) => { const i = articles.indexOf(a); return { next_article: articles[i + 1] || null, previous_article: articles[i - 1] || null }; };
 let state = 'live'; let posted = false; let postErr = false; let media = false; let bag = { lines: [], codes: [] }; let queue = Promise.resolve();
 const hex = (h) => { if (!/^#[0-9a-f]{6}$/i.test(h || '')) return h; const n = parseInt(h.slice(1), 16); const o = { red: n >> 16, green: (n >> 8) & 255, blue: n & 255, rgb: `${n >> 16} ${(n >> 8) & 255} ${n & 255}`, alpha: 1 }; o.toString = () => h; return o; };
 const sd = js('config/settings_data.json'); const cur = typeof sd.current === 'string' ? sd.presets[sd.current] : sd.current;
@@ -136,8 +154,9 @@ async function page(template, over) {
 const route = (u) => { const p = u.pathname; let m; const cust = u.searchParams.has('customer') ? { customer: { id: 1, first_name: 'Asha' } } : {};
   if (p === '/') return ['index', { ...cust }]; if ((m = p.match(/^\/collections\/(.+)/)) && shown[state][m[1]]) return ['collection', { collection: shown[state][m[1]], template: { name: 'collection' } }];
   if (p === '/collections') return ['list-collections', { collections: Object.values(shown[state]), template: { name: 'list-collections' } }];
-  if (p === '/blogs/learn') return ['blog', { blog: learn[state], template: { name: 'blog' } }];
-  if ((m = p.match(/^\/blogs\/learn\/(.+)/))) { const a = articles.find((x) => x.handle === m[1]); return a ? ['article', { article: a, blog: learn[state], template: { name: 'article' } }] : null; }
+  if (p === '/blogs/learn') return ['blog', { blog: learn[state], current_tags: [], template: { name: 'blog' } }];
+  if ((m = p.match(/^\/blogs\/learn\/tagged\/(.+)/))) { const tag = allTags.find((t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-') === m[1]); return tag && state === 'live' ? ['blog', { blog: blogOf(articles, m[1]), current_tags: [tag], template: { name: 'blog' } }] : null; }
+  if ((m = p.match(/^\/blogs\/learn\/(.+)/))) { const a = articles.find((x) => x.handle === m[1]); return a ? ['article', { article: a, blog: { ...learn[state], ...near(a) }, template: { name: 'article' } }] : null; }
   if (p === '/search') return ['search', { search: { performed: u.searchParams.has('q'), terms: u.searchParams.get('q') || '', results: [], results_count: 0, filters: [], sort_options: [] }, template: { name: 'search' } }];
   if ((m = p.match(/^\/products\/(.+)/)) && byH(m[1])) return ['product', { product: byH(m[1]), page_title: byH(m[1])._seo[0], page_description: byH(m[1])._seo[1], template: { name: 'product' }, request: { ...base().request, page_type: 'product' } }];
   if ((m = p.match(/^\/pages\/batch-report\/(.+)/))) return batches[m[1]] ? ['metaobject/batch_report', { metaobject: batches[m[1]], template: { name: 'metaobject' } }] : null;
@@ -158,7 +177,7 @@ http.createServer(async (q, s) => { const u = new URL(q.url, 'http://x'); try {
   // One page at a time, so that two tabs in different states never mix.
   const turn = queue; let done; queue = new Promise((r) => { done = r; }); await turn;
   try {
-  state = u.searchParams.has('drafts') ? 'drafts' : 'live'; posted = u.searchParams.has('posted'); media = u.searchParams.has('media'); setMedia(media); postErr = u.searchParams.get('posted') === 'error'; setSold(u.searchParams.get('soldout')); setUnit(u.searchParams.has('unitprice'));
+  state = u.searchParams.has('drafts') ? 'drafts' : 'live'; posted = u.searchParams.has('posted'); media = u.searchParams.has('media'); setMedia(media); setArticleMedia(media); postErr = u.searchParams.get('posted') === 'error'; setSold(u.searchParams.get('soldout')); setUnit(u.searchParams.has('unitprice'));
   bag = readBag(q.headers.cookie); const head = { 'content-type': 'text/html; charset=utf-8' };
   if (u.searchParams.has('cart')) { bag = { lines: [[104, 1], [100, 1]], codes: [] }; head['set-cookie'] = bagCookie(); }
   const at = u.pathname.replace(/\.js(on)?$/, '');

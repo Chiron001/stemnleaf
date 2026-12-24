@@ -1,0 +1,200 @@
+{%- comment -%}
+  One Learn article, after seed.com/cultured articles: topics row, a large title with the writer, reviewer, reading time,
+  sources and date, the top picture, the text in a narrow column, then sources, topics, the writer and reviewer, the next article and related ones.
+  The reviewer shows only when the article's stem_leaf.reviewer_name field is filled in. Nothing about a reviewer is ever made up.
+  The text keeps its own wording. "Key takeaways", "In this article" and "Sources" headings get their own look.
+{%- endcomment -%}
+{%- liquid
+  assign sl = article.metafields.stem_leaf
+  assign hero = sl.hero_media.value | default: article.image
+  assign reviewer = sl.reviewer_name.value
+  assign body = article.content | replace: '<h2>Key takeaways</h2>', '<h2 class="sl-post__key">Key takeaways</h2>' | replace: '<h2>In this article</h2>', '<h2 class="sl-post__toc">In this article</h2>' | replace: '<h2>Sources</h2>', '<h2 class="sl-post__sourcehead" id="sources">Sources</h2>'
+
+  comment
+    Sources: the Sources field if filled in, otherwise the list under the Sources heading in the text.
+  endcomment
+  assign cites = sl.citations.value | newline_to_br | split: '<br />'
+  assign cite_count = 0
+  for line in cites
+    assign l = line | strip
+    if l != blank
+      assign cite_count = cite_count | plus: 1
+    endif
+  endfor
+  assign cite_link = '#ArticleSources'
+  if cite_count == 0 and body contains 'id="sources"'
+    assign tail = body | split: 'id="sources"' | last | split: '</ul>' | first
+    assign cite_count = tail | split: '<li' | size | minus: 1
+    assign cite_link = '#sources'
+  endif
+
+  assign first_tag = article.tags.first
+  assign updated = article.updated_at | default: article.published_at
+-%}
+{%- capture minutes -%}{% render 'sl-read-time', article: article %}{%- endcapture -%}
+
+<div class="color-{{ section.settings.color_scheme }} gradient sl-blog">
+  {% render 'sl-blog-nav', blog: blog %}
+  <article class="sl-post">
+    <header class="page-width sl-post__head">
+      {%- if first_tag != blank -%}
+        <p class="sl-eyebrow"><a href="{{ blog.url }}/tagged/{{ first_tag | handleize }}">{{ first_tag | escape }}</a></p>
+      {%- endif -%}
+      <h1 class="sl-post__title">{{ article.title | escape }}</h1>
+      <div class="sl-post__meta">
+        <div class="sl-post__people">
+          <p><span>{{ 'stem_leaf.learn.written_by' | t }}</span> <strong>{{ article.author | escape }}</strong></p>
+          {%- if reviewer != blank -%}
+            <p><span>{{ 'stem_leaf.learn.reviewed_by' | t }}</span> <strong>{{ reviewer | escape }}</strong>{% if sl.reviewer_credential.value != blank %}, {{ sl.reviewer_credential.value | escape }}{% endif %}</p>
+          {%- endif -%}
+        </div>
+        <div class="sl-post__facts">
+          <p>
+            <span>{{ 'stem_leaf.learn.minutes' | t: count: minutes }}</span>
+            {%- if cite_count > 0 -%}<span><a href="{{ cite_link }}">{{ 'stem_leaf.learn.sources' | t: count: cite_count }}</a></span>{%- endif -%}
+            <span><button type="button" class="sl-post__share" data-sl-share data-copied="{{ 'stem_leaf.learn.copied' | t | escape }}">{{ 'stem_leaf.learn.share' | t }}</button></span>
+          </p>
+          <p class="sl-small">
+            {%- if reviewer != blank and sl.reviewed_on.value != blank -%}
+              {%- assign day = sl.reviewed_on.value | date: '%-d %B %Y' -%}
+              {{ 'stem_leaf.learn.reviewed_on' | t: date: day }}
+            {%- elsif updated != blank -%}
+              {%- assign day = updated | date: '%-d %B %Y' -%}
+              {{ 'stem_leaf.learn.updated' | t: date: day }}
+            {%- endif -%}
+          </p>
+        </div>
+      </div>
+    </header>
+
+    {%- if hero != blank -%}
+      <div class="page-width">
+        <figure class="sl-post__hero">
+          {% render 'sl-image', image: hero, sizes: '(min-width: 1200px) 1100px, 100vw', eager: true, priority: true, max: 2400 %}
+        </figure>
+      </div>
+    {%- endif -%}
+
+    <div class="page-width">
+      <div class="sl-post__body rte">{{ body }}</div>
+
+      <div class="sl-post__end">
+        {%- if cite_link == '#ArticleSources' and cite_count > 0 -%}
+          <details class="sl-post__cites" id="ArticleSources">
+            <summary><span class="sl-acard__go" aria-hidden="true">{% render 'sl-icon', name: 'arrow' %}</span>{{ 'stem_leaf.learn.view_sources' | t }}</summary>
+            <ol>
+              {%- for line in cites -%}
+                {%- assign l = line | strip -%}
+                {%- if l == blank -%}{%- continue -%}{%- endif -%}
+                {%- if l contains 'http' -%}
+                  {%- assign text = l | split: 'http' | first | strip -%}
+                  {%- assign url = l | remove_first: text | strip -%}
+                  <li>{% if text != blank %}{{ text | escape }} {% endif %}<a href="{{ url | escape }}" target="_blank" rel="noopener">{{ url | remove_first: 'https://' | remove_first: 'http://' | escape }}</a></li>
+                {%- else -%}
+                  <li>{{ l | escape }}</li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ol>
+          </details>
+        {%- endif -%}
+
+        {%- if article.tags.size > 0 -%}
+          <div class="sl-post__filed">
+            <p class="sl-eyebrow">{{ 'stem_leaf.learn.filed_under' | t }}</p>
+            <ul class="sl-list" role="list">
+              {%- for tag in article.tags -%}<li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag | escape }}</a></li>{%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        <div class="sl-post__cards">
+          <div class="sl-post__person">
+            <p class="sl-small">{{ 'stem_leaf.learn.written_by' | t }}</p>
+            <p class="sl-post__name">{{ article.author | escape }}</p>
+            {%- if section.settings.writer_text != blank -%}<p class="sl-small">{{ section.settings.writer_text | escape }}</p>{%- endif -%}
+          </div>
+          {%- if reviewer != blank -%}
+            <div class="sl-post__person">
+              {%- if sl.reviewer_photo.value != blank -%}
+                <div class="sl-post__face">{{ sl.reviewer_photo.value | image_url: width: 160 | image_tag: widths: '80, 160', sizes: '80px', loading: 'lazy', alt: reviewer }}</div>
+              {%- endif -%}
+              <p class="sl-small">{{ 'stem_leaf.learn.reviewed_by' | t }}</p>
+              <p class="sl-post__name">{{ reviewer | escape }}</p>
+              {%- if sl.reviewer_credential.value != blank -%}<p class="sl-small">{{ sl.reviewer_credential.value | escape }}</p>{%- endif -%}
+              {%- if sl.reviewer_bio.value != blank -%}<p class="sl-small">{{ sl.reviewer_bio.value | escape | newline_to_br }}</p>{%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {%- assign next = blog.next_article | default: blog.previous_article -%}
+  {%- if next != blank -%}
+    <div class="page-width sl-post__next">
+      <p class="sl-eyebrow">{{ 'stem_leaf.learn.next' | t }}</p>
+      {% render 'sl-article-spot', article: next %}
+    </div>
+  {%- endif -%}
+
+  {%- liquid
+    assign related_count = 0
+    assign seen = article.handle
+    if next != blank
+      assign seen = seen | append: ',' | append: next.handle
+    endif
+  -%}
+  {%- capture related -%}
+    {%- for a in blog.articles -%}
+      {%- if related_count >= 3 -%}{%- break -%}{%- endif -%}
+      {%- assign hs = seen | split: ',' -%}
+      {%- if hs contains a.handle -%}{%- continue -%}{%- endif -%}
+      {%- if first_tag != blank and a.tags contains first_tag -%}
+        <li>{% render 'sl-article-card', article: a, size: 'sm' %}</li>
+        {%- assign related_count = related_count | plus: 1 -%}
+        {%- assign seen = seen | append: ',' | append: a.handle -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- for a in blog.articles -%}
+      {%- if related_count >= 3 -%}{%- break -%}{%- endif -%}
+      {%- assign hs = seen | split: ',' -%}
+      {%- if hs contains a.handle -%}{%- continue -%}{%- endif -%}
+      <li>{% render 'sl-article-card', article: a, size: 'sm' %}</li>
+      {%- assign related_count = related_count | plus: 1 -%}
+      {%- assign seen = seen | append: ',' | append: a.handle -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if related_count > 0 -%}
+    <section class="page-width sl-section sl-post__related" aria-labelledby="Related-{{ section.id }}">
+      <div class="sl-series__head">
+        <h2 class="sl-series__title" id="Related-{{ section.id }}">{{ 'stem_leaf.learn.related' | t }}</h2>
+        <a class="sl-series__all" href="{{ blog.url }}"><span class="sl-acard__go" aria-hidden="true">{% render 'sl-icon', name: 'arrow' %}</span>{{ 'stem_leaf.learn.all' | t }}</a>
+      </div>
+      <sl-slider class="sl-slider">
+        <ul class="sl-list sl-slider__track sl-series__row" role="list" style="--sl-cols: 3">{{ related }}</ul>
+        {%- assign related_label = 'stem_leaf.learn.related' | t -%}
+        {% render 'sl-slider-nav', label: related_label %}
+      </sl-slider>
+    </section>
+  {%- endif -%}
+</div>
+
+<script>
+  document.querySelectorAll('[data-sl-share]').forEach((b) => b.addEventListener('click', async () => {
+    const data = { title: document.title, url: location.href.split('#')[0] };
+    if (navigator.share) { try { await navigator.share(data); } catch {} return; }
+    try { await navigator.clipboard.writeText(data.url); const was = b.textContent; b.textContent = b.dataset.copied; setTimeout(() => { b.textContent = was; }, 2000); } catch {}
+  }));
+</script>
+
+{% schema %}
+{
+  "name": "SL article",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "textarea", "id": "writer_text", "label": "About the writer", "default": "The Stem & Leaf team writes about single-ingredient foods, labels and lab reports, in plain words.", "info": "Shown under Written by at the end of every article." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

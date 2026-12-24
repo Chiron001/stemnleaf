@@ -51,9 +51,24 @@
           "proxy": {{ settings.sl_proxy_path | json }},
           "currency": {{ cart.currency.iso_code | json }},
           "locale": {{ request.locale.iso_code | json }},
-          "sampleLabel": {{ 'stem_leaf.general.sample_product' | t | json }}
+          "sampleLabel": {{ 'stem_leaf.general.sample_product' | t | json }},
+          "privacy": {{ shop.privacy_policy.url | default: '' | json }}
         }
       </script>
+      {%- comment -%}
+        The optional details form after the last question; sl-assessment.js fills it in.
+        Shopify's customer form keeps the name and email on the customer, and age, gender, diet and goal as tags
+        (sl-age:34 and so on). A Shopify Flow workflow copies those tags into the stem_leaf customer fields.
+        It also subscribes the email to marketing, which the consent box says.
+      {%- endcomment -%}
+      {%- if section.settings.details -%}
+        <template data-details>
+          {%- form 'customer', id: 'AssessDetails', class: 'sl-form sl-details' -%}
+            <input type="hidden" name="contact[tags]" value="assessment">
+            <input type="hidden" data-posted value="{% if form.posted_successfully? %}ok{% elsif form.errors %}error{% endif %}">
+          {%- endform -%}
+        </template>
+      {%- endif -%}
     </sl-assessment>
   </div>
 </div>
@@ -69,6 +84,7 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Find a practical place to start" },
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "collection", "id": "collection", "label": "Products to consider", "info": "Leave empty to use all products." },
+    { "type": "checkbox", "id": "details", "label": "Ask for details after the last question", "default": true, "info": "Optional for the shopper. Saves name, email, age, gender, diet and goal to the customer, with consent." },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
   ]
 }

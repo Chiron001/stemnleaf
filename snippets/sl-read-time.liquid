@@ -1,0 +1,17 @@
+{% doc %}
+  Prints an article's reading time in whole minutes: the stem_leaf.read_minutes field if set, otherwise its words at 200 a minute.
+
+  @param {object} article - The article.
+
+  @example
+  {%- capture minutes -%}{% render 'sl-read-time', article: article %}{%- endcapture -%}
+{% enddoc %}
+{%- liquid
+  assign set = article.metafields.stem_leaf.read_minutes.value
+  if set != blank
+    echo set
+  else
+    assign words = article.content | strip_html | strip_newlines | split: ' ' | size
+    echo words | plus: 100 | divided_by: 200 | floor | at_least: 1
+  endif
+-%}

@@ -184,6 +184,21 @@
     "c_sensitive": "Also keep my diet and allergy answers", "c_sensitive_help": "Used only to leave out products that do not suit you.",
     "c_sharing": "Share my saved answers if I book a session with a nutrition professional", "c_sharing_help": "Nothing is shared unless you book one.",
     "c_marketing": "Send me product news by email", "c_marketing_help": "We never use your answers for advertising.",
-    "draft": "These rules are a draft and have not yet been reviewed by a nutrition professional.", "error": "That did not work. Please try again."
+    "draft": "These rules are a draft and have not yet been reviewed by a nutrition professional.", "error": "That did not work. Please try again.",
+    "details_step": "Last step, optional", "details_title": "A little about you",
+    "details_intro": "Leave your details and we will keep them with your email, so that what we send you suits you. You can skip this and still see your result.",
+    "d_name": "Name", "d_email": "Email", "d_age": "Age", "d_age_help": "You need to be 18 or over to leave your details.",
+    "d_gender": "Gender", "d_diet": "Diet", "d_diet_help": "Filled in from your answers. You can change it.",
+    "d_consent": "I agree that Stem & Leaf may keep my name, email, age, gender, diet and main goal, and send me emails. I can unsubscribe, or ask for my details to be deleted, at any time.",
+    "d_never": "Your allergy and safety answers are never saved.", "d_privacy": "Privacy policy",
+    "d_save": "Save and see my result", "d_skip": "Skip this step",
+    "d_need": "Fill this in to save your details, or skip this step.", "d_need_consent": "Tick the box to save your details, or skip this step.",
+    "d_age_range": "Enter an age from 18 to 120.", "d_email_bad": "Enter an email address like name@example.com.",
+    "d_saved": "Thank you, [name]. We have saved your details.", "d_error": "We could not save your details. Check your email address and try again."
+  },
+  "details": {
+    "how_to_edit": "The details form after the last question. genders and the diet_saved values must match the choices of the customer fields stem_leaf.gender and stem_leaf.diet in Shopify (backend/definitions/customer-metafields.json). The goal is saved as the label of the goal answer.",
+    "genders": ["Female", "Male", "Non-binary", "Prefer not to say"],
+    "diet_saved": { "vegetarian": "Vegetarian", "vegan": "Vegan", "eggetarian": "Vegetarian with eggs", "mixed": "Eats everything" }
   }
 }

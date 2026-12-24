@@ -7,7 +7,7 @@ const load = (p) => fs.readFileSync(new URL(p, import.meta.url), 'utf8');
 const plain = (v) => JSON.parse(JSON.stringify(v));
 const mod = { exports: {} };
 vm.runInNewContext(load('../../assets/sl-assessment-engine.js'), { module: mod, self: undefined });
-const { evaluate, savable } = mod.exports;
+const { evaluate, savable, detailTags } = mod.exports;
 const real = JSON.parse(load('../assessment-rules.json'));
 const handles = Object.keys(real.products.items);
 // The real rules, as they will be once every label has been checked.
@@ -78,3 +78,30 @@ test('the daisy family allergy leaves out chamomile and milk thistle only', () =
   assert.deepEqual(r.leftOut.filter((p) => p.reason === 'allergy').map((p) => p.handle).sort(), ['chamomile-tea', 'milk-thistle']);
 });
 test('no product is offered for exercise', () => assert.equal(run({ goal: 'active' }, range()).noProductReason, 'fit'));
+
+// The details form at the end of the assessment.
+const form = { consent: true, age: '34', gender: 'Female', diet: 'eggetarian' };
+test('the details form sends age, gender, diet and goal as tags, and nothing else', () => {
+  const tags = detailTags(real, { ...base, goal: 'general', allergies: ['milk'], safety: ['medicine'] }, form);
+  assert.equal(tags, 'assessment, sl-gender:Female, sl-age:34, sl-diet:Vegetarian with eggs, sl-goal:Eat a bit better overall');
+  assert.ok(!/milk|medicine|safety|allerg/i.test(tags));
+});
+test('the details form sends nothing without consent, for under 18s, or with an unknown answer', () => {
+  assert.equal(detailTags(real, base, { ...form, consent: false }), null);
+  assert.equal(detailTags(real, { ...base, age: 'under18' }, form), null);
+  for (const age of ['17', '121', '30.5', '', 'abc']) assert.equal(detailTags(real, base, { ...form, age }), null, age);
+  assert.equal(detailTags(real, base, { ...form, gender: 'Other' }), null);
+  assert.equal(detailTags(real, base, { ...form, diet: 'paleo' }), null);
+});
+test('every details answer matches a choice of the customer fields in Shopify, and no tag holds a comma', () => {
+  const defs = Object.fromEntries(JSON.parse(load('../definitions/customer-metafields.json')).map((d) => [d.key, d]));
+  assert.deepEqual(real.details.genders, defs.gender.choices);
+  assert.deepEqual(Object.values(real.details.diet_saved).sort(), [...defs.diet.choices].sort());
+  assert.deepEqual(Object.keys(real.details.diet_saved).sort(), real.modules.flatMap((m) => m.questions).find((q) => q.id === 'diet').options.map((o) => o.value).sort());
+  const goals = real.modules.flatMap((m) => m.questions).find((q) => q.id === 'goal').options;
+  assert.deepEqual(goals.map((o) => o.label), defs.main_goal.choices);
+  for (const g of goals) for (const v of real.details.genders) for (const d of Object.keys(real.details.diet_saved)) {
+    const tags = detailTags(real, { ...base, goal: g.value }, { consent: true, age: '40', gender: v, diet: d });
+    assert.equal(tags.split(', ').length, 5, tags);
+  }
+});

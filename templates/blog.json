@@ -62,10 +62,74 @@
         "topic_4",
         "topic_5",
         "topic_6"
-      ]
+      ],
+      "disabled": true
+    },
+    "learn": {
+      "type": "sl-blog",
+      "blocks": {
+        "topic_1": {
+          "type": "topic",
+          "settings": {
+            "title": "Ashwagandha: what it is and how to use it",
+            "text": "A plant root, ground to an earthy powder that is often stirred into warm milk."
+          }
+        },
+        "topic_2": {
+          "type": "topic",
+          "settings": {
+            "title": "Butterfly pea flower: the tea that changes colour",
+            "text": "Deep blue flowers that colour hot water, then turn purple with lemon."
+          }
+        },
+        "topic_3": {
+          "type": "topic",
+          "settings": {
+            "title": "Chamomile: a simple flower tea",
+            "text": "Small daisy-like flowers that make a pale gold tea without caffeine."
+          }
+        },
+        "topic_4": {
+          "type": "topic",
+          "settings": {
+            "title": "Milk thistle: what the seed powder is",
+            "text": "A spiny purple-flowered plant whose seeds are ground to a nutty powder."
+          }
+        },
+        "topic_5": {
+          "type": "topic",
+          "settings": {
+            "title": "Moringa: from drumstick tree to green powder",
+            "text": "The leaves of the drumstick tree, dried and ground for everyday cooking."
+          }
+        },
+        "topic_6": {
+          "type": "topic",
+          "settings": {
+            "title": "Spirulina: a blue-green alga, not a plant leaf",
+            "text": "A water-grown alga, dried to a dark green powder with a strong taste."
+          }
+        }
+      },
+      "block_order": [
+        "topic_1",
+        "topic_2",
+        "topic_3",
+        "topic_4",
+        "topic_5",
+        "topic_6"
+      ],
+      "settings": {
+        "lead_count": 4,
+        "per_row": 4,
+        "spotlight_tag": "Quality and testing",
+        "more_title": "More to read",
+        "color_scheme": "scheme-1"
+      }
     }
   },
   "order": [
+    "learn",
     "main"
   ]
 }

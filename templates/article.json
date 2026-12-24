@@ -31,10 +31,19 @@
         "title",
         "share",
         "content"
-      ]
+      ],
+      "disabled": true
+    },
+    "article": {
+      "type": "sl-article",
+      "settings": {
+        "writer_text": "The Stem & Leaf team writes about single-ingredient foods, labels and lab reports, in plain words.",
+        "color_scheme": "scheme-1"
+      }
     }
   },
   "order": [
+    "article",
     "main"
   ]
 }

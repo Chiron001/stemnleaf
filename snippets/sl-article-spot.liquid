@@ -1,0 +1,33 @@
+{% doc %}
+  One article in the spotlight on the Learn page: a large picture beside a large title, after the "Microbiome 101" block on seed.com/cultured.
+
+  @param {object} article - The article.
+
+  @example
+  {% render 'sl-article-spot', article: section.settings.spotlight %}
+{% enddoc %}
+{%- liquid
+  assign media = article.metafields.stem_leaf.hero_media.value
+  if media.media_type == 'video' and media.preview_image != blank
+    assign pic = media.preview_image
+  elsif media.media_type == 'image'
+    assign pic = media
+  else
+    assign pic = article.image
+  endif
+-%}
+<section class="sl-spot{% if pic == blank %} sl-spot--text{% endif %}" aria-label="{{ article.title | escape }}">
+  {%- if pic != blank -%}
+    <div class="sl-spot__media">
+      {{- pic | image_url: width: 1400 | image_tag: widths: '400, 600, 800, 1100, 1400', sizes: '(min-width: 990px) 45vw, 90vw', loading: 'lazy', alt: '', class: 'sl-acard__img' -}}
+    </div>
+  {%- endif -%}
+  <div class="sl-spot__body">
+    {%- if article.tags.first != blank -%}<p class="sl-acard__tag">{{ article.tags.first | escape }}</p>{%- endif -%}
+    <h2 class="sl-spot__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+    <p class="sl-acard__by">{{ article.author | escape }}{% if article.published_at %} · {{ article.published_at | date: '%-d %B %Y' }}{% endif %}</p>
+    <p class="sl-acard__text">{{ article.excerpt_or_content | strip_html | truncatewords: 40 }}</p>
+    {%- capture minutes -%}{% render 'sl-read-time', article: article %}{%- endcapture -%}
+    <p class="sl-acard__time"><span class="sl-acard__go" aria-hidden="true">{% render 'sl-icon', name: 'arrow' %}</span>{{ 'stem_leaf.learn.minutes' | t: count: minutes }}</p>
+  </div>
+</section>

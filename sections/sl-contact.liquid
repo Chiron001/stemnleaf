@@ -1,0 +1,155 @@
+{%- comment -%}
+  Contact page: an intro with quick links on the left, the message form on the right. Phones stack them, form first after the intro.
+  The form is Shopify's contact form, so messages arrive by email at the store's sender address. Only the email is checked by Shopify;
+  name and message are required by the browser. Topics containing "order" or "batch" ask for the order number or the batch code.
+{%- endcomment -%}
+{%- liquid
+  assign topics = section.settings.topics | newline_to_br | split: '<br />'
+  assign care_email = ''
+  assign care_hours = ''
+  if section.settings.show_care
+    capture care_email
+      render 'sl-fact', value: settings.sl_care_email, legal: true, name: 'customer care email'
+    endcapture
+    capture care_hours
+      render 'sl-fact', value: settings.sl_care_hours, legal: true, name: 'customer care hours'
+    endcapture
+  endif
+  assign care_real = true
+  if settings.sl_test_facts
+    assign care_real = false
+  endif
+-%}
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width sl-section sl-contact">
+    <div class="sl-contact__intro">
+      {%- if section.settings.eyebrow != blank -%}<p class="sl-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="sl-display">{{ section.settings.heading | default: page.title | escape }}</h1>
+      {%- if section.settings.text != blank -%}<div class="sl-lede sl-prose">{{ section.settings.text }}</div>{%- endif -%}
+    </div>
+
+    <div class="sl-contact__card">
+      {%- form 'contact', id: 'ContactForm', class: 'sl-form sl-contact__form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="sl-contact__done" role="status">
+            <span class="sl-contact__tick" aria-hidden="true">{% render 'sl-icon', name: 'check' %}</span>
+            <h2 class="sl-h3" tabindex="-1" autofocus>{{ 'stem_leaf.contact.done_title' | t }}</h2>
+            <p>{{ 'stem_leaf.contact.done_text' | t }}</p>
+            <p><a class="sl-link" href="{{ request.path }}">{{ 'stem_leaf.contact.again' | t }}</a></p>
+          </div>
+        {%- else -%}
+          {%- if form.errors -%}
+            <div class="sl-contact__alert" role="alert">
+              <p><strong>{{ 'stem_leaf.contact.error_heading' | t }}</strong></p>
+              <p><a href="#ContactForm-email">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</a></p>
+            </div>
+          {%- endif -%}
+          {%- if topics.size > 0 and section.settings.topics != blank -%}
+            <fieldset class="sl-field">
+              <legend>{{ 'stem_leaf.contact.topic' | t }}</legend>
+              <div class="sl-opts sl-chips">
+                {%- for topic in topics -%}
+                  {%- assign t = topic | strip -%}
+                  {%- if t == blank -%}{%- continue -%}{%- endif -%}
+                  {%- assign low = t | downcase -%}
+                  <label class="sl-opt">
+                    <input type="radio" name="contact[Topic]" value="{{ t | escape }}"{% if low contains 'order' %} data-ask="order"{% elsif low contains 'batch' %} data-ask="batch"{% endif %}>
+                    <span>{{ t | escape }}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endif -%}
+          <div class="sl-inline">
+            <div class="sl-field">
+              <label for="ContactForm-name">{{ 'stem_leaf.contact.name' | t }}</label>
+              <input class="sl-input" id="ContactForm-name" type="text" name="contact[Name]" autocomplete="name" required value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+            </div>
+            <div class="sl-field">
+              <label for="ContactForm-email">{{ 'stem_leaf.contact.email' | t }}</label>
+              <input class="sl-input" id="ContactForm-email" type="email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" required value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"{% if form.errors contains 'email' %} aria-invalid="true" aria-describedby="ContactForm-email-error"{% endif %}>
+              {%- if form.errors contains 'email' -%}
+                <p class="sl-error" id="ContactForm-email-error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+              {%- endif -%}
+            </div>
+          </div>
+          <div class="sl-field">
+            <label for="ContactForm-phone">{{ 'stem_leaf.contact.phone' | t }}</label>
+            <input class="sl-input" id="ContactForm-phone" type="tel" name="contact[Phone]" autocomplete="tel" value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}">
+          </div>
+          <div class="sl-field sl-contact__extra" data-for="order">
+            <label for="ContactForm-order">{{ 'stem_leaf.contact.order' | t }}</label>
+            <input class="sl-input" id="ContactForm-order" type="text" name="contact[Order number]" autocomplete="off">
+          </div>
+          <div class="sl-field sl-contact__extra" data-for="batch">
+            <label for="ContactForm-batch">{{ 'stem_leaf.contact.batch' | t }}</label>
+            <input class="sl-input" id="ContactForm-batch" type="text" name="contact[Batch code]" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </div>
+          <div class="sl-field">
+            <label for="ContactForm-body">{{ 'stem_leaf.contact.message' | t }}</label>
+            <textarea class="sl-input sl-contact__message" id="ContactForm-body" name="contact[body]" rows="6" required>{{ form.body }}</textarea>
+          </div>
+          <p class="sl-small">
+            {{ 'stem_leaf.contact.privacy_note' | t }}
+            {%- if shop.privacy_policy.url != blank %} <a href="{{ shop.privacy_policy.url }}">{{ 'stem_leaf.contact.privacy' | t }}</a>{%- endif -%}
+          </p>
+          <div><button type="submit" class="button sl-contact__send">{{ 'stem_leaf.contact.send' | t }}</button></div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+
+    <div class="sl-contact__more">
+      {%- if section.blocks.size > 0 -%}
+        <ul class="sl-list sl-rows sl-contact__links" role="list">
+          {%- for block in section.blocks -%}
+            <li class="sl-row{% if block.settings.link != blank %} sl-row--go{% endif %}" {{ block.shopify_attributes }}>
+              <h2 class="sl-row__title">
+                {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.title | escape }}</a>{%- else -%}{{ block.settings.title | escape }}{%- endif -%}
+              </h2>
+              {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+              {%- if block.settings.link != blank -%}{% render 'sl-icon', name: 'arrow' %}{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if care_email != blank or care_hours != blank -%}
+        <div class="sl-contact__care">
+          <h2 class="sl-eyebrow">{{ 'stem_leaf.contact.care_title' | t }}</h2>
+          {%- if care_email != blank -%}
+            <p>{%- if care_real -%}<a class="sl-link" href="mailto:{{ settings.sl_care_email | escape }}">{{ care_email }}</a>{%- else -%}{{ care_email }}{%- endif -%}</p>
+          {%- endif -%}
+          {%- if care_hours != blank -%}<p class="sl-small">{{ care_hours }}</p>{%- endif -%}
+        </div>
+      {%- endif -%}
+      <p class="sl-note sl-contact__medical">{{ 'stem_leaf.contact.medical' | t }}</p>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SL contact",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Contact" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the page title." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "textarea", "id": "topics", "label": "Topics", "info": "One per line. A topic with the word order asks for an order number; one with the word batch asks for the batch code." },
+    { "type": "checkbox", "id": "show_care", "label": "Show the customer care email and hours", "default": true, "info": "From the theme settings. Hidden on the live store while they are marked as test values." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Quick link",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "SL contact" }]
+}
+{% endschema %}

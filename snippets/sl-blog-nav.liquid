@@ -1,0 +1,21 @@
+{% doc %}
+  The row of topics under the header on the Learn pages: the blog, then each tag used on its articles. Scrolls sideways on phones.
+
+  @param {object} blog - The blog.
+  @param {string} [current] - The handle of the tag being shown, if any.
+  @param {boolean} [here] - Mark the blog itself as the current page. Defaults to `false`.
+
+  @example
+  {% render 'sl-blog-nav', blog: blog, current: current_tag, here: true %}
+{% enddoc %}
+{%- if blog.all_tags.size > 0 -%}
+  <nav class="sl-blognav" aria-label="{{ blog.title | escape }}">
+    <ul class="page-width sl-blognav__list" role="list">
+      <li><a class="sl-blognav__home" href="{{ blog.url }}"{% if here %} aria-current="page"{% endif %}>{{ blog.title | escape }}</a></li>
+      {%- for tag in blog.all_tags -%}
+        {%- assign h = tag | handleize -%}
+        <li><a href="{{ blog.url }}/tagged/{{ h }}"{% if current == h %} aria-current="page"{% endif %}>{{ tag | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+{%- endif -%}
