@@ -91,10 +91,17 @@
     if (answers.age === 'under18' || !form.consent) return null;
     if (!Number.isInteger(age) || age < 18 || age > 120) return null;
     if (!d.genders.includes(form.gender) || !d.diet_saved[form.diet]) return null;
-    const goal = rules.modules.flatMap((m) => m.questions).find((q) => q.id === 'goal').options.find((o) => o.value === answers.goal);
-    // A comma would split a tag in two.
-    const tag = (k, v) => `sl-${k}:${String(v).replace(/,/g, ' ').replace(/\s+/g, ' ').trim()}`;
-    return ['assessment', tag('gender', form.gender), tag('age', age), tag('diet', d.diet_saved[form.diet]), ...(goal ? [tag('goal', goal.label)] : [])].join(', ');
+    const questions = rules.modules.flatMap((m) => m.questions);
+    const goal = questions.find((q) => q.id === 'goal').options.find((o) => o.value === answers.goal);
+    // A comma would split a tag in two: 1,500 becomes 1500, any other comma a space.
+    const tag = (k, v) => `sl-${k}:${String(v).replace(/(\d),(?=\d)/g, '$1').replace(/,/g, ' ').replace(/\s+/g, ' ').trim()}`;
+    // The everyday answers listed in rules.details.answers_saved, one tag per chosen option, as its label. Allergy and safety answers never.
+    const saved = Object.entries(d.answers_saved || {}).flatMap(([id, key]) => {
+      const q = questions.find((x) => x.id === id);
+      if (!q || answers[id] == null) return [];
+      return [].concat(answers[id]).map((v) => q.options.find((o) => o.value === v)).filter(Boolean).map((o) => tag(key, o.label));
+    });
+    return ['assessment', tag('gender', form.gender), tag('age', age), tag('diet', d.diet_saved[form.diet]), ...(goal ? [tag('main_goal', goal.label)] : []), ...saved].join(', ');
   }
   return { evaluate, savable, matches, detailTags };
 });

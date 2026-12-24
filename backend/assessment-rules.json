@@ -189,7 +189,7 @@
     "details_intro": "Leave your details and we will keep them with your email, so that what we send you suits you. You can skip this and still see your result.",
     "d_name": "Name", "d_email": "Email", "d_age": "Age", "d_age_help": "You need to be 18 or over to leave your details.",
     "d_gender": "Gender", "d_diet": "Diet", "d_diet_help": "Filled in from your answers. You can change it.",
-    "d_consent": "I agree that Stem & Leaf may keep my name, email, age, gender, diet and main goal, and send me emails. I can unsubscribe, or ask for my details to be deleted, at any time.",
+    "d_consent": "I agree that Stem & Leaf may keep my name, email, age, gender and my answers to this assessment, and send me emails. I can unsubscribe, or ask for my details to be deleted, at any time.",
     "d_never": "Your allergy and safety answers are never saved.", "d_privacy": "Privacy policy",
     "d_save": "Save and see my result", "d_skip": "Skip this step",
     "d_need": "Fill this in to save your details, or skip this step.", "d_need_consent": "Tick the box to save your details, or skip this step.",
@@ -197,8 +197,9 @@
     "d_saved": "Thank you, [name]. We have saved your details.", "d_error": "We could not save your details. Check your email address and try again."
   },
   "details": {
-    "how_to_edit": "The details form after the last question. genders and the diet_saved values must match the choices of the customer fields stem_leaf.gender and stem_leaf.diet in Shopify (backend/definitions/customer-metafields.json). The goal is saved as the label of the goal answer.",
+    "how_to_edit": "The details form after the last question. genders and the diet_saved values must match the choices of the customer fields stem_leaf.gender and stem_leaf.diet in Shopify (backend/definitions/customer-metafields.json). The goal is saved as the label of the goal answer. answers_saved: question id to customer field key; those answers are saved as their labels (commas taken out), so each label must be one of that field's choices. Never add allergies, safety or any health question here: the form promises they are never saved.",
     "genders": ["Female", "Male", "Non-binary", "Prefer not to say"],
-    "diet_saved": { "vegetarian": "Vegetarian", "vegan": "Vegan", "eggetarian": "Vegetarian with eggs", "mixed": "Eats everything" }
+    "diet_saved": { "vegetarian": "Vegetarian", "vegan": "Vegan", "eggetarian": "Vegetarian with eggs", "mixed": "Eats everything" },
+    "answers_saved": { "meals": "meals", "work": "work_day", "activity": "activity", "produce": "fruit_veg", "current": "already_takes", "wants_products": "wants_products", "budget": "monthly_budget", "format": "formats" }
   }
 }

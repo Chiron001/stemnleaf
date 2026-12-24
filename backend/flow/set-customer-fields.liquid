@@ -1,0 +1,32 @@
+{%- assign singles = "gender,diet,main_goal,meals,work_day,activity,fruit_veg,wants_products,monthly_budget" | split: "," -%}
+{%- assign lists = "already_takes,formats" | split: "," -%}
+{"metafields": [
+{%- for key in singles -%}
+{%- assign prefix = "sl-" | append: key | append: ":" -%}
+{%- assign value = "" -%}
+{%- for tags_item in customer.tags -%}
+{%- assign start = tags_item | slice: 0, prefix.size -%}
+{%- if start == prefix -%}{%- assign value = tags_item | remove_first: prefix -%}{%- endif -%}
+{%- endfor -%}
+{%- if value != "" -%}{"ownerId": {{ customer.id | json }}, "namespace": "stem_leaf", "key": "{{ key }}", "type": "single_line_text_field", "value": {{ value | json }}}, {% endif -%}
+{%- endfor -%}
+{%- assign value = "" -%}
+{%- for tags_item in customer.tags -%}
+{%- assign start = tags_item | slice: 0, 7 -%}
+{%- if start == "sl-age:" -%}{%- assign value = tags_item | remove_first: "sl-age:" -%}{%- endif -%}
+{%- endfor -%}
+{%- if value != "" -%}{"ownerId": {{ customer.id | json }}, "namespace": "stem_leaf", "key": "age", "type": "number_integer", "value": {{ value | json }}}, {% endif -%}
+{%- for key in lists -%}
+{%- assign prefix = "sl-" | append: key | append: ":" -%}
+{%- assign items = "" -%}
+{%- for tags_item in customer.tags -%}
+{%- assign start = tags_item | slice: 0, prefix.size -%}
+{%- if start == prefix -%}
+{%- assign one = tags_item | remove_first: prefix | json -%}
+{%- if items == "" -%}{%- assign items = one -%}{%- else -%}{%- assign items = items | append: "," | append: one -%}{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- if items != "" -%}{%- assign list = "[" | append: items | append: "]" -%}{"ownerId": {{ customer.id | json }}, "namespace": "stem_leaf", "key": "{{ key }}", "type": "list.single_line_text_field", "value": {{ list | json }}}, {% endif -%}
+{%- endfor -%}
+{"ownerId": {{ customer.id | json }}, "namespace": "stem_leaf", "key": "assessment_date", "type": "date", "value": "{{ "now" | date: "%Y-%m-%d" }}"}
+]}

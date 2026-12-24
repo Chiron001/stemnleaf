@@ -1,0 +1,9 @@
+{%- assign out = "" -%}
+{%- for tags_item in customer.tags -%}
+{%- assign start = tags_item | slice: 0, 3 -%}
+{%- if start == "sl-" -%}
+{%- assign one = tags_item | json -%}
+{%- if out == "" -%}{%- assign out = one -%}{%- else -%}{%- assign out = out | append: "," | append: one -%}{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{"id": {{ customer.id | json }}, "tags": [{{ out }}]}

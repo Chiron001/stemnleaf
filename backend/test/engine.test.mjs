@@ -81,10 +81,13 @@ test('no product is offered for exercise', () => assert.equal(run({ goal: 'activ
 
 // The details form at the end of the assessment.
 const form = { consent: true, age: '34', gender: 'Female', diet: 'eggetarian' };
-test('the details form sends age, gender, diet and goal as tags, and nothing else', () => {
+test('the details form sends age, gender, diet, goal and the everyday answers as tags, never allergy or safety answers', () => {
   const tags = detailTags(real, { ...base, goal: 'general', allergies: ['milk'], safety: ['medicine'] }, form);
-  assert.equal(tags, 'assessment, sl-gender:Female, sl-age:34, sl-diet:Vegetarian with eggs, sl-goal:Eat a bit better overall');
-  assert.ok(!/milk|medicine|safety|allerg/i.test(tags));
+  assert.equal(tags, 'assessment, sl-gender:Female, sl-age:34, sl-diet:Vegetarian with eggs, sl-main_goal:Eat a bit better overall, sl-already_takes:None of these, sl-wants_products:Yes if something fits, sl-monthly_budget:No fixed limit, sl-formats:No preference');
+  assert.ok(!/milk|medicine|safety|allerg|pregnan|condition/i.test(tags));
+  const more = detailTags(real, { ...base, meals: 'late', work: 'shifts', activity: 'high', produce: 'low', current: ['tea', 'vitamins'], budget: '1500', format: ['powder', 'tea'] }, form).split(', ');
+  for (const t of ['sl-meals:Late or unplanned', 'sl-work_day:Shifts or nights', 'sl-activity:Exercise or physical work most days', 'sl-fruit_veg:0 or 1 serving', 'sl-already_takes:Herbal tea most days', 'sl-already_takes:Vitamins or minerals', 'sl-monthly_budget:₹1500', 'sl-formats:Powder', 'sl-formats:Tea']) assert.ok(more.includes(t), t);
+  assert.ok(!detailTags(real, { ...base, meals: undefined }, form).includes('sl-meals'), 'a skipped question sends no tag');
 });
 test('the details form sends nothing without consent, for under 18s, or with an unknown answer', () => {
   assert.equal(detailTags(real, base, { ...form, consent: false }), null);
@@ -102,6 +105,21 @@ test('every details answer matches a choice of the customer fields in Shopify, a
   assert.deepEqual(goals.map((o) => o.label), defs.main_goal.choices);
   for (const g of goals) for (const v of real.details.genders) for (const d of Object.keys(real.details.diet_saved)) {
     const tags = detailTags(real, { ...base, goal: g.value }, { consent: true, age: '40', gender: v, diet: d });
-    assert.equal(tags.split(', ').length, 5, tags);
+    assert.equal(tags.split(', ').length, 9, tags);
   }
+});
+test('every saved answer is a choice of its customer field, and no health question is saved', () => {
+  const defs = Object.fromEntries(JSON.parse(load('../definitions/customer-metafields.json')).map((d) => [d.key, d]));
+  const questions = real.modules.flatMap((m) => m.questions);
+  for (const [id, key] of Object.entries(real.details.answers_saved)) {
+    const q = questions.find((x) => x.id === id);
+    assert.ok(q && defs[key], id);
+    assert.equal(defs[key].type, q.type === 'multi' ? 'list.single_line_text_field' : 'single_line_text_field', key);
+    assert.ok(defs[key].private, key + ' stays out of the storefront');
+    for (const o of q.options) {
+      const t = detailTags(real, { ...base, [id]: q.type === 'multi' ? [o.value] : o.value }, form).split(', ').find((x) => x.startsWith('sl-' + key + ':'));
+      assert.ok(defs[key].choices.includes(t.slice(key.length + 4)), t);
+    }
+  }
+  for (const id of ['allergies', 'safety', 'age']) assert.ok(!(id in real.details.answers_saved), id);
 });
