@@ -405,12 +405,13 @@
           "type": "tool",
           "settings": {
             "title": "Nutrition tracker",
-            "text": "Log meals, servings and water in seconds. See weekly trends and spot what your diet is missing.",
-            "button": "Start tracking",
+            "text": "See the protein, fibre and energy in the packs you have bought from us, added up with each order. Based on what you buy, not on what you eat.",
+            "button": "See my nutrition",
             "link": "/pages/nutrition-tracker",
             "art": "track",
             "concept": "breakfast",
-            "note": "This week"
+            "note": "Your packs, added up",
+            "fine": "Typical published values, not lab results."
           }
         },
         "tool_3": {
