@@ -93,7 +93,7 @@
     say(text) { this.el('status').textContent = text; }
     word(name, count, extra = {}) {
       const s = this.t[`${name}_${count === 1 ? 'one' : 'other'}`] || this.t[name];
-      return Object.entries({ count: format.format(count), ...extra }).reduce((a, [k, v]) => a.replaceAll(`{${k}}`, v), s);
+      return Object.entries({ count: format.format(count), ...extra }).reduce((a, [k, v]) => a.replaceAll(`%${k}%`, v), s);
     }
 
     // One page of orders, from the JSON the section prints.
@@ -146,7 +146,7 @@
     paint(r) {
       if (r.skipped) { this.el('skipped').textContent = this.word('skipped', r.skipped); this.el('skipped').hidden = false; }
       if (!r.counted) { this.say(this.t.none); this.el('none').hidden = false; return; }
-      this.say(r.packs ? this.t.summary.replace('{orders}', this.word('orders', r.counted)).replace('{packs}', this.word('packs', r.packs)) : this.t.nothing);
+      this.say(r.packs ? this.t.summary.replace('%orders%', this.word('orders', r.counted)).replace('%packs%', this.word('packs', r.packs)) : this.t.nothing);
       this.el('totals').hidden = !r.packs;
       this.querySelectorAll('[data-total]').forEach((cell) => this.fill(cell, r.totals[cell.dataset.total], cell.dataset.total));
       this.el('gap-note').hidden = !KEYS.some((k) => r.totals[k].known && r.totals[k].gaps);
@@ -162,7 +162,7 @@
       this.el('missing-list').replaceChildren(...r.missing.map((m) => {
         const li = document.createElement('li'), name = document.createElement('strong');
         name.textContent = m.title;
-        const why = m.reason === 'some' ? this.t.reason_some.replace('{list}', m.keys.map((k) => this.t.labels[k]).join(', ')) : this.t[`reason_${m.reason}`];
+        const why = m.reason === 'some' ? this.t.reason_some.replace('%list%', m.keys.map((k) => this.t.labels[k]).join(', ')) : this.t[`reason_${m.reason}`];
         li.append(name, `: ${this.word('packs', m.packs)}. ${why}`);
         return li;
       }));
