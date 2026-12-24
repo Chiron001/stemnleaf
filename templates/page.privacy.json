@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "",
+        "text": "<p>We collect only what we need to run the shop and the features you choose to use. This page explains it in plain words. Our <a href=\"/policies/privacy-policy\">full privacy policy</a> has the legal detail.</p>",
+        "menu": "stem-leaf-policies",
+        "menu_label": "Policies",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "policy": {
+      "type": "sl-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "title": "What we collect",
+            "text": "<ul><li><strong>When you order:</strong> your name, delivery address and contact details, and what you bought.</li><li><strong>When you write to us:</strong> your name, email and message, and the order number or batch code if you add them.</li><li><strong>When you sign up for emails:</strong> your email address.</li><li><strong>When you leave your details after the free assessment:</strong> your name, email, age, gender and diet, your goal, and your everyday answers, such as meals, activity and budget.</li></ul>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "title": "What we never keep",
+            "text": "<p>Your answers to the assessment’s allergy and safety questions are never saved. Those are the questions about allergies, pregnancy, medicine, health conditions, children and symptoms.</p><p>If you skip the details step, your assessment answers stay in your browser tab and are gone when you close it. We save nothing from the assessment for anyone under 18.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "title": "How we use it",
+            "text": "<ul><li>To deliver your order and reply to your messages.</li><li>To send the emails you agreed to. Every email has an unsubscribe link.</li><li>To suggest a practical place to start, from your assessment answers.</li></ul><p>We never use health answers for advertising or to train software. The full privacy policy explains how we use other data for marketing and advertising, and the choices you have.</p>"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "title": "Who sees it",
+            "text": "<p>Our team, and the companies that run parts of the shop for us: Shopify for the store and checkout, the payment provider for payments, and the courier for delivery. Your card details go to the payment provider; we do not see them.</p><p>We share health data with a dietitian or doctor only after you say yes. See <a href=\"/pages/health-data-consent\">health data consent</a>.</p>"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "title": "Your rights",
+            "text": "<p>You can ask to see the personal data we hold about you, to correct it or to delete it, and you can withdraw your consent at any time. Write to us through the <a href=\"/pages/contact\">contact page</a>.</p><p>If you are not satisfied with our answer, write to our <a href=\"/pages/grievance-officer\">grievance officer</a>.</p>"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "title": "Cookies",
+            "text": "<p>The shop uses cookies to keep your cart and sign-in working and to count visits. The <a href=\"/policies/privacy-policy\">full privacy policy</a> explains the rest.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ],
+      "settings": {
+        "heading": "",
+        "text": "",
+        "color_scheme": "scheme-1",
+        "legal": true
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "policy"
+  ]
+}

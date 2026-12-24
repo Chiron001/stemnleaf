@@ -1,0 +1,71 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "",
+        "text": "<p>We deliver across India. The delivery charge for your address is shown at checkout, before you pay.</p>",
+        "menu": "stem-leaf-policies",
+        "menu_label": "Policies",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "policy": {
+      "type": "sl-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "title": "Where we deliver",
+            "text": "<p>We deliver to addresses in every Indian state and union territory. We do not deliver outside India yet.</p>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "title": "Delivery charges",
+            "text": "<p>Checkout shows the delivery charge for your PIN code before you pay, so you see the full total, delivery included, before you place the order.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "title": "Dispatch and delivery times",
+            "text": "<p>Your order confirmation email has a link where you can follow your order.</p><p>We will publish our usual dispatch times here once they are confirmed.</p>"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "title": "If a pack arrives damaged",
+            "text": "<p>Do not use the product. Take a photo of the pack and its batch code, and send it to us through the <a href=\"/pages/contact\">contact page</a> with your order number. We will put it right.</p><p>Read more about <a href=\"/pages/returns\">returns and refunds</a>.</p>"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "title": "Check your batch",
+            "text": "<p>Your pack has a batch code. Scan the QR code on the pack, or type the code on the <a href=\"/pages/batch\">batch report page</a>, to see the report for that batch.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ],
+      "settings": {
+        "heading": "",
+        "text": "",
+        "color_scheme": "scheme-1",
+        "legal": true
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "policy"
+  ]
+}

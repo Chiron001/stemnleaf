@@ -23,6 +23,25 @@
       {%- endif -%}
       {%- if section.settings.button != blank -%}<a class="button" href="{{ section.settings.link }}">{{ section.settings.button }}</a>{%- endif -%}
       {%- if page.content != blank -%}<div class="sl-prose rte">{{ page.content }}</div>{%- endif -%}
+      {%- comment -%} Links to related pages, such as the other policies, as pills. The page you are on is filled in. {%- endcomment -%}
+      {%- assign menu = section.settings.menu -%}
+      {%- if menu.links.size > 0 -%}
+        <nav class="sl-pagelinks" aria-label="{{ section.settings.menu_label | default: menu.title | escape }}">
+          <ul class="sl-list" role="list">
+            {%- for link in menu.links -%}
+              <li><a href="{{ link.url }}"{% if link.current or link.url == request.path %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+        <script>
+          // Phones scroll the links sideways: bring the page you are on into view.
+          (() => {
+            const list = document.currentScript.previousElementSibling.querySelector('ul');
+            const here = list.querySelector('[aria-current]');
+            if (here && list.scrollWidth > list.clientWidth) list.scrollLeft = here.parentElement.offsetLeft - list.offsetLeft - 16;
+          })();
+        </script>
+      {%- endif -%}
     </div>
     {%- if has_image -%}
       <div class="sl-frame sl-frame--leaf">
@@ -42,6 +61,8 @@
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "text", "id": "button", "label": "Button" },
     { "type": "url", "id": "link", "label": "Button link" },
+    { "type": "link_list", "id": "menu", "label": "Links to related pages", "info": "Shown as a row of links under the text, such as the policies menu. The page you are on is marked." },
+    { "type": "text", "id": "menu_label", "label": "Name of the links for screen readers", "default": "Policies" },
     { "type": "image_picker", "id": "image", "label": "Photo" },
     { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop in place of the photo. Upload an MP4 or MOV." },
     { "type": "select", "id": "concept", "label": "Concept image until there is a photo", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "shelf", "label": "Kitchen shelf" }, { "value": "vials", "label": "Sample vials" }, { "value": "stages", "label": "Leaf to powder" }, { "value": "breakfast", "label": "Breakfast bowl" }, { "value": "desk", "label": "Notebook" }, { "value": "spoon", "label": "Spoon of powder" }, { "value": "ing-chamomile", "label": "Chamomile tea" }, { "value": "ing-moringa", "label": "Moringa powder" } ] },

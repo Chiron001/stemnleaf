@@ -12,7 +12,14 @@
     { "handle": "nutrition-tracker", "title": "Nutrition tracker", "template": "tracker" },
     { "handle": "book-a-consult", "title": "Book a consult", "template": "consult" },
     { "handle": "expert-panel", "title": "Expert panel", "template": "experts" },
-    { "handle": "coming-soon", "title": "Coming soon", "template": "soon" }
+    { "handle": "coming-soon", "title": "Coming soon", "template": "soon" },
+    { "handle": "shipping", "title": "Shipping and delivery", "template": "shipping", "description": "Stem & Leaf delivers across India. See how delivery charges work, how to follow your order, and what to do if a pack arrives damaged." },
+    { "handle": "returns", "title": "Returns and refunds", "template": "returns", "description": "What to do if a Stem & Leaf pack arrives damaged, is not what you ordered or has a batch code we cannot match, and how to tell us so we can put it right." },
+    { "handle": "terms", "title": "Terms of sale", "template": "terms", "description": "How buying from Stem & Leaf works: prices in rupees with taxes shown at checkout, one-time orders that never renew, and foods, not medicines." },
+    { "handle": "privacy", "title": "Privacy", "template": "privacy", "description": "What Stem & Leaf collects, why, who sees it, and how to see, correct or delete your data, in plain words. Allergy and safety answers are never saved." },
+    { "handle": "health-data-consent", "title": "Health data consent", "template": "health-data", "description": "How Stem & Leaf asks for your consent before keeping assessment answers, what is never saved, and how to change your mind at any time." },
+    { "handle": "grievance-officer", "title": "Complaints and grievance officer", "template": "grievance", "description": "How to make a complaint to Stem & Leaf: customer care first, then our grievance officer. We acknowledge complaints within 48 hours." },
+    { "handle": "faq", "title": "Frequently asked questions", "template": "faq", "description": "Answers about Stem & Leaf products, batch reports, delivery, the free assessment, consults and your data. General nutrition information, not medical advice." }
   ],
   "blog": { "handle": "learn", "title": "Learn" },
   "guides": [
@@ -23,6 +30,7 @@
   "menus": [
     { "handle": "stem-leaf-main", "title": "Stem & Leaf main", "items": [["Shop","catalog"], ["Shop by Type","page:shop-by-type"], ["Our Sourcing","page:our-sourcing"], ["Quality & Testing","page:quality-and-testing"], ["Learn","blog:learn"], ["About","page:about"], ["My Account","page:my-account"]] },
     { "handle": "stem-leaf-explore", "title": "Stem & Leaf footer: explore", "items": [["Shop all","catalog"], ["Flower teas","collection:teas"], ["Daily powders","collection:daily-powders"], ["Free assessment","page:assessment"], ["Our Sourcing","page:our-sourcing"], ["Learn","blog:learn"], ["About","page:about"]] },
-    { "handle": "stem-leaf-help", "title": "Stem & Leaf footer: help", "items": [["View batch report","page:batch"], ["Quality & Testing","page:quality-and-testing"], ["My Account","page:my-account"], ["Policies","page:policies"], ["Contact","page:contact"]] }
+    { "handle": "stem-leaf-help", "title": "Stem & Leaf footer: help", "items": [["View batch report","page:batch"], ["Quality & Testing","page:quality-and-testing"], ["My Account","page:my-account"], ["Policies","page:policies"], ["Contact","page:contact"]] },
+    { "handle": "stem-leaf-policies", "title": "Stem & Leaf policies", "items": [["Shipping","page:shipping"], ["Returns","page:returns"], ["Terms","page:terms"], ["Privacy","page:privacy"], ["Health data consent","page:health-data-consent"], ["Grievance officer","page:grievance-officer"], ["All policies","page:policies"]] }
   ]
 }

@@ -2052,3 +2052,22 @@ sl-assessment { display: block; scroll-margin-top: calc(var(--header-height, 6.5
   .sl-spot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(4.8rem, 7vw, 11.2rem); align-items: center; }
   .sl-spot--text { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Links between related pages, such as the policies, under a page's heading: pills, with the page you are on filled in.
+   Phones scroll them sideways in one line. */
+.sl-pagelinks { width: 100%; min-width: 0; margin-top: 0.8rem; }
+.sl-stack:has(> .sl-pagelinks) { grid-template-columns: minmax(0, 1fr); }
+.sl-pagelinks ul { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.sl-pagelinks a { display: inline-flex; align-items: center; min-height: 4.4rem; padding: 0.9rem 1.6rem; border: 0.1rem solid rgba(var(--color-foreground), 0.3); border-radius: 99rem; font-size: 1.37rem; font-weight: 450; line-height: 1.2; color: rgb(var(--color-foreground)); text-decoration: none; white-space: nowrap; transition: border-color 0.2s, background-color 0.2s, color 0.2s; }
+.sl-pagelinks a:hover { border-color: rgb(var(--color-foreground)); }
+.sl-pagelinks a[aria-current="page"] { background: rgb(var(--color-foreground)); border-color: rgb(var(--color-foreground)); color: rgb(var(--color-background)); }
+@media (max-width: 749px) {
+  .sl-pagelinks ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -1.5rem; padding-inline: 1.5rem; }
+  .sl-pagelinks ul::-webkit-scrollbar { display: none; }
+  .sl-pagelinks li { flex: none; }
+}
+
+/* The FAQ page: one row per topic, the topic on the left and its questions on the right, like the home page FAQ. */
+.sl-faqs > .sl-head { margin-bottom: clamp(3.2rem, 4vw, 5.6rem); }
+.sl-faqs__group + .sl-faqs__group { margin-top: clamp(4.8rem, 6vw, 8rem); }
+.sl-faqs__group .sl-h2 { margin: 0; }

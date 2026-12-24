@@ -19,7 +19,7 @@
         "text": "We will email you when you can start asking questions.",
         "button": "Join the waitlist",
         "tag": "waitlist-guide",
-        "note": "By joining you agree to get emails from us about this. You can unsubscribe at any time. <a href=\"/pages/policies#privacy\">Privacy</a>",
+        "note": "By joining you agree to get emails from us about this. You can unsubscribe at any time. <a href=\"/pages/privacy\">Privacy</a>",
         "done": "You are on the list. We will email you when the guide opens.",
         "color_scheme": "scheme-1"
       }

@@ -1,0 +1,79 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "",
+        "text": "<p>We collect health data only with your consent, and use it only to personalise your plan. We share it with a dietitian or doctor only after you say yes.</p>",
+        "menu": "stem-leaf-policies",
+        "menu_label": "Policies",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "policy": {
+      "type": "sl-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "title": "When we ask",
+            "text": "<p>At the end of the <a href=\"/pages/assessment\">free assessment</a>, you can leave your details or skip the step. To leave them, you tick a box that says what we keep. Nothing is saved if you skip.</p><p>You need to be 18 or over to leave your details.</p>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "title": "What we keep",
+            "text": "<p>Your name, email, age, gender and diet, your goal, and your everyday answers, such as meals, activity and budget. The box you tick also agrees to our emails, and every email has an unsubscribe link.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "title": "What we never keep",
+            "text": "<p>Your answers to the allergy and safety questions: allergies, pregnancy, medicine, health conditions, children and symptoms. They shape only the result on your screen, and are gone when you close the tab.</p>"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "title": "Sharing with a professional",
+            "text": "<p>Consults with registered dietitians and registered medical practitioners are not open yet. When they open, you choose before each consult whether to share your plan and tracker history. Nothing is shared without your yes.</p>"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "title": "Changing your mind",
+            "text": "<p>You can withdraw your consent at any time. Unsubscribe from any email, or ask us through the <a href=\"/pages/contact\">contact page</a> to delete your details, and we stop using them.</p>"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "title": "Not medical advice",
+            "text": "<p>The assessment and the S&amp;L Guide give general nutrition information, not medical advice.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ],
+      "settings": {
+        "heading": "",
+        "text": "",
+        "color_scheme": "scheme-1",
+        "legal": true
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "policy"
+  ]
+}

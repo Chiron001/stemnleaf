@@ -549,7 +549,7 @@
         "text": "Shop, track, chat with the guide and book your expert, all in one place.",
         "button": "Join the waitlist",
         "tag": "waitlist-app",
-        "note": "By joining you agree to get emails from us about this. You can unsubscribe at any time. <a href=\"/pages/policies#privacy\">Privacy</a>",
+        "note": "By joining you agree to get emails from us about this. You can unsubscribe at any time. <a href=\"/pages/privacy\">Privacy</a>",
         "done": "You are on the list. We will email you when the app opens.",
         "color_scheme": "scheme-2",
         "bg_concept": "leaf"

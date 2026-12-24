@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "",
+        "text": "<p>If a pack arrives damaged, is not what you ordered, or has a batch code we cannot match, do not use it. Tell us, with a photo, and we will put it right.</p>",
+        "menu": "stem-leaf-policies",
+        "menu_label": "Policies",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "policy": {
+      "type": "sl-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "title": "When to contact us",
+            "text": "<ul><li>The pack arrives damaged or open.</li><li>You received a different product or pack size from the one you ordered.</li><li>The batch code is missing, or the <a href=\"/pages/batch\">batch report page</a> cannot find it.</li></ul>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "title": "How to tell us",
+            "text": "<ul><li>Keep the pack, and do not use the product.</li><li>Take a photo that shows the pack and its batch code.</li><li>Send it through the <a href=\"/pages/contact\">contact page</a>, with your order number.</li></ul><p>We reply by email.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "title": "Refunds",
+            "text": "<p>We will publish the time you have to tell us, and how and when refunds are paid, here once they are confirmed.</p>"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "title": "If you are not satisfied",
+            "text": "<p>If our reply does not settle it, write to our <a href=\"/pages/grievance-officer\">grievance officer</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ],
+      "settings": {
+        "heading": "",
+        "text": "",
+        "color_scheme": "scheme-1",
+        "legal": true
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "policy"
+  ]
+}

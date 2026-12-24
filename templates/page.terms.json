@@ -1,0 +1,71 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "",
+        "text": "<p>How buying from Stem &amp; Leaf works, in plain words. The full legal terms will be linked here once they have been reviewed.</p>",
+        "menu": "stem-leaf-policies",
+        "menu_label": "Policies",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "policy": {
+      "type": "sl-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "title": "Prices",
+            "text": "<p>Prices are in Indian rupees and include the taxes shown at checkout. The delivery charge for your address is added at checkout, before you pay.</p>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "title": "No subscription",
+            "text": "<p>You buy once. Nothing renews, and you are never charged again unless you place a new order.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "title": "What you buy",
+            "text": "<p>Each product page shows the pack size and the serving size. Our products are foods, not medicines.</p>"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "title": "Health information",
+            "text": "<p>Our guides, the free assessment and the S&amp;L Guide give general nutrition information, not medical advice. They do not diagnose a condition or replace advice from a doctor, pharmacist or dietitian.</p><p>If you are pregnant, breastfeeding, buying for a child, taking medicine or living with a health condition, speak to a qualified professional first.</p><p>In an emergency in India, call 112.</p>"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "title": "Problems with an order",
+            "text": "<p>See <a href=\"/pages/shipping\">shipping and delivery</a> and <a href=\"/pages/returns\">returns and refunds</a>. To make a complaint, see <a href=\"/pages/grievance-officer\">complaints and grievance officer</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ],
+      "settings": {
+        "heading": "",
+        "text": "",
+        "color_scheme": "scheme-1",
+        "legal": true
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "policy"
+  ]
+}

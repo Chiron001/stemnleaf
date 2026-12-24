@@ -16,50 +16,146 @@
   assign shown = 0
   assign heading = section.settings.heading | replace: '? ', '?<br class="sl-br-sm"> '
 -%}
-<div class="color-{{ section.settings.color_scheme }} gradient"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
-  <div class="page-width sl-section sl-split">
-    <div class="sl-stack">
-      <h2 class="sl-h2">{{ heading }}</h2>
-      {%- if section.settings.text != blank -%}<div class="sl-prose">{{ section.settings.text }}</div>{%- endif -%}
-    </div>
-    <div class="sl-faqbox">
-      <div class="sl-faq sl-rows" id="Sl-Faq-{{ section.id }}" data-sl-reveal>
-        {%- for item in product_questions -%}
-          {%- assign shown = shown | plus: 1 -%}
-          <details{% if forloop.first and section.settings.open_first %} open{% endif %}{% if clip and shown > keep %} class="sl-faq__more"{% endif %}>
-            <summary>{{ item.question | escape }}</summary>
-            <div><p>{% render 'sl-fact', value: item.answer, name: 'answer', kind: 'MISSING' %}</p></div>
-          </details>
-        {%- endfor -%}
-        {%- for block in section.blocks -%}
-          {%- assign shown = shown | plus: 1 -%}
-          <details {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first and product_questions == blank %} open{% endif %}{% if clip and shown > keep %} class="sl-faq__more"{% endif %}>
-            <summary>{{ block.settings.question }}</summary>
-            <div>{% render 'sl-text', text: block.settings.answer %}</div>
-          </details>
-        {%- endfor -%}
-      </div>
-      {%- if clip -%}
-        <button type="button" class="sl-faq__all" aria-controls="Sl-Faq-{{ section.id }}" aria-expanded="false">
-          <span class="sl-faq__chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-          <span>{{ section.settings.more_text | default: 'View all questions' | escape }}</span>
-        </button>
-        <script>
-          (() => {
-            const button = document.currentScript.previousElementSibling;
-            button.addEventListener('click', () => {
-              const list = document.getElementById(button.getAttribute('aria-controls'));
-              list.classList.add('is-all');
-              button.setAttribute('aria-expanded', 'true');
-              button.hidden = true;
-              list.querySelector('.sl-faq__more summary')?.focus();
-            });
-          })();
-        </script>
+{%- liquid
+  assign grouped = false
+  for block in section.blocks
+    if block.type == 'group'
+      assign grouped = true
+      break
+    endif
+  endfor
+-%}
+{%- if grouped -%}
+  {%- comment -%}
+    With topic blocks (the FAQ page): each topic is its own row, the topic on the left and its questions on the right.
+    Topics are h2, or h3 under the section heading when there is one. Every question shows, closed; there is no View all button.
+  {%- endcomment -%}
+  {%- liquid
+    assign group_h = 'h2'
+    if section.settings.heading != blank
+      assign group_h = 'h3'
+    endif
+  -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
+    <div class="page-width sl-section sl-faqs">
+      {%- if section.settings.heading != blank or section.settings.text != blank -%}
+        <div class="sl-head">
+          {%- if section.settings.heading != blank -%}<h2 class="sl-h2">{{ heading }}</h2>{%- endif -%}
+          {%- if section.settings.text != blank -%}<div class="sl-lede sl-prose">{{ section.settings.text }}</div>{%- endif -%}
+        </div>
       {%- endif -%}
+      {%- comment -%} Questions before the first topic, if any, come first, with no topic beside them. {%- endcomment -%}
+      {%- if section.blocks.first.type == 'question' -%}
+        <div class="sl-split sl-faqs__group">
+          <div></div>
+          <div class="sl-faqbox">
+            <div class="sl-faq sl-rows">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'group' -%}{%- break -%}{%- endif -%}
+                <details {{ block.shopify_attributes }}>
+                  <summary>{{ block.settings.question }}</summary>
+                  <div>{% render 'sl-text', text: block.settings.answer %}</div>
+                </details>
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+      {%- assign topic_number = 0 -%}
+      {%- for topic in section.blocks -%}
+        {%- if topic.type == 'group' -%}
+          {%- assign topic_number = topic_number | plus: 1 -%}
+          <div class="sl-split sl-faqs__group" id="{{ topic.settings.title | handle }}" {{ topic.shopify_attributes }}>
+            <div class="sl-stack">
+              <{{ group_h }} class="sl-h2">{{ topic.settings.title | escape }}</{{ group_h }}>
+              {%- if topic.settings.text != blank -%}<div class="sl-prose">{{ topic.settings.text }}</div>{%- endif -%}
+            </div>
+            <div class="sl-faqbox">
+              <div class="sl-faq sl-rows">
+                {%- assign in_topic = 0 -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'group' -%}
+                    {%- assign in_topic = in_topic | plus: 1 -%}
+                  {%- elsif in_topic == topic_number -%}
+                    <details {{ block.shopify_attributes }}>
+                      <summary>{{ block.settings.question }}</summary>
+                      <div>{% render 'sl-text', text: block.settings.answer %}</div>
+                    </details>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
     </div>
   </div>
-</div>
+{%- else -%}
+  <div class="color-{{ section.settings.color_scheme }} gradient"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
+    <div class="page-width sl-section sl-split">
+      <div class="sl-stack">
+        <h2 class="sl-h2">{{ heading }}</h2>
+        {%- if section.settings.text != blank -%}<div class="sl-prose">{{ section.settings.text }}</div>{%- endif -%}
+      </div>
+      <div class="sl-faqbox">
+        <div class="sl-faq sl-rows" id="Sl-Faq-{{ section.id }}" data-sl-reveal>
+          {%- for item in product_questions -%}
+            {%- assign shown = shown | plus: 1 -%}
+            <details{% if forloop.first and section.settings.open_first %} open{% endif %}{% if clip and shown > keep %} class="sl-faq__more"{% endif %}>
+              <summary>{{ item.question | escape }}</summary>
+              <div><p>{% render 'sl-fact', value: item.answer, name: 'answer', kind: 'MISSING' %}</p></div>
+            </details>
+          {%- endfor -%}
+          {%- for block in section.blocks -%}
+            {%- assign shown = shown | plus: 1 -%}
+            <details {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first and product_questions == blank %} open{% endif %}{% if clip and shown > keep %} class="sl-faq__more"{% endif %}>
+              <summary>{{ block.settings.question }}</summary>
+              <div>{% render 'sl-text', text: block.settings.answer %}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+        {%- if clip -%}
+          <button type="button" class="sl-faq__all" aria-controls="Sl-Faq-{{ section.id }}" aria-expanded="false">
+            <span class="sl-faq__chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            <span>{{ section.settings.more_text | default: 'View all questions' | escape }}</span>
+          </button>
+          <script>
+            (() => {
+              const button = document.currentScript.previousElementSibling;
+              button.addEventListener('click', () => {
+                const list = document.getElementById(button.getAttribute('aria-controls'));
+                list.classList.add('is-all');
+                button.setAttribute('aria-expanded', 'true');
+                button.hidden = true;
+                list.querySelector('.sl-faq__more summary')?.focus();
+              });
+            })();
+          </script>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+{%- endif -%}
+
+{%- if section.settings.structured_data -%}
+  {%- comment -%} The questions as FAQ data for search engines. Only one section on the whole site should have this on. {%- endcomment -%}
+  {%- assign sl_faq_count = 0 -%}
+  {%- capture sl_faq_items -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'question' and block.settings.question != blank and block.settings.answer != blank -%}
+        {%- if sl_faq_count > 0 -%},{%- endif -%}
+        {%- assign sl_faq_count = sl_faq_count | plus: 1 -%}
+        {"@type": "Question", "name": {{ block.settings.question | strip_html | json }}, "acceptedAnswer": {"@type": "Answer", "text": {{ block.settings.answer | json }}}}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if sl_faq_items != blank -%}
+    <script type="application/ld+json">
+      {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{{ sl_faq_items }}]}
+    </script>
+  {%- endif -%}
+{%- endif -%}
 
 {% schema %}
 {
@@ -73,9 +169,15 @@
     { "type": "checkbox", "id": "open_first", "label": "Show the first answer open", "default": false },
     { "type": "range", "id": "phone_count", "label": "Questions shown on phones before a View all button", "info": "0 shows every question. Computers and tablets always show every question.", "min": 0, "max": 10, "step": 1, "default": 0 },
     { "type": "text", "id": "more_text", "label": "View all button", "default": "View all questions" },
+    { "type": "checkbox", "id": "structured_data", "label": "Give search engines the questions as FAQ data", "info": "Turn this on for one FAQ section on the whole site only: the one on the FAQ page.", "default": false },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "blocks": [
+    { "type": "group", "name": "Topic", "settings": [
+      { "type": "paragraph", "content": "Starts a new topic. The questions after it, up to the next topic, show beside it." },
+      { "type": "text", "id": "title", "label": "Topic", "default": "Orders and delivery" },
+      { "type": "richtext", "id": "text", "label": "Text" }
+    ] },
     { "type": "question", "name": "Question", "settings": [
       { "type": "text", "id": "question", "label": "Question", "default": "Do I need supplements?" },
       { "type": "richtext", "id": "answer", "label": "Answer" }

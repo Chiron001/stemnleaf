@@ -1,0 +1,193 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "",
+        "text": "<p>Short answers about our products, testing, orders, tools and your data. Cannot find yours? <a href=\"/pages/contact\">Write to us</a>.</p>",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "faq": {
+      "type": "sl-faq",
+      "blocks": {
+        "topic_1": {
+          "type": "group",
+          "settings": {
+            "title": "Products and testing",
+            "text": ""
+          }
+        },
+        "q_1_1": {
+          "type": "question",
+          "settings": {
+            "question": "What does \"lab tested\" mean at Stem & Leaf?",
+            "answer": "<p>Every batch is tested by an independent lab before it ships. The report for your batch is one scan away.</p>"
+          }
+        },
+        "q_1_2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I see the report for my pack?",
+            "answer": "<p>Scan the QR on the back with your phone camera, or type the batch code on our <a href=\"/pages/batch\">batch report page</a>.</p>"
+          }
+        },
+        "q_1_3": {
+          "type": "question",
+          "settings": {
+            "question": "What do you mean by clean label?",
+            "answer": "<p>One ingredient per pack, with no fillers, added sugar, flavours or preservatives. What is on the label is all that is in the pack.</p>"
+          }
+        },
+        "q_1_4": {
+          "type": "question",
+          "settings": {
+            "question": "How much should I use?",
+            "answer": "<p>Each product page shows the serving size. Start there, and read the label on the pack.</p>"
+          }
+        },
+        "q_1_5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use your products if I am pregnant or take medicine?",
+            "answer": "<p>Our products are foods, not medicines. If you are pregnant, breastfeeding, buying for a child, taking medicine or managing a health condition, speak to a qualified professional first.</p>"
+          }
+        },
+        "topic_2": {
+          "type": "group",
+          "settings": {
+            "title": "Orders and delivery",
+            "text": ""
+          }
+        },
+        "q_2_1": {
+          "type": "question",
+          "settings": {
+            "question": "Do you deliver across India?",
+            "answer": "<p>Yes, to every state and union territory. We do not deliver outside India yet. See <a href=\"/pages/shipping\">shipping and delivery</a>.</p>"
+          }
+        },
+        "q_2_2": {
+          "type": "question",
+          "settings": {
+            "question": "How much is delivery?",
+            "answer": "<p>Checkout shows the delivery charge for your PIN code before you pay.</p>"
+          }
+        },
+        "q_2_3": {
+          "type": "question",
+          "settings": {
+            "question": "Do I have to subscribe?",
+            "answer": "<p>No. You buy once, and nothing renews on its own.</p>"
+          }
+        },
+        "q_2_4": {
+          "type": "question",
+          "settings": {
+            "question": "How do I follow my order?",
+            "answer": "<p>Your order confirmation email has a link where you can follow your order.</p>"
+          }
+        },
+        "q_2_5": {
+          "type": "question",
+          "settings": {
+            "question": "My pack arrived damaged. What do I do?",
+            "answer": "<p>Do not use the product. Send us a photo of the pack and its batch code through the <a href=\"/pages/contact\">contact page</a>, with your order number. See <a href=\"/pages/returns\">returns and refunds</a>.</p>"
+          }
+        },
+        "topic_3": {
+          "type": "group",
+          "settings": {
+            "title": "Assessment, guide and consults",
+            "text": ""
+          }
+        },
+        "q_3_1": {
+          "type": "question",
+          "settings": {
+            "question": "Is the assessment free?",
+            "answer": "<p>Yes. It takes about three minutes, and you can skip most of the questions. It gives general guidance, not medical advice. <a href=\"/pages/assessment\">Start the free assessment</a>.</p>"
+          }
+        },
+        "q_3_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is the AI guide a doctor?",
+            "answer": "<p>No. The S&amp;L Guide is not open yet. When it opens, it will give general nutrition information, not medical advice. For personal advice, speak to a registered dietitian or doctor.</p>"
+          }
+        },
+        "q_3_3": {
+          "type": "question",
+          "settings": {
+            "question": "How do 1-on-1 consults work?",
+            "answer": "<p>Consults are not open yet. When they open, you pick a slot and join a private video call with a registered dietitian or registered medical practitioner. You see the price before you pay, and you choose whether to share your plan and tracker history.</p>"
+          }
+        },
+        "q_3_4": {
+          "type": "question",
+          "settings": {
+            "question": "Is my health data safe?",
+            "answer": "<p>We collect it only with your consent, use it only to personalise your plan, and you can ask us to delete it at any time. Your allergy and safety answers are never saved. See <a href=\"/pages/health-data-consent\">health data consent</a>.</p>"
+          }
+        },
+        "topic_4": {
+          "type": "group",
+          "settings": {
+            "title": "Help",
+            "text": ""
+          }
+        },
+        "q_4_1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I contact you?",
+            "answer": "<p>Write to us through the <a href=\"/pages/contact\">contact page</a>. We reply by email.</p>"
+          }
+        },
+        "q_4_2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I make a complaint?",
+            "answer": "<p>Start with customer care through the <a href=\"/pages/contact\">contact page</a>. If you are not satisfied with the answer, write to our <a href=\"/pages/grievance-officer\">grievance officer</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "topic_1",
+        "q_1_1",
+        "q_1_2",
+        "q_1_3",
+        "q_1_4",
+        "q_1_5",
+        "topic_2",
+        "q_2_1",
+        "q_2_2",
+        "q_2_3",
+        "q_2_4",
+        "q_2_5",
+        "topic_3",
+        "q_3_1",
+        "q_3_2",
+        "q_3_3",
+        "q_3_4",
+        "topic_4",
+        "q_4_1",
+        "q_4_2"
+      ],
+      "settings": {
+        "heading": "",
+        "text": "",
+        "anchor": "",
+        "open_first": false,
+        "phone_count": 0,
+        "more_text": "View all questions",
+        "structured_data": true,
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "faq"
+  ]
+}

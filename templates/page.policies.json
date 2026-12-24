@@ -5,6 +5,8 @@
       "settings": {
         "heading": "Policies",
         "text": "<p>Plain-language summaries of how we work. The full legal text will be linked here once it has been reviewed.</p>",
+        "menu": "stem-leaf-policies",
+        "menu_label": "Policies",
         "color_scheme": "scheme-2"
       }
     },
@@ -20,28 +22,28 @@
           "type": "row",
           "settings": {
             "title": "Privacy",
-            "text": "<p>We collect only what we need to run the shop and the features you choose to use.</p><p>Your assessment answers stay in your browser unless you sign in and choose to save them. We do not save your answers to the safety questions. We never use health answers for advertising or to train software.</p><p>If you sign up for our emails, we use your address only to send them. You can unsubscribe at any time.</p><p>You can see, download, correct or delete what we hold from your account page.</p>"
+            "text": "<p>We collect only what we need to run the shop and the features you choose to use.</p><p>Your assessment answers stay in your browser unless you choose to leave your details at the end. We never save your answers to the allergy and safety questions. We never use health answers for advertising or to train software.</p><p>If you sign up for our emails, we use your address only to send them. You can unsubscribe at any time.</p><p>You can ask us to see, correct or delete what we hold about you.</p><p><a href=\"/pages/privacy\">Read more about privacy</a></p>"
           }
         },
         "row_2": {
           "type": "row",
           "settings": {
             "title": "Delivery",
-            "text": "<p>Charges and serviceable areas are shown at checkout for your PIN code. We will publish dispatch times here once they are confirmed.</p>"
+            "text": "<p>Charges and serviceable areas are shown at checkout for your PIN code. We will publish dispatch times here once they are confirmed.</p><p><a href=\"/pages/shipping\">Read more about shipping and delivery</a></p>"
           }
         },
         "row_3": {
           "type": "row",
           "settings": {
             "title": "Returns and refunds",
-            "text": "<p>If a pack arrives damaged, is the wrong item or has a batch code we cannot match, contact customer care with a photo. Do not use the product.</p>"
+            "text": "<p>If a pack arrives damaged, is the wrong item or has a batch code we cannot match, contact customer care with a photo. Do not use the product.</p><p><a href=\"/pages/returns\">Read more about returns and refunds</a></p>"
           }
         },
         "row_4": {
           "type": "row",
           "settings": {
             "title": "Terms of sale",
-            "text": "<p>Prices include the taxes shown at checkout. You can buy once. Nothing renews unless you ask for it.</p>"
+            "text": "<p>Prices include the taxes shown at checkout. You can buy once. Nothing renews unless you ask for it.</p><p><a href=\"/pages/terms\">Read the terms of sale</a></p>"
           }
         },
         "row_5": {
@@ -55,14 +57,14 @@
           "type": "row",
           "settings": {
             "title": "Complaints",
-            "text": "<p>Contact customer care first. If you are not satisfied, write to the grievance officer named below.</p>"
+            "text": "<p>Contact customer care first. If you are not satisfied, write to our grievance officer.</p><p><a href=\"/pages/grievance-officer\">Read how complaints work</a></p>"
           }
         },
         "row_health_data": {
           "type": "row",
           "settings": {
             "title": "Health data consent",
-            "text": "<p>We collect health data only with your consent, and use it only to personalise your plan. We share it with a dietitian or doctor only after you say yes.</p><p>You can change your mind, and download or delete your data, at any time.</p>"
+            "text": "<p>We collect health data only with your consent, and use it only to personalise your plan. We share it with a dietitian or doctor only after you say yes.</p><p>You can change your mind, and ask us to delete your data, at any time.</p><p><a href=\"/pages/health-data-consent\">Read more about health data consent</a></p>"
           }
         }
       },

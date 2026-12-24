@@ -135,21 +135,21 @@
           "type": "link",
           "settings": {
             "title": "Shipping",
-            "link": "/pages/policies#delivery"
+            "link": "/pages/shipping"
           }
         },
         "help_3": {
           "type": "link",
           "settings": {
             "title": "Returns",
-            "link": "/pages/policies#returns-and-refunds"
+            "link": "/pages/returns"
           }
         },
         "help_4": {
           "type": "link",
           "settings": {
             "title": "FAQ",
-            "link": "/#faq"
+            "link": "/pages/faq"
           }
         },
         "legal": {
@@ -163,28 +163,28 @@
           "type": "link",
           "settings": {
             "title": "Privacy",
-            "link": "/pages/policies#privacy"
+            "link": "/pages/privacy"
           }
         },
         "legal_2": {
           "type": "link",
           "settings": {
             "title": "Terms",
-            "link": "/pages/policies#terms-of-sale"
+            "link": "/pages/terms"
           }
         },
         "legal_3": {
           "type": "link",
           "settings": {
             "title": "Health data consent",
-            "link": "/pages/policies#health-data-consent"
+            "link": "/pages/health-data-consent"
           }
         },
         "legal_4": {
           "type": "link",
           "settings": {
             "title": "Grievance officer",
-            "link": "/pages/policies#complaints"
+            "link": "/pages/grievance-officer"
           }
         },
         "social": {
@@ -229,7 +229,7 @@
         "picture_note": true,
         "signup": true,
         "signup_title": "New products, guides and batch reports, by email.",
-        "signup_note": "By signing up you agree to get emails from us. You can unsubscribe at any time. <a href=\"/pages/policies#privacy\">Privacy</a>",
+        "signup_note": "By signing up you agree to get emails from us. You can unsubscribe at any time. <a href=\"/pages/privacy\">Privacy</a>",
         "closing": "Better Health. Made Simple.",
         "color_scheme": "scheme-3",
         "tagline": "Superfoods, nothing hidden.",

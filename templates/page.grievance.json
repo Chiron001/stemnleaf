@@ -1,0 +1,71 @@
+{
+  "sections": {
+    "intro": {
+      "type": "sl-page-intro",
+      "settings": {
+        "heading": "",
+        "text": "<p>If something has gone wrong, tell us. Customer care can usually help fastest. If you are not satisfied with the answer, write to our grievance officer.</p>",
+        "menu": "stem-leaf-policies",
+        "menu_label": "Policies",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "policy": {
+      "type": "sl-rows",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "title": "Start with customer care",
+            "text": "<p>Write to us through the <a href=\"/pages/contact\">contact page</a>. Include your order number and, for a product, the batch code on the pack.</p>"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "title": "Write to the grievance officer",
+            "text": "<p>If customer care has not settled it, write to the grievance officer through the <a href=\"/pages/contact\">contact page</a>, starting your message with “For the grievance officer”. Their details are also listed on this page.</p><p>Tell us your order number, what happened, and what you would like us to do.</p>"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "title": "What happens next",
+            "text": "<p>We acknowledge your complaint within 48 hours, and resolve it within one month of receiving it.</p>"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "title": "If you are still not satisfied",
+            "text": "<p>You can contact the National Consumer Helpline: call 1915, or visit <a href=\"https://consumerhelpline.gov.in\" rel=\"noopener\">consumerhelpline.gov.in</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ],
+      "settings": {
+        "heading": "",
+        "text": "",
+        "color_scheme": "scheme-1",
+        "legal": true
+      }
+    },
+    "facts": {
+      "type": "sl-legal-facts",
+      "settings": {
+        "heading": "Contact and legal details",
+        "color_scheme": "scheme-5"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "policy",
+    "facts"
+  ]
+}
