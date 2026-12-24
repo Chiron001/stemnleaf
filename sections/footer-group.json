@@ -75,6 +75,13 @@
             "link": "/pages/expert-panel"
           }
         },
+        "science_5": {
+          "type": "link",
+          "settings": {
+            "title": "Articles",
+            "link": "/blogs/learn"
+          }
+        },
         "tools": {
           "type": "column",
           "settings": {
@@ -199,6 +206,7 @@
         "science_2",
         "science_3",
         "science_4",
+        "science_5",
         "tools",
         "tools_1",
         "tools_2",
