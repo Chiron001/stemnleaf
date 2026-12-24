@@ -27,16 +27,16 @@
       endif
 
       comment
-        Search description, plain text, escaped once. An article without its own search description would get the start of
+        Search description, plain text, escaped once (Shopify can hand it over escaped twice: "&amp;amp;"). An article without its own search description would get the start of
         its text (headings run together, cut mid-word), so it uses the article's summary instead. Anything over 160
         characters is cut at a word, near 155.
       endcomment
-      assign sl_desc = page_description | strip_html | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"' | strip_newlines | strip
+      assign sl_desc = page_description | strip_html | replace: '&amp;', '&' | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"' | strip_newlines | strip
       if request.page_type == 'article' and article.excerpt != blank
         assign sl_desc_start = sl_desc | slice: 0, 40
-        assign sl_body_start = article.content | strip_html | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"' | strip_newlines | strip | slice: 0, 40
+        assign sl_body_start = article.content | strip_html | replace: '&amp;', '&' | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"' | strip_newlines | strip | slice: 0, 40
         if sl_desc == blank or sl_desc_start == sl_body_start
-          assign sl_desc = article.excerpt | strip_html | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"' | strip_newlines | strip
+          assign sl_desc = article.excerpt | strip_html | replace: '&amp;', '&' | replace: '&amp;', '&' | replace: '&#39;', "'" | replace: '&quot;', '"' | strip_newlines | strip
         endif
       endif
       if sl_desc.size > 160
