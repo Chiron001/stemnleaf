@@ -5,6 +5,11 @@
 .product .rating-star, .card-wrapper .rating-star { --color-rating-star: #6b8a2a; }
 .product .rating-wrapper { display: flex; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
 .sl-rate-first { display: inline-flex; align-items: center; gap: 0.8rem; min-height: 2.4rem; font-size: 1.37rem; font-weight: 500; color: rgb(var(--color-foreground)); text-underline-offset: 0.3em; }
+/* The stars sit close under the product name, as a block of their own: inline, their margins and the name's added up to about 30 px above
+   and 33 px below. Now 8.8 px under the name and 16.5 px over the description, before the first review and once there are reviews. */
+.product__info-container > .sl-rate-first { display: flex; width: fit-content; margin-top: 0.8rem; }
+.product__info-container > .rating-wrapper { margin-top: 0.8rem; }
+.product__info-container > .product__title:has(+ .sl-rate-first, + .rating-wrapper) { margin-bottom: 0; }
 .sl-stars { display: inline-flex; gap: 0.3rem; color: #6b8a2a; }
 .sl-stars svg { width: 1.6rem; height: 1.6rem; display: block; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
 
