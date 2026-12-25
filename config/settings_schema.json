@@ -1479,6 +1479,29 @@
         "default": false,
         "label": "t:settings_schema.search_input.settings.predictive_search_show_price.label",
         "info": "t:settings_schema.search_input.settings.predictive_search_show_price.info"
+      },
+      {
+        "type": "header",
+        "content": "Search panel"
+      },
+      {
+        "type": "text",
+        "id": "sl_search_terms",
+        "label": "Suggested searches",
+        "info": "Shown as buttons when the search box opens, and when nothing is found. Separate them with commas. Each one should find something in the shop.",
+        "default": "Moringa, Ashwagandha, Spirulina, Chamomile, Powder, Tea"
+      },
+      {
+        "type": "link_list",
+        "id": "sl_search_menu",
+        "label": "Links under Shop by type",
+        "info": "Leave empty to show Daily powders, Teas and All products."
+      },
+      {
+        "type": "collection",
+        "id": "sl_search_collection",
+        "label": "Products shown when the search box opens",
+        "info": "The first four products. Leave empty to use All products."
       }
     ]
   },

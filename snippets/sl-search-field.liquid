@@ -1,0 +1,51 @@
+{% doc %}
+  The rounded search box: the search button on the left, the words, and a clear button once something is typed. Used in the
+  header's search panel and on the search results page. Keeps what Dawn's scripts look for: input[type="search"] with the
+  combobox attributes, button[type="reset"] (shown and hidden with the hidden class) and the options[prefix] field.
+  The thin bar along the bottom moves while results load (predictive-search[loading]).
+
+  @param {string} input_id - A unique ID for the input and its label.
+
+  @example
+  {% render 'sl-search-field', input_id: 'Search-In-Modal' %}
+{% enddoc %}
+<div class="sl-search__field">
+  <button type="submit" class="sl-search__go" aria-label="{{ 'general.search.search' | t }}">
+    <span class="svg-wrapper">
+      {{- 'icon-search.svg' | inline_asset_content -}}
+    </span>
+  </button>
+  <label class="visually-hidden" for="{{ input_id }}">{{ 'general.search.search' | t }}</label>
+  <input
+    class="search__input sl-search__input"
+    id="{{ input_id }}"
+    type="search"
+    name="q"
+    value="{{ search.terms | escape }}"
+    placeholder="{{ 'stem_leaf.search.placeholder' | t }}"
+    enterkeyhint="search"
+    {%- if settings.predictive_search_enabled -%}
+      role="combobox"
+      aria-expanded="false"
+      aria-owns="predictive-search-results"
+      aria-controls="predictive-search-results"
+      aria-haspopup="listbox"
+      aria-autocomplete="list"
+      autocorrect="off"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+    {%- endif -%}
+  >
+  <input type="hidden" name="options[prefix]" value="last">
+  <button
+    type="reset"
+    class="sl-search__clear{% if search.terms == blank %} hidden{% endif %}"
+    aria-label="{{ 'general.search.reset' | t }}"
+  >
+    <span class="svg-wrapper">
+      {{- 'icon-close.svg' | inline_asset_content -}}
+    </span>
+  </button>
+  <span class="sl-search__bar" aria-hidden="true"></span>
+</div>

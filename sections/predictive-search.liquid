@@ -1,269 +1,174 @@
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
-<div id="predictive-search-results" role="listbox">
+{%- comment -%}
+  The results under the search box while someone types (Dawn's predictive search, redrawn 2026-12-25). assets/predictive-search.js
+  asks for suggested words, products, collections, Learn articles and pages, up to six of each.
+  Kept for Dawn's script: #predictive-search-results, #predictive-search-results-groups-wrapper, li[role=option] with a link inside,
+  the "See all results" button (button.predictive-search__item) and the live-region count.
+  Each group is drawn once. The layout follows the width of the box (a container query in assets/sl-search.css): words beside the
+  products when there is room, one column on phones with the suggested words first and the products next.
+{%- endcomment -%}
+{%- liquid
+  assign ps = predictive_search.resources
+  assign sl_terms = predictive_search.terms | escape
+  comment
+    What is shown: up to four of each kind of word result and six products. The counts read out to screen readers match it.
+  endcomment
+  assign n_queries = ps.queries.size | at_most: 4
+  assign n_collections = ps.collections.size | at_most: 4
+  assign n_articles = ps.articles.size | at_most: 4
+  assign n_pages = ps.pages.size | at_most: 4
+  assign n_products = ps.products.size | at_most: 6
+  assign side_count = n_queries | plus: n_collections | plus: n_articles | plus: n_pages
+  assign total = side_count | plus: n_products
+-%}
+<div id="predictive-search-results" class="sl-ps" role="listbox">
   {%- if predictive_search.performed -%}
-    {% assign first_column_results_size = predictive_search.resources.queries.size
-      | plus: predictive_search.resources.collections.size
-      | plus: predictive_search.resources.pages.size
-      | plus: predictive_search.resources.articles.size
-    %}
-    {%- if first_column_results_size > 0 or predictive_search.resources.products.size > 0 -%}
+    {%- if total > 0 -%}
       <div
         id="predictive-search-results-groups-wrapper"
-        class="predictive-search__results-groups-wrapper{% unless predictive_search.resources.products.size > 0 %} predictive-search__results-groups-wrapper--no-products{% endunless %}{% unless predictive_search.resources.queries.size > 0 or predictive_search.resources.collections.size > 0 %} predictive-search__results-groups-wrapper--no-suggestions{% endunless %}"
+        class="sl-ps__groups{% if ps.products.size == 0 %} sl-ps__groups--words{% endif %}{% if side_count == 0 %} sl-ps__groups--products{% endif %}"
       >
-    {%- endif -%}
-    {%- if first_column_results_size > 0 -%}
-      <div class="predictive-search__result-group">
-    {%- endif -%}
-    {%- if predictive_search.resources.queries.size > 0 or predictive_search.resources.collections.size > 0 -%}
-      <div>
-        <h2 id="predictive-search-queries" class="predictive-search__heading text-body caption-with-letter-spacing">
-          {{- 'templates.search.suggestions' | t -}}
-        </h2>
-        <ul
-          id="predictive-search-results-queries-list"
-          class="predictive-search__results-list list-unstyled"
-          role="group"
-          aria-labelledby="predictive-search-queries"
-        >
-          {%- for query in predictive_search.resources.queries -%}
-            <li
-              id="predictive-search-option-query-{{ forloop.index }}"
-              class="predictive-search__list-item"
-              role="option"
-              aria-selected="false"
-            >
-              <a href="{{ query.url }}" class="predictive-search__item link link--text" tabindex="-1">
-                <div class="predictive-search__item-content predictive-search__item-content--centered">
-                  <p
-                    class="predictive-search__item-heading predictive-search__item-query-result h5"
-                    aria-label="{{ query.text }}"
-                  >
-                    {{ query.styled_text }}
-                  </p>
-                </div>
-              </a>
-            </li>
-          {%- endfor -%}
-          {%- for collection in predictive_search.resources.collections -%}
-            <li
-              id="predictive-search-option-collection-{{ forloop.index }}"
-              class="predictive-search__list-item"
-              role="option"
-              aria-selected="false"
-            >
-              <a href="{{ collection.url }}" class="predictive-search__item link link--text" tabindex="-1">
-                <div class="predictive-search__item-content predictive-search__item-content--centered">
-                  <p class="predictive-search__item-heading h5">{{ collection.title | escape }}</p>
-                </div>
-              </a>
-            </li>
-          {%- endfor -%}
-        </ul>
-      </div>
-    {%- endif -%}
-    {%- if predictive_search.resources.articles.size > 0 or predictive_search.resources.pages.size > 0 -%}
-      <div class="predictive-search__pages-wrapper">
-        <h2
-          id="predictive-search-pages-desktop"
-          class="predictive-search__heading text-body caption-with-letter-spacing"
-        >
-          {{- 'templates.search.pages' | t -}}
-        </h2>
-        <ul
-          id="predictive-search-results-pages-list-desktop"
-          class="predictive-search__results-list list-unstyled"
-          role="group"
-          aria-labelledby="predictive-search-pages-desktop"
-        >
-          {%- for page in predictive_search.resources.pages -%}
-            <li
-              id="predictive-search-option-page-desktop-{{ forloop.index }}"
-              class="predictive-search__list-item"
-              role="option"
-              aria-selected="false"
-            >
-              <a href="{{ page.url }}" class="predictive-search__item link link--text" tabindex="-1">
-                <div class="predictive-search__item-content predictive-search__item-content--centered">
-                  <p class="predictive-search__item-heading h5">{{ page.title | escape }}</p>
-                </div>
-              </a>
-            </li>
-          {%- endfor -%}
-          {%- for article in predictive_search.resources.articles -%}
-            <li
-              id="predictive-search-option-article-desktop-{{ forloop.index }}"
-              class="predictive-search__list-item"
-              role="option"
-              aria-selected="false"
-            >
-              <a href="{{ article.url }}" class="predictive-search__item link link--text" tabindex="-1">
-                <div class="predictive-search__item-content predictive-search__item-content--centered">
-                  <p class="predictive-search__item-heading h5">{{ article.title | escape }}</p>
-                </div>
-              </a>
-            </li>
-          {%- endfor -%}
-        </ul>
-      </div>
-    {%- endif -%}
-    {%- if first_column_results_size > 0 -%}
-      </div>
-    {%- endif -%}
-    {%- if predictive_search.resources.products.size > 0
-      or predictive_search.resources.articles.size > 0
-      or predictive_search.resources.pages.size > 0
-    -%}
-      <div class="predictive-search__result-group">
-        {%- if predictive_search.resources.products.size > 0 -%}
-          <div>
-            <h2
-              id="predictive-search-products"
-              class="predictive-search__heading text-body caption-with-letter-spacing"
-            >
+        {%- if side_count > 0 -%}
+          <div class="sl-ps__side">
+            {%- if ps.queries.size > 0 -%}
+              <div class="sl-ps__group sl-ps__group--queries">
+                <h2 id="predictive-search-queries" class="sl-eyebrow sl-ps__heading">
+                  {{- 'templates.search.suggestions' | t -}}
+                </h2>
+                <ul class="sl-ps__list list-unstyled" role="group" aria-labelledby="predictive-search-queries">
+                  {%- for query in ps.queries limit: 4 -%}
+                    <li id="predictive-search-option-query-{{ forloop.index }}" role="option" aria-selected="false">
+                      <a href="{{ query.url }}" class="sl-ps__row sl-ps__query" tabindex="-1" aria-label="{{ query.text | escape }}">
+                        <span class="svg-wrapper sl-ps__icon" aria-hidden="true">
+                          {{- 'icon-search.svg' | inline_asset_content -}}
+                        </span>
+                        <span class="sl-ps__qtext">{{ query.styled_text }}</span>
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+
+            {%- if ps.collections.size > 0 -%}
+              <div class="sl-ps__group sl-ps__group--collections">
+                <h2 id="predictive-search-collections" class="sl-eyebrow sl-ps__heading">
+                  {{- 'stem_leaf.search.collections' | t -}}
+                </h2>
+                <ul class="sl-ps__list list-unstyled" role="group" aria-labelledby="predictive-search-collections">
+                  {%- for collection in ps.collections limit: 4 -%}
+                    <li id="predictive-search-option-collection-{{ forloop.index }}" role="option" aria-selected="false">
+                      <a href="{{ collection.url }}" class="sl-ps__row" tabindex="-1">
+                        <span class="sl-ps__title" data-sl-mark>{{ collection.title | escape }}</span>
+                        {%- if collection.products_count > 0 -%}
+                          <span class="sl-ps__count">
+                            {{- 'stem_leaf.search.count' | t: count: collection.products_count -}}
+                          </span>
+                        {%- endif -%}
+                        {% render 'sl-icon', name: 'arrow' %}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+
+            {%- if ps.articles.size > 0 -%}
+              <div class="sl-ps__group sl-ps__group--articles">
+                <h2 id="predictive-search-articles" class="sl-eyebrow sl-ps__heading">
+                  {{- 'stem_leaf.search.learn' | t -}}
+                </h2>
+                <ul class="sl-ps__list list-unstyled" role="group" aria-labelledby="predictive-search-articles">
+                  {%- for article in ps.articles limit: 4 -%}
+                    <li id="predictive-search-option-article-{{ forloop.index }}" role="option" aria-selected="false">
+                      <a href="{{ article.url }}" class="sl-ps__row" tabindex="-1">
+                        <span class="sl-ps__title" data-sl-mark>{{ article.title | escape }}</span>
+                        {% render 'sl-icon', name: 'arrow' %}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+
+            {%- if ps.pages.size > 0 -%}
+              <div class="sl-ps__group sl-ps__group--pages">
+                <h2 id="predictive-search-pages" class="sl-eyebrow sl-ps__heading">
+                  {{- 'templates.search.pages' | t -}}
+                </h2>
+                <ul class="sl-ps__list list-unstyled" role="group" aria-labelledby="predictive-search-pages">
+                  {%- for page in ps.pages limit: 4 -%}
+                    <li id="predictive-search-option-page-{{ forloop.index }}" role="option" aria-selected="false">
+                      <a href="{{ page.url }}" class="sl-ps__row" tabindex="-1">
+                        <span class="sl-ps__title" data-sl-mark>{{ page.title | escape }}</span>
+                        {% render 'sl-icon', name: 'arrow' %}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if ps.products.size > 0 -%}
+          <div class="sl-ps__group sl-ps__group--products">
+            <h2 id="predictive-search-products" class="sl-eyebrow sl-ps__heading">
               {{- 'templates.search.products' | t -}}
             </h2>
-            <ul
-              id="predictive-search-results-products-list"
-              class="predictive-search__results-list list-unstyled"
-              role="group"
-              aria-labelledby="predictive-search-products"
-            >
-              {%- for product in predictive_search.resources.products -%}
-                <li
-                  id="predictive-search-option-product-{{ forloop.index }}"
-                  class="predictive-search__list-item"
-                  role="option"
-                  aria-selected="false"
-                >
+            <ul class="sl-ps__products list-unstyled" role="group" aria-labelledby="predictive-search-products">
+              {%- for product in ps.products limit: 6 -%}
+                <li id="predictive-search-option-product-{{ forloop.index }}" role="option" aria-selected="false">
                   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'search' | escape }}">
-                    <a
-                      href="{{ product.url }}"
-                      class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text"
-                      tabindex="-1"
-                    >
-                      {%- if product.featured_media != blank -%}
-                        <img
-                          class="predictive-search__image"
-                          src="{{ product.featured_media | image_url: width: 150 }}"
-                          alt="{{ product.featured_media.alt | escape }}"
-                          width="50"
-                          height="{{ 50 | divided_by: product.featured_media.preview_image.aspect_ratio }}"
-                        >
-                      {%- endif -%}
-                      <div class="predictive-search__item-content{% unless settings.predictive_search_show_vendor or settings.predictive_search_show_price %} predictive-search__item-content--centered{% endunless %}">
-                        {%- if settings.predictive_search_show_vendor -%}
-                          <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
-                          <div class="predictive-search__item-vendor caption-with-letter-spacing">
-                            {{ product.vendor }}
-                          </div>
-                        {%- endif -%}
-                        <p class="predictive-search__item-heading h5">{{ product.title | escape }}</p>
-                        {%- if settings.predictive_search_show_price -%}
-                          {% render 'price', product: product, use_variant: true, show_badges: false %}
-                        {%- endif -%}
-                      </div>
-                    </a>
+                    {% render 'sl-search-card', product: product, result: true %}
                   </product-component>
                 </li>
               {%- endfor -%}
             </ul>
           </div>
         {%- endif -%}
-        {%- if predictive_search.resources.articles.size > 0 or predictive_search.resources.pages.size > 0 -%}
-          <div class="predictive-search__pages-wrapper">
-            <h2
-              id="predictive-search-pages-mobile"
-              class="predictive-search__heading text-body caption-with-letter-spacing"
-            >
-              {{- 'templates.search.pages' | t -}}
-            </h2>
-            <ul
-              id="predictive-search-results-pages-list-mobile"
-              class="predictive-search__results-list list-unstyled"
-              role="group"
-              aria-labelledby="predictive-search-pages-mobile"
-            >
-              {%- for page in predictive_search.resources.pages -%}
-                <li
-                  id="predictive-search-option-page-mobile-{{ forloop.index }}"
-                  class="predictive-search__list-item"
-                  role="option"
-                  aria-selected="false"
-                >
-                  <a href="{{ page.url }}" class="predictive-search__item link link--text" tabindex="-1">
-                    <div class="predictive-search__item-content predictive-search__item-content--centered">
-                      <p class="predictive-search__item-heading h5">{{ page.title | escape }}</p>
-                    </div>
-                  </a>
-                </li>
-              {%- endfor -%}
-              {%- for article in predictive_search.resources.articles -%}
-                <li
-                  id="predictive-search-option-article-mobile-{{ forloop.index }}"
-                  class="predictive-search__list-item"
-                  role="option"
-                  aria-selected="false"
-                >
-                  <a href="{{ article.url }}" class="predictive-search__item link link--text" tabindex="-1">
-                    <div class="predictive-search__item-content predictive-search__item-content--centered">
-                      <p class="predictive-search__item-heading h5">{{ article.title | escape }}</p>
-                    </div>
-                  </a>
-                </li>
-              {%- endfor -%}
-            </ul>
-          </div>
-        {%- endif -%}
       </div>
-    {%- endif -%}
-    {%- if first_column_results_size > 0 or predictive_search.resources.products.size > 0 -%}
+    {%- else -%}
+      <div class="sl-ps__none">
+        <p class="sl-ps__none-title">{{ 'stem_leaf.search.none' | t: terms: sl_terms }}</p>
+        <p class="sl-ps__none-text">{{ 'stem_leaf.search.none_text' | t }}</p>
+        {% render 'sl-search-start', compact: true %}
       </div>
     {%- endif -%}
 
-    {%- if first_column_results_size == 0 and predictive_search.resources.products.size == 0 -%}
-      {% render 'sl-quick-links', class: 'sl-quick--search' %}
-    {%- endif -%}
-
-    {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
-
-    <div id="predictive-search-option-search-keywords" class="predictive-search__search-for-button">
+    <div class="sl-ps__foot">
       <button
-        class="predictive-search__item predictive-search__item--term link link--text h5 animate-arrow"
+        id="predictive-search-option-search-keywords"
+        class="predictive-search__item sl-ps__all"
         tabindex="-1"
         role="option"
         aria-selected="false"
       >
-        <span data-predictive-search-search-for-text>
-          {{- 'templates.search.search_for' | t: terms: predictive_search.terms -}}
-        </span>
-        <span class="svg-wrapper">
-          {{- 'icon-arrow.svg' | inline_asset_content -}}
-        </span>
+        <span data-predictive-search-search-for-text>{{ 'stem_leaf.search.see_all' | t: terms: sl_terms }}</span>
+        {% render 'sl-icon', name: 'arrow' %}
       </button>
     </div>
 
     <span
       class="hidden"
       data-predictive-search-live-region-count-value
-      data-total-results="{{ predictive_search.resources.products.size | plus: first_column_results_size }}"
+      data-total-results="{{ total }}"
     >
       {% liquid
-        assign total_results = predictive_search.resources.products.size | plus: first_column_results_size
-        if total_results == 0
-          echo 'templates.search.no_results' | t: terms: predictive_search.terms
+        if total == 0
+          echo 'templates.search.no_results' | t: terms: sl_terms
         else
-          echo 'templates.search.results_with_count' | t: count: total_results | append: ': '
-          if predictive_search.resources.queries.size > 0
-            assign count = predictive_search.resources.queries.size | plus: predictive_search.resources.collections.size
+          echo 'templates.search.results_with_count' | t: count: total | append: ': '
+          assign count = n_queries | plus: n_collections
+          if count > 0
             echo 'templates.search.results_suggestions_with_count' | t: count: count | append: ', '
           endif
-          if predictive_search.resources.pages.size > 0
-            assign count = predictive_search.resources.pages.size | plus: predictive_search.resources.articles.size
+          assign count = n_pages | plus: n_articles
+          if count > 0
             echo 'templates.search.results_pages_with_count' | t: count: count | append: ', '
           endif
-          if predictive_search.resources.products.size > 0
-            echo 'templates.search.results_products_with_count' | t: count: predictive_search.resources.products.size
+          if n_products > 0
+            echo 'templates.search.results_products_with_count' | t: count: n_products
           endif
         endif
       %}

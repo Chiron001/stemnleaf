@@ -1,0 +1,43 @@
+{% doc %}
+  One product in the search panel: its picture, type, name and price. Used in the results while someone types and in the
+  products shown when the search box opens. Prices and vendors follow Theme settings > Search input.
+
+  @param {product} product - The product.
+  @param {boolean} [result] - A result under the search box: reached with the arrow keys, not Tab (Dawn's way), and the typed
+    words are marked in the name by assets/sl-search.js.
+
+  @example
+  {% render 'sl-search-card', product: product, result: true %}
+{% enddoc %}
+<a href="{{ product.url }}" class="sl-ps__card"{% if result %} tabindex="-1"{% endif %}>
+  <span class="sl-ps__pic">
+    {%- if product.featured_media != blank -%}
+      <img
+        src="{{ product.featured_media | image_url: width: 360 }}"
+        alt=""
+        width="180"
+        height="180"
+        loading="lazy"
+      >
+    {%- endif -%}
+  </span>
+  <span class="sl-ps__meta">
+    {%- if product.type != blank -%}
+      <span class="sl-tag sl-ps__type">{{ product.type | escape }}</span>
+    {%- endif -%}
+    {%- if settings.predictive_search_show_vendor and product.vendor != blank -%}
+      <span class="sl-ps__vendor">{{ product.vendor | escape }}</span>
+    {%- endif -%}
+    <span class="sl-ps__name"{% if result %} data-sl-mark{% endif %}>{{ product.title | escape }}</span>
+    {%- if settings.predictive_search_show_price -%}
+      <span class="sl-ps__price">
+        {%- if product.price_varies -%}
+          {%- assign sl_from = product.price_min | money -%}
+          {{ 'products.product.price.from_price_html' | t: price: sl_from }}
+        {%- else -%}
+          {{ product.price | money }}
+        {%- endif -%}
+      </span>
+    {%- endif -%}
+  </span>
+</a>

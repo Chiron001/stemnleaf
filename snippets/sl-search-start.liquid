@@ -1,0 +1,119 @@
+{% doc %}
+  What the search panel shows before anything is typed: recent searches, suggested searches, links to the collections and the
+  first products of a collection. Under "Nothing found" a shorter version (suggested searches and links) is shown.
+  Everything comes from Theme settings > Search input or from the shop itself. Recent searches are filled in by
+  assets/sl-search.js from this browser only; the box stays hidden until there are some.
+  Suggested and recent searches are links to the results page, so they work without JavaScript; with it they fill the box.
+  No list items here: Dawn's script treats every visible li in the search box as a result for the arrow keys.
+
+  @param {boolean} [compact] - Only the suggested searches and the links, for the "Nothing found" message.
+
+  @example
+  {% render 'sl-search-start' %}
+{% enddoc %}
+{%- liquid
+  assign sl_terms = settings.sl_search_terms | split: ','
+  assign sl_pick = settings.sl_search_collection
+  if sl_pick == blank
+    assign sl_pick = collections.all
+  endif
+-%}
+<div class="sl-search__start{% if compact %} sl-search__start--compact{% endif %}">
+  <div class="sl-search__col">
+    {%- unless compact -%}
+      <div class="sl-search__block" data-sl-recent hidden>
+        <div class="sl-search__head">
+          <h2 class="sl-eyebrow sl-search__eyebrow">{{ 'stem_leaf.search.recent' | t }}</h2>
+          <button
+            type="button"
+            class="sl-search__forget"
+            data-sl-recent-clear
+            aria-label="{{ 'stem_leaf.search.clear_recent_label' | t }}"
+          >
+            {{ 'stem_leaf.search.clear_recent' | t }}
+          </button>
+        </div>
+        <div class="sl-search__chips" role="list" data-sl-recent-list></div>
+      </div>
+    {%- endunless -%}
+
+    {%- if sl_terms.size > 0 -%}
+      <div class="sl-search__block">
+        <h2 class="sl-eyebrow sl-search__eyebrow">{{ 'stem_leaf.search.try' | t }}</h2>
+        <div class="sl-search__chips" role="list">
+          {%- for sl_term in sl_terms -%}
+            {%- assign sl_t = sl_term | strip -%}
+            {%- if sl_t != blank -%}
+              <span role="listitem">
+                <a
+                  class="sl-search__chip"
+                  href="{{ routes.search_url }}?q={{ sl_t | url_encode }}&amp;options%5Bprefix%5D=last"
+                  data-sl-term="{{ sl_t | escape }}"
+                >
+                  {{- sl_t | escape -}}
+                </a>
+              </span>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="sl-search__block">
+      <h2 class="sl-eyebrow sl-search__eyebrow">{{ 'stem_leaf.search.browse' | t }}</h2>
+      <div class="sl-search__links" role="list">
+        {%- if settings.sl_search_menu != blank -%}
+          {%- for link in settings.sl_search_menu.links -%}
+            <span role="listitem">
+              <a class="sl-search__link" href="{{ link.url }}">
+                <span class="sl-search__link-name">{{ link.title | escape }}</span>
+                {%- if link.type == 'collection_link' and link.object.products_count > 0 -%}
+                  <span class="sl-search__count">
+                    {{- 'stem_leaf.search.count' | t: count: link.object.products_count -}}
+                  </span>
+                {%- endif -%}
+                {% render 'sl-icon', name: 'arrow' %}
+              </a>
+            </span>
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign sl_handles = 'daily-powders,teas,all' | split: ',' -%}
+          {%- for sl_handle in sl_handles -%}
+            {%- assign sl_c = collections[sl_handle] -%}
+            {%- if sl_c != blank and sl_c.products_count > 0 -%}
+              <span role="listitem">
+                <a class="sl-search__link" href="{{ sl_c.url }}">
+                  <span class="sl-search__link-name">{{ sl_c.title | escape }}</span>
+                  <span class="sl-search__count">{{ 'stem_leaf.search.count' | t: count: sl_c.products_count }}</span>
+                  {% render 'sl-icon', name: 'arrow' %}
+                </a>
+              </span>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+      {%- if settings.sl_assessment_page != blank -%}
+        <p class="sl-search__nudge">
+          <span>{{ 'stem_leaf.search.start' | t }}</span>
+          <a class="sl-link" href="{{ settings.sl_assessment_page }}">
+            {{- 'stem_leaf.general.assessment' | t }}
+            {% render 'sl-icon', name: 'arrow' -%}
+          </a>
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- unless compact -%}
+    {%- if sl_pick.products.size > 0 -%}
+      <div class="sl-search__col sl-search__col--range">
+        <h2 class="sl-eyebrow sl-search__eyebrow">{{ 'stem_leaf.search.range' | t }}</h2>
+        <div class="sl-search__range" role="list">
+          {%- for product in sl_pick.products limit: 4 -%}
+            <span role="listitem">{% render 'sl-search-card', product: product %}</span>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endunless -%}
+</div>

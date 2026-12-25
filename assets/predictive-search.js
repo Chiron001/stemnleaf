@@ -180,7 +180,16 @@ class PredictiveSearch extends SearchForm {
 
     const searchDeferred = this.dispatchSearchUpdateEvent(searchTerm);
 
-    fetch(`${routes.predictive_search_url}?q=${encodeURIComponent(searchTerm)}&section_id=predictive-search`, {
+    // Stem & Leaf: Learn articles too (Shopify leaves them out by default), up to six of each kind, sold-out products last.
+    const params = new URLSearchParams({
+      q: searchTerm,
+      section_id: 'predictive-search',
+      'resources[type]': 'query,product,collection,article,page',
+      'resources[limit]': '6',
+      'resources[limit_scope]': 'each',
+      'resources[options][unavailable_products]': 'last',
+    });
+    fetch(`${routes.predictive_search_url}?${params}`, {
       signal: this.abortController.signal,
     })
       .then((response) => {
