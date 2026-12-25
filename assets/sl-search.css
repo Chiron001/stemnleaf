@@ -1,27 +1,31 @@
 /* Search panel (2026-12-25): snippets/header-search.liquid, sl-search-field, sl-search-start, sl-search-card and
    sections/predictive-search.liquid. A panel drops from the top of the page (full screen on phones) over a see-through green veil:
    a large rounded search box, then suggested and recent searches, links and products, or the results while typing.
+   In the header the panel is see-through green glass with light words, like the navigation; on the results page the same box and
+   results stay light (see "The glass" at the end).
    This file loads inside the header, after Dawn's base and search files, so rules of equal weight here win. The few !important
    ones beat sizes Dawn's script writes into the page. Colours: #10291F, its tints #E0EDE6 and #CFE2D8, see-through #10291F,
    #F7F7F3 and white. */
 
-.sl-search { --sl-sp: 1.6rem; --color-foreground: 16, 41, 31; --color-background: 247, 247, 243; }
-.sl-search, .sl-search__form--page { --sl-line: rgba(16, 41, 31, 0.12); }
-@media (min-width: 750px) { .sl-search { --sl-sp: 4rem; } }
-@media (min-width: 990px) { .sl-search { --sl-sp: 5rem; } }
-@media (min-width: 1600px) { .sl-search { --sl-sp: 6.4rem; } }
+.sl-search.search-modal { --sl-sp: 1.6rem; --color-foreground: 247, 247, 243; --color-background: 16, 41, 31; --sl-line: rgba(247, 247, 243, 0.16); --sl-leaf: #f7f7f3; --sl-focus: #f7f7f3; --sl-leaf-ink: #f7f7f3; }
+.sl-search__form--page { --sl-line: rgba(16, 41, 31, 0.12); }
+@media (min-width: 750px) { .sl-search.search-modal { --sl-sp: 4rem; } }
+@media (min-width: 990px) { .sl-search.search-modal { --sl-sp: 5rem; } }
+@media (min-width: 1600px) { .sl-search.search-modal { --sl-sp: 6.4rem; } }
 
 /* The header sits above the buy bar and the page while search is open. */
 .section-header:has(.header__search > details[open]) { z-index: 40; }
 
 /* The panel and the veil */
-.sl-search.search-modal { position: fixed; inset: 0; z-index: 40; display: block; height: auto; min-height: 0; border: 0; background: none; color: #10291f; text-shadow: none; opacity: 1; animation: none; }
-.sl-search .modal-overlay { position: fixed; inset: 0; display: block; background: rgba(16, 41, 31, 0.44); -webkit-backdrop-filter: blur(0.4rem); backdrop-filter: blur(0.4rem); cursor: pointer; animation: sl-search-veil 0.25s ease both; }
+.sl-search.search-modal { position: fixed; inset: 0; z-index: 40; display: block; height: auto; min-height: 0; border: 0; background: none; color: #f7f7f3; text-shadow: none; opacity: 1; animation: none; }
+.sl-search .modal-overlay { position: fixed; inset: 0; display: block; background: rgba(16, 41, 31, 0.28); -webkit-backdrop-filter: blur(0.4rem); backdrop-filter: blur(0.4rem); cursor: pointer; animation: sl-search-veil 0.25s ease both; }
 .sl-search .modal-overlay::after { content: none; }
-.sl-search .sl-search__panel { position: relative; display: block; width: 100%; height: 100dvh; max-height: 100dvh; padding: 1.2rem 0 3.2rem; overflow-y: auto; overscroll-behavior: contain; background: #f7f7f3; line-height: 1.5; outline: none; animation: sl-search-drop 0.3s var(--sl-ease) both; }
+.sl-search .sl-search__panel { position: relative; display: block; width: 100%; height: 100dvh; max-height: 100dvh; padding: 1.2rem 0 3.2rem; overflow-y: auto; overscroll-behavior: contain; background: rgba(16, 41, 31, 0.56); -webkit-backdrop-filter: blur(3.2rem) saturate(0.7) brightness(0.7); backdrop-filter: blur(3.2rem) saturate(0.7) brightness(0.7); line-height: 1.5; outline: none; animation: sl-search-drop 0.3s var(--sl-ease) both; }
 @media (min-width: 750px) {
-  .sl-search .sl-search__panel { height: auto; max-height: 88vh; padding: 2rem 0 0; border-radius: 0 0 2.4rem 2.4rem; }
+  .sl-search .sl-search__panel { height: auto; max-height: 88vh; padding: 2rem 0 0; border-radius: 0 0 2.4rem 2.4rem; border-bottom: 0.1rem solid rgba(247, 247, 243, 0.14); box-shadow: 0 2.4rem 5rem -2.4rem rgba(8, 21, 16, 0.6); }
 }
+/* Where the browser cannot blur, the panel is solid green. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sl-search .sl-search__panel { background: #10291f; } }
 @keyframes sl-search-veil { from { opacity: 0; } }
 @keyframes sl-search-drop { from { opacity: 0; transform: translateY(-1.2rem); } }
 @media (prefers-reduced-motion: reduce) { .sl-search .modal-overlay, .sl-search .sl-search__panel { animation: none; } }
@@ -30,8 +34,8 @@
 .sl-search__wrap { position: relative; padding: 0 var(--sl-sp); }
 .sl-search .sl-search__inner { display: block; width: auto; max-width: none; }
 .sl-search .sl-search__field { margin-right: 5.6rem; }
-.sl-search .sl-search__close { position: absolute; top: 0.6rem; right: var(--sl-sp); display: grid; place-items: center; width: 4.4rem; height: 4.4rem; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #e0ede6; color: #10291f; cursor: pointer; transition: background-color 0.2s; }
-.sl-search .sl-search__close:hover { background: #cfe2d8; }
+.sl-search .sl-search__close { position: absolute; top: 0.6rem; right: var(--sl-sp); display: grid; place-items: center; width: 4.4rem; height: 4.4rem; margin: 0; padding: 0; border: 0; border-radius: 50%; background: rgba(247, 247, 243, 0.12); color: #f7f7f3; cursor: pointer; transition: background-color 0.2s; }
+.sl-search .sl-search__close:hover { background: rgba(247, 247, 243, 0.22); }
 .sl-search .sl-search__close .svg-wrapper, .sl-search .sl-search__close svg { width: 1.8rem; height: 1.8rem; }
 
 /* The search box (the header panel and the results page) */
@@ -214,7 +218,7 @@ predictive-search[loading] .sl-search__bar { opacity: 1; }
 /* See all results */
 .sl-ps__foot { margin-top: 2.8rem; padding: 1.6rem 0 2.4rem; border-top: 0.1rem solid var(--sl-line, rgba(16, 41, 31, 0.12)); }
 /* In the panel it stays in view at the bottom while the results scroll. */
-.sl-search .sl-ps__foot { position: sticky; bottom: 0; z-index: 1; background: #f7f7f3; }
+.sl-search .sl-ps__foot { position: sticky; bottom: 0; z-index: 1; }
 .sl-search__form--page .sl-ps__foot { padding-bottom: 0; }
 .sl-ps .sl-ps__all { display: inline-flex; align-items: center; justify-content: center; gap: 1rem; width: 100%; min-height: 5.2rem; margin: 0; padding: 0 2.4rem; border: 0; border-radius: 4rem; background: #10291f; color: #f7f7f3; font: inherit; font-size: 1.5rem; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; transition: background-color 0.2s; }
 .sl-ps .sl-ps__all:hover, .sl-ps .sl-ps__all[aria-selected="true"] { background: #1b3c2f; color: #f7f7f3; }
@@ -229,3 +233,37 @@ predictive-search[loading] .sl-ps__foot { opacity: 0.6; }
 .sl-search__form--page { position: relative; }
 .sl-search__form--page .predictive-search.sl-search__results { position: absolute; top: calc(100% + 0.8rem); left: 0; right: 0; z-index: 5; width: auto; padding: 0 2rem 2rem; border: 0.1rem solid rgba(16, 41, 31, 0.14); border-radius: 2rem; background: #fff; box-shadow: none; text-align: left; }
 .sl-search__form--page .sl-ps { padding-top: 2rem; }
+
+/* The glass: in the header panel everything sits on see-through green, so the words are light and the fills are see-through light. */
+.sl-search .sl-search__field { background: rgba(247, 247, 243, 0.1); box-shadow: inset 0 0 0 0.1rem rgba(247, 247, 243, 0.3); }
+.sl-search .sl-search__field:hover { box-shadow: inset 0 0 0 0.1rem rgba(247, 247, 243, 0.56); }
+.sl-search .sl-search__field:focus-within { background: rgba(247, 247, 243, 0.14); box-shadow: inset 0 0 0 0.2rem #f7f7f3; }
+.sl-search .sl-search__go, .sl-search .sl-search__field .sl-search__input { color: #f7f7f3; caret-color: #f7f7f3; }
+.sl-search .sl-search__input::placeholder { color: rgba(247, 247, 243, 0.76); }
+.sl-search .sl-search__clear { background: rgba(247, 247, 243, 0.14); color: #f7f7f3; }
+.sl-search .sl-search__clear:hover { background: rgba(247, 247, 243, 0.24); }
+.sl-search .sl-search__bar::after { background: #f7f7f3; }
+.sl-search :is(.sl-search__eyebrow, .sl-ps__heading, .sl-search__count, .sl-ps__count, .sl-sa__tag, .sl-ps__vendor, .sl-ps__icon, .sl-ps__icon svg) { color: rgba(247, 247, 243, 0.78); }
+.sl-search :is(.sl-search__forget, .sl-search__all) { color: #f7f7f3; text-decoration-color: rgba(247, 247, 243, 0.5); }
+.sl-search :is(.sl-search__forget, .sl-search__all):hover { text-decoration-color: currentColor; }
+.sl-search .sl-search__chip { background: rgba(247, 247, 243, 0.12); color: #f7f7f3; }
+.sl-search .sl-search__chip:hover { background: rgba(247, 247, 243, 0.22); }
+.sl-search .sl-search__chip--recent { background: none; box-shadow: inset 0 0 0 0.1rem rgba(247, 247, 243, 0.34); }
+.sl-search .sl-search__chip--recent:hover { background: rgba(247, 247, 243, 0.12); }
+.sl-search :is(.sl-search__link, .sl-sa, .sl-ps__card, .sl-ps__row) { color: #f7f7f3; }
+.sl-search :is(.sl-sa__pic, .sl-ps__pic, .sl-ps__thumb) { background: rgba(247, 247, 243, 0.08); color: rgba(247, 247, 243, 0.6); --sl-leaf: rgba(247, 247, 243, 0.26); }
+.sl-search .sl-ps__card .sl-ps__type { color: #f7f7f3; box-shadow: inset 0 0 0 0.1rem rgba(247, 247, 243, 0.46); }
+.sl-search :is(.sl-ps__row, .sl-ps__products .sl-ps__card):hover { background: rgba(247, 247, 243, 0.1); }
+.sl-search [data-sl-mark] mark { background: rgba(247, 247, 243, 0.24); }
+.sl-search .sl-ps [role="option"][aria-selected="true"] > .sl-ps__row, .sl-search .sl-ps [role="option"][aria-selected="true"] .sl-ps__card { background: rgba(247, 247, 243, 0.12); outline-color: #f7f7f3; }
+.sl-search .sl-ps .sl-ps__all { background: #f7f7f3; color: #10291f; }
+.sl-search .sl-ps .sl-ps__all:hover, .sl-search .sl-ps .sl-ps__all[aria-selected="true"] { background: #fff; color: #10291f; }
+.sl-search .sl-ps .sl-ps__all[aria-selected="true"] { outline-color: #f7f7f3; }
+@container sl-ps (min-width: 700px) {
+  .sl-search .sl-ps__products .sl-ps__card:hover { background: none; }
+  .sl-search .sl-ps [role="option"][aria-selected="true"] .sl-ps__card { background: none; }
+}
+/* See all results stays at the bottom while the results scroll under it: they fade into green across the whole width of the panel. */
+.sl-search .sl-ps__foot { margin-inline: calc(-1 * var(--sl-sp)); padding-inline: var(--sl-sp); padding-top: 2.4rem; border-top: 0; background: linear-gradient(rgba(16, 41, 31, 0), rgba(16, 41, 31, 0.94) 2.4rem); }
+/* Phones: the panel keeps 3.2rem free at its foot, so the bar sits that much lower, on the very bottom of the screen. */
+@media (max-width: 749px) { .sl-search .sl-ps__foot { bottom: -3.2rem; padding-bottom: calc(2.4rem + env(safe-area-inset-bottom, 0px)); } }

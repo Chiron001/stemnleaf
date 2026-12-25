@@ -253,7 +253,7 @@ a:hover > .sl-arrow, .sl-row--go:hover .sl-arrow { transform: translateX(0.6rem)
   body:has(.sl-hero--photo) .section-header { z-index: 4; --sl-bar: var(--header-height, var(--sl-header)); margin-bottom: calc(-1 * var(--sl-bar) - 1px); }
   body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) { position: relative; }
   body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky, .menu-open) .header-wrapper { --color-foreground: 247, 247, 243; background: transparent; border-bottom-color: rgba(247, 247, 243, 0.18); }
-  body:has(.sl-hero--photo) .section-header .search-modal { --color-foreground: 16, 41, 31; --color-background: 247, 247, 243; --gradient-background: #f7f7f3; color: #10291f; }
+  body:has(.sl-hero--photo) .section-header .search-modal { --color-foreground: 247, 247, 243; --color-background: 16, 41, 31; --gradient-background: transparent; color: #f7f7f3; }
   body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky, .menu-open) .sl-nav__logo { --sl-logo-ink: #f7f7f3; --sl-logo-leaf: #9dbb55; --sl-logo-and: #9dbb55; }
   .sl-hero--photo { --sl-hero-top: var(--header-height, var(--sl-header)); }
 }
@@ -1572,7 +1572,8 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) .h
 .section-header, .section-header.shopify-section-header-hidden, body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky) { position: sticky; top: 0; }
 .section-header .header-wrapper:has(sl-nav) { background: transparent !important; border-bottom-color: transparent !important; pointer-events: none; }
 .section-header .header-wrapper:has(sl-nav) > :not(header), .sl-nav__left, .sl-nav__side, .sl-nav.is-open { pointer-events: auto; }
-.section-header .search-modal { --color-foreground: 16, 41, 31; --color-background: 247, 247, 243; --gradient-background: #f7f7f3; color: #10291f; text-shadow: none; }
+/* The search panel is see-through green glass with light words (assets/sl-search.css). */
+.section-header .search-modal { --color-foreground: 247, 247, 243; --color-background: 16, 41, 31; --gradient-background: transparent; color: #f7f7f3; text-shadow: none; }
 /* The first section runs up under the pills, so there is no empty strip above it. Its colour fills a clear top border as tall as the header. */
 body:not(:has(.sl-hero--photo)):has(#MainContent > .shopify-section:first-child > .gradient) .section-header { margin-bottom: calc(-1 * var(--header-height)); }
 body:not(:has(.sl-hero--photo)) #MainContent > .shopify-section:first-child > .gradient { border-top: var(--header-height) solid transparent; }
