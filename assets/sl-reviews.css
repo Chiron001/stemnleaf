@@ -1,0 +1,63 @@
+/* Reviews: the section around the Judge.me widget, the message shown before the first review, and the stars beside a product's name.
+   Judge.me has two widgets. The new one uses .jm- class names and the older one .jdgm-, so both are covered here. */
+
+/* Stars beside the product name and on product cards */
+.product .rating-star, .card-wrapper .rating-star { --color-rating-star: #6b8a2a; }
+.product .rating-wrapper { display: flex; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
+.sl-rate-first { display: inline-flex; align-items: center; gap: 0.8rem; min-height: 2.4rem; font-size: 1.37rem; font-weight: 500; color: rgb(var(--color-foreground)); text-underline-offset: 0.3em; }
+.sl-stars { display: inline-flex; gap: 0.3rem; color: #6b8a2a; }
+.sl-stars svg { width: 1.6rem; height: 1.6rem; display: block; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+
+/* Before the first review */
+.sl-first-review { display: grid; justify-items: center; gap: 1.4rem; max-width: 64rem; margin-inline: auto; padding: clamp(3.2rem, 4vw, 5.6rem) clamp(2rem, 4vw, 5.6rem) 1.6rem; text-align: center; }
+.sl-first-review > * { margin: 0; }
+.sl-first-review .sl-stars { gap: 0.6rem; }
+.sl-first-review .sl-stars svg { width: 2.6rem; height: 2.6rem; stroke-width: 1.2; }
+.sl-first-review p { max-width: 46ch; }
+.sl-reviews__box--first { border-radius: var(--sl-r-lg); background: #e3e6df; padding-bottom: clamp(2.4rem, 3vw, 4rem); }
+
+/* The Judge.me widget. It writes its own colours on the element, so these need !important. */
+.sl-reviews__box .jm-review-widget {
+  --jm-review-widget-star-and-histogram-color: #6b8a2a !important;
+  --jm-review-widget-button-color: #10291f !important;
+  --jm-review-widget-button-text-color: #f7f7f3 !important;
+  --jm-review-widget-text-color: #10291f !important;
+  --jm-review-widget-lighter-text-color: #4c5f56 !important;
+  --jm-widget-primary-color: #10291f !important;
+  font-family: var(--font-body-family) !important;
+}
+.sl-reviews__box .jdgm-rev-widg { border: 0 !important; padding: 0 !important; background: transparent !important; color: #10291f !important; }
+.sl-reviews__box .jdgm-star { color: #6b8a2a !important; }
+.sl-reviews__box .jm-star-rating__filled svg path { fill: #6b8a2a !important; stroke: #6b8a2a !important; }
+.sl-reviews__box .jm-star-rating__empty svg path { stroke: #6b8a2a !important; }
+.sl-reviews__box :is(.jm-action-buttons__button, .jdgm-write-rev-link, .jm-load-more-pagination .jm-button) { min-height: 4.8rem; padding-inline: 3rem !important; border-radius: 4rem !important; font-family: inherit !important; font-size: 1.5rem !important; font-weight: 600 !important; }
+.sl-reviews__box :is(.jm-action-buttons__button, .jdgm-write-rev-link):focus-visible { outline: 0.2rem solid #10291f !important; outline-offset: 0.3rem; }
+/* The section already has its own "Reviews" heading */
+.sl-reviews__box :is(.jm-review-widget-minimal-header__title, .jdgm-rev-widg__title) { display: none !important; }
+.sl-reviews__box :is(.jm-review-content__title, .jdgm-rev__title) { font-size: 1.7rem !important; font-weight: 600 !important; color: #10291f !important; }
+.sl-reviews__box :is(.jm-review-content__body, .jdgm-rev__body) { font-size: 1.5rem !important; line-height: 1.55 !important; color: #10291f !important; }
+.sl-reviews__box .jm-verified-badge { padding: 0.2rem 0.8rem !important; background: #e3e6df !important; color: #10291f !important; font-family: var(--sl-mono) !important; }
+.sl-reviews__box .jm-verified-badge .jm-verified-badge__icon { color: #6b8a2a !important; }
+
+/* Before the first review, our own message replaces the widget's line and only its button stays */
+.sl-reviews__box--first .jm-review-widget:has(.jm-no-reviews-state) .jm-review-widget__header > .jm-cluster,
+.sl-reviews__box--first .jm-no-reviews-state__text, .sl-reviews__box--first .jdgm-rev-widg__summary { display: none !important; }
+.sl-reviews__box--first .jm-no-reviews-state { margin-inline: auto; }
+.sl-reviews__box--first .jm-no-reviews-state__action-buttons { justify-content: center !important; }
+
+/* The pop-up form */
+.jdgm-write-review-modal { font-family: var(--font-body-family) !important; }
+.jdgm-write-review-modal .jdgm-star { color: #6b8a2a !important; }
+.jdgm-write-review-modal :is(.jdgm-write-review-modal__title, .jdgm-write-review-modal__intro, .jdgm-write-review-modal__product-title) { color: #10291f !important; }
+.jdgm-write-review-modal .jdgm-write-review-modal__container { border-radius: var(--sl-r) !important; }
+
+@media (max-width: 749px) {
+  .sl-first-review { padding-inline: 2rem; }
+}
+
+/* Even spacing around the button, and room for the floating header when the link by the product name jumps here */
+#reviews { scroll-margin-top: 8rem; }
+.sl-first-review { padding-bottom: 0; }
+.sl-reviews__box--first #judgeme_product_reviews { margin-top: 2.4rem !important; }
+.sl-reviews__box--first .jm-review-widget { padding-block: 0 !important; }
+.sl-reviews__box--first .jm-review-widget:has(.jm-no-reviews-state) .jm-review-widget__body { display: none !important; }

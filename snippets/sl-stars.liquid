@@ -1,0 +1,11 @@
+{% doc %}
+  Five outlined stars, for a product that has no reviews yet. Decoration only: it never stands for a rating.
+
+  @example
+  {% render 'sl-stars' %}
+{% enddoc %}
+<span class="sl-stars" aria-hidden="true">
+  {%- for i in (1..5) -%}
+    <svg viewBox="0 0 24 24" focusable="false"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>
+  {%- endfor -%}
+</span>

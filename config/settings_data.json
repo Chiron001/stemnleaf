@@ -1,64 +1,31 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
+    "sl_test_facts": true,
+    "sl_fssai": "1220012536889",
+    "sl_legal_entity": "STEM & LEAF, Powered by notEcommerce",
+    "sl_manufacturer": "New Delhi 110001, India",
+    "sl_importer": "New Delhi 110001, India",
+    "sl_packer": "New Delhi 110001, India",
+    "sl_care_phone": "",
+    "sl_care_email": "care@stemandleaf.com",
+    "sl_care_hours": "Mon–Sat, 10:00–18:00 IST",
+    "sl_grievance_name": "",
+    "sl_grievance_contact": "grievance@stemandleaf.com",
+    "sl_backend_enabled": false,
+    "sl_proxy_path": "/apps/stem-leaf",
+    "sl_batch_page": "/pages/batch",
+    "sl_assessment_page": "/pages/assessment",
+    "sl_account_page": "/pages/my-account",
     "logo_width": 180,
-    "customer_account_menu": "customer-account-main-menu",
-    "color_schemes": {
-      "scheme-1": {
-        "settings": {
-          "background": "#F7F7F3",
-          "background_gradient": "",
-          "text": "#10291F",
-          "button": "#10291F",
-          "button_label": "#F7F7F3",
-          "secondary_button_label": "#10291F",
-          "shadow": "#10291F"
-        }
-      },
-      "scheme-2": {
-        "settings": {
-          "background": "#E0EDE6",
-          "background_gradient": "",
-          "text": "#10291F",
-          "button": "#10291F",
-          "button_label": "#F7F7F3",
-          "secondary_button_label": "#10291F",
-          "shadow": "#10291F"
-        }
-      },
-      "scheme-3": {
-        "settings": {
-          "background": "#10291F",
-          "background_gradient": "",
-          "text": "#F7F7F3",
-          "button": "#F7F7F3",
-          "button_label": "#10291F",
-          "secondary_button_label": "#F7F7F3",
-          "shadow": "#10291F"
-        }
-      },
-      "scheme-4": {
-        "settings": {
-          "background": "#10291F",
-          "background_gradient": "",
-          "text": "#F7F7F3",
-          "button": "#F7F7F3",
-          "button_label": "#10291F",
-          "secondary_button_label": "#F7F7F3",
-          "shadow": "#10291F"
-        }
-      },
-      "scheme-5": {
-        "settings": {
-          "background": "#FFFFFF",
-          "background_gradient": "",
-          "text": "#10291F",
-          "button": "#10291F",
-          "button_label": "#F7F7F3",
-          "secondary_button_label": "#10291F",
-          "shadow": "#10291F"
-        }
-      }
-    },
     "heading_scale": 100,
     "body_scale": 110,
     "page_width": 1300,
@@ -155,14 +122,14 @@
     "brand_headline": "Better Health. Made Simple.",
     "brand_description": "<p></p>",
     "brand_image_width": 100,
-    "social_twitter_link": "",
     "social_facebook_link": "",
-    "social_pinterest_link": "",
     "social_instagram_link": "",
-    "social_tiktok_link": "",
-    "social_tumblr_link": "",
-    "social_snapchat_link": "",
     "social_youtube_link": "",
+    "social_tiktok_link": "",
+    "social_twitter_link": "",
+    "social_snapchat_link": "",
+    "social_pinterest_link": "",
+    "social_tumblr_link": "",
     "social_vimeo_link": "",
     "predictive_search_enabled": true,
     "predictive_search_show_vendor": false,
@@ -175,6 +142,7 @@
     "sl_cart_more_title": "Add another product",
     "sl_cart_promo": true,
     "cart_color_scheme": "scheme-1",
+    "customer_account_menu": "customer-account-main-menu",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",
@@ -189,22 +157,71 @@
         }
       }
     },
-    "sl_test_facts": true,
-    "sl_fssai": "1220012536889",
-    "sl_legal_entity": "STEM & LEAF",
-    "sl_manufacturer": "New Delhi 110001, India",
-    "sl_importer": "New Delhi 110001, India",
-    "sl_packer": "New Delhi 110001, India",
-    "sl_care_phone": "",
-    "sl_care_email": "care@stemandleaf.com",
-    "sl_care_hours": "Mon–Sat, 10:00–18:00 IST",
-    "sl_grievance_name": "",
-    "sl_grievance_contact": "grievance@stemandleaf.com",
-    "sl_backend_enabled": false,
-    "sl_proxy_path": "/apps/stem-leaf",
-    "sl_batch_page": "/pages/batch",
-    "sl_assessment_page": "/pages/assessment",
-    "sl_account_page": "/pages/my-account"
+    "content_for_index": [],
+    "blocks": {
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      }
+    },
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#f7f7f3",
+          "background_gradient": "",
+          "text": "#10291f",
+          "button": "#10291f",
+          "button_label": "#f7f7f3",
+          "secondary_button_label": "#10291f",
+          "shadow": "#10291f"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#e0ede6",
+          "background_gradient": "",
+          "text": "#10291f",
+          "button": "#10291f",
+          "button_label": "#f7f7f3",
+          "secondary_button_label": "#10291f",
+          "shadow": "#10291f"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#10291f",
+          "background_gradient": "",
+          "text": "#f7f7f3",
+          "button": "#f7f7f3",
+          "button_label": "#10291f",
+          "secondary_button_label": "#f7f7f3",
+          "shadow": "#10291f"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#10291f",
+          "background_gradient": "",
+          "text": "#f7f7f3",
+          "button": "#f7f7f3",
+          "button_label": "#10291f",
+          "secondary_button_label": "#f7f7f3",
+          "shadow": "#10291f"
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#ffffff",
+          "background_gradient": "",
+          "text": "#10291f",
+          "button": "#10291f",
+          "button_label": "#f7f7f3",
+          "secondary_button_label": "#10291f",
+          "shadow": "#10291f"
+        }
+      }
+    }
   },
   "presets": {
     "Stem & Leaf": {

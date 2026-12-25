@@ -8,8 +8,10 @@ const R = path.resolve(import.meta.dirname, '../..'); const rd = (p) => fs.readF
 const missing = new Set();
 const strip = (s) => s.replace(/\{%-?\s*(schema|doc|javascript|stylesheet)\s*-?%\}[\s\S]*?\{%-?\s*end\1\s*-?%\}/g, '');
 const schemaOf = (s) => { const m = s.match(/\{%-?\s*schema\s*-?%\}([\s\S]*?)\{%-?\s*endschema\s*-?%\}/); return m ? JSON.parse(m[1]) : {}; };
-const loader = { exists: async () => true, existsSync: () => true, resolve: (r, f) => f.replace(/\.liquid$/, ''), contains: () => true, sep: '/', dirname: () => '',
-  readFileSync: (f) => strip(rd(`snippets/${f}.liquid`)), readFile: async (f) => loader.readFileSync(f) };
+// {% render block %} on an app's block (Judge.me and so on) draws a labelled stand-in box: apps only run on Shopify.
+const APP = '__app_block';
+const loader = { exists: async () => true, existsSync: () => true, resolve: (r, f) => (typeof f === 'string' ? f.replace(/\.liquid$/, '') : APP), contains: () => true, sep: '/', dirname: () => '',
+  readFileSync: (f) => (f === APP ? '<div class="sl-app-stand-in" style="padding:2.4rem;border:0.1rem dashed rgba(16,41,31,0.4);border-radius:1.6rem;font-size:1.4rem">App block: the app draws it here on Shopify. Not shown in the local preview.</div>' : strip(rd(`snippets/${f}.liquid`))), readFile: async (f) => loader.readFileSync(f) };
 const eng = new Liquid({ fs: loader, root: ['.'], relativeReference: false, extname: '', dynamicPartials: true, strictFilters: false, ownPropertyOnly: false, jsTruthy: false });
 const loc = js('locales/en.default.json'); const schemaLoc = fs.existsSync(path.join(R, 'locales/en.default.schema.json')) ? js('locales/en.default.schema.json') : {};
 const get = (o, k) => k.split('.').reduce((a, b) => a?.[b], o);
@@ -153,7 +155,7 @@ const resolve = (defsList = [], vals = {}) => Object.fromEntries(defsList.filter
 async function section(type, id, conf, globals) {
   const src = rd(`sections/${type}.liquid`); const sc = schemaOf(src); const bdefs = Object.fromEntries((sc.blocks || []).map((b) => [b.type, b.settings]));
   const order = conf.block_order || Object.keys(conf.blocks || {});
-  const blocks = order.filter((b) => conf.blocks[b] && !conf.blocks[b].disabled).map((b) => ({ id: b, type: conf.blocks[b].type, settings: resolve(bdefs[conf.blocks[b].type], conf.blocks[b].settings), shopify_attributes: '' }));
+  const blocks = order.filter((b) => conf.blocks[b] && !conf.blocks[b].disabled).map((b) => conf.blocks[b].type.startsWith('shopify://apps/') ? { id: b, type: '@app', settings: {}, shopify_attributes: '', app: conf.blocks[b].type } : ({ id: b, type: conf.blocks[b].type, settings: resolve(bdefs[conf.blocks[b].type], conf.blocks[b].settings), shopify_attributes: '' }));
   const tpl = eng.parse(strip(src));
   const g = { ...globals, section: { id, settings: resolve(sc.settings, conf.settings), blocks, index: 1, location: 'template' } };
   if (media && type === 'sl-hero') g.section.settings.video = clip('hero', 2400);

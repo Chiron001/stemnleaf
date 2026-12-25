@@ -14,6 +14,7 @@
   {{ 'component-price.css' | asset_url | stylesheet_tag }}
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
+  {{ 'sl-reviews.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
 
   {% unless product.has_only_default_variant %}
@@ -557,6 +558,11 @@
                         </span>
                       </p>
                     </div>
+                  {%- elsif block.settings.first_text != blank -%}
+                    <a class="sl-rate-first" href="#reviews" {{ block.shopify_attributes }}>
+                      {% render 'sl-stars' %}
+                      <span>{{ block.settings.first_text | escape }}</span>
+                    </a>
                   {%- endif -%}
                 {%- when 'complementary' -%}
                   <product-recommendations
@@ -1289,7 +1295,8 @@
         {
           "type": "paragraph",
           "content": "t:sections.main-product.blocks.rating.settings.paragraph.content"
-        }
+        },
+        { "type": "text", "id": "first_text", "label": "Link before the first review", "default": "Be the first to review" }
       ]
     },
     {

@@ -21,6 +21,8 @@ test('every block on a page exists in its section, and no section holds too many
     assert.ok(blocks.length <= (schema.max_blocks || 50), `${f} ${id}: ${blocks.length} blocks`);
     assert.deepEqual([...(s.block_order || [])].sort(), blocks.map(([b]) => b).sort(), `${f} ${id}: block order`);
     for (const [b, x] of blocks) {
+      // An app's block (shopify://apps/...) is allowed where the section takes @app blocks; the app owns its settings.
+      if (x.type.startsWith('shopify://apps/')) { assert.ok((schema.blocks || []).some((d) => d.type === '@app'), `${f} ${id}: app block ${b} in a section without @app`); continue; }
       const def = (schema.blocks || []).find((d) => d.type === x.type);
       assert.ok(def, `${f} ${id}: block ${b} has the unknown type ${x.type}`);
       for (const set of def.settings || []) if (set.type === 'select' && x.settings?.[set.id] !== undefined) assert.ok(set.options.some((o) => o.value === x.settings[set.id]), `${f} ${b}: ${set.id}`);

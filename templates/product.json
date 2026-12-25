@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -111,11 +120,22 @@
       "type": "sl-reviews",
       "settings": {
         "heading": "Reviews",
-        "text": "Only reviews from verified orders appear here. We do not publish reviews that make medical claims.",
+        "text": "Honest notes on taste, texture and packaging. We do not publish reviews that make medical claims.",
         "empty": "There are no reviews for this product yet.",
         "color_scheme": "scheme-5",
-        "center": true
-      }
+        "center": true,
+        "first_heading": "Be the first to review [product]",
+        "first_text": "Tried it? Tell others about the taste, the texture, how well it mixes and the pack. Good or bad, we want to know."
+      },
+      "blocks": {
+        "judgeme": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "judgeme"
+      ]
     },
     "faq": {
       "type": "sl-faq",
