@@ -1501,7 +1501,13 @@
         "type": "collection",
         "id": "sl_search_collection",
         "label": "Products shown when the search box opens",
-        "info": "The first four products. Leave empty to use All products."
+        "info": "Up to six: six across on wide screens, four on smaller ones, a row to swipe on phones. Leave empty to use All products."
+      },
+      {
+        "type": "blog",
+        "id": "sl_search_blog",
+        "label": "Articles shown when the search box opens",
+        "info": "The newest four: four across on wide screens, three on smaller ones, a row to swipe on phones. Leave empty to use Learn."
       }
     ]
   },

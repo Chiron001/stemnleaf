@@ -4,8 +4,9 @@
   asks for suggested words, products, collections, Learn articles and pages, up to six of each.
   Kept for Dawn's script: #predictive-search-results, #predictive-search-results-groups-wrapper, li[role=option] with a link inside,
   the "See all results" button (button.predictive-search__item) and the live-region count.
-  Each group is drawn once. The layout follows the width of the box (a container query in assets/sl-search.css): words beside the
-  products when there is room, one column on phones with the suggested words first and the products next.
+  Each group is drawn once. The layout follows the width of the box (a container query in assets/sl-search.css): when there is room,
+  suggested words, collections and pages on the left, products and Learn articles on the right, as in the panel before typing;
+  one column on phones with the suggested words first and the products next.
 {%- endcomment -%}
 {%- liquid
   assign ps = predictive_search.resources
@@ -18,15 +19,16 @@
   assign n_articles = ps.articles.size | at_most: 4
   assign n_pages = ps.pages.size | at_most: 4
   assign n_products = ps.products.size | at_most: 6
-  assign side_count = n_queries | plus: n_collections | plus: n_articles | plus: n_pages
-  assign total = side_count | plus: n_products
+  assign side_count = n_queries | plus: n_collections | plus: n_pages
+  assign main_count = n_products | plus: n_articles
+  assign total = side_count | plus: main_count
 -%}
 <div id="predictive-search-results" class="sl-ps" role="listbox">
   {%- if predictive_search.performed -%}
     {%- if total > 0 -%}
       <div
         id="predictive-search-results-groups-wrapper"
-        class="sl-ps__groups{% if ps.products.size == 0 %} sl-ps__groups--words{% endif %}{% if side_count == 0 %} sl-ps__groups--products{% endif %}"
+        class="sl-ps__groups{% if main_count == 0 %} sl-ps__groups--words{% endif %}{% if side_count == 0 %} sl-ps__groups--main{% endif %}"
       >
         {%- if side_count > 0 -%}
           <div class="sl-ps__side">
@@ -73,24 +75,6 @@
               </div>
             {%- endif -%}
 
-            {%- if ps.articles.size > 0 -%}
-              <div class="sl-ps__group sl-ps__group--articles">
-                <h2 id="predictive-search-articles" class="sl-eyebrow sl-ps__heading">
-                  {{- 'stem_leaf.search.learn' | t -}}
-                </h2>
-                <ul class="sl-ps__list list-unstyled" role="group" aria-labelledby="predictive-search-articles">
-                  {%- for article in ps.articles limit: 4 -%}
-                    <li id="predictive-search-option-article-{{ forloop.index }}" role="option" aria-selected="false">
-                      <a href="{{ article.url }}" class="sl-ps__row" tabindex="-1">
-                        <span class="sl-ps__title" data-sl-mark>{{ article.title | escape }}</span>
-                        {% render 'sl-icon', name: 'arrow' %}
-                      </a>
-                    </li>
-                  {%- endfor -%}
-                </ul>
-              </div>
-            {%- endif -%}
-
             {%- if ps.pages.size > 0 -%}
               <div class="sl-ps__group sl-ps__group--pages">
                 <h2 id="predictive-search-pages" class="sl-eyebrow sl-ps__heading">
@@ -111,20 +95,55 @@
           </div>
         {%- endif -%}
 
-        {%- if ps.products.size > 0 -%}
-          <div class="sl-ps__group sl-ps__group--products">
-            <h2 id="predictive-search-products" class="sl-eyebrow sl-ps__heading">
-              {{- 'templates.search.products' | t -}}
-            </h2>
-            <ul class="sl-ps__products list-unstyled" role="group" aria-labelledby="predictive-search-products">
-              {%- for product in ps.products limit: 6 -%}
-                <li id="predictive-search-option-product-{{ forloop.index }}" role="option" aria-selected="false">
-                  <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'search' | escape }}">
-                    {% render 'sl-search-card', product: product, result: true %}
-                  </product-component>
-                </li>
-              {%- endfor -%}
-            </ul>
+        {%- if main_count > 0 -%}
+          <div class="sl-ps__main">
+          {%- if ps.products.size > 0 -%}
+            <div class="sl-ps__group sl-ps__group--products">
+              <h2 id="predictive-search-products" class="sl-eyebrow sl-ps__heading">
+                {{- 'templates.search.products' | t -}}
+              </h2>
+              <ul class="sl-ps__products list-unstyled" role="group" aria-labelledby="predictive-search-products">
+                {%- for product in ps.products limit: 6 -%}
+                  <li id="predictive-search-option-product-{{ forloop.index }}" role="option" aria-selected="false">
+                    <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'search' | escape }}">
+                      {% render 'sl-search-card', product: product, result: true %}
+                    </product-component>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          {%- if ps.articles.size > 0 -%}
+            <div class="sl-ps__group sl-ps__group--articles">
+              <h2 id="predictive-search-articles" class="sl-eyebrow sl-ps__heading">
+                {{- 'stem_leaf.search.learn' | t -}}
+              </h2>
+              <ul class="sl-ps__list list-unstyled" role="group" aria-labelledby="predictive-search-articles">
+                {%- for article in ps.articles limit: 4 -%}
+                  <li id="predictive-search-option-article-{{ forloop.index }}" role="option" aria-selected="false">
+                    <a href="{{ article.url }}" class="sl-ps__row sl-ps__row--article" tabindex="-1">
+                      <span class="sl-ps__thumb">
+                        {%- if article.image -%}
+                          <img
+                            src="{{ article.image | image_url: width: 192 }}"
+                            alt=""
+                            width="96"
+                            height="72"
+                            loading="lazy"
+                          >
+                        {%- else -%}
+                          {% render 'sl-icon', name: 'leaf' %}
+                        {%- endif -%}
+                      </span>
+                      <span class="sl-ps__title" data-sl-mark>{{ article.title | escape }}</span>
+                      {% render 'sl-icon', name: 'arrow' %}
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
           </div>
         {%- endif -%}
       </div>

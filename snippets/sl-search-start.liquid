@@ -1,6 +1,6 @@
 {% doc %}
-  What the search panel shows before anything is typed: recent searches, suggested searches, links to the collections and the
-  first products of a collection. Under "Nothing found" a shorter version (suggested searches and links) is shown.
+  What the search panel shows before anything is typed: recent searches, suggested searches and links to the collections on the
+  left; on the right the first products of a collection and the newest Learn articles. Under "Nothing found" a shorter version (suggested searches and links) is shown.
   Everything comes from Theme settings > Search input or from the shop itself. Recent searches are filled in by
   assets/sl-search.js from this browser only; the box stays hidden until there are some.
   Suggested and recent searches are links to the results page, so they work without JavaScript; with it they fill the box.
@@ -16,6 +16,10 @@
   assign sl_pick = settings.sl_search_collection
   if sl_pick == blank
     assign sl_pick = collections.all
+  endif
+  assign sl_blog = settings.sl_search_blog
+  if sl_blog == blank
+    assign sl_blog = blogs.learn
   endif
 -%}
 <div class="sl-search__start{% if compact %} sl-search__start--compact{% endif %}">
@@ -105,14 +109,56 @@
   </div>
 
   {%- unless compact -%}
-    {%- if sl_pick.products.size > 0 -%}
-      <div class="sl-search__col sl-search__col--range">
-        <h2 class="sl-eyebrow sl-search__eyebrow">{{ 'stem_leaf.search.range' | t }}</h2>
-        <div class="sl-search__range" role="list">
-          {%- for product in sl_pick.products limit: 4 -%}
-            <span role="listitem">{% render 'sl-search-card', product: product %}</span>
-          {%- endfor -%}
-        </div>
+    {%- if sl_pick.products.size > 0 or sl_blog.articles.size > 0 -%}
+      <div class="sl-search__col sl-search__col--wide">
+        {%- if sl_pick.products.size > 0 -%}
+          <div class="sl-search__block">
+            <h2 class="sl-eyebrow sl-search__eyebrow">{{ 'stem_leaf.search.range' | t }}</h2>
+            <div class="sl-search__range" role="list">
+              {%- for product in sl_pick.products limit: 6 -%}
+                <span role="listitem">{% render 'sl-search-card', product: product %}</span>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if sl_blog.articles.size > 0 -%}
+          <div class="sl-search__block">
+            <div class="sl-search__head">
+              <h2 class="sl-eyebrow sl-search__eyebrow">{{ 'stem_leaf.search.learn' | t }}</h2>
+              <a class="sl-search__all" href="{{ sl_blog.url }}">
+                {{- 'stem_leaf.search.all_articles' | t -}}
+                {% render 'sl-icon', name: 'arrow' -%}
+              </a>
+            </div>
+            <div class="sl-search__learn" role="list">
+              {%- for article in sl_blog.articles limit: 4 -%}
+                <span role="listitem">
+                  <a class="sl-sa" href="{{ article.url }}">
+                    <span class="sl-sa__pic">
+                      {%- if article.image -%}
+                        <img
+                          src="{{ article.image | image_url: width: 640 }}"
+                          alt=""
+                          width="320"
+                          height="200"
+                          loading="lazy"
+                        >
+                      {%- else -%}
+                        {% render 'sl-icon', name: 'leaf' %}
+                      {%- endif -%}
+                    </span>
+                    {%- assign sl_tag = article.tags | first -%}
+                    {%- if sl_tag != blank -%}
+                      <span class="sl-sa__tag">{{ sl_tag | escape }}</span>
+                    {%- endif -%}
+                    <span class="sl-sa__title">{{ article.title | escape }}</span>
+                  </a>
+                </span>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
       </div>
     {%- endif -%}
   {%- endunless -%}

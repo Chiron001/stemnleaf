@@ -868,6 +868,7 @@
       "start": "Not sure where to start?",
       "collections": "Collections",
       "learn": "From Learn",
+      "all_articles": "All articles",
       "see_all": "See all results for “{{ terms }}”",
       "none": "Nothing found for “{{ terms }}”",
       "none_text": "Check the spelling, or try one of these.",
