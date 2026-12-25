@@ -427,6 +427,20 @@ body:has(.sl-hero--photo) .section-header:not(.shopify-section-header-sticky, .m
 .sl-panels ul { margin: 0; padding-left: 1.8rem; display: grid; gap: 0.6rem; }
 .sl-panels details > div > p { margin: 0 0 1rem; }
 .sl-panels details > div > p:has(.sl-link) { margin: 0.4rem 0 0; }
+/* Buy column rhythm (2026-12-25, after the stars moved up under the name). Dawn put 1.5rem above and below every block and 2.5rem round the
+   cart form, and the range card added 2.4rem on computers, so the gaps ran 16 to 27 px. Now one step: 1.2rem (13.2px) between blocks and
+   0.8rem inside a group (Add to cart and the delivery line under it). Top margins only, so nothing adds up. The stars and the line after
+   them are set in sl-reviews.css. .product in front outranks Dawn's file, which loads after this one. */
+.product .product__info-container > * + * { margin: 1.2rem 0 0; }
+.product .product__info-container > .product__tax { margin-top: 0.4rem; }
+.product .product__info-container > .sl-assureline { margin-top: 0.8rem; }
+.product .product__info-container .product-form { margin: 0; }
+.product .product__info-container .sl-pair { margin-top: 0; }
+/* The open-and-close rows: 51 px a row (was 56), still a full finger's height, and less empty room under an open panel. */
+.product .sl-panels summary { padding-block: 1.2rem; }
+.product .sl-panels summary::after { top: 0.9rem; }
+.product .sl-panels details > div { padding-bottom: 1.4rem; }
+.product .sl-panels details > div:has(> p:last-child > .sl-link) { padding-bottom: 0.4rem; }
 .sl-howto__pic { position: relative; aspect-ratio: 1; isolation: isolate; background: inherit; }
 .product__info-container .sl-save { border: 0; min-height: 4.4rem; text-decoration: underline; text-underline-offset: 0.35em; text-decoration-color: var(--sl-leaf); text-decoration-thickness: 0.2rem; }
 /* Buy column type, after seed.com's product page (2026-12-22). Solid ink, weights and price spacing are site-wide (see Type at the top).
